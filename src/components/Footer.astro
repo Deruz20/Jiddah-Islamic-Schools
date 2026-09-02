@@ -1,0 +1,223 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-primary">
+    <div class="container footer-grid">
+
+      <!-- Identity & Contact -->
+      <div class="footer-identity">
+        <h2 class="brand-name">Jiddah Islamic Schools</h2>
+        <p class="mission-statement">
+          <!-- Placeholder: School mission statement to be confirmed -->
+          Excellent education in a faith-based environment.
+        </p>
+        <address class="contact-info">
+          <!-- Placeholder contact info -->
+          <p>Location details pending confirmation</p>
+          <p>Phone: [Number to be confirmed]</p>
+          <p>Email: <a href="mailto:info@jiddahschools.example.com">info@jiddahschools.example.com</a></p>
+        </address>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <div class="nav-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/admissions">Admissions</a></li>
+            <li><a href="/academics">Academics</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="nav-column">
+          <h3>Community</h3>
+          <ul>
+            <li><a href="/student-life">Student Life</a></li>
+            <li><a href="/faith-community">Faith & Community</a></li>
+            <li><a href="/news">News & Events</a></li>
+            <li><a href="#portal">Parent Portal</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Newsletter/Enquiry CTA -->
+      <div class="footer-newsletter">
+        <h3>Stay Updated</h3>
+        <p>Subscribe to our newsletter for school updates and announcements.</p>
+        <form class="newsletter-form" action="#" method="POST" onsubmit="return false;">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-secondary">
+    <div class="container secondary-content">
+      <p class="copyright">
+        &copy; {currentYear} Jiddah Islamic Schools. All rights reserved.
+      </p>
+      <div class="legal-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--color-primary);
+    color: white;
+    margin-top: var(--space-16);
+  }
+
+  .footer-primary {
+    padding: var(--space-12) 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 2fr 3fr 2fr;
+    }
+  }
+
+  .brand-name {
+    color: white;
+    margin-bottom: var(--space-2);
+  }
+
+  .mission-statement {
+    color: var(--color-border);
+    margin-bottom: var(--space-4);
+  }
+
+  .contact-info p {
+    margin-bottom: var(--space-2);
+    font-size: 0.875rem;
+  }
+
+  .contact-info a {
+    color: var(--color-accent);
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .nav-column h3 {
+    color: white;
+    font-size: 1.125rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .nav-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-column li {
+    margin-bottom: var(--space-2);
+  }
+
+  .nav-column a {
+    color: var(--color-border);
+    transition: color var(--transition-fast);
+  }
+
+  .nav-column a:hover {
+    color: white;
+  }
+
+  .footer-newsletter h3 {
+    color: white;
+    font-size: 1.125rem;
+  }
+
+  .newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .newsletter-form input {
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: white;
+    color: var(--color-text);
+  }
+
+  .newsletter-form button {
+    padding: var(--space-2) var(--space-4);
+    background-color: var(--color-secondary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color var(--transition-fast);
+  }
+
+  .newsletter-form button:hover {
+    background-color: var(--color-primary);
+    border: 1px solid var(--color-secondary);
+  }
+
+  .footer-secondary {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: var(--space-4) 0;
+    font-size: 0.875rem;
+  }
+
+  .secondary-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .secondary-content {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .legal-links {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .legal-links a {
+    color: var(--color-border);
+  }
+
+  .legal-links a:hover {
+    color: white;
+  }
+</style>
