@@ -1,0 +1,171 @@
+---
+---
+
+<div id="mobile-menu" class="mobile-drawer" aria-hidden="true">
+  <div class="mobile-menu-backdrop" data-close-menu></div>
+  <div class="mobile-menu-content">
+    <div class="mobile-menu-header">
+      <div class="brand-placeholder">Jiddah Islamic Schools</div>
+      <button class="close-menu-btn" aria-label="Close menu" data-close-menu>
+        &times;
+      </button>
+    </div>
+
+    <nav aria-label="Mobile Navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="/about" class="mobile-nav-link">About</a></li>
+        <li><a href="/admissions" class="mobile-nav-link">Admissions</a></li>
+        <li><a href="/academics" class="mobile-nav-link">Academics</a></li>
+        <li><a href="/student-life" class="mobile-nav-link">Student Life</a></li>
+        <li><a href="/faith-community" class="mobile-nav-link">Faith & Community</a></li>
+        <li class="utility-divider"></li>
+        <li><a href="#portal" class="mobile-nav-link utility">Parent Portal</a></li>
+        <li><a href="/contact" class="mobile-nav-link utility">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<style>
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .mobile-drawer[aria-hidden="false"] {
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .mobile-menu-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .mobile-drawer[aria-hidden="false"] .mobile-menu-backdrop {
+    opacity: 1;
+  }
+
+  .mobile-menu-content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 85%;
+    max-width: 400px;
+    height: 100%;
+    background: var(--color-bg);
+    transform: translateX(100%);
+    transition: transform var(--transition-base);
+    box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .mobile-drawer[aria-hidden="false"] .mobile-menu-content {
+    transform: translateX(0);
+  }
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .brand-placeholder {
+    font-weight: bold;
+    color: var(--color-primary);
+  }
+
+  .close-menu-btn {
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--color-text);
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-4);
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: var(--space-3) 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-nav-link.utility {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+  }
+
+  .utility-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--space-4) 0;
+  }
+</style>
+
+<script>
+  // A small script to handle mobile menu toggling.
+  // We attach this via a script tag that Astro bundles for the client.
+  const setupMobileMenu = () => {
+    const toggleBtn = document.querySelector('.mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-menu');
+    const closeBtns = document.querySelectorAll('[data-close-menu]');
+
+    if (!toggleBtn || !drawer) return;
+
+    const openMenu = () => {
+      drawer.setAttribute('aria-hidden', 'false');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeMenu = () => {
+      drawer.setAttribute('aria-hidden', 'true');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      if (isExpanded) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    closeBtns.forEach(btn => btn.addEventListener('click', closeMenu));
+
+    // Close on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') {
+        closeMenu();
+        if (toggleBtn instanceof HTMLElement) toggleBtn.focus();
+      }
+    });
+  };
+
+  // Run on initial load and after Astro swaps (if view transitions are used later)
+  setupMobileMenu();
+</script>

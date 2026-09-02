@@ -1,0 +1,462 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Home">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-placeholder">
+      <!-- Media placeholder -->
+      <div class="hero-media-label">Hero Image/Video Placeholder</div>
+    </div>
+    <div class="container hero-content">
+      <h1 class="hero-title">Welcome to Jiddah Islamic Schools</h1>
+      <p class="hero-subtitle">
+        <!-- Placeholder for school motto -->
+        [School Motto Placeholder]
+      </p>
+      <div class="hero-actions">
+        <a href="/admissions" class="btn btn-primary">Apply Now</a>
+        <a href="/about" class="btn btn-secondary">Discover Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pathway Tiles -->
+  <section class="pathways">
+    <div class="container pathways-grid">
+      <a href="/about" class="pathway-card">
+        <h3>About Us</h3>
+        <p>Learn about our vision, mission, and leadership.</p>
+      </a>
+      <a href="/admissions" class="pathway-card">
+        <h3>Admissions</h3>
+        <p>Join our community. Find out how to apply.</p>
+      </a>
+      <a href="/academics" class="pathway-card">
+        <h3>Academics</h3>
+        <p>Explore our curriculum and educational programs.</p>
+      </a>
+      <a href="/student-life" class="pathway-card">
+        <h3>Student Life</h3>
+        <p>Discover life beyond the classroom.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Welcome / Introduction -->
+  <section class="section welcome-section">
+    <div class="container welcome-container">
+      <div class="welcome-text">
+        <h2>A Foundation for Excellence</h2>
+        <p>
+          [Placeholder text: Welcome introduction to the school, highlighting the blend of academic rigor and faith-based values. This content will be replaced once approved copy is provided.]
+        </p>
+        <a href="/about" class="learn-more">Learn more about our school &rarr;</a>
+      </div>
+      <div class="welcome-media-placeholder">
+        <span>Image Placeholder</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum / Values -->
+  <section class="section curriculum-section">
+    <div class="container">
+      <h2 class="section-title text-center">Our Curriculum</h2>
+      <div class="curriculum-grid">
+        <div class="curriculum-card">
+          <div class="card-icon-placeholder">Icon</div>
+          <h3>[Curriculum Placeholder 1]</h3>
+          <p>[Description of academic curriculum structure pending verification.]</p>
+        </div>
+        <div class="curriculum-card">
+          <div class="card-icon-placeholder">Icon</div>
+          <h3>[Curriculum Placeholder 2]</h3>
+          <p>[Description of Islamic/faith curriculum pending verification.]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories / Testimonials (Placeholders) -->
+  <section class="section stories-section bg-surface">
+    <div class="container">
+      <h2 class="section-title">Community Voices</h2>
+      <div class="stories-grid">
+        <blockquote class="story-card">
+          <p>"[Approved testimonial placeholder text here.]"</p>
+          <footer>- [Name, Title Placeholder]</footer>
+        </blockquote>
+        <blockquote class="story-card">
+          <p>"[Approved testimonial placeholder text here.]"</p>
+          <footer>- [Name, Title Placeholder]</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Events Preview -->
+  <section class="section news-events-section">
+    <div class="container">
+      <div class="news-events-header">
+        <h2 class="section-title">Latest Updates</h2>
+        <a href="/news" class="view-all">View all news &rarr;</a>
+      </div>
+      <div class="news-grid">
+        <!-- Placeholder News Cards -->
+        <article class="news-card">
+          <div class="news-media-placeholder"></div>
+          <div class="news-content">
+            <time datetime="2024-01-01">January 1, 2024</time>
+            <h3>[News Article Title Placeholder]</h3>
+            <p>[Brief description or excerpt of the news article.]</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-media-placeholder"></div>
+          <div class="news-content">
+            <time datetime="2024-01-01">January 1, 2024</time>
+            <h3>[News Article Title Placeholder]</h3>
+            <p>[Brief description or excerpt of the news article.]</p>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-media-placeholder"></div>
+          <div class="news-content">
+            <time datetime="2024-01-01">January 1, 2024</time>
+            <h3>[News Article Title Placeholder]</h3>
+            <p>[Brief description or excerpt of the news article.]</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container cta-container">
+      <h2>Begin Your Journey With Us</h2>
+      <p>Discover what makes Jiddah Islamic Schools special.</p>
+      <a href="/admissions" class="btn btn-primary btn-large">Start Application</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Common Section Styles */
+  .section {
+    padding: var(--space-16) 0;
+  }
+
+  .section-title {
+    margin-bottom: var(--space-8);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .bg-surface {
+    background-color: var(--color-surface);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-6);
+    border-radius: 4px;
+    font-weight: 600;
+    text-align: center;
+    transition: all var(--transition-fast);
+  }
+
+  .btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-secondary);
+  }
+
+  .btn-secondary {
+    background-color: white;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-surface);
+  }
+
+  .btn-large {
+    padding: var(--space-4) var(--space-8);
+    font-size: 1.125rem;
+  }
+
+  /* Hero Section */
+  .hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+  }
+
+  .hero-bg-placeholder {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: -1;
+  }
+
+  .hero-media-label {
+    opacity: 0.5;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 48rem;
+  }
+
+  .hero-title {
+    color: white;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    margin-bottom: var(--space-8);
+    opacity: 0.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  /* Pathway Tiles */
+  .pathways {
+    margin-top: calc(var(--space-8) * -1);
+    position: relative;
+    z-index: 10;
+  }
+
+  .pathways-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 640px) {
+    .pathways-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pathways-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .pathway-card {
+    background: white;
+    padding: var(--space-6);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .pathway-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .pathway-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+    color: var(--color-primary);
+  }
+
+  .pathway-card p {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  /* Welcome Section */
+  .welcome-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .welcome-container {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .learn-more {
+    display: inline-block;
+    margin-top: var(--space-4);
+    color: var(--color-secondary);
+    font-weight: 600;
+  }
+
+  .learn-more:hover {
+    text-decoration: underline;
+  }
+
+  .welcome-media-placeholder {
+    aspect-ratio: 4/3;
+    background-color: var(--color-surface);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+  }
+
+  /* Curriculum Section */
+  .curriculum-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .curriculum-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .curriculum-card {
+    background: var(--color-surface);
+    padding: var(--space-8);
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .card-icon-placeholder {
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-4);
+    font-size: 0.75rem;
+  }
+
+  /* Stories Section */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .stories-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .story-card {
+    background: white;
+    padding: var(--space-8);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-size: 1.125rem;
+    font-style: italic;
+  }
+
+  .story-card footer {
+    margin-top: var(--space-4);
+    font-weight: 600;
+    font-style: normal;
+    color: var(--color-primary);
+  }
+
+  /* News & Events */
+  .news-events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--space-8);
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .news-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .news-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .news-media-placeholder {
+    aspect-ratio: 16/9;
+    background-color: var(--color-surface);
+  }
+
+  .news-content {
+    padding: var(--space-4);
+  }
+
+  .news-content time {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .news-content h3 {
+    margin: var(--space-2) 0;
+    font-size: 1.125rem;
+  }
+
+  /* Final CTA */
+  .final-cta {
+    background-color: var(--color-primary);
+    color: white;
+    padding: var(--space-16) 0;
+    text-align: center;
+  }
+
+  .final-cta h2 {
+    color: white;
+  }
+
+  .cta-container p {
+    margin-bottom: var(--space-8);
+    font-size: 1.125rem;
+    color: var(--color-border);
+  }
+</style>
