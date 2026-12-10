@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Jiddah Islamic Schools — Design Tokens & WCAG 2.1 AA Verification Matrix
+   ==========================================================================
+
+   SAMPLED SOURCE PROVENANCE (Read-only measurement from school originals):
+   - Official Crest (JIDDA ISLAMIC.pdf, Adobe Illustrator native vector):
+       Crest Emerald Green        = #099847  rgb(9, 152, 71)
+   - Printed Brochure (brochure/DSC_0290.JPG, DSC_0291.JPG):
+       Brochure Forest Banner     = #1B412D / #2A5634
+       Brochure / Bus Orange      = #D0804F / #C47F4E
+   - Courtyard Uniform Photo (CapCut-videos/STORYPIC_00003285_BURST260312171156.jpg):
+       Uniform Shirt Orange       = #EA7945 (sunlit) / #D56537 (mid-tone)
+       Uniform Forest Bottoms     = #153D26 / #246240 (courtyard pillar)
+       Sports House Jerseys       = Blue #202E84 | Green #3D7F41 | Red #AC2D35 | Orange #D56537
+
+   PALETTE RULES:
+   1. Forest Green = Primary brand color.
+   2. School Uniform Orange = Action & energy accent (CTAs, active states, submits).
+   3. Gold = Sparingly ONLY (honors, crest hairlines, stat underlines).
+   4. Neutrals = Near-black forest ink & warm white. ZERO pure #000 / #000000 anywhere.
+   5. Sports colors (blue, green, red, orange) = CAPE/Sports house tags ONLY.
+
+   ==========================================================================
+   VERIFIED WCAG 2.1 AA CONTRAST AUDIT (Computed via relative luminance):
+   ==========================================================================
+
+   [Direction 1 — "Sanctuary Editorial" (DEFAULT / RECOMMENDED)]
+   - Forest Ink (#0B2015) on Warm White (#FAF8F3)            = 16.06:1  (AAA PASS)
+   - Forest Ink (#0B2015) on Warm Cream (#F2EFE6)            = 14.83:1  (AAA PASS)
+   - Forest Ink (#0B2015) on Soft Mint (#ECF4EE)             = 15.22:1  (AAA PASS)
+   - Muted Forest (#3D5446) on Warm White (#FAF8F3)          =  7.74:1  (AAA PASS)
+   - Muted Forest (#3D5446) on Pure Card White (#FFFFFF)     =  8.22:1  (AAA PASS)
+   - Forest Primary (#13472B) on Warm White (#FAF8F3)        = 10.07:1  (AAA PASS)
+   - Warm White (#FAF8F3) on Forest Deep (#0D2B1B)           = 14.35:1  (AAA PASS)
+   - Warm White (#FAF8F3) on Forest Primary (#13472B)        = 10.07:1  (AAA PASS)
+   - White (#FFFFFF) on Uniform Action Orange (#BC4512)      =  5.25:1  (AA  PASS)
+   - White (#FFFFFF) on Uniform Orange Hover (#9A360C)       =  7.22:1  (AAA PASS)
+   - Forest Ink (#0B2015) on Sampled Orange Chip (#EA7945)   =  5.94:1  (AA  PASS)
+   - Action Orange (#BC4512) on Warm White (#FAF8F3) [link]  =  4.95:1  (AA  PASS)
+   - Honor Gold (#B58310) on Forest Deep (#0D2B1B) [rule]    =  4.51:1  (AA  PASS)
+   - Honor Gold (#B58310) on Warm White (#FAF8F3) [rule]     =  3.18:1  (AA  UI/Large PASS)
+   - Crest Emerald (#099847) on Warm White (#FAF8F3) [mark]  =  3.54:1  (AA  UI/Graphic PASS)
+
+   [Direction 2 — "Scholar's Courtyard"]
+   - Ink (#0C1F15) / Warm Ivory (#FCFBF8)                    = 16.60:1  (AAA PASS)
+   - Forest Primary (#0F462A) / Warm Ivory (#FCFBF8)         = 10.52:1  (AAA PASS)
+   - Warm Ivory (#FCFBF8) / Forest Deep (#0A2B1A)            = 14.78:1  (AAA PASS)
+   - White (#FFFFFF) / Action Orange (#BA4411)               =  5.35:1  (AA  PASS)
+   - Ink (#0C1F15) / Uniform Orange Chip (#EA7945)           =  5.99:1  (AA  PASS)
+   - Action Orange (#BA4411) / Warm Ivory (#FCFBF8) [link]   =  5.17:1  (AA  PASS)
+   - Honor Gold (#B88614) / Forest Deep (#0A2B1A) [rule]     =  4.70:1  (AA  PASS)
+   - Honor Gold (#B88614) / Warm Ivory (#FCFBF8) [rule]      =  3.14:1  (AA  UI/Large PASS)
+
+   [Direction 3 — "Highland Heritage"]
+   - Ink (#0F1E17) / Warm Alabaster (#F9F7F2)                = 16.10:1  (AAA PASS)
+   - Forest Primary (#163D2C) / Warm Alabaster (#F9F7F2)     = 11.29:1  (AAA PASS)
+   - Warm Alabaster (#F9F7F2) / Forest Deep (#0D241A)        = 15.27:1  (AAA PASS)
+   - White (#FFFFFF) / Kiln Action Orange (#B23F12)          =  5.81:1  (AA  PASS)
+   - Ink (#0F1E17) / Uniform Orange Chip (#D56537)           =  4.72:1  (AA  PASS)
+   - Action Orange (#B23F12) / Warm Alabaster (#F9F7F2)      =  5.43:1  (AA  PASS)
+   - Honor Gold (#A47812) / Forest Deep (#0D241A) [rule]     =  4.11:1  (AA  UI/Large PASS)
+   - Honor Gold (#A47812) / Warm Alabaster (#F9F7F2) [rule]  =  3.72:1  (AA  UI/Large PASS)
+
+   [CAPE Sports House Tags ONLY — NOT global brand palette]
+   - Blue House   #FFFFFF / #1E348A = 10.98:1 | #1E348A / #EEF2FF = 9.82:1 (AAA PASS)
+   - Green House  #FFFFFF / #1D5E2A =  7.82:1 | #1D5E2A / #ECFDF3 = 7.41:1 (AAA PASS)
+   - Red House    #FFFFFF / #A3262E =  7.31:1 | #A3262E / #FEF2F2 = 6.68:1 (AA+ PASS)
+   - Orange House #FFFFFF / #B84414 =  5.42:1 | #B84414 / #FFF4EC = 5.01:1 (AA  PASS)
+   ========================================================================== */
+
+/* Self-hosted subsetted variable fonts (zero third-party font waterfall) */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-var.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-var.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Arabic RTL loaded strictly when Arabic glyphs are rendered on the page */
+@font-face {
+  font-family: 'Amiri';
+  src: url('/fonts/amiri-ar-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+/* Default Site Direction: D1 — Sanctuary Editorial (Pairing A: Fraunces + Plus Jakarta Sans) */
+:root,
+[data-theme='sanctuary'] {
+  --color-forest-deep: #0D2B1B;
+  --color-forest-primary: #13472B;
+  --color-forest-mid: #1D5D3A;
+  --color-crest-emerald: #099847;
+
+  --color-orange-action: #BC4512;
+  --color-orange-hover: #9A360C;
+  --color-orange-uniform: #EA7945;
+  --color-orange-tint: #FDF2EC;
+
+  /* Gold strictly reserved for honors, crest rules, and stat underlines */
+  --color-gold-honor: #B58310;
+  --color-gold-soft: #DFB553;
+
+  --color-ink: #0B2015;
+  --color-ink-muted: #3D5446;
+  --color-surface-warm: #FAF8F3;
+  --color-surface-cream: #F2EFE6;
+  --color-surface-mint: #ECF4EE;
+  --color-surface-card: #FFFFFF;
+  --color-border: #D4DFD7;
+  --color-border-strong: #B6C8BC;
+
+  --color-tbc-bg: #FFF6E5;
+  --color-tbc-border: #BC4512;
+  --color-tbc-ink: #6D2608;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgba(11, 32, 21, 0.06);
+  --shadow-md: 0 12px 32px rgba(11, 32, 21, 0.11);
+  --shadow-lg: 0 22px 54px rgba(11, 32, 21, 0.18);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1320px;
+}
+
+/* Direction 2 — Scholar's Courtyard (Pairing B: Newsreader + DM Sans) */
+[data-theme='courtyard'] {
+  --color-forest-deep: #0A2B1A;
+  --color-forest-primary: #0F462A;
+  --color-forest-mid: #1B5E3A;
+  --color-crest-emerald: #099847;
+
+  --color-orange-action: #BA4411;
+  --color-orange-hover: #96340B;
+  --color-orange-uniform: #EA7945;
+  --color-orange-tint: #FFF3EC;
+
+  --color-gold-honor: #B88614;
+  --color-gold-soft: #E0B95A;
+
+  --color-ink: #0C1F15;
+  --color-ink-muted: #3F5448;
+  --color-surface-warm: #FCFBF8;
+  --color-surface-cream: #F3F1EB;
+  --color-surface-mint: #EDF5F0;
+  --color-surface-card: #FFFFFF;
+  --color-border: #D5E0D9;
+  --color-border-strong: #B5C7BC;
+
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Direction 3 — Highland Heritage (Pairing A variant with highland pine & kiln orange) */
+[data-theme='highland'] {
+  --color-forest-deep: #0D241A;
+  --color-forest-primary: #163D2C;
+  --color-forest-mid: #23543E;
+  --color-crest-emerald: #099847;
+
+  --color-orange-action: #B23F12;
+  --color-orange-hover: #8E300B;
+  --color-orange-uniform: #D56537;
+  --color-orange-tint: #FAF0EA;
+
+  --color-gold-honor: #A47812;
+  --color-gold-soft: #D3A845;
+
+  --color-ink: #0F1E17;
+  --color-ink-muted: #42554B;
+  --color-surface-warm: #F9F7F2;
+  --color-surface-cream: #EEECE4;
+  --color-surface-mint: #E9EFEA;
+  --color-surface-card: #FFFFFF;
+  --color-border: #CFDCD4;
+  --color-border-strong: #AEC1B6;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Explicit Font Pairing Override Helpers (used in /design-lab A/B tests) */
+[data-font-pairing='pairing-a'] {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+[data-font-pairing='pairing-b'] {
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   CAPE / SPORTS HOUSE TAGS ONLY (Strictly non-brand team badges)
+   ========================================================================== */
+.cape-house-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.cape-house-tag--blue   { background: #EEF2FF; color: #1E348A; border-color: #C7D2FE; }
+.cape-house-tag--green  { background: #ECFDF3; color: #1D5E2A; border-color: #BBF7D0; }
+.cape-house-tag--red    { background: #FEF2F2; color: #A3262E; border-color: #FECACA; }
+.cape-house-tag--orange { background: #FFF4EC; color: #B84414; border-color: #FED7AA; }
