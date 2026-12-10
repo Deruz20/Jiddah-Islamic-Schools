@@ -10,23 +10,16 @@
 - **Primary Emblem:** Vectorized SVG recreation of `/mnt/backup/jiddah_islamic_schools/JIDDA ISLAMIC.pdf` (double shield, crescent & star, pen over open book, `"JIDDAH ISLAMIC NUR.& PRI."`, ribbon *"Strive For Life And Here After"*), rendered crisp on both light and dark emerald surfaces (`#009440` emerald variant + `#FFFFFF` monochrome variant for deep-emerald bars).
 - **Header Lockup:** Crest mark (`44–52px`) paired cleanly with set wordmark **`Jiddah Islamic Schools`** + subtle Arabic subtitle `مدرسة جدة الإسلامية` (`lang="ar" dir="rtl"`) on hero/about signatures.
 
-### Color System (WCAG 2.1 AA Verified Contrast)
-Derived directly from pixel analysis of `JIDDA ISLAMIC.pdf` (`#009440` / `#099847`) paired with warm parchment & heritage brass:
+### Color System (WCAG 2.1 AA Verified — Replaces Earlier Draft)
+Sampled directly from the real Adobe Illustrator crest (`JIDDA ISLAMIC.pdf`: `#099847`), brochure (`brochure/DSC_0290.JPG` & `DSC_0291.JPG`: forest `#1B412D` / `#2A5634`), and student uniform courtyard photo (`STORYPIC_00003285_BURST260312171156.jpg`: uniform orange shirt `#EA7945` / `#D56537`, uniform forest bottoms `#153D26` / `#246240`). **No pure `#000000` anywhere.**
 
-| Role | Token | Hex | Contrast & Usage Rules |
-|---|---|---|---|
-| **Crest Emerald (Brand Mark)** | `--color-brand-emerald` | `#009440` | Official logo fill, thin active indicators, geometric linework |
-| **Deep Sanctuary Green (Primary UI)** | `--color-primary-800` | `#065F32` | Primary CTAs (`APPLY NOW`), top nav surfaces, footer/dark bands (`7.7:1` contrast with `#FFFFFF`) |
-| **Forest Pine (Ink / Headings)** | `--color-primary-950` | `#04391F` | Hero overlays, MegaMenu headings, sidebar active titles (`12.6:1` on cream) |
-| **Heritage Gold (Accent)** | `--color-accent-500` | `#B8860B` | Secondary badges, `Current Families` utility pill (paired with `#111827` dark text for `>= 4.5:1`), stat underlines |
-| **Soft Mint Tint (Card / MegaMenu Panel)** | `--color-surface-mint` | `#ECF7F0` | Right-hand MegaMenu info column, callout alerts, daily timetable highlights |
-| **Warm Parchment (Alternating Surface)** | `--color-surface-cream` | `#FAF8F2` | Alternating content sections—warm, sunlit, clean paper feel |
-| **Pure White** | `--color-surface-white` | `#FFFFFF` | Primary reading background, sticky scrolled header, cards |
-| **Slate Charcoal (Body Text)** | `--color-ink-body` | `#1E2923` | Body copy (`13.8:1` on white) |
-| **Muted Sage Gray** | `--color-ink-muted` | `#4B5B52` | Captions, metadata, breadcrumbing (`6.5:1` on white) |
-| **Semantic Borders / Errors** | `--color-border-subtle` / `--color-danger` | `#D7E4DC` / `#B91C1C` | Table rules, form validation states |
+- **Primary Color:** **Forest Green** (`--color-forest-primary`, `--color-forest-deep`) anchors header chrome, section bands, headings, and institutional authority.
+- **Action & Energy Accent:** **School Uniform Orange** (`--color-orange-action` deepened to WCAG AA `>= 5.2:1` with white text; raw sampled `#EA7945` used for dark-ink badges/energy accents) powers `APPLY NOW`, primary form submits, active highlights, and call-to-action energy.
+- **Gold (Sparingly Only):** **Heritage Gold** (`--color-gold-honor`) is strictly reserved for **honors, crest hairlines, and stat underlines**—never general button fills or broad surfaces.
+- **Neutrals:** **Near-Black Forest Ink** (`#0B2015` / `#0C1F15`) and **Warm White** (`#FAF8F3` / `#FCFBF8`) + **Paper Cream** (`#F2EFE6`).
+- **CAPE Sports House Colors (Strictly Scoped):** Blue (`#1E348A`), Green (`#1D5E2A`), Red (`#A3262E`), and Orange (`#B84414`) — sampled from real courtyard jerseys — are **house/team tags on CAPE & sports pages ONLY**, never part of the global brand palette.
 
-*(Strict Accessibility Fix vs. Benchmarks: Never use bright `#099847` directly behind white small copy (`3.7:1` fails AA); always step to `--color-primary-800` `#065F32` for white text buttons and headers, avoiding Bayan's low-contrast white-on-sky text and Bishop Foley's 12 Lighthouse contrast defects.)*
+Full verified WCAG 2.1 AA contrast ratios for every text/background pair are recorded directly in [`src/styles/tokens.css`](../src/styles/tokens.css) and evaluated visually across 3 directions in `/design-lab`.
 
 ---
 

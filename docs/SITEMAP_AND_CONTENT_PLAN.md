@@ -72,10 +72,11 @@ Replaces Bishop Foley's US High-School `Athletics`/`Alumni` standalone menus wit
      - **Full-Time Tahfeedh (`Hifdh Boarding`)** -> `/tahfeedh`
 2. **Welcome Crest Band:**
    - Official green shield crest + bilingual Arabic title (`مدرسة جدة الإسلامية للروضة الإبتدائية بنساغو - كامبالا`) + concise welcome note referencing Headteacher **Luqman Swaleh Ngobi** & *About Us* / *Apply Now* links (`OQ-08` for founding year).
-3. **Verifiable Benchmarks Band (`"By the Numbers"` 3-Tab Switcher):**
-   - **Tab 1 — Academics:** `[PLE_DIV1_PCT_TBC]` · `P.6 IPLE + P.7 PLE` Dual Sitting · `[CLASS_RATIO_TBC]` Class Size (`OQ-09`).
-   - **Tab 2 — Tahfeedh & Faith:** `5` Daily Congregation Prayers · `6` Classical Texts (*Mutoon*) Integrated · `3` Daily Qur'an Sessions (`DAILY SCHOOL PROGRAMME.pdf`).
-   - **Tab 3 — Campus & CAPE:** `5` Core CAPE Activities (Swimming, Football, Netball, Fire Safety, Running) · `04:00–22:00` Structured Boarding Care · `100%` P.6–P.7 Boarding Preparation.
+3. **Verifiable Benchmarks Band (`"By the Numbers"` 3-Tab Switcher — Zero Invented/Derived Stats):**
+   - **Strict Rule:** Every stat must be verbatim-sourced from official school records; anything unsourced renders as a flagged `TBC` placeholder blocking production build.
+   - **Tab 1 — Academics:** `[TBC: OQ-09 Verified UNEB PLE results]` · `P.6 IPLE + P.7 PLE` Dual Sitting (`document(2).pdf`) · `[TBC: OQ-09 Verified pupil-teacher ratio]`.
+   - **Tab 2 — Tahfeedh & Faith:** `5` Daily Congregation Prayers (`DAILY SCHOOL PROGRAMME.pdf`) · `6` Classical Texts listed (`PROPOSED TAHFEEDH CIRCULAR 2027.pdf`) · `[TBC: OQ-09 Verified Hifdh cohort metric]`.
+   - **Tab 3 — Campus & CAPE:** `5` Core CAPE Activities (`document(2).pdf`) · `04:00–22:00` Boarding Routine (`DAILY SCHOOL PROGRAMME.pdf`) · `P.6–P.7` Boarding Preparation (`document(2).pdf`).
 4. **Campus Visit & Boarding Assurance Split:**
    - *"Experience Nsaggu Campus in Person"* — highlights interview hours (`08:00 AM–05:00 PM`, starting `11 Jan 2027` for Term 1 intake) with `Book a Visit` & `Fee & Requirements Guide` actions.
 5. **Parent & Learner Perspectives (`Community Voices`):**
