@@ -1,0 +1,230 @@
+---
+/**
+ * Stage C Interior Shell Scaffold:
+ * Ensures every navigation, MegaMenu, Current Families, and Footer link resolves
+ * cleanly inside the Jiddah interior layout (banner + contextual pillar sidebar)
+ * while full Stage D interior content is authored after user review.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CURRENT_FAMILIES_LINKS, MEGA_MENU_PILLARS, UTILITY_LINKS, type NavLink } from '../data/navigation';
+import { SCHOOL } from '../data/school';
+import FeeMatrix from '../components/admissions/FeeMatrix.astro';
+import AdmissionsInquiryForm from '../components/admissions/AdmissionsInquiryForm.astro';
+import TbcFlag from '../components/ui/TbcFlag.astro';
+
+export function getStaticPaths() {
+  const map = new Map<string, { title: string; pillarTitle: string; sidebar: NavLink[]; summary: string }>();
+
+  for (const pillar of MEGA_MENU_PILLARS) {
+    map.set(pillar.ctaHref.replace(/^\//, ''), {
+      title: pillar.title,
+      pillarTitle: pillar.label,
+      sidebar: pillar.links,
+      summary: pillar.description,
+    });
+    for (const link of pillar.links) {
+      const slug = link.href.replace(/^\//, '');
+      if (!slug) continue;
+      map.set(slug, {
+        title: link.label,
+        pillarTitle: pillar.label,
+        sidebar: pillar.links,
+        summary: pillar.description,
+      });
+    }
+  }
+
+  for (const link of CURRENT_FAMILIES_LINKS) {
+    const slug = link.href.replace(/^\//, '');
+    if (!slug || map.has(slug)) continue;
+    map.set(slug, {
+      title: link.label,
+      pillarTitle: 'Current Families',
+      sidebar: CURRENT_FAMILIES_LINKS,
+      summary: 'Parent circulars, calendars, uniform guides, and boarding policies for enrolled Jiddah families.',
+    });
+  }
+
+  for (const link of [...UTILITY_LINKS, { label: 'Search', href: '/search' }]) {
+    const slug = link.href.replace(/^\//, '');
+    if (!slug || map.has(slug)) continue;
+    map.set(slug, {
+      title: link.label,
+      pillarTitle: SCHOOL.name,
+      sidebar: UTILITY_LINKS,
+      summary: `${SCHOOL.formalName} — ${SCHOOL.locationShort}.`,
+    });
+  }
+
+  return [...map.entries()].map(([slug, props]) => ({
+    params: { slug },
+    props: { ...props, currentPath: `/${slug}` },
+  }));
+}
+
+const { title, pillarTitle, sidebar, summary, currentPath } = Astro.props;
+const isFees = currentPath === '/admissions/fees';
+const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === '/admissions/visit' || currentPath === '/contact';
+---
+
+<BaseLayout title={title} description={summary} headerMode="solid">
+  <section class="interior-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{pillarTitle}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{title}</span>
+      </nav>
+      <h1>{title}</h1>
+      <p class="interior-hero__lead">{summary}</p>
+    </div>
+  </section>
+
+  <section class="container interior-body">
+    <aside class="interior-sidebar" aria-label={`${pillarTitle} section navigation`}>
+      <p class="interior-sidebar__title">{pillarTitle}</p>
+      <ul>
+        {sidebar.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.href === currentPath ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <div class="interior-content">
+      {isFees && <FeeMatrix />}
+      {isApplyOrContact && <AdmissionsInquiryForm formId="interior-inquiry" />}
+
+      {!isFees && !isApplyOrContact && (
+        <div class="stage-card">
+          <span class="eyebrow">Stage C Shell Verified · Stage D Content Next</span>
+          <h2>{title}</h2>
+          <p>
+            This route is wired into the Jiddah Islamic Schools Stage C layout shell, contextual
+            pillar navigation, and WCAG AA token system. Full page copy and verified school
+            photography will populate in Stage D once open questions and media consent are locked.
+          </p>
+          <p>
+            <TbcFlag id="OQ-08" label="Full Stage D verified content & media pending sign-off" />
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .interior-hero {
+    background: linear-gradient(155deg, var(--color-forest-deep) 0%, var(--color-forest-primary) 100%);
+    color: var(--color-surface-warm);
+    padding: 8.25rem 0 2.75rem;
+    border-bottom: 3px solid var(--color-gold-honor);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(250, 248, 243, 0.78);
+    margin-bottom: 0.85rem;
+  }
+
+  .breadcrumb a {
+    color: var(--color-gold-soft);
+    text-decoration: none;
+  }
+
+  .interior-hero h1 {
+    color: var(--color-surface-warm);
+    margin-bottom: 0.6rem;
+  }
+
+  .interior-hero__lead {
+    color: rgba(250, 248, 243, 0.88);
+    margin: 0;
+  }
+
+  .interior-body {
+    display: grid;
+    grid-template-columns: minmax(220px, 270px) 1fr;
+    gap: 2.25rem;
+    padding-block: 2.75rem 1rem;
+    align-items: start;
+  }
+
+  .interior-sidebar {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-forest-primary);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    position: sticky;
+    top: 7.5rem;
+  }
+
+  .interior-sidebar__title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-orange-action);
+    margin: 0 0 0.85rem;
+  }
+
+  .interior-sidebar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .interior-sidebar a {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-sm);
+    border-left: 2.5px solid transparent;
+    color: var(--color-ink);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .interior-sidebar a:hover,
+  .interior-sidebar a[aria-current='page'] {
+    background: var(--color-surface-mint);
+    border-left-color: var(--color-orange-action);
+    color: var(--color-forest-primary);
+  }
+
+  .stage-card {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stage-card h2 {
+    color: var(--color-forest-primary);
+  }
+
+  @media (max-width: 900px) {
+    .interior-body {
+      grid-template-columns: 1fr;
+    }
+    .interior-sidebar {
+      position: static;
+    }
+  }
+</style>

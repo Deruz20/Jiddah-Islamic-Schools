@@ -1,0 +1,157 @@
+---
+/**
+ * Architectural horizontal brand lockup modeled on Bishop Foley's wide
+ * emblem-anchored crest wordmark behavior:
+ * - On transparent/dark forest headers: warm white wordmark + light crest + subtle gold framing rule
+ * - On light/scrolled sticky headers: deep forest ink wordmark + official emerald crest + crisp gold framing rule
+ */
+interface Props {
+  href?: string;
+  surface?: 'auto' | 'dark' | 'light';
+  compact?: boolean;
+}
+
+const { href = '/', surface = 'auto', compact = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['brand-lockup', `brand-lockup--${surface}`, compact && 'brand-lockup--compact']}
+>
+  <span class="brand-lockup__emblem" aria-hidden="true">
+    <img
+      src="/brand/jiddah-crest-light.svg"
+      alt=""
+      width="44"
+      height="55"
+      class="brand-lockup__crest brand-lockup__crest--light"
+      decoding="async"
+    />
+    <img
+      src="/brand/jiddah-crest.svg"
+      alt=""
+      width="44"
+      height="55"
+      class="brand-lockup__crest brand-lockup__crest--emerald"
+      decoding="async"
+    />
+  </span>
+  <span class="brand-lockup__wordmark">
+    <span class="brand-lockup__rule brand-lockup__rule--top" aria-hidden="true"></span>
+    <span class="brand-lockup__title">Jiddah Islamic</span>
+    <span class="brand-lockup__rule brand-lockup__rule--mid" aria-hidden="true"></span>
+    <span class="brand-lockup__sub">Nursery &amp; Primary School</span>
+  </span>
+</a>
+
+<style>
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.55rem, 0.9vw, 0.8rem);
+    text-decoration: none;
+    flex-shrink: 0;
+    color: var(--color-surface-warm);
+    transition: opacity 200ms var(--ease-editorial), color 220ms var(--ease-editorial);
+  }
+
+  .brand-lockup:hover {
+    color: inherit;
+    opacity: 0.94;
+  }
+
+  .brand-lockup__emblem {
+    position: relative;
+    display: block;
+    width: clamp(36px, 3vw, 46px);
+    height: clamp(45px, 3.75vw, 57px);
+    flex-shrink: 0;
+  }
+
+  .brand-lockup--compact .brand-lockup__emblem {
+    width: 34px;
+    height: 43px;
+  }
+
+  .brand-lockup__crest {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 240ms var(--ease-editorial);
+  }
+
+  /* Default dark surface (over dark hero gradient) */
+  .brand-lockup__crest--light { opacity: 1; }
+  .brand-lockup__crest--emerald { opacity: 0; }
+
+  .brand-lockup--light {
+    color: var(--color-ink);
+  }
+  .brand-lockup--light .brand-lockup__crest--light { opacity: 0; }
+  .brand-lockup--light .brand-lockup__crest--emerald { opacity: 1; }
+
+  /* Automatic transition inside scrolled sticky header */
+  :global(.site-header.is-scrolled) .brand-lockup--auto,
+  :global(.site-header--solid) .brand-lockup--auto {
+    color: var(--color-ink);
+  }
+  :global(.site-header.is-scrolled) .brand-lockup--auto .brand-lockup__crest--light,
+  :global(.site-header--solid) .brand-lockup--auto .brand-lockup__crest--light {
+    opacity: 0;
+  }
+  :global(.site-header.is-scrolled) .brand-lockup--auto .brand-lockup__crest--emerald,
+  :global(.site-header--solid) .brand-lockup--auto .brand-lockup__crest--emerald {
+    opacity: 1;
+  }
+
+  .brand-lockup__wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    line-height: 1;
+    min-width: 0;
+  }
+
+  .brand-lockup__rule {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: var(--color-gold-honor);
+    opacity: 0.78;
+  }
+
+  .brand-lockup__rule--top {
+    margin-bottom: 0.24rem;
+    opacity: 0.45;
+  }
+
+  .brand-lockup__rule--mid {
+    margin: 0.24rem 0 0.22rem;
+  }
+
+  .brand-lockup__title {
+    font-family: var(--font-display);
+    font-size: clamp(0.98rem, 1.35vw, 1.24rem);
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand-lockup__sub {
+    font-family: var(--font-sans);
+    font-size: clamp(0.55rem, 0.65vw, 0.64rem);
+    font-weight: 700;
+    letter-spacing: 0.175em;
+    text-transform: uppercase;
+    opacity: 0.88;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 420px) {
+    .brand-lockup__title { font-size: 0.92rem; letter-spacing: 0.06em; }
+    .brand-lockup__sub { font-size: 0.52rem; letter-spacing: 0.12em; }
+  }
+</style>

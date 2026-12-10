@@ -1,0 +1,446 @@
+---
+import { SCHOOL } from '../../data/school';
+import GeometricAccent from '../ui/GeometricAccent.astro';
+import Icon from '../ui/Icon.astro';
+import TbcFlag from '../ui/TbcFlag.astro';
+
+interface Props {
+  compact?: boolean;
+  headingTag?: 'h1' | 'h2';
+}
+
+const { compact = false, headingTag = 'h1' } = Astro.props;
+const Heading = headingTag;
+
+const pathways = [
+  {
+    id: 'nursery',
+    title: 'Nursery (ECD)',
+    subtitle: 'Baby, Middle & Top Class',
+    summary:
+      'Play-based early literacy, numeracy readiness, personal Adab, and foundational Du’a in a warm Day or Boarding environment.',
+    href: '/academics/nursery',
+  },
+  {
+    id: 'primary',
+    title: 'Primary (P.1 – P.7)',
+    subtitle: 'NCDC Secular + Theology',
+    summary:
+      'Structured Thematic Lower Primary, P.4 English transition, and strictly Boarding P.6–P.7 candidates preparing for P.6 IPLE and P.7 UNEB PLE.',
+    href: '/academics/upper-primary',
+  },
+  {
+    id: 'tahfeedh',
+    title: 'Full-Time Tahfeedh',
+    subtitle: 'Residential Hifdh & Mutoon',
+    summary:
+      'Dedicated boarding Qur’an memorization paired with six classical texts including Kitaabu Tawheed, Umdatul Ahkaam, and Buluughul Maraam.',
+    href: '/tahfeedh',
+  },
+];
+---
+
+<section class:list={['hero-stage', compact && 'hero-stage--compact']} aria-label="Introduction">
+  <div class="hero-stage__canvas">
+    <span class="hero-stage__geo hero-stage__geo--tr" aria-hidden="true">
+      <GeometricAccent variant="corner" />
+    </span>
+    <span class="hero-stage__geo hero-stage__geo--bl" aria-hidden="true">
+      <GeometricAccent variant="corner" />
+    </span>
+
+    <div class="container hero-stage__grid">
+      <div class="hero-stage__content">
+        <p class="hero-stage__arabic" lang="ar" dir="rtl">{SCHOOL.arabicName}</p>
+        <span class="hero-stage__location">
+          <Icon name="map-pin" size={14} />
+          {SCHOOL.locationShort}
+        </span>
+
+        <Heading class="hero-stage__headline">
+          Strive for This Life <span class="hero-stage__headline-accent">and the Hereafter.</span>
+        </Heading>
+
+        <p class="hero-stage__lead">
+          Integrated Ugandan Nursery &amp; Primary education alongside structured Islamic theology,
+          daily congregational prayer, and full-time residential Tahfeedh. Term 1 2027 admissions
+          interviews open <strong>11 January 2027</strong>.
+        </p>
+
+        <div class="hero-stage__actions">
+          <a href="/admissions/apply" class="btn btn--action">
+            Apply for 2027 Intake
+            <Icon name="arrow-right" size={16} />
+          </a>
+          <a href="/admissions/fees" class="btn btn--outline-light">
+            2027 Fee Structure
+          </a>
+        </div>
+      </div>
+
+      <!-- Architectural Media Frame (Zero stock/AI clichés — awaits Stage B verified school photo) -->
+      <aside class="hero-stage__frame" aria-label="Campus overview card">
+        <div class="hero-stage__frame-top">
+          <img
+            src="/brand/jiddah-crest-light.svg"
+            alt="Jiddah Islamic Schools crest"
+            width="54"
+            height="68"
+          />
+          <div>
+            <p class="hero-stage__frame-label">2027 Intake Open</p>
+            <p class="hero-stage__frame-date">Interviews: 11 Jan 2027</p>
+          </div>
+        </div>
+
+        <dl class="hero-stage__facts">
+          <div>
+            <dt>Dual Examination</dt>
+            <dd class="stat-underline">P.6 IPLE &amp; P.7 PLE</dd>
+          </div>
+          <div>
+            <dt>Daily Care</dt>
+            <dd class="stat-underline">04:00 – 22:00</dd>
+          </div>
+          <div>
+            <dt>Verified Campus Photo</dt>
+            <dd><TbcFlag id="OQ-14" label="Stage B photo pending consent" /></dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Overlapping 3-Pathway Venture Bar -->
+  <div class="container venture-bar" data-venture-bar>
+    <div class="venture-bar__lead">
+      <p class="venture-bar__eyebrow">Pathways</p>
+      <h2 class="venture-bar__title">Where will your child begin?</h2>
+    </div>
+
+    {pathways.map((item) => (
+      <article class="venture-card" data-venture-card>
+        <div class="venture-card__head">
+          <div>
+            <p class="venture-card__sub">{item.subtitle}</p>
+            <h3 class="venture-card__title">{item.title}</h3>
+          </div>
+          <button
+            type="button"
+            class="venture-card__toggle"
+            aria-expanded="false"
+            aria-label={`Toggle details for ${item.title}`}
+            data-venture-toggle
+          >
+            <Icon name="plus" size={16} />
+          </button>
+        </div>
+
+        <p class="venture-card__desc">{item.summary}</p>
+        <a href={item.href} class="venture-card__link">
+          <span>Explore Pathway</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero-stage {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-stage__canvas {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 84% 18%, rgba(234, 121, 69, 0.15) 0%, transparent 44%),
+      linear-gradient(155deg, var(--color-forest-deep) 0%, var(--color-forest-primary) 100%);
+    color: var(--color-surface-warm);
+    padding: clamp(7.5rem, 11vw, 9.5rem) 0 clamp(5.2rem, 7vw, 6.8rem);
+  }
+
+  .hero-stage--compact .hero-stage__canvas {
+    padding: 2.75rem 0 4.5rem;
+  }
+
+  .hero-stage__geo {
+    position: absolute;
+    color: var(--color-gold-honor);
+    opacity: 0.14;
+    width: 190px;
+    height: 190px;
+    pointer-events: none;
+  }
+
+  .hero-stage__geo :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-stage__geo--tr { top: 2rem; right: -2.5rem; }
+  .hero-stage__geo--bl { bottom: 2.5rem; left: -2.5rem; }
+
+  .hero-stage__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .hero-stage__arabic {
+    width: fit-content;
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+    color: var(--color-gold-soft);
+  }
+
+  .hero-stage__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250, 248, 243, 0.86);
+    margin-bottom: 1rem;
+  }
+
+  .hero-stage__location :global(svg) {
+    color: var(--color-orange-uniform);
+  }
+
+  .hero-stage__headline {
+    color: var(--color-surface-warm);
+    margin-bottom: 1.05rem;
+    max-width: 16ch;
+  }
+
+  .hero-stage__headline-accent {
+    color: var(--color-orange-uniform);
+    font-style: italic;
+  }
+
+  .hero-stage__lead {
+    font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+    line-height: 1.7;
+    color: rgba(250, 248, 243, 0.9);
+    margin-bottom: 1.75rem;
+    max-width: 56ch;
+  }
+
+  .hero-stage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  /* Campus Architectural Frame */
+  .hero-stage__frame {
+    background: rgba(11, 32, 21, 0.48);
+    border: 1px solid rgba(250, 248, 243, 0.18);
+    border-top: 3px solid var(--color-gold-honor);
+    border-radius: var(--radius-lg);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero-stage__frame-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(250, 248, 243, 0.15);
+  }
+
+  .hero-stage__frame-label {
+    margin: 0 0 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-orange-uniform);
+  }
+
+  .hero-stage__frame-date {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-surface-warm);
+  }
+
+  .hero-stage__facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .hero-stage__facts dt {
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(250, 248, 243, 0.72);
+    margin-bottom: 0.22rem;
+  }
+
+  .hero-stage__facts dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--color-surface-warm);
+  }
+
+  /* Overlapping Venture Gateway */
+  .venture-bar {
+    position: relative;
+    z-index: 10;
+    margin-top: -3.1rem;
+    display: grid;
+    grid-template-columns: minmax(195px, 0.8fr) repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .venture-bar__lead {
+    background: var(--color-orange-action);
+    color: #FFFFFF;
+    border-radius: var(--radius-md);
+    padding: 1.55rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+  }
+
+  .venture-bar__eyebrow {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  .venture-bar__title {
+    color: #FFFFFF;
+    font-size: 1.42rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .venture-card {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-forest-primary);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.35rem 1.25rem;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 200ms var(--ease-editorial), border-top-color 200ms ease;
+  }
+
+  .venture-card:hover {
+    transform: translateY(-3px);
+    border-top-color: var(--color-orange-action);
+  }
+
+  .venture-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .venture-card__sub {
+    margin: 0 0 0.2rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-orange-action);
+  }
+
+  .venture-card__title {
+    margin: 0;
+    font-size: 1.22rem;
+    color: var(--color-forest-primary);
+  }
+
+  .venture-card__toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface-warm);
+    color: var(--color-forest-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 200ms ease, background-color 180ms ease, color 180ms ease;
+  }
+
+  .venture-card.is-open .venture-card__toggle {
+    transform: rotate(45deg);
+    background: var(--color-orange-action);
+    border-color: var(--color-orange-action);
+    color: #FFFFFF;
+  }
+
+  .venture-card__desc {
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+    margin: 0 0 0.9rem;
+  }
+
+  .venture-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-forest-primary);
+    text-decoration: none;
+  }
+
+  .venture-card__link:hover {
+    color: var(--color-orange-action);
+  }
+
+  @media (max-width: 1080px) {
+    .hero-stage__grid {
+      grid-template-columns: 1fr;
+    }
+    .venture-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: -2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .venture-bar {
+      grid-template-columns: 1fr;
+      margin-top: 1.25rem;
+    }
+    .venture-card__desc {
+      display: none;
+    }
+    .venture-card.is-open .venture-card__desc {
+      display: block;
+    }
+  }
+</style>

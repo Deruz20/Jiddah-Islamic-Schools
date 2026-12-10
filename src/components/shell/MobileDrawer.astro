@@ -1,0 +1,273 @@
+---
+import { CURRENT_FAMILIES_LINKS, MEGA_MENU_PILLARS, UTILITY_LINKS } from '../../data/navigation';
+import { SCHOOL } from '../../data/school';
+import BrandLogo from '../brand/BrandLogo.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  scopeId?: string;
+}
+
+const { scopeId = 'main' } = Astro.props;
+---
+
+<div
+  class="mobile-drawer"
+  id={`mobile-drawer-${scopeId}`}
+  data-mobile-drawer={scopeId}
+  role="dialog"
+  aria-modal="true"
+  aria-label="Site navigation menu"
+  hidden
+>
+  <div class="mobile-drawer__head">
+    <BrandLogo surface="dark" compact />
+    <button
+      type="button"
+      class="mobile-drawer__close"
+      data-mobile-close={scopeId}
+      aria-label="Close navigation menu"
+    >
+      <span>Close</span>
+      <Icon name="close" size={20} />
+    </button>
+  </div>
+
+  <div class="mobile-drawer__body">
+    <div class="mobile-drawer__ctas">
+      <a href="/admissions/apply" class="btn btn--action">Apply Now</a>
+      <a href="/admissions/fees" class="btn btn--outline-light">Fees &amp; Visit</a>
+    </div>
+
+    <nav aria-label="Mobile sections" class="mobile-drawer__accordions">
+      {MEGA_MENU_PILLARS.map((pillar) => (
+        <details class="mobile-acc">
+          <summary class="mobile-acc__summary">
+            <span>{pillar.label}</span>
+            <Icon name="chevron-down" size={18} class="mobile-acc__chev" />
+          </summary>
+          <ul class="mobile-acc__list">
+            {pillar.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </details>
+      ))}
+
+      <details class="mobile-acc mobile-acc--families">
+        <summary class="mobile-acc__summary">
+          <span><Icon name="users" size={16} /> Current Families</span>
+          <Icon name="chevron-down" size={18} class="mobile-acc__chev" />
+        </summary>
+        <ul class="mobile-acc__list">
+          {CURRENT_FAMILIES_LINKS.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </details>
+    </nav>
+
+    <div class="mobile-drawer__quick">
+      {UTILITY_LINKS.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+      <a href={SCHOOL.whatsapp.href} target="_blank" rel="noopener noreferrer" class="mobile-drawer__wa">
+        <Icon name="whatsapp" size={16} />
+        WhatsApp Principal: {SCHOOL.whatsapp.display}
+      </a>
+    </div>
+
+    <div class="mobile-drawer__a11y" aria-label="Reading accessibility controls">
+      <p class="mobile-drawer__a11y-title">
+        <Icon name="a11y" size={15} /> Reading Controls
+      </p>
+      <div class="mobile-drawer__a11y-btns">
+        <button type="button" data-a11y-action="font-up">A+ Larger Text</button>
+        <button type="button" data-a11y-action="font-down">A- Smaller</button>
+        <button type="button" data-a11y-action="highlight-links">Highlight Links</button>
+        <button type="button" data-a11y-action="reset">Reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: var(--color-forest-deep);
+    color: var(--color-surface-warm);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(250, 248, 243, 0.14);
+    position: sticky;
+    top: 0;
+    background: var(--color-forest-deep);
+    z-index: 2;
+  }
+
+  .mobile-drawer__close {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(250, 248, 243, 0.1);
+    color: var(--color-surface-warm);
+    border: 1px solid rgba(250, 248, 243, 0.25);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+  }
+
+  .mobile-drawer__body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .mobile-drawer__ctas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .mobile-drawer__ctas .btn {
+    padding: 0.78rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .mobile-acc {
+    border-bottom: 1px solid rgba(250, 248, 243, 0.13);
+  }
+
+  .mobile-acc__summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    color: var(--color-surface-warm);
+    cursor: pointer;
+  }
+
+  .mobile-acc__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-acc--families .mobile-acc__summary span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-orange-uniform);
+  }
+
+  .mobile-acc[open] .mobile-acc__chev {
+    transform: rotate(180deg);
+  }
+
+  .mobile-acc__list {
+    list-style: none;
+    margin: 0 0 0.85rem;
+    padding: 0 0 0 0.75rem;
+    border-left: 2px solid var(--color-gold-honor);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .mobile-acc__list a {
+    display: block;
+    padding: 0.42rem 0.35rem;
+    color: rgba(250, 248, 243, 0.88);
+    text-decoration: none;
+    font-size: 0.94rem;
+  }
+
+  .mobile-acc__list a:hover {
+    color: var(--color-orange-uniform);
+  }
+
+  .mobile-drawer__quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.1rem;
+    padding-top: 0.25rem;
+  }
+
+  .mobile-drawer__quick a {
+    color: rgba(250, 248, 243, 0.85);
+    font-size: 0.88rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .mobile-drawer__wa {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--radius-md);
+    background: rgba(250, 248, 243, 0.08);
+    border: 1px solid rgba(250, 248, 243, 0.18);
+    color: var(--color-surface-warm) !important;
+  }
+
+  .mobile-drawer__a11y {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(250, 248, 243, 0.06);
+    border: 1px solid rgba(250, 248, 243, 0.14);
+  }
+
+  .mobile-drawer__a11y-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.65rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-soft);
+  }
+
+  .mobile-drawer__a11y-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .mobile-drawer__a11y-btns button {
+    background: transparent;
+    color: var(--color-surface-warm);
+    border: 1px solid rgba(250, 248, 243, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 0.42rem 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

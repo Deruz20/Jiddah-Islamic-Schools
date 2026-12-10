@@ -1,0 +1,216 @@
+---
+import { SCHOOL } from '../../data/school';
+import TbcFlag from '../ui/TbcFlag.astro';
+
+interface Props {
+  showAncillary?: boolean;
+}
+
+const { showAncillary = true } = Astro.props;
+---
+
+<div class="fee-matrix">
+  <div class="fee-matrix__header">
+    <div>
+      <span class="eyebrow">Transparent Term Fees</span>
+      <h3>2027 Tuition &amp; Boarding Schedule</h3>
+    </div>
+    <TbcFlag id="OQ-04" label="Awaiting Bursar final 2027 sign-off" />
+  </div>
+
+  <p class="fee-matrix__note">
+    Figures below reflect the school’s Term 1 2027 circular and requirement sheets. Final public
+    publication is locked until Bursar confirmation of class-tier mapping and payment codes.
+  </p>
+
+  <div class="fee-table-wrap" role="region" aria-label="2027 Tuition schedule" tabindex="0">
+    <table class="fee-table tabular">
+      <thead>
+        <tr>
+          <th scope="col">Section / Programme</th>
+          <th scope="col">Day Scholar (Per Term)</th>
+          <th scope="col">Boarding Scholar (Per Term)</th>
+          <th scope="col">Key Notes &amp; Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SCHOOL.feesDraft2027.map((row) => (
+          <tr>
+            <th scope="row">{row.section}</th>
+            <td>{row.day}</td>
+            <td class="fee-table__highlight">{row.boarding}</td>
+            <td>
+              <span class="fee-table__note-text">{row.note}</span>
+              <span class="fee-table__flag"><TbcFlag id={row.tbcId} label="Confirm 2027 tier" /></span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  {showAncillary && (
+    <div class="fee-ancillary">
+      <h4>Uniforms, National Exams &amp; Optional Requirements Buy-Out</h4>
+      <div class="fee-ancillary__grid tabular">
+        {SCHOOL.feesAncillary2027.map((entry) => (
+          <div class="fee-ancillary__card">
+            <p class="fee-ancillary__item">{entry.item}</p>
+            <p class="fee-ancillary__amount stat-underline">{entry.amount}</p>
+            <p class="fee-ancillary__freq">{entry.frequency}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="fee-payment-bar">
+        <strong>Payment Channels (SchoolPay / Bank):</strong>
+        <TbcFlag id="OQ-06" label="Official SchoolPay school code & bank details TBC" />
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .fee-matrix {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .fee-matrix__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .fee-matrix__header h3 {
+    margin: 0;
+    color: var(--color-forest-primary);
+  }
+
+  .fee-matrix__note {
+    font-size: 0.9rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 1.35rem;
+  }
+
+  .fee-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 0.92rem;
+  }
+
+  .fee-table thead {
+    background: var(--color-forest-deep);
+    color: var(--color-surface-warm);
+  }
+
+  .fee-table th,
+  .fee-table td {
+    text-align: left;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+  }
+
+  .fee-table thead th {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-gold-honor);
+  }
+
+  .fee-table tbody tr:nth-child(even) {
+    background: var(--color-surface-warm);
+  }
+
+  .fee-table tbody th {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    color: var(--color-forest-primary);
+  }
+
+  .fee-table__highlight {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .fee-table__note-text {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .fee-ancillary {
+    margin-top: 1.75rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .fee-ancillary h4 {
+    font-size: 1.15rem;
+    color: var(--color-forest-primary);
+    margin-bottom: 1rem;
+  }
+
+  .fee-ancillary__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .fee-ancillary__card {
+    background: var(--color-surface-warm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.95rem 1rem;
+  }
+
+  .fee-ancillary__item {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 0 0 0.45rem;
+  }
+
+  .fee-ancillary__amount {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-forest-primary);
+    margin: 0 0 0.35rem;
+  }
+
+  .fee-ancillary__freq {
+    font-size: 0.78rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .fee-payment-bar {
+    margin-top: 1.15rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-mint);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.88rem;
+  }
+</style>

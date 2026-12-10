@@ -1,0 +1,426 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroStage from '../components/sections/HeroStage.astro';
+import FeeMatrix from '../components/admissions/FeeMatrix.astro';
+import AdmissionsInquiryForm from '../components/admissions/AdmissionsInquiryForm.astro';
+import GeometricAccent from '../components/ui/GeometricAccent.astro';
+import TbcFlag from '../components/ui/TbcFlag.astro';
+import Icon from '../components/ui/Icon.astro';
+import { SCHOOL } from '../data/school';
+---
+
+<BaseLayout
+  title="Home"
+  description="Jiddah Islamic Nursery and Primary School (Nsaggu, Nakawuka Road, Wakiso) — Integrated NCDC secular education, Islamic Theology, and Full-Time Boarding Tahfeedh."
+  headerMode="overlay"
+  theme="sanctuary"
+>
+  <!-- Band 1: Architectural Hero + 3-Pathway Venture Bar -->
+  <HeroStage />
+
+  <!-- Band 2: Welcome Crest & School Ethos -->
+  <section class="section welcome-band" data-reveal>
+    <div class="container welcome-band__grid">
+      <div class="welcome-band__crest">
+        <img
+          src="/brand/jiddah-crest.svg"
+          alt="Official Jiddah Islamic Nursery and Primary School Crest"
+          width="116"
+          height="145"
+        />
+        <p class="welcome-band__arabic" lang="ar" dir="rtl">{SCHOOL.arabicName}</p>
+      </div>
+
+      <div class="welcome-band__copy">
+        <span class="eyebrow">Welcome to Jiddah Islamic</span>
+        <h2>Where Academic Rigour Meets Living Islamic Character</h2>
+        <p>
+          Located on <strong>{SCHOOL.locationShort}</strong>, {SCHOOL.formalName} is led by
+          Headteacher <strong>{SCHOOL.headteacher.name}</strong> and guided by our motto,
+          <em>“{SCHOOL.motto}”</em>. Through our <strong>Parent Teachers</strong> mentoring ethos,
+          every learner from Nursery through P.7 and Full-Time Tahfeedh is nurtured in both
+          Ugandan national academic standards and grounded Islamic Adab.
+        </p>
+        <p class="welcome-band__tbc">
+          <TbcFlag id="OQ-08" label="Verified founding year & approved school history TBC" />
+        </p>
+        <div class="welcome-band__actions">
+          <a href="/about" class="btn btn--forest">About Our School</a>
+          <a href="/admissions/apply" class="btn btn--outline-forest">Apply for 2027</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: Verified School Benchmarks (Zero invented/derived stats) -->
+  <section class="section stats-band" data-reveal>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Verified School Structure</span>
+        <h2>Benchmarks Grounded in Daily Practice</h2>
+        <p>
+          Every figure published here is taken directly from official Jiddah school circulars;
+          unverified examination percentages remain flagged until formally supplied by administration.
+        </p>
+      </div>
+
+      <div class="stats-grid tabular">
+        <article class="stat-card">
+          <p class="stat-card__value stat-underline">P.6 + P.7</p>
+          <h3>Dual National &amp; Islamic Sitting</h3>
+          <p>P.6 candidates sit IPLE a full year before P.7 UNEB PLE, with mandatory boarding focus.</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-card__value stat-underline">5 Daily</p>
+          <h3>Congregational Prayers &amp; Adhkar</h3>
+          <p>Structured boarding schedule from 04:00 AM Subhi through evening preps and Isha.</p>
+        </article>
+
+        <article class="stat-card">
+          <p class="stat-card__value stat-underline">6 Texts</p>
+          <h3>Full-Time Tahfeedh Sciences</h3>
+          <p>Qur’an memorization integrated with {SCHOOL.tahfeedhTexts.slice(0, 3).join(', ')} and more.</p>
+        </article>
+
+        <article class="stat-card stat-card--tbc">
+          <p class="stat-card__value"><TbcFlag id="OQ-09" label="UNEB PLE & IPLE stats TBC" /></p>
+          <h3>Auditable Examination Record</h3>
+          <p>Real multi-year UNEB PLE Division 1 counts &amp; pupil-teacher ratios await Headteacher verification.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4: 2027 Term 1 Dates & Daily Routine Preview -->
+  <section class="section calendar-band" data-reveal>
+    <div class="container calendar-band__grid">
+      <div>
+        <span class="eyebrow">2027 Term 1 Schedule</span>
+        <h2>Key Dates for Families</h2>
+        <p>
+          Published from the school’s Term 1 2027 parent circular. Terms 2 and 3 dates will appear
+          immediately upon official release.
+        </p>
+
+        <ol class="term-timeline tabular">
+          {SCHOOL.term1_2027.map((ev) => (
+            <li>
+              <span class="term-timeline__date">{ev.date}</span>
+              <div>
+                <strong>{ev.label}</strong>
+                <span>{ev.detail}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <p class="calendar-band__tbc">
+          <TbcFlag id="OQ-07" label="Terms 2 & 3 2027 official calendar dates TBC" />
+        </p>
+      </div>
+
+      <aside class="care-card">
+        <span class="eyebrow">Boarding Care &amp; 2027 CAPE</span>
+        <h3>Safety, Discipline &amp; Whole-Child Growth</h3>
+        <ul class="care-list">
+          <li>
+            <Icon name="shield" size={18} />
+            <span>
+              <strong>Strict Food-Safety Policy:</strong> Balanced school meals (with termly 5 kg rice)
+              and zero external snacks or drinks to protect boarding learners.
+            </span>
+          </li>
+          <li>
+            <Icon name="book" size={18} />
+            <span>
+              <strong>2027 CAPE Enrichment:</strong> {SCHOOL.capeActivities.join(', ')} plus annual
+              Visitation &amp; Careers Day (27 March 2027).
+            </span>
+          </li>
+          <li>
+            <Icon name="users" size={18} />
+            <span>
+              <strong>Orphans Bursary Pathway:</strong> Structured support programme requiring NIRA
+              documentation and passport photos.
+            </span>
+          </li>
+        </ul>
+
+        <div class="care-card__houses">
+          <p class="care-card__houses-label">CAPE Sports House Tags (Sports &amp; CAPE pages only):</p>
+          <div class="care-card__tags">
+            <span class="cape-house-tag cape-house-tag--blue">Blue House</span>
+            <span class="cape-house-tag cape-house-tag--green">Green House</span>
+            <span class="cape-house-tag cape-house-tag--red">Red House</span>
+            <span class="cape-house-tag cape-house-tag--orange">Orange House</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Band 5: Transparent Fees & Direct WhatsApp Pre-Registration -->
+  <section class="section admissions-band" id="admissions-preview" data-reveal>
+    <div class="container">
+      <GeometricAccent variant="divider" class="admissions-band__div" />
+      <div class="admissions-band__grid">
+        <FeeMatrix />
+        <AdmissionsInquiryForm formId="home-admissions" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  }
+
+  .section-head {
+    max-width: 64ch;
+    margin-bottom: 2.25rem;
+  }
+
+  .section-head h2 {
+    color: var(--color-forest-primary);
+  }
+
+  .section-head p {
+    color: var(--color-ink-muted);
+  }
+
+  /* Welcome Band */
+  .welcome-band__grid {
+    display: grid;
+    grid-template-columns: minmax(190px, 260px) 1fr;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.75rem, 3.5vw, 3rem);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .welcome-band__crest {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
+    padding-right: 1.5rem;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .welcome-band__arabic {
+    font-size: 1rem;
+    color: var(--color-forest-primary);
+    margin: 0;
+  }
+
+  .welcome-band__copy h2 {
+    color: var(--color-forest-primary);
+  }
+
+  .welcome-band__tbc {
+    margin-bottom: 1.25rem;
+  }
+
+  .welcome-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* Stats Band */
+  .stats-band {
+    background: var(--color-surface-cream);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .stat-card {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-card__value {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: var(--color-forest-primary);
+    margin: 0 0 0.75rem;
+  }
+
+  .stat-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .stat-card p:last-child {
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  /* Calendar & Care Band */
+  .calendar-band__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    align-items: start;
+  }
+
+  .term-timeline {
+    list-style: none;
+    margin: 1.5rem 0 1.25rem;
+    padding: 0;
+    border-left: 2px solid var(--color-gold-honor);
+  }
+
+  .term-timeline li {
+    position: relative;
+    padding: 0.65rem 0 0.85rem 1.25rem;
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .term-timeline li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 1.05rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-orange-action);
+    border: 2px solid var(--color-surface-warm);
+  }
+
+  .term-timeline__date {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-orange-action);
+  }
+
+  .term-timeline li strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--color-ink);
+  }
+
+  .term-timeline li div span {
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+  }
+
+  .care-card {
+    background: var(--color-surface-mint);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-forest-primary);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.4rem, 2.5vw, 2rem);
+  }
+
+  .care-card h3 {
+    color: var(--color-forest-primary);
+  }
+
+  .care-list {
+    list-style: none;
+    margin: 1.15rem 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .care-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+  }
+
+  .care-list :global(svg) {
+    color: var(--color-orange-action);
+    margin-top: 0.18rem;
+    flex-shrink: 0;
+  }
+
+  .care-card__houses {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .care-card__houses-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.55rem;
+  }
+
+  .care-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  /* Admissions Section */
+  .admissions-band__div {
+    margin-bottom: 2.5rem;
+  }
+
+  .admissions-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .admissions-band__grid > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 1080px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .calendar-band__grid,
+    .admissions-band__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .welcome-band__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .welcome-band__crest {
+      padding-right: 0;
+      padding-bottom: 1.25rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .stats-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .term-timeline li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+    }
+  }
+</style>

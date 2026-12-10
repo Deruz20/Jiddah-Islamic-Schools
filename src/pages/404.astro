@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SCHOOL } from '../data/school';
+---
+
+<BaseLayout title="Page Not Found" headerMode="solid" noindex>
+  <section class="container not-found">
+    <span class="eyebrow">404 · Route Not Found</span>
+    <h1>We could not find that page.</h1>
+    <p>
+      Return to the {SCHOOL.name} homepage or reach the Principal directly on WhatsApp
+      (<strong>{SCHOOL.whatsapp.display}</strong>) for immediate admissions assistance.
+    </p>
+    <div class="not-found__actions">
+      <a href="/" class="btn btn--forest">Return Home</a>
+      <a href="/admissions/apply" class="btn btn--action">Apply for 2027</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: 9rem 0 4rem;
+    max-width: 60ch;
+  }
+  .not-found h1 {
+    color: var(--color-forest-primary);
+  }
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+</style>

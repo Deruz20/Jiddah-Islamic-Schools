@@ -1,0 +1,17 @@
+---
+import { TBC_REGISTRY, type OpenQuestionId } from '../../lib/tbc';
+
+interface Props {
+  id: OpenQuestionId;
+  label?: string;
+}
+
+const { id, label } = Astro.props;
+const def = TBC_REGISTRY[id];
+const text = label ?? def.shortLabel;
+---
+
+<span class="tbc-flag" data-tbc-id={id} title={`Blocked on ${id}: ${def.blocker}`}>
+  <span class="tbc-flag__code">TBC · {id}</span>
+  <span>{text}</span>
+</span>
