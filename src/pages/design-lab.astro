@@ -1,0 +1,466 @@
+---
+/**
+ * NON-SHIPPED DESIGN LAB (/design-lab)
+ * Automatically removed from dist/ on production build by jiddahBuildGuard() in astro.config.mjs.
+ * Compares 3 distinct palette & type directions across 2 font pairings on the REAL:
+ * Header + MegaMenus, Hero + Pathways, Fee Matrix, and WhatsApp Inquiry Form.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/shell/SiteHeader.astro';
+import HeroStage from '../components/sections/HeroStage.astro';
+import FeeMatrix from '../components/admissions/FeeMatrix.astro';
+import AdmissionsInquiryForm from '../components/admissions/AdmissionsInquiryForm.astro';
+import GeometricAccent from '../components/ui/GeometricAccent.astro';
+
+const directions = [
+  {
+    id: 'sanctuary',
+    code: 'Direction 01 — Recommended',
+    recommended: true,
+    name: 'Sanctuary Editorial',
+    fontPairing: 'pairing-a',
+    fontSummary: 'Pairing A: Fraunces (Display, 66 KB var) + Plus Jakarta Sans (UI/Body, 27 KB var) + Amiri (RTL Arabic)',
+    paletteNote:
+      'Deep Canopy Forest (#0D2B1B / #13472B), Uniform Action Orange (#BC4512, 5.25:1 AA; raw shirt #EA7945 chips 5.94:1), Sparing Honor Gold (#B58310), Warm White (#FAF8F3) & Near-Black Forest Ink (#0B2015, 16.06:1 AAA).',
+    rationale:
+      'Recommended default: delivers warm editorial prestige tailored for Nursery & Primary families while saving 72.6 KB of font payload vs Pairing B — keeping initial Ugandan mobile transfer well under the 300 KB budget.',
+    swatches: [
+      { label: 'Forest Deep', hex: '#0D2B1B', on: '#FAF8F3', cr: '14.35:1' },
+      { label: 'Forest Primary', hex: '#13472B', on: '#FAF8F3', cr: '10.07:1' },
+      { label: 'Uniform Action', hex: '#BC4512', on: '#FFFFFF', cr: '5.25:1' },
+      { label: 'Uniform Sample', hex: '#EA7945', on: '#0B2015', cr: '5.94:1' },
+      { label: 'Honor Gold', hex: '#B58310', on: '#0D2B1B', cr: '4.51:1' },
+      { label: 'Warm White', hex: '#FAF8F3', on: '#0B2015', cr: '16.06:1' },
+    ],
+  },
+  {
+    id: 'courtyard',
+    code: 'Direction 02',
+    recommended: false,
+    name: "Scholar's Courtyard",
+    fontPairing: 'pairing-b',
+    fontSummary: 'Pairing B: Newsreader (Display, 129 KB var) + DM Sans (UI/Body, 36 KB var) + Amiri (RTL Arabic)',
+    paletteNote:
+      'Botanical Forest (#0A2B1A / #0F462A), Vivid Uniform Orange (#BA4411, 5.35:1 AA), Honor Gold (#B88614), Crisp Warm Ivory (#FCFBF8) & Forest Ink (#0C1F15, 16.60:1 AAA).',
+    rationale:
+      'Ultra-crisp contemporary academy look with surgical editorial serif clarity. Slightly cooler ivory surfaces and +72.6 KB heavier font weight (165 KB vs 92 KB) on mobile 3G connections.',
+    swatches: [
+      { label: 'Forest Deep', hex: '#0A2B1A', on: '#FCFBF8', cr: '14.78:1' },
+      { label: 'Forest Primary', hex: '#0F462A', on: '#FCFBF8', cr: '10.52:1' },
+      { label: 'Uniform Action', hex: '#BA4411', on: '#FFFFFF', cr: '5.35:1' },
+      { label: 'Uniform Sample', hex: '#EA7945', on: '#0C1F15', cr: '5.99:1' },
+      { label: 'Honor Gold', hex: '#B88614', on: '#0A2B1A', cr: '4.70:1' },
+      { label: 'Warm Ivory', hex: '#FCFBF8', on: '#0C1F15', cr: '16.60:1' },
+    ],
+  },
+  {
+    id: 'highland',
+    code: 'Direction 03',
+    recommended: false,
+    name: 'Highland Heritage',
+    fontPairing: 'pairing-a',
+    fontSummary: 'Pairing A: Fraunces + Plus Jakarta Sans (High-Contrast Daylight Calibration)',
+    paletteNote:
+      'Highland Pine (#0D241A / #163D2C), Deep Kiln Uniform Rust-Orange (#B23F12, 5.81:1 AA; mid-tone #D56537), Antique Gold (#A47812), Alabaster Stone (#F9F7F2) & Pine Ink (#0F1E17, 16.10:1 AAA).',
+    rationale:
+      'Highest outdoor sunlight contrast on buttons (5.81:1) and understated old-world restraint, though the darker rust-orange slightly softens the joyful energy of the learners’ orange uniform.',
+    swatches: [
+      { label: 'Pine Deep', hex: '#0D241A', on: '#F9F7F2', cr: '15.27:1' },
+      { label: 'Pine Primary', hex: '#163D2C', on: '#F9F7F2', cr: '11.29:1' },
+      { label: 'Kiln Action', hex: '#B23F12', on: '#FFFFFF', cr: '5.81:1' },
+      { label: 'Uniform Mid', hex: '#D56537', on: '#0F1E17', cr: '4.72:1' },
+      { label: 'Antique Gold', hex: '#A47812', on: '#0D241A', cr: '4.11:1' },
+      { label: 'Alabaster', hex: '#F9F7F2', on: '#0F1E17', cr: '16.10:1' },
+    ],
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Design Lab (Non-Shipped) — 3 Palette & Typography Directions"
+  description="Internal non-shipped visual architecture comparison for Jiddah Islamic Schools."
+  hideChrome
+  noindex
+>
+  <div class="lab-banner">
+    <div class="container lab-banner__inner">
+      <div>
+        <p class="lab-banner__eyebrow">Non-Shipped Internal Artifact · Stripped Automatically from Production Builds</p>
+        <h1>Jiddah Islamic Schools — Design Lab</h1>
+        <p class="lab-banner__lead">
+          Three distinct WCAG 2.1 AA directions sampled directly from <code>JIDDA ISLAMIC.pdf</code>
+          (<code>#099847</code>) and real uniform photography (<code>#EA7945</code> / <code>#D56537</code>
+          &amp; forest bottoms). Each specimen runs the <strong>real Header, MegaMenus, Hero, Fee Matrix, and WhatsApp Inquiry Form</strong>.
+        </p>
+      </div>
+
+      <div class="lab-banner__controls">
+        <nav aria-label="Jump to direction" class="lab-jump">
+          {directions.map((d) => (
+            <a href={`#dir-${d.id}`} class:list={[d.recommended && 'is-rec']}>{d.name}</a>
+          ))}
+        </nav>
+
+        <div class="lab-font-toggle" role="group" aria-label="Live font pairing test">
+          <span>Override Font Pairing:</span>
+          <button type="button" data-lab-font="default" class="is-active">Native per Direction</button>
+          <button type="button" data-lab-font="pairing-a">Pairing A (Fraunces + Jakarta)</button>
+          <button type="button" data-lab-font="pairing-b">Pairing B (Newsreader + DM Sans)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendation Summary Card -->
+  <section class="container lab-rec">
+    <div class="lab-rec__card">
+      <div>
+        <span class="eyebrow">Architectural Recommendation</span>
+        <h2>Proceeding with Direction 01: Sanctuary Editorial (Pairing A)</h2>
+        <p>
+          <strong>Why Direction 01 wins:</strong> (1) <strong>Mobile Performance Budget</strong> — Pairing A
+          (<code>Fraunces</code> + <code>Plus Jakarta Sans</code>) totals <strong>92.4 KB</strong> vs Pairing B’s
+          <strong>165.0 KB</strong>, saving <code>72.6 KB</code> on Ugandan prepaid mobile bundles;
+          (2) <strong>Emotional &amp; Cultural Balance</strong> — Fraunces’ warm optical serif pairs naturally with
+          <code>Amiri</code> Arabic script and a nurturing Nursery–P.7 + Tahfeedh boarding sanctuary;
+          (3) <strong>Uniform Authenticity &amp; WCAG AA</strong> — pairs deep canopy forest (<code>10.07:1</code> AAA)
+          with energetic uniform orange actions (<code>5.25:1</code> AA) and sparing gold honor hairlines, with zero pure <code>#000</code>.
+        </p>
+      </div>
+      <div class="lab-rec__meta">
+        <a href="/" class="btn btn--action">Inspect Live Stage C Shell &rarr;</a>
+        <div class="lab-sports-note">
+          <p><strong>CAPE / Sports House Tags Only</strong> (non-brand):</p>
+          <div class="lab-sports-tags">
+            <span class="cape-house-tag cape-house-tag--blue">Blue House</span>
+            <span class="cape-house-tag cape-house-tag--green">Green House</span>
+            <span class="cape-house-tag cape-house-tag--red">Red House</span>
+            <span class="cape-house-tag cape-house-tag--orange">Orange House</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Full-Fidelity Interactive Specimens -->
+  {directions.map((dir) => (
+    <section
+      id={`dir-${dir.id}`}
+      class="lab-specimen"
+      data-theme={dir.id}
+      data-native-pairing={dir.fontPairing}
+      data-lab-specimen
+    >
+      <div class="container lab-specimen__meta">
+        <div class="lab-specimen__head">
+          <div>
+            <span class="eyebrow">{dir.code}</span>
+            <h2>{dir.name}</h2>
+            <p class="lab-specimen__fonts">{dir.fontSummary}</p>
+          </div>
+          {dir.recommended && <span class="lab-badge">Recommended Default</span>}
+        </div>
+        <p class="lab-specimen__copy">{dir.paletteNote}</p>
+        <p class="lab-specimen__rationale"><strong>Assessment:</strong> {dir.rationale}</p>
+
+        <div class="lab-swatches">
+          {dir.swatches.map((sw) => (
+            <div class="lab-swatch" style={`background:${sw.hex};color:${sw.on};`}>
+              <strong>{sw.label}</strong>
+              <code>{sw.hex}</code>
+              <span>WCAG {sw.cr}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Live Real Header + Hero + Fee Table + Form Frame -->
+      <div class="lab-frame">
+        <SiteHeader mode={dir.id === 'courtyard' ? 'solid' : 'preview'} scopeId={`lab-${dir.id}`} />
+        <HeroStage compact headingTag="h2" />
+
+        <div class="container lab-frame__lower">
+          <FeeMatrix showAncillary={false} />
+          <AdmissionsInquiryForm formId={`lab-form-${dir.id}`} />
+        </div>
+      </div>
+
+      <div class="container lab-specimen__sep">
+        <GeometricAccent variant="divider" />
+      </div>
+    </section>
+  ))}
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-lab-font]');
+    const specimens = document.querySelectorAll<HTMLElement>('[data-lab-specimen]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.labFont || 'default';
+        buttons.forEach((b) => b.classList.toggle('is-active', b === btn));
+        specimens.forEach((sec) => {
+          if (mode === 'default') {
+            sec.setAttribute('data-font-pairing', sec.dataset.nativePairing || 'pairing-a');
+          } else {
+            sec.setAttribute('data-font-pairing', mode);
+          }
+        });
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .lab-banner {
+    background: #0D2B1B;
+    color: #FAF8F3;
+    padding: 2.25rem 0;
+    border-bottom: 3px solid #BC4512;
+  }
+
+  .lab-banner__eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #DFB553;
+    margin: 0 0 0.5rem;
+  }
+
+  .lab-banner h1 {
+    color: #FAF8F3;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .lab-banner__lead {
+    color: rgba(250, 248, 243, 0.88);
+    font-size: 0.96rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .lab-banner code {
+    background: rgba(250, 248, 243, 0.12);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  .lab-banner__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lab-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .lab-jump a {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(250, 248, 243, 0.28);
+    color: #FAF8F3;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .lab-jump a.is-rec,
+  .lab-jump a:hover {
+    background: #BC4512;
+    border-color: #BC4512;
+    color: #FFFFFF;
+  }
+
+  .lab-font-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+  }
+
+  .lab-font-toggle button {
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(250, 248, 243, 0.28);
+    background: transparent;
+    color: #FAF8F3;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lab-font-toggle button.is-active {
+    background: #FAF8F3;
+    color: #0B2015;
+    border-color: #FAF8F3;
+  }
+
+  .lab-rec {
+    padding-block: 2rem 1rem;
+  }
+
+  .lab-rec__card {
+    background: #FFFFFF;
+    border: 1px solid #D4DFD7;
+    border-left: 5px solid #099847;
+    border-radius: 12px;
+    padding: 1.6rem 1.85rem;
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 1.5rem;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .lab-rec__card h2 {
+    font-size: 1.45rem;
+    color: #13472B;
+    margin-bottom: 0.6rem;
+  }
+
+  .lab-rec__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .lab-sports-note p {
+    font-size: 0.8rem;
+    margin: 0 0 0.45rem;
+    color: #3D5446;
+  }
+
+  .lab-sports-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .lab-specimen {
+    background: var(--color-surface-warm);
+    color: var(--color-ink);
+    padding-top: 2.5rem;
+  }
+
+  .lab-specimen__meta {
+    margin-bottom: 1.5rem;
+  }
+
+  .lab-specimen__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lab-specimen__head h2 {
+    color: var(--color-forest-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .lab-specimen__fonts {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-orange-action);
+    margin-bottom: 0.65rem;
+  }
+
+  .lab-badge {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-forest-deep);
+    color: var(--color-gold-soft);
+    border: 1px solid var(--color-gold-honor);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lab-specimen__copy,
+  .lab-specimen__rationale {
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+    max-width: 82ch;
+    margin-bottom: 0.5rem;
+  }
+
+  .lab-swatches {
+    margin-top: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .lab-swatch {
+    padding: 0.8rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid rgba(11, 32, 21, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.78rem;
+  }
+
+  .lab-swatch code {
+    font-size: 0.82rem;
+    opacity: 0.92;
+  }
+
+  .lab-frame {
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-warm);
+    padding-bottom: 2.5rem;
+  }
+
+  .lab-frame__lower {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .lab-frame__lower > * {
+    min-width: 0;
+  }
+
+  /* Ensure solid preview header inside Direction 2 stays relative to specimen frame */
+  .lab-frame :global(.site-header--solid) {
+    position: relative;
+    z-index: 40;
+  }
+
+  /* Make Direction 2 & 3 compositionally distinct on the real hero canvas */
+  .lab-specimen[data-theme='courtyard'] :global(.hero-stage__canvas) {
+    background: linear-gradient(135deg, #0A2B1A 0%, #134C2E 58%, #0F3A24 100%);
+  }
+
+  .lab-specimen[data-theme='highland'] :global(.hero-stage__canvas) {
+    background:
+      linear-gradient(180deg, #0D241A 0%, #163D2C 100%);
+    border-top: 4px solid var(--color-gold-honor);
+  }
+
+  .lab-specimen__sep {
+    padding-block: 2.5rem 0.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .lab-rec__card,
+    .lab-frame__lower {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
