@@ -1,7 +1,7 @@
 ---
 import { SCHOOL } from '../../data/school';
 import Icon from '../ui/Icon.astro';
-import TbcFlag from '../ui/TbcFlag.astro';
+import SampleTag from '../ui/SampleTag.astro';
 
 interface Props {
   formId?: string;
@@ -106,7 +106,7 @@ const { formId = 'admissions-inquiry' } = Astro.props;
     </button>
 
     <p class="inquiry-form__status">
-      <TbcFlag id="OQ-13" label="Formal domain-email / SIS relay pending domain setup" />
+      <SampleTag id="OQ-13" variant="tbc" text="Formal domain inbox — to be confirmed" />
     </p>
   </div>
 

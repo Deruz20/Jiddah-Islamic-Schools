@@ -3,7 +3,7 @@ import { FOOTER_COLUMNS } from '../../data/navigation';
 import { SCHOOL } from '../../data/school';
 import GeometricAccent from '../ui/GeometricAccent.astro';
 import Icon from '../ui/Icon.astro';
-import TbcFlag from '../ui/TbcFlag.astro';
+import SampleTag from '../ui/SampleTag.astro';
 ---
 
 <footer class="site-footer">
@@ -54,11 +54,17 @@ import TbcFlag from '../ui/TbcFlag.astro';
         </li>
         <li>
           <Icon name="phone" size={16} />
-          <span><TbcFlag id="OQ-01" label="Confirm secondary office/bursar phone" /></span>
+          <span>
+            Secondary Office / Bursar Line:<br />
+            <SampleTag id="OQ-01" variant="tbc" text="To be confirmed by school" />
+          </span>
         </li>
         <li>
           <Icon name="mail" size={16} />
-          <span><TbcFlag id="OQ-02" label="Formal domain email pending domain purchase" /></span>
+          <span>
+            Formal Domain Email:<br />
+            <SampleTag id="OQ-02" variant="tbc" text="info@[domain] — to be confirmed" />
+          </span>
         </li>
         <li>
           <Icon name="clock" size={16} />

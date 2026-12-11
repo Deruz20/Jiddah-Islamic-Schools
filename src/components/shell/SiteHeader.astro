@@ -167,7 +167,7 @@ const isPreview = mode === 'preview';
 
 <style>
   .site-header {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -176,7 +176,8 @@ const isPreview = mode === 'preview';
   }
 
   .site-header--overlay {
-    background: linear-gradient(180deg, rgba(11, 32, 21, 0.86) 0%, rgba(11, 32, 21, 0.42) 72%, rgba(11, 32, 21, 0) 100%);
+    background: var(--color-forest-deep);
+    border-bottom: 1px solid rgba(250, 248, 243, 0.12);
   }
 
   .site-header--solid,

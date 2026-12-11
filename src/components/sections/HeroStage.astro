@@ -2,14 +2,14 @@
 import { SCHOOL } from '../../data/school';
 import GeometricAccent from '../ui/GeometricAccent.astro';
 import Icon from '../ui/Icon.astro';
-import TbcFlag from '../ui/TbcFlag.astro';
 
 interface Props {
   compact?: boolean;
   headingTag?: 'h1' | 'h2';
+  showPhoto?: boolean;
 }
 
-const { compact = false, headingTag = 'h1' } = Astro.props;
+const { compact = false, headingTag = 'h1', showPhoto = true } = Astro.props;
 const Heading = headingTag;
 
 const pathways = [
@@ -42,6 +42,21 @@ const pathways = [
 
 <section class:list={['hero-stage', compact && 'hero-stage--compact']} aria-label="Introduction">
   <div class="hero-stage__canvas">
+    {showPhoto && (
+      <picture class="hero-stage__bg" aria-hidden="true">
+        <source media="(min-width: 760px)" srcset="/images/preview/campus-facade-wide-desktop.webp" type="image/webp" />
+        <img
+          src="/images/preview/campus-facade-wide-mobile.webp"
+          alt=""
+          width="680"
+          height="383"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    )}
+    <div class="hero-stage__scrim" aria-hidden="true"></div>
+
     <span class="hero-stage__geo hero-stage__geo--tr" aria-hidden="true">
       <GeometricAccent variant="corner" />
     </span>
@@ -73,19 +88,20 @@ const pathways = [
             <Icon name="arrow-right" size={16} />
           </a>
           <a href="/admissions/fees" class="btn btn--outline-light">
-            2027 Fee Structure
+            2027 Fee Estimator
           </a>
         </div>
       </div>
 
-      <!-- Architectural Media Frame (Zero stock/AI clichés — awaits Stage B verified school photo) -->
-      <aside class="hero-stage__frame" aria-label="Campus overview card">
+      <!-- Campus Intake Summary Card -->
+      <aside class="hero-stage__frame" aria-label="2027 Admissions highlights">
         <div class="hero-stage__frame-top">
           <img
             src="/brand/jiddah-crest-light.svg"
             alt="Jiddah Islamic Schools crest"
-            width="54"
-            height="68"
+            width="50"
+            height="63"
+            decoding="async"
           />
           <div>
             <p class="hero-stage__frame-label">2027 Intake Open</p>
@@ -95,16 +111,21 @@ const pathways = [
 
         <dl class="hero-stage__facts">
           <div>
-            <dt>Dual Examination</dt>
-            <dd class="stat-underline">P.6 IPLE &amp; P.7 PLE</dd>
+            <dt>Dual Examination Track</dt>
+            <dd class="stat-underline">P.6 IPLE &amp; P.7 UNEB PLE</dd>
           </div>
           <div>
-            <dt>Daily Care</dt>
-            <dd class="stat-underline">04:00 – 22:00</dd>
+            <dt>Boarding Schedule</dt>
+            <dd class="stat-underline">04:00 AM – 10:00 PM</dd>
           </div>
           <div>
-            <dt>Verified Campus Photo</dt>
-            <dd><TbcFlag id="OQ-14" label="Stage B photo pending consent" /></dd>
+            <dt>Principal WhatsApp</dt>
+            <dd>
+              <a href={SCHOOL.whatsapp.href} target="_blank" rel="noopener noreferrer" class="hero-stage__wa">
+                <Icon name="whatsapp" size={15} />
+                {SCHOOL.whatsapp.display}
+              </a>
+            </dd>
           </div>
         </dl>
       </aside>
@@ -155,21 +176,44 @@ const pathways = [
   .hero-stage__canvas {
     position: relative;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 84% 18%, rgba(234, 121, 69, 0.15) 0%, transparent 44%),
-      linear-gradient(155deg, var(--color-forest-deep) 0%, var(--color-forest-primary) 100%);
+    background: var(--color-forest-deep);
     color: var(--color-surface-warm);
-    padding: clamp(7.5rem, 11vw, 9.5rem) 0 clamp(5.2rem, 7vw, 6.8rem);
+    padding: clamp(3.5rem, 6.2vw, 5.2rem) 0 clamp(5.2rem, 7vw, 6.8rem);
   }
 
   .hero-stage--compact .hero-stage__canvas {
     padding: 2.75rem 0 4.5rem;
   }
 
+  .hero-stage__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-stage__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    opacity: 0.34;
+    filter: saturate(0.85);
+  }
+
+  .hero-stage__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 82% 20%, rgba(234, 121, 69, 0.16) 0%, transparent 45%),
+      linear-gradient(115deg, rgba(11, 32, 21, 0.92) 0%, rgba(13, 43, 27, 0.84) 55%, rgba(19, 71, 43, 0.72) 100%);
+  }
+
   .hero-stage__geo {
     position: absolute;
+    z-index: 1;
     color: var(--color-gold-honor);
-    opacity: 0.14;
+    opacity: 0.16;
     width: 190px;
     height: 190px;
     pointer-events: none;
@@ -180,7 +224,7 @@ const pathways = [
     height: 100%;
   }
 
-  .hero-stage__geo--tr { top: 2rem; right: -2.5rem; }
+  .hero-stage__geo--tr { top: 1rem; right: -2.5rem; }
   .hero-stage__geo--bl { bottom: 2.5rem; left: -2.5rem; }
 
   .hero-stage__grid {
@@ -207,7 +251,7 @@ const pathways = [
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(250, 248, 243, 0.86);
+    color: rgba(250, 248, 243, 0.9);
     margin-bottom: 1rem;
   }
 
@@ -229,7 +273,7 @@ const pathways = [
   .hero-stage__lead {
     font-size: clamp(0.98rem, 1.15vw, 1.08rem);
     line-height: 1.7;
-    color: rgba(250, 248, 243, 0.9);
+    color: rgba(250, 248, 243, 0.92);
     margin-bottom: 1.75rem;
     max-width: 56ch;
   }
@@ -240,13 +284,12 @@ const pathways = [
     gap: 0.85rem;
   }
 
-  /* Campus Architectural Frame */
   .hero-stage__frame {
-    background: rgba(11, 32, 21, 0.48);
-    border: 1px solid rgba(250, 248, 243, 0.18);
+    background: rgba(11, 32, 21, 0.72);
+    border: 1px solid rgba(250, 248, 243, 0.22);
     border-top: 3px solid var(--color-gold-honor);
     border-radius: var(--radius-lg);
-    padding: 1.6rem;
+    padding: 1.55rem;
     box-shadow: var(--shadow-lg);
   }
 
@@ -254,9 +297,9 @@ const pathways = [
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding-bottom: 1.15rem;
-    margin-bottom: 1.15rem;
-    border-bottom: 1px solid rgba(250, 248, 243, 0.15);
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(250, 248, 243, 0.16);
   }
 
   .hero-stage__frame-label {
@@ -283,19 +326,34 @@ const pathways = [
   }
 
   .hero-stage__facts dt {
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: rgba(250, 248, 243, 0.72);
-    margin-bottom: 0.22rem;
+    color: rgba(250, 248, 243, 0.76);
+    margin-bottom: 0.2rem;
   }
 
   .hero-stage__facts dd {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: var(--color-surface-warm);
+  }
+
+  .hero-stage__wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-gold-soft);
+    text-decoration: none;
+  }
+
+  .hero-stage__wa:hover {
+    color: var(--color-orange-uniform);
   }
 
   /* Overlapping Venture Gateway */
@@ -423,7 +481,7 @@ const pathways = [
 
   @media (max-width: 1080px) {
     .hero-stage__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .venture-bar {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -433,7 +491,7 @@ const pathways = [
 
   @media (max-width: 640px) {
     .venture-bar {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       margin-top: 1.25rem;
     }
     .venture-card__desc {

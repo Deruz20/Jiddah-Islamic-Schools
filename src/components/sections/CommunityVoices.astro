@@ -1,0 +1,258 @@
+---
+import { COMMUNITY_VOICES, SAMPLE_TESTIMONIALS } from '../../data/stageD';
+import SampleTag from '../ui/SampleTag.astro';
+---
+
+<section class="section voices-band" data-reveal>
+  <div class="container">
+    <div class="voices-head">
+      <div>
+        <span class="eyebrow">Community Perspectives</span>
+        <h2>Common Parent Questions, Answered Clearly</h2>
+        <p>
+          Sample parent &amp; leadership Q&amp;A illustrating how Jiddah can address Ugandan families’
+          most frequent questions. Every entry awaits review and confirmation by school leadership.
+        </p>
+      </div>
+      <SampleTag id="OQ-10" variant="sample" />
+    </div>
+
+    <!-- Interactive 3-Speaker Selector -->
+    <div class="voices-layout" data-tab-group="voices">
+      <div class="voices-speakers" role="tablist" aria-label="Choose a school perspective">
+        {COMMUNITY_VOICES.map((voice, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="voice-speaker-btn"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            data-tab-trigger={voice.id}
+          >
+            <strong>{voice.speaker}</strong>
+            <span>{voice.subtitle}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="voices-panels">
+        {COMMUNITY_VOICES.map((voice, i) => (
+          <div class="voice-panel" role="tabpanel" data-tab-panel={voice.id} hidden={i !== 0}>
+            {voice.qas.map((qa) => (
+              <article class="voice-qa">
+                <div class="voice-qa__top">
+                  <span class="voice-qa__topic">{qa.topic}</span>
+                  <SampleTag id="OQ-10" variant="sample" />
+                </div>
+                <h3>{qa.question}</h3>
+                <p>{qa.answer}</p>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Sample Parent Reflections Strip -->
+    <div class="reflections">
+      <div class="reflections__head">
+        <h3>Parent Reflections</h3>
+        <SampleTag id="OQ-10" variant="sample" />
+      </div>
+      <div class="reflections__grid">
+        {SAMPLE_TESTIMONIALS.map((item) => (
+          <blockquote class="reflection-card">
+            <p>“{item.quote}”</p>
+            <footer>
+              <strong>{item.attribution}</strong>
+              <SampleTag id="OQ-10" variant="sample" />
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .voices-band {
+    padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  }
+
+  .voices-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .voices-head h2 {
+    color: var(--color-forest-primary);
+    margin-bottom: 0.45rem;
+  }
+
+  .voices-head p {
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .voices-layout {
+    display: grid;
+    grid-template-columns: minmax(240px, 310px) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .voices-speakers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .voice-speaker-btn {
+    text-align: left;
+    padding: 1.05rem 1.15rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid transparent;
+    background: var(--color-surface-card);
+    color: var(--color-ink);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .voice-speaker-btn strong {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    color: var(--color-forest-primary);
+  }
+
+  .voice-speaker-btn span {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+  }
+
+  .voice-speaker-btn[aria-selected='true'] {
+    background: var(--color-forest-deep);
+    border-color: var(--color-forest-deep);
+    border-left-color: var(--color-orange-action);
+  }
+
+  .voice-speaker-btn[aria-selected='true'] strong {
+    color: var(--color-surface-warm);
+  }
+
+  .voice-speaker-btn[aria-selected='true'] span {
+    color: rgba(250, 248, 243, 0.82);
+  }
+
+  .voice-panel {
+    display: grid;
+    gap: 1rem;
+  }
+  .voice-panel[hidden] { display: none; }
+
+  .voice-qa {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .voice-qa__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .voice-qa__topic {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-orange-action);
+  }
+
+  .voice-qa h3 {
+    font-size: 1.12rem;
+    color: var(--color-forest-primary);
+    margin-bottom: 0.45rem;
+  }
+
+  .voice-qa p {
+    font-size: 0.91rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .reflections {
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .reflections__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .reflections__head h3 {
+    margin: 0;
+    color: var(--color-forest-primary);
+  }
+
+  .reflections__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .reflection-card {
+    margin: 0;
+    background: var(--color-surface-mint);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-gold-honor);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .reflection-card p {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .reflection-card footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 960px) {
+    .voices-layout,
+    .reflections__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,26 +1,31 @@
 ---
-/**
- * Stage C Interior Shell Scaffold:
- * Ensures every navigation, MegaMenu, Current Families, and Footer link resolves
- * cleanly inside the Jiddah interior layout (banner + contextual pillar sidebar)
- * while full Stage D interior content is authored after user review.
- */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CURRENT_FAMILIES_LINKS, MEGA_MENU_PILLARS, UTILITY_LINKS, type NavLink } from '../data/navigation';
 import { SCHOOL } from '../data/school';
+import { INTERIOR_PAGES } from '../data/interiorPages';
+import {
+  ADMISSIONS_FAQS,
+  LEADERSHIP_ROLES,
+  TAHFEEDH_ENTRY_DOCS,
+  TRANSPORT_ZONES_BROCHURE,
+} from '../data/stageD';
 import FeeMatrix from '../components/admissions/FeeMatrix.astro';
 import AdmissionsInquiryForm from '../components/admissions/AdmissionsInquiryForm.astro';
-import TbcFlag from '../components/ui/TbcFlag.astro';
+import ContactForm from '../components/admissions/ContactForm.astro';
+import DailyProgrammeTable from '../components/sections/DailyProgrammeTable.astro';
+import NsagguAddressCard from '../components/sections/NsagguAddressCard.astro';
+import SampleTag from '../components/ui/SampleTag.astro';
+import Icon from '../components/ui/Icon.astro';
 
 export function getStaticPaths() {
-  const map = new Map<string, { title: string; pillarTitle: string; sidebar: NavLink[]; summary: string }>();
+  const map = new Map<string, { title: string; pillarTitle: string; sidebar: NavLink[]; fallbackSummary: string }>();
 
   for (const pillar of MEGA_MENU_PILLARS) {
     map.set(pillar.ctaHref.replace(/^\//, ''), {
       title: pillar.title,
       pillarTitle: pillar.label,
       sidebar: pillar.links,
-      summary: pillar.description,
+      fallbackSummary: pillar.description,
     });
     for (const link of pillar.links) {
       const slug = link.href.replace(/^\//, '');
@@ -29,7 +34,7 @@ export function getStaticPaths() {
         title: link.label,
         pillarTitle: pillar.label,
         sidebar: pillar.links,
-        summary: pillar.description,
+        fallbackSummary: pillar.description,
       });
     }
   }
@@ -41,7 +46,7 @@ export function getStaticPaths() {
       title: link.label,
       pillarTitle: 'Current Families',
       sidebar: CURRENT_FAMILIES_LINKS,
-      summary: 'Parent circulars, calendars, uniform guides, and boarding policies for enrolled Jiddah families.',
+      fallbackSummary: 'Parent circulars, calendars, uniform guides, and boarding policies for enrolled Jiddah families.',
     });
   }
 
@@ -52,22 +57,38 @@ export function getStaticPaths() {
       title: link.label,
       pillarTitle: SCHOOL.name,
       sidebar: UTILITY_LINKS,
-      summary: `${SCHOOL.formalName} — ${SCHOOL.locationShort}.`,
+      fallbackSummary: `${SCHOOL.formalName} — ${SCHOOL.locationShort}.`,
     });
   }
 
+  const allEntries = [...map.entries()].map(([slug, meta]) => ({
+    slug,
+    href: `/${slug}`,
+    title: meta.title,
+    pillarTitle: meta.pillarTitle,
+    lead: INTERIOR_PAGES[slug]?.lead || meta.fallbackSummary,
+  }));
+
   return [...map.entries()].map(([slug, props]) => ({
     params: { slug },
-    props: { ...props, currentPath: `/${slug}` },
+    props: { ...props, slug, currentPath: `/${slug}`, searchIndex: allEntries },
   }));
 }
 
-const { title, pillarTitle, sidebar, summary, currentPath } = Astro.props;
-const isFees = currentPath === '/admissions/fees';
-const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === '/admissions/visit' || currentPath === '/contact';
+const { title, pillarTitle, sidebar, fallbackSummary, slug, currentPath, searchIndex } = Astro.props;
+const page = INTERIOR_PAGES[slug] ?? {
+  eyebrow: pillarTitle,
+  lead: fallbackSummary,
+  blocks: [
+    {
+      heading: title,
+      body: [fallbackSummary],
+    },
+  ],
+};
 ---
 
-<BaseLayout title={title} description={summary} headerMode="solid">
+<BaseLayout title={title} description={page.lead} headerMode="solid">
   <section class="interior-hero">
     <div class="container">
       <nav aria-label="Breadcrumb" class="breadcrumb">
@@ -77,8 +98,9 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
         <span aria-hidden="true">/</span>
         <span aria-current="page">{title}</span>
       </nav>
+      <p class="interior-hero__eyebrow">{page.eyebrow}</p>
       <h1>{title}</h1>
-      <p class="interior-hero__lead">{summary}</p>
+      <p class="interior-hero__lead">{page.lead}</p>
     </div>
   </section>
 
@@ -94,24 +116,306 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
           </li>
         ))}
       </ul>
+
+      <div class="sidebar-wa">
+        <p>Need quick guidance?</p>
+        <a href={SCHOOL.whatsapp.href} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={15} />
+          {SCHOOL.whatsapp.display}
+        </a>
+      </div>
     </aside>
 
     <div class="interior-content">
-      {isFees && <FeeMatrix />}
-      {isApplyOrContact && <AdmissionsInquiryForm formId="interior-inquiry" />}
+      {/* Structured Editorial Blocks */}
+      {page.blocks.map((block) => (
+        <article class="content-card">
+          <div class="content-card__head">
+            <h2>{block.heading}</h2>
+            {block.sampleTag && (
+              <SampleTag
+                id={block.sampleTag.id}
+                variant={block.sampleTag.variant}
+                text={block.sampleTag.text}
+              />
+            )}
+          </div>
+          {block.body.map((para) => <p>{para}</p>)}
+          {block.bullets && (
+            <ul class="content-bullets">
+              {block.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+        </article>
+      ))}
 
-      {!isFees && !isApplyOrContact && (
-        <div class="stage-card">
-          <span class="eyebrow">Stage C Shell Verified · Stage D Content Next</span>
-          <h2>{title}</h2>
+      {/* Specialized Interactive & Data Widgets */}
+      {page.widget === 'fees' && <FeeMatrix showEstimator showAncillary />}
+
+      {page.widget === 'apply' && <AdmissionsInquiryForm formId="apply-page-form" />}
+
+      {page.widget === 'visit' && (
+        <div class="two-col-widget">
+          <ContactForm formId="visit-page-form" heading="Book a Nsaggu Campus Visit & Interview" />
+          <NsagguAddressCard />
+        </div>
+      )}
+
+      {page.widget === 'contact' && (
+        <div class="two-col-widget">
+          <ContactForm formId="contact-page-form" />
+          <NsagguAddressCard />
+        </div>
+      )}
+
+      {page.widget === 'location' && <NsagguAddressCard />}
+
+      {page.widget === 'daily-programme' && <DailyProgrammeTable />}
+
+      {page.widget === 'facilities-photo' && (
+        <figure class="facility-figure">
+          <picture>
+            <source media="(min-width: 760px)" srcset="/images/preview/campus-courtyard-wide-desktop.webp" type="image/webp" />
+            <img
+              src="/images/preview/campus-courtyard-wide-mobile.webp"
+              alt="Wide view of Jiddah Islamic Primary classroom block and assembly courtyard"
+              width="680"
+              height="383"
+              loading="lazy"
+            />
+          </picture>
+          <figcaption>
+            Real 2026 wide campus photograph (classroom block &amp; paved courtyard — wide view only).
+          </figcaption>
+        </figure>
+      )}
+
+      {page.widget === 'leadership' && (
+        <div class="leadership-grid">
+          {LEADERSHIP_ROLES.map((member) => (
+            <article class="leader-card">
+              <div class="leader-card__avatar" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
+                  <circle cx="40" cy="40" r="39" fill="#ECF4EE" stroke="#B6C8BC" stroke-width="1.5" />
+                  <circle cx="40" cy="30" r="12" fill="#13472B" opacity="0.32" />
+                  <path d="M18 65c3-13 13-19 22-19s19 6 22 19" fill="#13472B" opacity="0.26" />
+                </svg>
+              </div>
+              <div class="leader-card__info">
+                <p class="leader-card__role">{member.role}</p>
+                <h3>{member.name}</h3>
+                <p>{member.summary}</p>
+                {member.verified ? (
+                  <SampleTag id="OQ-10" variant="sample" text="Name verified · portrait & bio to confirm" />
+                ) : (
+                  <SampleTag id="OQ-10" variant="sample" text="Name, portrait & bio to confirm" />
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {page.widget === 'cape-houses' && (
+        <div class="content-card">
+          <span class="eyebrow">2027 CAPE Enrichment &amp; Sports Houses</span>
+          <h2>Creative Art &amp; Physical Education (CAPE)</h2>
           <p>
-            This route is wired into the Jiddah Islamic Schools Stage C layout shell, contextual
-            pillar navigation, and WCAG AA token system. Full page copy and verified school
-            photography will populate in Stage D once open questions and media consent are locked.
+            Introduced in our 2027 programme, CAPE nurtures physical vitality, teamwork, and
+            practical emergency awareness across five core disciplines:
+            <strong> {SCHOOL.capeActivities.join(', ')}</strong>.
           </p>
+
+          <div class="house-showcase">
+            <h3>School Sports House Colours (CAPE &amp; Sports Pages Only)</h3>
+            <p>
+              Sampled directly from our learners’ real campus sports jerseys. House colours apply
+              strictly as team badges for athletics, football, netball, and running events:
+            </p>
+            <div class="house-grid">
+              <div class="house-card">
+                <span class="cape-house-tag cape-house-tag--blue">Blue House</span>
+                <p>House name &amp; captain details <SampleTag id="OQ-10" variant="tbc" /></p>
+              </div>
+              <div class="house-card">
+                <span class="cape-house-tag cape-house-tag--green">Green House</span>
+                <p>House name &amp; captain details <SampleTag id="OQ-10" variant="tbc" /></p>
+              </div>
+              <div class="house-card">
+                <span class="cape-house-tag cape-house-tag--red">Red House</span>
+                <p>House name &amp; captain details <SampleTag id="OQ-10" variant="tbc" /></p>
+              </div>
+              <div class="house-card">
+                <span class="cape-house-tag cape-house-tag--orange">Orange House</span>
+                <p>House name &amp; captain details <SampleTag id="OQ-10" variant="tbc" /></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {page.widget === 'faq' && (
+        <div class="faq-list">
+          {ADMISSIONS_FAQS.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      )}
+
+      {page.widget === 'calendar' && (
+        <div class="content-card">
+          <h2>Term 1 2027 Official Dates</h2>
+          <ol class="cal-list tabular">
+            {SCHOOL.term1_2027.map((ev) => (
+              <li>
+                <span class="cal-list__date">{ev.date}</span>
+                <div>
+                  <strong>{ev.label}</strong>
+                  <span>{ev.detail}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="tbc-panel">
+            <h3>Terms 2 &amp; 3 (2027) Calendar Slots</h3>
+            <p>
+              <strong>What the school should send:</strong> Official MoES-aligned reporting,
+              Eid al-Adha, visitation, and closing dates for Term 2 and Term 3 of 2027.
+            </p>
+            <SampleTag id="OQ-07" variant="tbc" text="Terms 2 & 3 dates — to be confirmed" />
+          </div>
+        </div>
+      )}
+
+      {page.widget === 'results' && (
+        <div class="results-grid">
+          <article class="result-slot">
+            <SampleTag id="OQ-09" variant="sample" />
+            <h3>Sample: UNEB PLE Division 1 Rate — School to Supply</h3>
+            <p>
+              Director of Studies to provide verified multi-year UNEB Primary Leaving Examination
+              Division 1 counts and aggregate summaries (no derived or estimated figures shown).
+            </p>
+          </article>
+          <article class="result-slot">
+            <SampleTag id="OQ-09" variant="sample" />
+            <h3>Sample: P.6 IPLE Distinctions — School to Supply</h3>
+            <p>
+              Director of Theology to share verified P.6 Islamic Primary Leaving Examination
+              distinction counts and examining board details.
+            </p>
+          </article>
+          <article class="result-slot">
+            <SampleTag id="OQ-09" variant="sample" />
+            <h3>Sample: Average Class Size &amp; Ratio — School to Supply</h3>
+            <p>
+              Headteacher to confirm verified average learners per class and pupil-teacher ratio
+              across Nursery and Primary sections.
+            </p>
+          </article>
+        </div>
+      )}
+
+      {page.widget === 'tahfeedh-docs' && (
+        <div class="content-card">
+          <div class="content-card__head">
+            <h2>Tahfeedh Admissions Checklist &amp; Fees</h2>
+            <SampleTag id="OQ-04" variant="bursar" />
+          </div>
           <p>
-            <TbcFlag id="OQ-08" label="Full Stage D verified content & media pending sign-off" />
+            <strong>Eligibility:</strong> Strictly residential boarding programme admitting
+            <strong> girls under 18</strong> and <strong>boys under 15</strong>.
+            Termly tuition is <strong>UGX 750,000</strong>; itemized New Comer package is
+            <strong> UGX 1,476,600</strong> (covering tuition, admission UGX 30,000, development
+            UGX 50,000, orange kanzu/dress &amp; jilbab uniforms, and entry items — pending Bursar confirmation).
           </p>
+          <h3>Required Entry Documents (All Required Before Admission)</h3>
+          <ul class="content-bullets">
+            {TAHFEEDH_ENTRY_DOCS.map((doc) => <li>{doc}</li>)}
+          </ul>
+          <p class="tbc-inline-note">
+            <em>Preview note:</em> The draft circular contained a typographical error (“admitted with all the above”)
+            and referenced 2026 inside the body — corrected here pending Headteacher confirmation (<SampleTag id="OQ-04" variant="tbc" />).
+          </p>
+        </div>
+      )}
+
+      {page.widget === 'transport-requirements' && (
+        <div class="content-card">
+          <div class="content-card__head">
+            <h2>Requirements Cash Buy-Out &amp; Day Transport Zones</h2>
+            <SampleTag id="OQ-05" variant="bursar" />
+          </div>
+          <p>
+            Families may bring physical termly items or opt for the school’s cash buy-out
+            (<strong>UGX 210,000 – 568,000</strong> depending on class and residency, per Term 1 2027
+            circular). Every boarding learner also contributes <strong>5 kg of rice</strong> per term.
+          </p>
+          <h3>Brochure Day-Scholar Transport Fare Zones (Reference)</h3>
+          <div class="simple-table-wrap">
+            <table class="simple-table tabular">
+              <thead>
+                <tr>
+                  <th scope="col">Destination Zone</th>
+                  <th scope="col">Brochure Fare Range (Per Term)</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TRANSPORT_ZONES_BROCHURE.map((z) => (
+                  <tr>
+                    <td>{z.route}</td>
+                    <td><strong>{z.range}</strong></td>
+                    <td><SampleTag id="OQ-04" variant="bursar" /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {page.widget === 'search' && (
+        <div class="content-card" data-site-search>
+          <h2>Search Jiddah Islamic Schools</h2>
+          <div class="search-box">
+            <label for="page-search-input" class="sr-only">Filter pages</label>
+            <input
+              id="page-search-input"
+              type="search"
+              data-search-input
+              placeholder="Type e.g., fees, Tahfeedh, Nursery, calendar, uniform, CAPE, bursary..."
+            />
+            <p class="search-count" data-search-count>{searchIndex.length} pages available</p>
+          </div>
+          <ul class="search-results">
+            {searchIndex.map((entry) => (
+              <li
+                data-search-item
+                data-search-text={`${entry.title} ${entry.pillarTitle} ${entry.lead} ${entry.slug}`}
+              >
+                <a href={entry.href}>
+                  <span class="search-results__pillar">{entry.pillarTitle}</span>
+                  <strong>{entry.title}</strong>
+                  <p>{entry.lead}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Optional Footer CTA Strip inside Interior Page */}
+      {page.cta && (
+        <div class="interior-cta">
+          <a href={page.cta.href} class="btn btn--action">{page.cta.label}</a>
+          {page.cta.secondaryLabel && page.cta.secondaryHref && (
+            <a href={page.cta.secondaryHref} class="btn btn--outline-forest">{page.cta.secondaryLabel}</a>
+          )}
         </div>
       )}
     </div>
@@ -122,7 +426,7 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
   .interior-hero {
     background: linear-gradient(155deg, var(--color-forest-deep) 0%, var(--color-forest-primary) 100%);
     color: var(--color-surface-warm);
-    padding: 8.25rem 0 2.75rem;
+    padding: clamp(3rem, 5vw, 4.25rem) 0 2.75rem;
     border-bottom: 3px solid var(--color-gold-honor);
   }
 
@@ -130,17 +434,26 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
     display: flex;
     flex-wrap: wrap;
     gap: 0.45rem;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: rgba(250, 248, 243, 0.78);
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
   }
 
   .breadcrumb a {
     color: var(--color-gold-soft);
     text-decoration: none;
+  }
+
+  .interior-hero__eyebrow {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-orange-uniform);
+    margin: 0 0 0.4rem;
   }
 
   .interior-hero h1 {
@@ -149,16 +462,23 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
   }
 
   .interior-hero__lead {
-    color: rgba(250, 248, 243, 0.88);
+    color: rgba(250, 248, 243, 0.9);
     margin: 0;
   }
 
   .interior-body {
     display: grid;
-    grid-template-columns: minmax(220px, 270px) 1fr;
+    grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
     gap: 2.25rem;
     padding-block: 2.75rem 1rem;
     align-items: start;
+  }
+
+  .interior-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
   }
 
   .interior-sidebar {
@@ -168,7 +488,7 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
     border-radius: var(--radius-md);
     padding: 1.25rem;
     position: sticky;
-    top: 7.5rem;
+    top: 7rem;
   }
 
   .interior-sidebar__title {
@@ -207,24 +527,385 @@ const isApplyOrContact = currentPath === '/admissions/apply' || currentPath === 
     color: var(--color-forest-primary);
   }
 
-  .stage-card {
+  .sidebar-wa {
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+  }
+
+  .sidebar-wa p {
+    margin: 0 0 0.35rem;
+  }
+
+  .sidebar-wa a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.75rem;
+    background: var(--color-forest-deep);
+    color: var(--color-surface-warm);
+    border-radius: var(--radius-pill);
+    border-left: 0;
+    font-size: 0.8rem;
+  }
+
+  .content-card {
     background: var(--color-surface-card);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    padding: 2rem;
+    padding: clamp(1.35rem, 2.5vw, 2rem);
     box-shadow: var(--shadow-sm);
   }
 
-  .stage-card h2 {
+  .content-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .content-card h2 {
+    color: var(--color-forest-primary);
+    font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+    margin: 0;
+  }
+
+  .content-card h3 {
+    color: var(--color-forest-primary);
+    margin-top: 1.25rem;
+  }
+
+  .content-bullets {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.93rem;
+  }
+
+  .two-col-widget {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .facility-figure {
+    margin: 0;
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .facility-figure img {
+    width: 100%;
+    height: auto;
+  }
+
+  .facility-figure figcaption {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.83rem;
+    color: var(--color-ink-muted);
+  }
+
+  /* Leadership Cards */
+  .leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .leader-card {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .leader-card__avatar {
+    flex-shrink: 0;
+  }
+
+  .leader-card__role {
+    margin: 0 0 0.2rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-orange-action);
+  }
+
+  .leader-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.15rem;
     color: var(--color-forest-primary);
   }
 
-  @media (max-width: 900px) {
-    .interior-body {
-      grid-template-columns: 1fr;
+  .leader-card__info p:not(.leader-card__role) {
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.65rem;
+  }
+
+  /* CAPE Houses */
+  .house-showcase {
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .house-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .house-card {
+    background: var(--color-surface-warm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .house-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* FAQ Accordions */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+  }
+
+  .faq-item summary {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--color-forest-primary);
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin: 0.75rem 0 0;
+    font-size: 0.92rem;
+    color: var(--color-ink-muted);
+  }
+
+  /* Calendar & Results */
+  .cal-list {
+    list-style: none;
+    margin: 1.25rem 0;
+    padding: 0;
+    border-left: 2px solid var(--color-gold-honor);
+  }
+
+  .cal-list li {
+    padding: 0.65rem 0 0.75rem 1.15rem;
+    border-bottom: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .cal-list__date {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--color-orange-action);
+  }
+
+  .cal-list strong { display: block; font-size: 0.94rem; }
+  .cal-list div span { font-size: 0.84rem; color: var(--color-ink-muted); }
+
+  .tbc-panel {
+    margin-top: 1.35rem;
+    padding: 1.15rem;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-mint);
+    border: 1px dashed var(--color-border-strong);
+  }
+
+  .tbc-panel h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  .tbc-panel p { margin: 0 0 0.65rem; font-size: 0.88rem; }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .result-slot {
+    background: #FFFDF9;
+    border: 1.5px dashed #D8A488;
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+  }
+
+  .result-slot h3 {
+    font-size: 1.06rem;
+    color: var(--color-forest-primary);
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .result-slot p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+  }
+
+  .simple-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    margin-top: 0.75rem;
+  }
+
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+    font-size: 0.9rem;
+  }
+
+  .simple-table thead {
+    background: var(--color-forest-deep);
+    color: var(--color-surface-warm);
+  }
+
+  .simple-table th,
+  .simple-table td {
+    text-align: left;
+    padding: 0.78rem 0.95rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tbc-inline-note {
+    margin: 1rem 0 0;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+  }
+
+  /* Site Search */
+  .search-box {
+    margin: 1rem 0 1.25rem;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 0.78rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1.5px solid var(--color-border-strong);
+    background: var(--color-surface-warm);
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+  }
+
+  .search-count {
+    margin: 0.55rem 0 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-ink-muted);
+  }
+
+  .search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .search-results li[hidden] { display: none; }
+
+  .search-results a {
+    display: block;
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-warm);
+    text-decoration: none;
+  }
+
+  .search-results a:hover {
+    border-color: var(--color-orange-action);
+    background: #FFFFFF;
+  }
+
+  .search-results__pillar {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-orange-action);
+  }
+
+  .search-results strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.06rem;
+    color: var(--color-forest-primary);
+    margin: 0.15rem 0 0.25rem;
+  }
+
+  .search-results p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+  }
+
+  .interior-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .interior-body,
+    .two-col-widget,
+    .leadership-grid,
+    .results-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
     .interior-sidebar {
       position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .house-grid,
+    .cal-list li {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

@@ -1,0 +1,214 @@
+---
+import { SCHOOL } from '../../data/school';
+import SampleTag from '../ui/SampleTag.astro';
+---
+
+<section class="section benchmarks-band" data-reveal>
+  <div class="container">
+    <div class="benchmarks-head">
+      <div>
+        <span class="eyebrow">School Standards &amp; Benchmarks</span>
+        <h2>Built on Verified Circular Practice</h2>
+        <p>
+          Verified school facts sit beside labeled sample slots showing exact exam and class-size
+          metrics for administration to supply before public launch.
+        </p>
+      </div>
+
+      <div class="bench-tabs" role="tablist" aria-label="School benchmark categories" data-tab-group="benchmarks">
+        <button type="button" role="tab" aria-selected="true" data-tab-trigger="academics">Academics</button>
+        <button type="button" role="tab" aria-selected="false" data-tab-trigger="tahfeedh">Tahfeedh &amp; Faith</button>
+        <button type="button" role="tab" aria-selected="false" data-tab-trigger="campus">Campus &amp; CAPE</button>
+      </div>
+    </div>
+
+    <!-- Tab 1: Academics -->
+    <div class="bench-panel" role="tabpanel" data-tab-panel="academics">
+      <div class="bench-grid tabular">
+        <article class="bench-card">
+          <p class="bench-card__num stat-underline">P.6 + P.7</p>
+          <h3>Dual IPLE &amp; UNEB PLE Track</h3>
+          <p>P.6 candidates sit IPLE a full year before P.7 UNEB PLE, with mandatory boarding preps.</p>
+        </article>
+
+        <article class="bench-card bench-card--sample">
+          <SampleTag id="OQ-09" variant="sample" />
+          <p class="bench-card__sample-val">Sample: PLE Division 1 rate — school to supply</p>
+          <h3>UNEB Primary Leaving Results</h3>
+          <p>Administration to share verified multi-year UNEB PLE Division 1 &amp; pass records.</p>
+        </article>
+
+        <article class="bench-card bench-card--sample">
+          <SampleTag id="OQ-09" variant="sample" />
+          <p class="bench-card__sample-val">Sample: Pupil-teacher ratio — school to supply</p>
+          <h3>Focused Classroom Attention</h3>
+          <p>Director of Studies to confirm actual average class size across Nursery &amp; Primary.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Tab 2: Tahfeedh & Faith -->
+    <div class="bench-panel" role="tabpanel" data-tab-panel="tahfeedh" hidden>
+      <div class="bench-grid tabular">
+        <article class="bench-card">
+          <p class="bench-card__num stat-underline">5 Daily</p>
+          <h3>Congregational Prayers &amp; Adhkar</h3>
+          <p>Subhi, Dhuhr, Asr, Maghrib, and Isha prayers with morning &amp; evening mosque Adhkar.</p>
+        </article>
+
+        <article class="bench-card">
+          <p class="bench-card__num stat-underline">6 Texts</p>
+          <h3>Classical Islamic Sciences</h3>
+          <p>{SCHOOL.tahfeedhTexts.join(', ')} memorized alongside the Holy Qur’an.</p>
+        </article>
+
+        <article class="bench-card bench-card--sample">
+          <SampleTag id="OQ-09" variant="sample" />
+          <p class="bench-card__sample-val">Sample: Hifdh milestones — school to supply</p>
+          <h3>Annual Tahfeedh Completions</h3>
+          <p>Director of Theology to supply verified memorizer &amp; P.6 IPLE distinction figures.</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- Tab 3: Campus & CAPE -->
+    <div class="bench-panel" role="tabpanel" data-tab-panel="campus" hidden>
+      <div class="bench-grid tabular">
+        <article class="bench-card">
+          <p class="bench-card__num stat-underline">04:00 – 22:00</p>
+          <h3>Supervised Boarding Routine</h3>
+          <p>Structured waking, lessons, prayers, rest, balanced meals, and overnight dormitory security lighting.</p>
+        </article>
+
+        <article class="bench-card">
+          <p class="bench-card__num stat-underline">5 CAPE</p>
+          <h3>2027 Co-Curricular Disciplines</h3>
+          <p>{SCHOOL.capeActivities.join(', ')} plus annual Visitation &amp; Careers Day (27 March 2027).</p>
+        </article>
+
+        <article class="bench-card">
+          <p class="bench-card__num stat-underline">Zero Outside</p>
+          <h3>Campus Food-Safety Standard</h3>
+          <p>Strict prohibition on external snacks and drinks to safeguard boarding learners’ health.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .benchmarks-band {
+    background: var(--color-surface-cream);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  }
+
+  .benchmarks-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .benchmarks-head h2 {
+    color: var(--color-forest-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .benchmarks-head p {
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  .bench-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.35rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .bench-tabs button {
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.55rem 1.05rem;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .bench-tabs button[aria-selected='true'] {
+    background: var(--color-forest-primary);
+    color: var(--color-surface-warm);
+  }
+
+  .bench-panel[hidden] {
+    display: none;
+  }
+
+  .bench-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .bench-card {
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.6rem 1.45rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bench-card--sample {
+    border-style: dashed;
+    border-color: #D8A488;
+    background: #FFFDF9;
+  }
+
+  .bench-card__num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-forest-primary);
+    margin: 0 0 0.85rem;
+  }
+
+  .bench-card__sample-val {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-orange-action);
+    margin: 0.7rem 0 0.65rem;
+    line-height: 1.3;
+  }
+
+  .bench-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .bench-card p:last-child {
+    font-size: 0.89rem;
+    color: var(--color-ink-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .bench-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
