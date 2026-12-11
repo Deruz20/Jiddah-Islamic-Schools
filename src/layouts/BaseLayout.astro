@@ -1,80 +1,71 @@
 ---
-import '../styles/global.css';
-import { SCHOOL } from '../data/school';
-import SiteHeader from '../components/shell/SiteHeader.astro';
-import SiteFooter from '../components/shell/SiteFooter.astro';
-import PreviewGate from '../components/shell/PreviewGate.astro';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/aos.css';
+import '../styles/theme.css';
+import '../styles/calendar.css';
+import '../styles/jiddah.css';
 
-interface Props {
-  title: string;
+import Header from '../components/Header.astro';
+import AccessibilityToolbar from '../components/AccessibilityToolbar.astro';
+import Footer from '../components/Footer.astro';
+import Modals from '../components/Modals.astro';
+
+export interface Props {
+  title?: string;
   description?: string;
-  headerMode?: 'overlay' | 'solid';
-  theme?: 'sanctuary' | 'courtyard' | 'highland';
-  hideChrome?: boolean;
-  noindex?: boolean;
+  bodyClass?: string;
 }
 
-const isPreview = typeof __PREVIEW_MODE__ !== 'undefined' && __PREVIEW_MODE__;
-
 const {
-  title,
-  description = `${SCHOOL.formalName} (${SCHOOL.locationShort}) — Integrated Ugandan Nursery, Primary (P.1–P.7 Day & Boarding), and Full-Time Residential Tahfeedh.`,
-  headerMode = 'overlay',
-  theme = 'sanctuary',
-  hideChrome = false,
-  noindex = false,
+  title = 'Jiddah Islamic Schools',
+  description = 'Jiddah Islamic Schools — a God-fearing Islamic nursery and primary school (day, boarding and full-time Tahfeedh) on Nakawuka Road, Nsaggu, Wakiso.',
+  bodyClass = '',
 } = Astro.props;
-
-const blockIndexing = noindex || isPreview;
-const fullTitle = title.includes(SCHOOL.name) ? title : `${title} | ${SCHOOL.name}`;
-
-const schoolJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'School',
-  name: SCHOOL.formalName,
-  alternateName: SCHOOL.arabicName,
-  description,
-  telephone: SCHOOL.whatsapp.display,
-  address: {
-    '@context': 'https://schema.org',
-    '@type': 'PostalAddress',
-    streetAddress: 'Nsaggu, Nakawuka Road',
-    addressLocality: 'Wakiso',
-    postOfficeBoxNumber: '34008',
-    addressCountry: 'UG',
-  },
-};
 ---
 
-<!doctype html>
-<html lang="en" data-theme={theme}>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#0F2E20" />
     <meta name="description" content={description} />
-    {blockIndexing && <meta name="robots" content="noindex, nofollow, noarchive" />}
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
-    <link rel="preload" href="/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schoolJsonLd)} />
+    <title>{title}</title>
   </head>
-  <body class:list={[isPreview && 'is-preview-mode']}>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+  <body class={bodyClass}>
+    <div class="defaultPage">
+      <Header />
+      <AccessibilityToolbar />
 
-    <PreviewGate />
+      <main id="mainArea">
+        <div class="mwPageArea">
+          <slot />
+        </div>
+      </main>
 
-    {!hideChrome && <SiteHeader mode={headerMode} scopeId="main" />}
+      <Footer />
+      <Modals />
+    </div>
 
-    <main id="main-content">
-      <slot />
-    </main>
-
-    {!hideChrome && <SiteFooter />}
-
-    <script src="../scripts/shell.ts"></script>
+    <script is:inline src="/vendor/jquery.min.js"></script>
+    <script is:inline src="/vendor/slick.min.js"></script>
+    <script is:inline src="/vendor/gsap.min.js"></script>
+    <script is:inline src="/vendor/ScrollMagic.min.js"></script>
+    <script is:inline src="/vendor/animation.gsap.min.js"></script>
+    <script is:inline src="/vendor/aos.js"></script>
+    <script>
+      import { initSiteInteractions } from '../scripts/site';
+      import { initJiddah } from '../scripts/jiddah';
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => { initSiteInteractions(); initJiddah(); });
+      } else {
+        initSiteInteractions();
+        initJiddah();
+      }
+    </script>
   </body>
 </html>

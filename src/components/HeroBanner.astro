@@ -1,0 +1,39 @@
+---
+import { HERO_DATA } from '../data/home';
+---
+
+<div class="mwPageBlock Include">
+  <div class="blockContents">
+    <div class="videoBanner videoBannerOne videoBannerLarge content-style">
+      <div class="videoBannerWrap" style={`background-image: url('${HERO_DATA.poster}')`} data-fit-img="">
+        
+
+        <div class="videoBannerInner">
+          <div class="container">
+            <p class="jbArabic jbHeroArabic" lang="ar" dir="rtl">{HERO_DATA.arabic}</p>
+            <h1 class="videoBannerTitle">{HERO_DATA.eyebrow}</h1>
+            <p class="videoBannerParagraph">{HERO_DATA.highlight}</p>
+
+            <div class="decoration">
+              <div class="decoLine _mx-auto _mb-30 _bg-secondary" style="width: 2px; height: 128.5px;"></div>
+            </div>
+
+            <div class="videoBannerBtns"></div>
+          </div>
+        </div>
+
+        <div class="playbutton">
+          <a
+            href="#school-film"
+            class="video-popup"
+            data-video-src="slot"
+            data-video-title="Jiddah Islamic Schools — Campus Film (VIDEO-01)"
+            data-video-summary="A short campus film will play here once the school supplies approved footage. Video never loads until you press play."
+          >
+            <img src="/images/play-button.png" alt="" aria-hidden="true" /> {HERO_DATA.fullVideoLabel}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,202 +1,235 @@
 export interface NavLink {
   label: string;
   href: string;
-  badge?: string;
-  external?: boolean;
+  target?: '_self' | '_blank';
+  iconClass?: string;
 }
 
-export interface MegaMenuPillar {
-  id: string;
-  label: string;
+export interface MegaMenuPanel {
+  id: 'mma' | 'mmb' | 'mmc' | 'mmd' | 'mme' | 'mmf' | 'mmh';
+  triggerClass: 'mmaa' | 'mmbb' | 'mmcc' | 'mmdd' | 'mmee' | 'mmff' | 'mmhh';
+  navLabel: string;
+  mobileTitle: string;
   title: string;
-  eyebrow: string;
   description: string;
-  ctaLabel: string;
-  ctaHref: string;
-  visualStat: string;
-  visualCaption: string;
-  visualImage: string;
-  visualIsStock?: boolean;
+  learnMoreHref: string;
+  image: string;
+  imageAlt: string;
   links: NavLink[];
 }
 
+export const WHATSAPP = {
+  display: '+256 745 527 821',
+  e164: '256745527821',
+  href: 'https://wa.me/256745527821',
+};
+
+export const SITE_INFO = {
+  schoolName: 'Jiddah Islamic Schools',
+  formalName: 'Jiddah Islamic Nursery and Primary School',
+  shortName: 'Jiddah',
+  tagline: 'Strive for Life and the Hereafter',
+  arabicName: 'مدرسة جدة الإسلامية',
+  addressLine1: 'Nsaggu, Nakawuka Road',
+  addressLine2: 'Wakiso District · P.O. Box 34008, Kampala (U)',
+  phone: WHATSAPP.display + ' (Principal’s WhatsApp)',
+  fax: 'Office line: to be confirmed',
+  logo: '/brand/jiddah-crest.svg',
+  footerLogo: '/brand/jiddah-crest-light.svg',
+  accreditationLogo: '/images/accreditation-slot.svg',
+  missionShort:
+    'Jiddah Islamic Schools is a God-fearing nursery and primary community in Nsaggu that keeps every child’s interest, safety and happiness at the centre of everything it does — nurturing Qur’an, character and academic excellence for this life and the Hereafter.',
+  copyright: '© Copyright 2026 Jiddah Islamic Schools. All Rights Reserved.',
+};
+
 export const CURRENT_FAMILIES_LINKS: NavLink[] = [
-  { label: 'Current Families Hub', href: '/families' },
-  { label: 'Parent Circulars & Notices', href: '/families/circulars' },
-  { label: '2027 Fee Structure & Payments', href: '/admissions/fees' },
-  { label: 'Term Requirements & Buy-Out', href: '/admissions/requirements' },
-  { label: 'Uniform Guide', href: '/families/uniforms' },
-  { label: '2027 Term Calendar', href: '/calendar' },
-  { label: 'Daily Boarding Schedule', href: '/campus-life/daily-programme' },
-  { label: 'Safety, Meals & Nutrition', href: '/campus-life/safety-and-nutrition' },
-  { label: 'Visitation & Careers Day', href: '/families/visitation' },
-  { label: 'Parent Portal', href: '/families/portal', badge: 'Planned' },
+  { label: 'Daily Programme', href: '/daily-programme' },
+  { label: 'Term Calendar', href: '/calendar' },
+  { label: 'Circulars & Notices', href: '/circulars' },
+  { label: 'School Fees', href: '/school-fees' },
+  { label: 'Requirements & Buy-Out', href: '/requirements-and-buy-out' },
+  { label: 'Uniform Guide', href: '/uniforms' },
+  { label: 'Transport Zones', href: '/transport-zones' },
+  { label: 'Visitation Day', href: '/visitation-day' },
+  { label: 'Boarding Life', href: '/boarding-life' },
+  { label: 'Safety & Nutrition', href: '/safety-and-nutrition' },
+  { label: 'Orphans Bursary', href: '/orphans-bursary' },
+  { label: 'Ramadhan & Eid', href: '/ramadhan-and-eid' },
+  { label: 'Parent Portal', href: '/parent-portal' },
+  { label: 'WhatsApp the Principal', href: WHATSAPP.href, target: '_blank' },
+  { label: 'Contact the School', href: '/contact-us' },
 ];
 
-export const UTILITY_LINKS: NavLink[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Calendar', href: '/calendar' },
-  { label: 'Fees Guide', href: '/admissions/fees' },
-  { label: 'Contact Us', href: '/contact' },
+export const UTILITY_LEFT_LINKS: NavLink[] = [
+  { label: 'Home', href: '/', iconClass: 'fa fa-home' },
+  { label: 'Parent Portal', href: '/parent-portal', iconClass: 'fas fa-globe' },
+  { label: 'Calendar', href: '/calendar', iconClass: 'fas fa-calendar' },
 ];
 
-export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
-  {
-    id: 'about',
-    label: 'About Us',
-    eyebrow: 'Nsaggu, Wakiso District',
-    title: 'About Jiddah Islamic',
-    description:
-      'Rooted in our motto "Strive For Life And Here After", Jiddah Islamic Nursery and Primary School unites strong NCDC secular education with structured Islamic character and "Parent Teachers" mentorship.',
-    ctaLabel: 'Explore Our School',
-    ctaHref: '/about',
-    visualStat: 'Nursery – P.7',
-    visualCaption: 'Day & Boarding plus Dedicated Residential Tahfeedh on Nakawuka Road',
-    visualImage: '/images/preview/campus-facade-wide-mobile.webp',
-    links: [
-      { label: 'Welcome & School Overview', href: '/about' },
-      { label: 'Mission, Ethos & Parent Teachers', href: '/about/mission-and-ethos' },
-      { label: 'Leadership & Administration', href: '/about/leadership' },
-      { label: 'Campus & Facilities', href: '/about/facilities' },
-      { label: 'Nsaggu Road Map & Directions', href: '/about/location' },
-      { label: 'News & Announcements', href: '/news' },
-      { label: '2027 Term Calendar', href: '/calendar' },
-    ],
-  },
-  {
-    id: 'admissions',
-    label: 'Admissions',
-    eyebrow: '2027 Intake & Interviews',
-    title: 'Join Our Community',
-    description:
-      'Admissions interviews for Term 1 2027 open Monday, 11 January 2027 (8:00 AM – 5:00 PM). Review transparent tuition, requirements buy-out options, and our Orphans Bursary pathway.',
-    ctaLabel: 'Start Application',
-    ctaHref: '/admissions/apply',
-    visualStat: '11 Jan 2027',
-    visualCaption: 'Term 1 Admissions Interviews open daily, 8:00 AM – 5:00 PM',
-    visualImage: '/images/preview/campus-courtyard-wide-mobile.webp',
-    links: [
-      { label: 'How to Apply & 2027 Intake', href: '/admissions' },
-      { label: 'Online Pre-Registration Form', href: '/admissions/apply' },
-      { label: '2027 Fee Structure', href: '/admissions/fees' },
-      { label: 'Requirements & Buy-Out Guide', href: '/admissions/requirements' },
-      { label: 'Orphans Bursary Program', href: '/admissions/bursaries' },
-      { label: 'Book a Campus Visit', href: '/admissions/visit' },
-      { label: 'Admissions & Boarding FAQs', href: '/admissions/faq' },
-    ],
-  },
-  {
-    id: 'academics',
-    label: 'Academics',
-    eyebrow: 'NCDC, UNEB PLE & IPLE',
-    title: 'Integrated Excellence',
-    description:
-      'Structured academic progression from Early Childhood Nursery through P.1–P.3 Thematic, P.4 Transition, and strictly Boarding P.6–P.7 preparation for both P.6 IPLE and P.7 UNEB PLE.',
-    ctaLabel: 'Explore Academics',
-    ctaHref: '/academics',
-    visualStat: 'P.6 IPLE + P.7 PLE',
-    visualCaption: 'Dual Islamic and national primary examination readiness',
-    visualImage: '/images/stock/stock-academics-classroom.webp',
-    visualIsStock: true,
-    links: [
-      { label: 'Integrated Academic Model', href: '/academics' },
-      { label: 'Nursery (Baby, Middle, Top)', href: '/academics/nursery' },
-      { label: 'Lower Primary (P.1 – P.3)', href: '/academics/lower-primary' },
-      { label: 'Upper Primary (P.4 – P.7)', href: '/academics/upper-primary' },
-      { label: 'Theology & P.6 IPLE Track', href: '/academics/theology-and-iple' },
-      { label: 'Academic Results & Standards', href: '/academics/results' },
-    ],
-  },
-  {
-    id: 'tahfeedh',
-    label: 'Tahfeedh',
-    eyebrow: 'Full-Time Residential Hifdh',
-    title: 'Tahfeedh Programme',
-    description:
-      'Dedicated boarding Qur’an memorization paired with six classical Islamic sciences including Kitaabu Tawheed, Al-Arba’uuna Al-Nawawiyyah, Umdatul Ahkaam, and Buluughul Maraam.',
-    ctaLabel: 'Explore Tahfeedh',
-    ctaHref: '/tahfeedh',
-    visualStat: '6 Classical Texts',
-    visualCaption: 'Full-time Hifdh boarding for girls under 18 and boys under 15',
-    visualImage: '/images/stock/stock-tahfeedh-quran.webp',
-    visualIsStock: true,
-    links: [
-      { label: 'Programme Overview', href: '/tahfeedh' },
-      { label: 'Hifdh & Classical Texts Syllabus', href: '/tahfeedh/curriculum' },
-      { label: 'Admissions, Fees & Uniforms', href: '/tahfeedh/admissions-and-fees' },
-    ],
-  },
-  {
-    id: 'campus-life',
-    label: 'Campus Life',
-    eyebrow: 'Boarding, CAPE & Care',
-    title: 'Whole-Child Campus Life',
-    description:
-      'Structured 4:00 AM – 10:00 PM boarding discipline, balanced meals with strict campus food-safety controls, and 2027 CAPE enrichment across swimming, football, netball, fire safety, and running.',
-    ctaLabel: 'Explore Campus Life',
-    ctaHref: '/campus-life',
-    visualStat: '5 CAPE Disciplines',
-    visualCaption: 'Swimming, Football, Netball, Fire Safety & Running',
-    visualImage: '/images/stock/stock-cape-pitch.webp',
-    visualIsStock: true,
-    links: [
-      { label: 'Day & Boarding Life Overview', href: '/campus-life' },
-      { label: 'Daily Boarding Schedule', href: '/campus-life/daily-programme' },
-      { label: 'CAPE, Sports & House Teams', href: '/campus-life/cape-and-sports' },
-      { label: 'Safety, Nutrition & Health', href: '/campus-life/safety-and-nutrition' },
-      { label: 'Careers Day & Holiday Support', href: '/campus-life/holidays-and-careers' },
-    ],
-  },
-  {
-    id: 'faith',
-    label: 'Faith & Tarbiyah',
-    eyebrow: 'Salah, Adab & Sunnah',
-    title: 'Faith in Daily Action',
-    description:
-      'All five daily congregational prayers, morning and evening Adhkar, Aqeedah and Adab instruction, Ramadhan devotion, and optional Monday/Thursday Sunnah fasts for P.4–P.7 learners.',
-    ctaLabel: 'Explore Faith Life',
-    ctaHref: '/faith',
-    visualStat: '5 Daily Prayers',
-    visualCaption: 'Congregational Salah, Adhkar, and respectful Islamic Adab',
-    visualImage: '/images/stock/stock-faith-ramadhan.webp',
-    visualIsStock: true,
-    links: [
-      { label: 'Islamic Upbringing & Salah', href: '/faith' },
-      { label: 'Ramadhan, Sunnah Fasts & Eid', href: '/faith/ramadhan-and-eid' },
-      { label: 'Adab & Parent-Teacher Mentoring', href: '/faith/adab-and-mentoring' },
-    ],
-  },
+export const UTILITY_RIGHT_LINKS: NavLink[] = [
+  { label: 'Uniform Guide', href: '/uniforms' },
+  { label: 'Contact Us', href: '/contact-us' },
 ];
 
-export const FOOTER_COLUMNS = [
+export const HEADER_CTAS = {
+  apply: { label: 'Apply Now', href: '/apply' },
+  support: { label: 'Book a Visit', href: '/visit-jiddah' },
+};
+
+export const MEGA_MENUS: MegaMenuPanel[] = [
   {
-    title: 'Academics & Faith',
+    id: 'mma',
+    triggerClass: 'mmaa',
+    navLabel: 'About Jiddah',
+    mobileTitle: 'About Jiddah',
+    title: 'About Jiddah',
+    description:
+      'Jiddah Islamic Schools is a warm, God-fearing nursery and primary community on Nakawuka Road in Nsaggu. We keep every child’s interest, safety and happiness at the centre of everything we do, and we prepare learners to strive for success in this life and the Hereafter.',
+    learnMoreHref: '/about-jiddah',
+    image: '/images/megamenu/mm-about.jpg',
+    imageAlt: 'The Jiddah Islamic Schools campus at Nsaggu',
     links: [
-      { label: 'Nursery (ECD)', href: '/academics/nursery' },
-      { label: 'Primary (P.1 – P.7)', href: '/academics/upper-primary' },
-      { label: 'Theology & P.6 IPLE', href: '/academics/theology-and-iple' },
-      { label: 'Full-Time Tahfeedh', href: '/tahfeedh' },
+      { label: 'About Jiddah', href: '/about-jiddah' },
+      { label: 'Mission, Vision & Values', href: '/mission-vision-values' },
+      { label: 'Headteacher’s Welcome', href: '/headteachers-welcome' },
+      { label: 'Leadership & Staff', href: '/staff-directory' },
+      { label: 'Campus & Facilities', href: '/campus-and-facilities' },
+      { label: 'Find Us', href: '/find-us' },
+      { label: 'News', href: '/news' },
+      { label: 'Term Calendar', href: '/calendar' },
+    ],
+  },
+  {
+    id: 'mmb',
+    triggerClass: 'mmbb',
+    navLabel: 'Admissions',
+    mobileTitle: 'Admissions',
+    title: 'Admissions',
+    description:
+      'Applying to Jiddah is simple and transparent. Share your child’s details, book an interview, and our office will walk you through fees, requirements and the Term 1 2027 timetable — with the Principal’s office on WhatsApp for every question.',
+    learnMoreHref: '/admissions',
+    image: '/images/megamenu/mm-admissions.jpg',
+    imageAlt: 'Admissions at Jiddah',
+    links: [
+      { label: 'How to Apply', href: '/admissions' },
+      { label: 'Apply Online', href: '/apply' },
+      { label: 'School Fees', href: '/school-fees' },
+      { label: 'Requirements & Buy-Out', href: '/requirements-and-buy-out' },
+      { label: 'Orphans Bursary', href: '/orphans-bursary' },
+      { label: 'Book a Visit', href: '/visit-jiddah' },
+      { label: 'Transport Zones', href: '/transport-zones' },
+      { label: 'Admissions FAQ', href: '/admissions-faq' },
+    ],
+  },
+  {
+    id: 'mmc',
+    triggerClass: 'mmcc',
+    navLabel: 'Academics',
+    mobileTitle: 'Academics',
+    title: 'Academics',
+    description:
+      'From Nursery to Primary 7, Jiddah blends the national NCDC curriculum with a dedicated Islamic Studies and Theology programme — preparing learners for the P.6 IPLE and the P.7 UNEB PLE with discipline, care and a love of learning.',
+    learnMoreHref: '/academics',
+    image: '/images/megamenu/mm-academics.jpg',
+    imageAlt: 'Academics at Jiddah',
+    links: [
+      { label: 'Academics Overview', href: '/academics' },
+      { label: 'Nursery (ECD)', href: '/nursery-ecd' },
+      { label: 'Lower Primary (P.1–P.4)', href: '/lower-primary' },
+      { label: 'Upper Primary (P.5–P.7)', href: '/upper-primary' },
+      { label: 'Islamic Studies & Theology', href: '/islamic-studies' },
+      { label: 'IPLE & PLE Preparation', href: '/ple-and-iple' },
+      { label: 'Academic Results', href: '/academic-results' },
+    ],
+  },
+  {
+    id: 'mmd',
+    triggerClass: 'mmdd',
+    navLabel: 'Tahfeedh',
+    mobileTitle: 'Tahfeedh',
+    title: 'Tahfeedh',
+    description:
+      'Our full-time residential Tahfeedh programme gives dedicated memorisers the focus to hold the Qur’an in their hearts, alongside six classical Islamic texts — under close care in a disciplined boarding environment.',
+    learnMoreHref: '/tahfeedh',
+    image: '/images/megamenu/mm-tahfeedh.jpg',
+    imageAlt: 'The Tahfeedh programme',
+    links: [
+      { label: 'Tahfeedh Programme', href: '/tahfeedh' },
+      { label: 'Classical Texts & Curriculum', href: '/tahfeedh-curriculum' },
+      { label: 'Tahfeedh Admissions & Fees', href: '/tahfeedh-admissions-and-fees' },
+      { label: 'Boarding Life', href: '/boarding-life' },
+    ],
+  },
+  {
+    id: 'mme',
+    triggerClass: 'mmee',
+    navLabel: 'Campus Life',
+    mobileTitle: 'Campus Life',
+    title: 'Campus Life',
+    description:
+      'A Jiddah day runs from 4:00 AM to 10:00 PM for boarders — five daily prayers, Qur’an, classes, balanced meals, rest and supervised preps — with CAPE sports, safety and nutrition looked after every step of the way.',
+    learnMoreHref: '/campus-life',
+    image: '/images/megamenu/mm-campus.jpg',
+    imageAlt: 'Campus life at Jiddah',
+    links: [
+      { label: 'Campus Life Overview', href: '/campus-life' },
+      { label: 'Daily Programme', href: '/daily-programme' },
+      { label: 'Boarding Life', href: '/boarding-life' },
+      { label: 'CAPE, Sports & Houses', href: '/cape-and-sports' },
+      { label: 'Safety & Nutrition', href: '/safety-and-nutrition' },
+      { label: 'Careers Day & Holiday Support', href: '/holidays-and-careers-day' },
+    ],
+  },
+  {
+    id: 'mmf',
+    triggerClass: 'mmff',
+    navLabel: 'Faith',
+    mobileTitle: 'Faith & Tarbiyah',
+    title: 'Faith & Tarbiyah',
+    description:
+      'Faith is the heartbeat of Jiddah: Salah in congregation, Qur’an every morning, Adab and Aqeedah lessons, and the shared joy of Ramadhan and Eid — nurturing children who are God-fearing, kind and self-reliant.',
+    learnMoreHref: '/faith',
+    image: '/images/megamenu/mm-faith.jpg',
+    imageAlt: 'Faith and tarbiyah at Jiddah',
+    links: [
       { label: 'Faith & Tarbiyah', href: '/faith' },
+      { label: 'Salah & Qur’an', href: '/salah-and-quran' },
+      { label: 'Adab & Mentoring', href: '/adab-and-mentoring' },
+      { label: 'Ramadhan & Eid', href: '/ramadhan-and-eid' },
     ],
   },
   {
-    title: 'Admissions & Families',
+    id: 'mmh',
+    triggerClass: 'mmhh',
+    navLabel: 'Parents',
+    mobileTitle: 'Parents & Community',
+    title: 'Parents & Community',
+    description:
+      'Education is a partnership. Find circulars, the uniform guide, visitation days and the parent portal in one place, and stay close to your child’s journey through every term at Jiddah.',
+    learnMoreHref: '/parents',
+    image: '/images/megamenu/mm-parents.jpg',
+    imageAlt: 'Parents and community',
     links: [
-      { label: 'Apply for 2027', href: '/admissions/apply' },
-      { label: '2027 Fee Structure', href: '/admissions/fees' },
-      { label: 'Requirements & Buy-Out', href: '/admissions/requirements' },
-      { label: 'Orphans Bursary', href: '/admissions/bursaries' },
-      { label: 'Current Families Hub', href: '/families' },
+      { label: 'Parents Hub', href: '/parents' },
+      { label: 'Circulars & Notices', href: '/circulars' },
+      { label: 'Uniform Guide', href: '/uniforms' },
+      { label: 'Visitation Day', href: '/visitation-day' },
+      { label: 'Parent Portal', href: '/parent-portal' },
+      { label: 'Parent–Teacher Partnership', href: '/parent-teacher-partnership' },
     ],
   },
-  {
-    title: 'Campus & Notices',
-    links: [
-      { label: 'Daily Boarding Schedule', href: '/campus-life/daily-programme' },
-      { label: 'CAPE & Sports', href: '/campus-life/cape-and-sports' },
-      { label: 'Safety & Nutrition', href: '/campus-life/safety-and-nutrition' },
-      { label: '2027 Term Calendar', href: '/calendar' },
-      { label: 'Contact & Directions', href: '/contact' },
-    ],
-  },
+];
+
+export const FOOTER_QUICK_LINKS: NavLink[] = [
+  { label: 'About Jiddah', href: '/about-jiddah' },
+  { label: 'Admissions', href: '/admissions' },
+  { label: 'Academics', href: '/academics' },
+  { label: 'Tahfeedh', href: '/tahfeedh' },
+  { label: 'Campus Life', href: '/campus-life' },
+  { label: 'Faith & Tarbiyah', href: '/faith' },
+  { label: 'Parents', href: '/parents' },
+];
+
+export const FOOTER_SOCIAL_LINKS = [
+  { title: 'whatsapp', href: WHATSAPP.href, icon: 'fab fa-whatsapp' },
 ];

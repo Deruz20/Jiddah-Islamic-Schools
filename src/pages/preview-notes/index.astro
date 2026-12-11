@@ -1,158 +1,77 @@
 ---
-/**
- * Hidden Client Preview Notes (/preview-notes)
- * - Hidden from main navigation & footer
- * - Always noindex, nofollow
- * - Removed from production builds (PREVIEW !== '1')
- */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { PREVIEW_CHECKLIST } from '../../data/previewChecklist';
-import { ASSET_SLOTS } from '../../data/assetsInventory';
-import { SCHOOL } from '../../data/school';
+import PageBanner from '../../components/PageBanner.astro';
+import { TBC_REGISTRY } from '../../lib/tbc';
+
+const WHO_MAP: Record<string, { who: string; pages: string }> = {
+  'OQ-01': { who: 'Headteacher / School Bursar', pages: 'Footer, /contact-us, /staff-directory, /parents' },
+  'OQ-02': { who: 'School Administration / IT', pages: '/contact-us, /parents, /parent-portal' },
+  'OQ-03': { who: 'Headteacher / Operations', pages: '/find-us, /contact-us, /visit-jiddah, /visitation-day, /transport-zones' },
+  'OQ-04': { who: 'School Bursar & Headteacher', pages: '/school-fees, /apply, /tahfeedh-admissions-and-fees, /requirements-and-buy-out, /uniforms' },
+  'OQ-05': { who: 'School Bursar & Director of Studies', pages: '/school-fees, /nursery-ecd, /lower-primary, /upper-primary, /transport-zones' },
+  'OQ-06': { who: 'School Bursar', pages: '/school-fees, /tahfeedh-admissions-and-fees, /parent-portal' },
+  'OQ-07': { who: 'Headteacher / Director of Studies', pages: '/, /calendar, /holidays-and-careers-day, /ramadhan-and-eid, /visitation-day' },
+  'OQ-08': { who: 'Headteacher & Founders / Directors', pages: '/about-jiddah, /headteachers-welcome' },
+  'OQ-09': { who: 'Director of Studies', pages: '/about-jiddah, /academic-results, /ple-and-iple' },
+  'OQ-10': { who: 'Headteacher / HR', pages: '/staff-directory, /boarding-life, /cape-and-sports' },
+  'OQ-11': { who: 'Head of Theology / Tahfeedh & Bursar', pages: '/tahfeedh, /tahfeedh-curriculum, /tahfeedh-admissions-and-fees, /islamic-studies, /uniforms' },
+  'OQ-13': { who: 'School Administration / IT', pages: '/apply, /visit-jiddah, /contact-us, /parent-portal, /academic-results' },
+  'OQ-14': { who: 'Headteacher (Guardian Consent)', pages: '/campus-and-facilities, /faith, /preview-notes/assets' },
+  'OQ-15': { who: 'School Office / Communications', pages: '/news, /circulars' },
+  'OQ-16': { who: 'Headteacher & Consented Parents', pages: '/ (Parent Perspectives & Voices), /admissions-faq' },
+  'OQ-17': { who: 'Director of Studies & Section Heads', pages: '/academics, /nursery-ecd, /lower-primary, /upper-primary, /islamic-studies, /cape-and-sports' },
+  'OQ-18': { who: 'Headteacher / Operations', pages: '/campus-and-facilities, /faith, /boarding-life, /safety-and-nutrition' },
+  'OQ-19': { who: 'Headteacher & Senior Matron', pages: '/boarding-life, /safety-and-nutrition, /adab-and-mentoring, /visitation-day, /orphans-bursary' },
+  'OQ-20': { who: 'Headteacher / Administration', pages: 'Footer (MoES registration & UNEB centre details)' },
+};
+
+const rows = Object.values(TBC_REGISTRY);
 ---
 
-<BaseLayout
-  title="Client Preview Notes — School Content Checklist"
-  description="Internal checklist of items Jiddah Islamic Schools must confirm before production launch."
-  headerMode="solid"
-  noindex
->
-  <section class="notes-hero">
-    <div class="container notes-hero__inner">
-      <div>
-        <span class="eyebrow">Private Client Review Guide · Hidden &amp; Noindex</span>
-        <h1>What the School Still Needs to Send</h1>
-        <p>
-          Everything visible in this preview reflects real facts from {SCHOOL.formalName}’s
-          brochure, circulars, and wide 2026 campus photos. Every sample item is tagged visibly
-          and mapped below with who should confirm it and how it is replaced.
-        </p>
-      </div>
-      <div class="notes-hero__actions">
-        <a href="/preview-notes/assets" class="btn btn--action">
-          Assets &amp; Photo Slots ({ASSET_SLOTS.length}) &rarr;
-        </a>
-        <button type="button" class="btn btn--outline-light" onclick="window.print()">
-          Print / Save PDF
-        </button>
-      </div>
-    </div>
-  </section>
+<BaseLayout title="Client Preview Content Checklist | Jiddah Islamic Schools">
+  <PageBanner
+    title="Client Preview Notes"
+    description="Internal checklist (hidden from navigation & search engines) showing every tagged sample or pending item for school confirmation."
+    background="/images/site/banner-campus.webp"
+  />
 
-  <section class="container notes-section">
-    <div class="notes-summary">
-      <div class="notes-summary__box">
-        <strong>{PREVIEW_CHECKLIST.length} Open Content Items</strong>
-        <span>Normal production builds fail automatically until every sample/TBC tag below is resolved.</span>
-      </div>
-      <div class="notes-summary__box">
-        <strong>Already Verified &amp; Live</strong>
-        <span>
-          Official Crest, Motto, Brochure Vision/Mission/Core Values, Principal WhatsApp ({SCHOOL.whatsapp.display}),
-          Headteacher ({SCHOOL.headteacher.name}), Term 1 2027 dates, 23-slot Daily Programme, 6 Tahfeedh texts,
-          brochure requirements &amp; transport zones, &amp; 2 wide 2026 campus photos.
-        </span>
-      </div>
-    </div>
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <div class="jbCallout">
+          <p>
+            <strong>Private Client Review Build (`noindex, nofollow`):</strong> Items marked <em>Sample — school to confirm</em>, <em>Pending Bursar confirmation</em>, or <em>To be confirmed</em> allow leadership to review the complete design while tracking what verified copy, figures, and photographs are still required before public launch. See also <a href="/preview-notes/assets"><strong>/preview-notes/assets</strong></a> for every photo and video slot.
+          </p>
+        </div>
 
-    <div class="notes-table-wrap" role="region" aria-label="School content checklist" tabindex="0">
-      <table class="notes-table">
-        <thead>
-          <tr>
-            <th scope="col">Item</th>
-            <th scope="col">What to Supply &amp; How to Replace</th>
-            <th scope="col">Who Should Provide It</th>
-            <th scope="col">Pages Affected</th>
-          </tr>
-        </thead>
-        <tbody>
-          {PREVIEW_CHECKLIST.map((row) => (
-            <tr>
-              <th scope="row">
-                <span class="notes-id">{row.id}</span>
-                <strong>{row.item}</strong>
-              </th>
-              <td>{row.whatToProvide}</td>
-              <td class="notes-owner">{row.owner}</td>
-              <td>
-                <ul class="notes-pages">
-                  {row.pages.map((p) => (
-                    <li><a href={p.href}>{p.label}</a></li>
-                  ))}
-                </ul>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        <div class="mwSpacer small hor"></div>
+
+        <div class="jbTableWrap">
+          <table class="jbTable">
+            <caption>Open Content &amp; Verification Items ({rows.length} groups)</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Item</th>
+                <th scope="col">What the School Must Provide</th>
+                <th scope="col">Responsible Office</th>
+                <th scope="col">Affected Pages</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.id}</th>
+                  <td><strong>{r.shortLabel}</strong></td>
+                  <td>{r.blocker}</td>
+                  <td>{WHO_MAP[r.id]?.who || 'School Administration'}</td>
+                  <td>{WHO_MAP[r.id]?.pages || 'Site-wide'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 </BaseLayout>
-
-<style>
-  .notes-hero {
-    background: linear-gradient(155deg, var(--color-forest-deep) 0%, var(--color-forest-primary) 100%);
-    color: var(--color-surface-warm);
-    padding: clamp(3rem, 5vw, 4.25rem) 0 2.75rem;
-    border-bottom: 3px solid var(--color-gold-honor);
-  }
-  .notes-hero__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1.5rem;
-  }
-  .notes-hero h1 { color: var(--color-surface-warm); margin-bottom: 0.6rem; }
-  .notes-hero p { color: rgba(250, 248, 243, 0.9); margin: 0; }
-  .notes-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  .notes-section { padding-block: 2.5rem 1rem; }
-  .notes-summary {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.75rem;
-  }
-  .notes-summary__box {
-    background: var(--color-surface-card);
-    border: 1px solid var(--color-border);
-    border-left: 4px solid var(--color-forest-primary);
-    border-radius: var(--radius-md);
-    padding: 1.15rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    font-size: 0.9rem;
-    color: var(--color-ink-muted);
-  }
-  .notes-summary__box strong { color: var(--color-forest-primary); font-size: 1rem; }
-  .notes-table-wrap {
-    overflow-x: auto;
-    background: var(--color-surface-card);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
-  }
-  .notes-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.9rem; }
-  .notes-table thead { background: var(--color-forest-deep); color: var(--color-surface-warm); }
-  .notes-table th, .notes-table td { text-align: left; padding: 1rem 1.05rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
-  .notes-table thead th { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--color-gold-honor); }
-  .notes-table tbody tr:nth-child(even) { background: var(--color-surface-warm); }
-  .notes-table tbody th { font-family: var(--font-sans); min-width: 195px; }
-  .notes-id {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 0.12rem 0.42rem;
-    border-radius: 4px;
-    background: var(--color-orange-action);
-    color: #FFFFFF;
-    margin-bottom: 0.35rem;
-  }
-  .notes-table tbody th strong { display: block; color: var(--color-forest-primary); font-size: 0.94rem; }
-  .notes-owner { font-weight: 700; color: var(--color-ink); min-width: 160px; }
-  .notes-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; min-width: 155px; }
-  .notes-pages a { font-size: 0.84rem; font-weight: 600; }
-  @media (max-width: 768px) { .notes-summary { grid-template-columns: minmax(0, 1fr); } }
-</style>

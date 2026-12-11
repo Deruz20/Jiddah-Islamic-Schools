@@ -1,0 +1,8 @@
+/* Jiddah type system — Fraunces (display, soft old-style serif with small-caps feel), Plus Jakarta Sans (body), Amiri (Arabic). Self-hosted. */
+@font-face { font-family: "Jiddah Display"; src: url("/fonts/fraunces-var.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jiddah Sans"; src: url("/fonts/plus-jakarta-sans-var.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jiddah Arabic"; src: url("/fonts/amiri-ar-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Font Awesome 5 Brands"; font-style: normal; font-weight: 400; font-display: block; src: url("/webfonts/fontawesome/5.15.4/fa-brands-400.woff2") format("woff2"); }
+@font-face { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 400; font-display: block; src: url("/webfonts/fontawesome/5.15.4/fa-regular-400.woff2") format("woff2"); }
+@font-face { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 900; font-display: block; src: url("/webfonts/fontawesome/5.15.4/fa-solid-900.woff2") format("woff2"); }
+@font-face { font-family: "slick"; font-weight: normal; font-style: normal; src: url("/webfonts/slick/1.8.1/slick.woff") format("woff"); }

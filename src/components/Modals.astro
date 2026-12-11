@@ -1,0 +1,114 @@
+---
+---
+
+<!-- Video / Student Perspective Modal -->
+<div
+  id="jbVideoModal"
+  class="mdPopupWrapB jb-video-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="jbModalTitle"
+  style="display: none;"
+>
+  <div class="mdPopup jb-video-dialog">
+    <div class="memWrap">
+      <button type="button" class="mdCloseB jb-modal-close" aria-label="Close video modal">
+        <span class="fa fa-times" aria-hidden="true"></span>
+      </button>
+      <div class="jb-modal-header">
+        <h3 id="jbModalTitle">Jiddah Islamic Schools Video</h3>
+        <p id="jbModalDesc"></p>
+      </div>
+      <div class="jb-video-frame">
+        <video id="jbModalVideo" controls playsinline preload="none" style="width: 100%; max-height: 70vh; background: #0A2418;"></video>
+        <div id="jbModalSlot" class="jbVideoSlot" hidden>
+          <img src="/images/site/school-facade-wide.webp" alt="" loading="lazy" />
+          <div class="jbVideoSlotCard"><strong>VIDEO-01 · Campus film slot</strong><span>16:9 · MP4/WebM under 25 MB · poster shown until play</span><em>Sample slot — the school supplies approved footage</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Form / Newsletter Thank You Modal -->
+<div class="mdPopupWrapB" id="request_thankyou" role="dialog" aria-modal="true" aria-label="Confirmation" style="display: none;">
+  <div class="mdPopup">
+    <div class="memWrap">
+      <div class="mdCloseB" role="button" tabindex="0" aria-label="Close confirmation modal">
+        <span class="fa fa-times" aria-hidden="true"></span>
+      </div>
+      <div class="thank-you">
+        <h3>Message Successfully Sent!</h3>
+        <br /><br />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Photo Album / Gallery Lightbox Modal -->
+<div class="mdPopupWrapB" id="jbLightboxModal" role="dialog" aria-modal="true" aria-label="Photo Preview" style="display: none;">
+  <div class="mdPopup jb-video-dialog" style="max-width: 960px; padding: 16px; background: #0F2E20;">
+    <button type="button" class="mdCloseB jb-lightbox-close" aria-label="Close image preview" style="color: #fff;">
+      <span class="fa fa-times" aria-hidden="true"></span>
+    </button>
+    <img id="jbLightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Gallery photo preview" style="width: 100%; max-height: 78vh; object-fit: contain; display: block; margin: 0 auto;" />
+  </div>
+</div>
+
+<style is:global>
+  .mdPopupWrapB {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 36, 24, 0.78);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .mdPopup {
+    position: relative;
+    background: #ffffff;
+    max-width: 560px;
+    width: 100%;
+    padding: 36px 28px;
+    border-top: 5px solid var(--color-yellow, #C4561B);
+    box-shadow: 0 20px 60px rgba(10, 36, 24, 0.45);
+    text-align: center;
+  }
+  .jb-video-dialog {
+    max-width: 900px;
+    text-align: left;
+    padding: 24px;
+    background: #0F2E20;
+    color: #fff;
+  }
+  .jb-video-dialog h3 {
+    color: var(--color-yellow, #C4561B);
+    margin-bottom: 6px;
+    font-size: 24px;
+  }
+  .jb-video-dialog p {
+    color: #e5e5e5;
+    margin-bottom: 14px;
+    font-size: 15px;
+  }
+  .mdCloseB {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #333;
+    font-size: 20px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .jb-video-dialog .mdCloseB {
+    color: #fff;
+  }
+</style>

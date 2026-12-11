@@ -11,7 +11,13 @@ export type OpenQuestionId =
   | 'OQ-10'
   | 'OQ-11'
   | 'OQ-13'
-  | 'OQ-14';
+  | 'OQ-14'
+  | 'OQ-15'
+  | 'OQ-16'
+  | 'OQ-17'
+  | 'OQ-18'
+  | 'OQ-19'
+  | 'OQ-20';
 
 export interface TbcDefinition {
   id: OpenQuestionId;
@@ -85,4 +91,10 @@ export const TBC_REGISTRY: Record<OpenQuestionId, TbcDefinition> = {
     shortLabel: 'Guardian Photo Consent & Campus Media Selection TBC',
     blocker: 'Confirm parental consent for selected campus/student photography before Stage B media processing.',
   },
+  'OQ-15': { id: 'OQ-15', shortLabel: 'Real News, Events & Announcements TBC', blocker: 'Replace sample news and event posts with real school news (title, date, short text, one wide photo).' },
+  'OQ-16': { id: 'OQ-16', shortLabel: 'Parent Voices, Pupil Perspectives & Q&A Answers TBC', blocker: 'Collect real, consented parent/pupil quotes and approved answers to the sample Q&A.' },
+  'OQ-17': { id: 'OQ-17', shortLabel: 'Programme & Teaching Descriptions TBC', blocker: 'Confirm class-level subjects, teaching approach, reading/assessment practices beyond the brochure facts.' },
+  'OQ-18': { id: 'OQ-18', shortLabel: 'Facilities Inventory TBC', blocker: 'Confirm the real list of buildings, dormitories, mosque/prayer hall, library, labs, fields and their capacities.' },
+  'OQ-19': { id: 'OQ-19', shortLabel: 'School Policies Wording TBC', blocker: 'Provide approved wording for attendance, discipline, health, child-safeguarding and parent-conduct policies.' },
+  'OQ-20': { id: 'OQ-20', shortLabel: 'School Registration, Centre Number & Accreditation TBC', blocker: 'Provide MoES registration/licence details and UNEB centre number to display as trust signals.' },
 };

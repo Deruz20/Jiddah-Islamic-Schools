@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+import Tag from '../components/Tag.astro';
+import { WHATSAPP } from '../data/navigation';
+---
+
+<BaseLayout title="Book a Campus Visit | Jiddah Islamic Schools">
+  <PageBanner
+    title="Visit Jiddah"
+    description="Experience our classrooms, daily prayer rhythm, and warm caring environment in person at Nsaggu along Nakawuka Road."
+    background="/images/site/banner-about.webp"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <div class="twoCol row _align-items-center">
+          <div class="twoColLeft col-lg-6 _mb-30">
+            <img
+              src="/images/site/school-courtyard-wide.webp"
+              alt="Wide courtyard view of Jiddah Islamic Schools learners in green and orange uniforms at Nsaggu campus"
+              style="width:100%;height:auto;border-radius:4px;box-shadow:0 12px 30px rgba(10,36,24,.14);"
+              loading="lazy"
+            />
+          </div>
+          <div class="twoColRight col-lg-6 _mb-30">
+            <h2>Walk Our Nsaggu Campus in Person</h2>
+            <p>
+              Choosing a nursery, primary, or full-time residential Tahfeedh school is a family decision best made after walking the compound, meeting the teachers, and seeing how learners are cared for throughout the day.
+            </p>
+            <ul>
+              <li><strong>Visit &amp; Interview Window:</strong> Monday – Friday, 8:00 AM – 5:00 PM (Term 1 2027 interviews open <strong>11 January 2027</strong>).</li>
+              <li><strong>Meet Our Team:</strong> Speak with the admissions desk regarding Nursery, Primary (P.1–P.7), or Full-Time Boarding Tahfeedh placement.</li>
+              <li><strong>Clear Fee &amp; Packing Guidance:</strong> Walk away with the printed fee circular, scholastic requirement list, and optional cash buy-out schedule.</li>
+            </ul>
+            <div class="jbCallout" style="margin-top: 16px;">
+              <p>
+                <strong>Campus Food-Safety Reminder:</strong> For the health and safety of all boarding and day scholars, please do not bring external snacks or drinks onto campus during tours or visitation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mwSpacer medium hor"></div>
+
+        <div class="twoCol row">
+          <div class="twoColLeft col-lg-5 _mb-30">
+            <div class="jbMapCard" style="height:100%;">
+              <div class="jbMapPin" aria-hidden="true">
+                <i class="fas fa-route"></i>
+              </div>
+              <div class="jbMapBody">
+                <h4>Getting to Nsaggu</h4>
+                <p>
+                  Nsaggu, Nakawuka Road, Wakiso District<br />
+                  P.O. Box 34008, Kampala (U)
+                </p>
+                <p>
+                  <strong>Route Landmarks:</strong> Follow Nakawuka Road from <strong>Natete</strong> through <strong>Munkabira</strong> to Nsaggu.
+                </p>
+                <p>
+                  <Tag id="OQ-03" variant="tbc" text="Map pin — school to confirm GPS" />
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="twoColRight col-lg-7 _mb-30">
+            <div class="lightGreyContent" style="padding: 32px 36px; border-radius: 6px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                <h3 style="margin:0;">Schedule Your Campus Tour</h3>
+                <Tag id="OQ-13" variant="tbc" text="WhatsApp booking" />
+              </div>
+              <p>
+                Book your preferred weekday visit slot directly with the Principal’s WhatsApp (<strong>{WHATSAPP.display}</strong>).
+              </p>
+
+              <form id="visitBookingForm" class="jbForm" data-wa-form="campus-visit-booking" method="post" novalidate>
+                <div class="mwFormStatus" aria-live="polite"></div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <label for="vis_name">Parent / Guardian Name <span class="req">*</span></label>
+                    <input id="vis_name" type="text" name="guardian_name" data-label="Parent / Guardian" placeholder="Full Name" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="vis_phone">WhatsApp / Phone <span class="req">*</span></label>
+                    <input id="vis_phone" type="tel" name="phone" data-label="WhatsApp / Phone" inputmode="tel" pattern="[+0-9 ()-]{9,}" placeholder="+256 7XX XXX XXX" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="vis_date">Preferred Visit Date <span class="req">*</span></label>
+                    <input id="vis_date" type="date" name="visit_date" data-label="Preferred Date" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="vis_prog">Section of Interest <span class="req">*</span></label>
+                    <select id="vis_prog" name="programme" data-label="Section of Interest" required>
+                      <option value="">Select section…</option>
+                      <option value="Nursery (ECD)">Nursery (ECD)</option>
+                      <option value="Lower Primary (P.1–P.4)">Lower Primary (P.1–P.4)</option>
+                      <option value="Upper Primary (P.5–P.7)">Upper Primary (P.5–P.7)</option>
+                      <option value="Full-Time Boarding Tahfeedh">Full-Time Boarding Tahfeedh</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="vis_notes">Questions or Notes (Optional)</label>
+                    <textarea id="vis_notes" name="notes" data-label="Notes" rows="3" placeholder="Number of children visiting, preferred morning/afternoon time, etc."></textarea>
+                  </div>
+                </div>
+                <div class="btn btnYellow btnRounded">
+                  <button type="submit" class="medium" style="background:var(--color-yellow);color:#fff;padding:13px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Visit via WhatsApp
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+</BaseLayout>

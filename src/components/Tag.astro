@@ -1,0 +1,7 @@
+---
+import { TBC_REGISTRY, type OpenQuestionId } from '../lib/tbc';
+interface Props { id: OpenQuestionId; variant?: 'sample' | 'bursar' | 'tbc' | 'stock'; text?: string }
+const { id, variant = 'sample', text } = Astro.props;
+const labels = { sample: 'Sample — school to confirm', bursar: 'Pending Bursar confirmation', tbc: 'To be confirmed', stock: 'Stock — replace with school photo' };
+---
+<span class={`jbTag jbTag--${variant}`} data-sample-id={id} title={`${id}: ${TBC_REGISTRY[id].blocker}`}><span class="jbTagDot" aria-hidden="true"></span>{text ?? labels[variant]}</span>

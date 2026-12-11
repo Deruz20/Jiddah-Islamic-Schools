@@ -1,0 +1,208 @@
+/* ==========================================================================
+   Jiddah Islamic Schools — identity layer on top of the template stylesheet.
+   Palette: forest green (structure) · uniform orange (action) · honor gold (rules, stats, ornament) · turquoise (accent)
+   ========================================================================== */
+:root {
+  --jb-forest-950: #0A2418;
+  --jb-forest-900: #0F2E20;
+  --jb-forest-800: #16402B;
+  --jb-forest-700: #1F5A3A;
+  --jb-green: #14452B;
+  --jb-orange: #C4561B;
+  --jb-orange-bright: #EE8A42;
+  --jb-gold: #C99A2E;
+  --jb-gold-light: #E3BC62;
+  --jb-teal: #17756F;
+  --jb-teal-light: #E6F2F0;
+  --jb-cream: #FBF8F1;
+}
+
+/* ---------- Arabic + ornaments ---------- */
+.jbArabic, [lang="ar"] { font-family: "Jiddah Arabic", "Amiri", "Noto Naskh Arabic", serif; font-weight: 400; letter-spacing: 0; font-variant: normal; }
+.jbHeroArabic { color: var(--jb-gold-light); font-size: clamp(22px, 3vw, 34px); margin: 0 0 12px; line-height: 1.5; text-align: center; text-shadow: 0 2px 12px rgba(10,36,24,.6); }
+.jbFooterMotto { font-family: "Jiddah Display", serif; font-style: italic; font-size: 19px; color: var(--jb-gold-light) !important; }
+#footerArea .jbArabic { font-size: 22px; color: #fff; }
+.decoLine._bg-secondary { background: var(--jb-gold) !important; }
+
+/* ---------- Header lockup (crest + wordmark, matches template header behaviour) ---------- */
+.jbLockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.headerTwo .headerLogo img.jbLockupCrest { width: auto !important; max-width: none !important; height: clamp(48px, 4.3vw, 68px); flex: 0 0 auto; transition: height .25s ease; filter: drop-shadow(0 2px 6px rgba(10,36,24,.35)); }
+.jbLockupText { display: flex; flex-direction: column; line-height: 1.05; }
+.jbLockupText b { font-family: "Jiddah Display", serif; font-weight: 700; font-size: clamp(15.5px, 1.32vw, 22px); letter-spacing: .05em; text-transform: uppercase; color: #fff; white-space: nowrap; transition: color .25s ease, font-size .25s ease; }
+.jbLockupText i { font-family: "Jiddah Sans", sans-serif; font-style: normal; font-size: clamp(7.2px, 0.58vw, 9px); letter-spacing: .2em; text-transform: uppercase; color: var(--jb-gold-light); margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(227,188,98,.7); white-space: nowrap; }
+.headerTwo .headerLogo { width: auto !important; padding: 0 clamp(8px, 1vw, 18px) 0 0 !important; }
+.headerTwo .headerLogo a { display: block; }
+.headerTwo.stuck .headerLogo { width: auto !important; }
+.headerTwo.stuck .headerLogo img.jbLockupCrest { height: 46px; }
+.headerTwo.stuck .jbLockupText b { font-size: clamp(15px, 1.18vw, 19px); color: var(--jb-forest-900); }
+.headerTwo.stuck .jbLockupText i { color: var(--jb-orange); border-color: var(--jb-orange); }
+.headerTwo .utilityBarSearch { margin-left: 8px; margin-right: clamp(14px, 1.7vw, 26px) !important; }
+.headerTwo .utilityBarSearch .searchBtn { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; }
+.headerTwo.stuck .utilityBarSearch .searchBtn { background: #fff; border-color: #DDE5DF; color: var(--jb-forest-900); }
+@media (max-width: 1023px) { .headerTwo .headerLogo img.jbLockupCrest { height: 50px; } .jbLockupText b { font-size: 18px; } .jbLockupText i { font-size: 8px; letter-spacing: .16em; } }
+@media (max-width: 575px) { .headerTwo .headerLogo img.jbLockupCrest { height: 42px; } .jbLockupText b { font-size: 14.5px; } .jbLockupText i { display: none; } }
+
+/* ---------- Hero ---------- */
+.videoBannerOne .videoBannerTitle { color: #fff !important; }
+.videoBannerOne.videoBannerLarge .videoBannerParagraph {
+  color: var(--jb-forest-950) !important;
+  -webkit-text-stroke: 1.5px var(--jb-gold-light) !important;
+  text-shadow: 0 2px 16px rgba(10, 36, 24, 0.78), 0 0 24px rgba(212, 160, 36, 0.28) !important;
+}
+.videoBannerWrap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,36,24,.62) 0%, rgba(10,36,24,.38) 42%, rgba(10,36,24,.78) 100%) !important; z-index: 1; pointer-events: none; }
+.videoBannerInner, .playbutton { z-index: 2; }
+
+/* ---------- Navbar Gold Hairlines & 4-Color MegaMenu Harmony ---------- */
+.headerTwo .headerMenu > .Menu > .blockContents > ul > li {
+  border-right-color: rgba(227, 188, 98, 0.65) !important;
+}
+.headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li {
+  border-right-color: var(--jb-gold) !important;
+}
+.headerTwo .headerMenu > .Menu > .blockContents > ul > li:last-child {
+  border-right: none !important;
+}
+.mma .mmContentWrap, .mma .mmContentImage { background: #FCF9F2; }
+.mmb .mmContentWrap, .mmb .mmContentImage { background: #FDF4EB; }
+.mmb .mmMenuWrap { border-right: 2px solid var(--jb-orange); }
+.mmb h3 { color: var(--jb-orange); }
+.mmb p a { border-color: var(--jb-orange); color: var(--jb-orange); }
+.mmb p a:hover { background: var(--jb-forest-950); border-color: var(--jb-forest-950); color: #fff; }
+.mmd .mmContentWrap, .mmd .mmContentImage { background: #FBF5E4; }
+.mmd .mmMenuWrap { border-right: 2px solid #9A6F0B; }
+.mmd h3 { color: #8A6208; }
+.mmd p a { border-color: #8A6208; color: #8A6208; }
+.mmd p a:hover { background: var(--jb-forest-950); border-color: var(--jb-forest-950); color: #fff; }
+
+/* ---------- Animated 3-Color Scroll Bars (Gold + Uniform Orange + Forest Emerald) ---------- */
+.start_animation .bar-1 { background: #D4A024 !important; }
+.animated-bars .aba .bar-1::after { border-left-color: #D4A024 !important; }
+.start_animation .bar-2 { background: #D85F1E !important; }
+.animated-bars .abb .bar-2::after { border-left-color: #D85F1E !important; }
+.start_animation .bar-3 { background: #14452B !important; }
+.animated-bars > .bar-3::after { border-left-color: #14452B !important; }
+
+/* ---------- Subfooter, Testimonial & Footer Refinements ---------- */
+.subfooterContent {
+  background:
+    linear-gradient(90deg, rgba(10, 36, 24, 0.94) 0%, rgba(10, 36, 24, 0.84) 50%, rgba(20, 69, 43, 0.62) 100%),
+    url('/images/site/school-facade-wide.webp') center center / cover no-repeat !important;
+}
+.subfooterContent h2 { color: #fff !important; }
+.studentCarousel .studentOverlay {
+  background: linear-gradient(180deg, rgba(10, 36, 24, 0) 0%, rgba(10, 36, 24, 0.62) 100%) !important;
+}
+.studentCarousel .twoColRight {
+  background: var(--jb-forest-900);
+  border-color: rgba(227, 188, 98, 0.32) !important;
+}
+.studentCarousel .twoColRight .studentInfo h1,
+.studentCarousel .twoColRight .studentInfo h2,
+.studentCarousel .twoColRight .studentInfo h3,
+.studentCarousel .twoColRight .studentInfo h4,
+.studentCarousel .twoColRight .studentInfo h5,
+.studentCarousel .twoColRight .studentInfo h6 {
+  font-family: "Jiddah Display", Georgia, serif !important;
+  font-style: italic;
+}
+.newsletterHolder h3, .newsletterHolder p { color: #fff !important; }
+.newsletterHolder .snsLink a { color: #fff !important; border-color: rgba(255,255,255,0.55) !important; }
+.newsletterHolder .inputGroup .mwInput.button input { width: auto !important; min-width: 178px; padding: 0 24px !important; white-space: nowrap; }
+@media (max-width: 575px) {
+  .newsletterHolderWrap { padding: 36px 20px 20px !important; }
+  .newsletterHolder .inputGroup { display: flex; flex-direction: column; gap: 10px; }
+  .newsletterHolder .mwInput.text input { border-right-width: 1px !important; width: 100%; }
+  .newsletterHolder .inputGroup .mwInput.button,
+  .newsletterHolder .inputGroup .mwInput.button input { width: 100% !important; margin-left: 0 !important; }
+}
+.PerspectivesInner {
+  background: linear-gradient(180deg, rgba(10, 36, 24, 0.22) 0%, rgba(10, 36, 24, 0.55) 48%, rgba(10, 36, 24, 0.92) 100%) !important;
+}
+.PerspectivesWrap h6 { color: var(--jb-gold-light) !important; }
+.sidebarSide .quickMenuHolder { display: block; border-radius: 4px; overflow: hidden; border: 1px solid #DDE5DF; margin-top: 18px; }
+.sidebarSide .quickMenuHolder h5 { width: 100%; padding: 13px 18px; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sidebarSide .qmHolder { max-width: 100%; margin: 0; }
+.sidebarSide .qmHolder ul { text-align: left; padding: 0; margin: 0; }
+.sidebarSide .qmHolder ul li { display: block; margin: 0; text-align: left; border-bottom: 1px solid #EAEEEB; }
+.sidebarSide .qmHolder ul li:last-child { border-bottom: 0; }
+.sidebarSide .quickMenuHolder a { display: block; padding: 10px 18px; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--jb-forest-900); }
+.sidebarSide .quickMenuHolder a:hover { background: var(--jb-cream); color: var(--jb-orange); }
+.jbBtnRow .btnHalfRoundBlack a, .jbBtnRow .btnHalfRoundYellow a { border-radius: 30px; }
+.footerThree ul li { border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
+.footerThree .footerSecondary { background: var(--jb-forest-950) !important; border-top-color: rgba(227, 188, 98, 0.25) !important; }
+.footerThree .footerLogo img { max-width: 148px; height: auto; filter: drop-shadow(0 2px 6px rgba(10,36,24,.35)); }
+
+/* ---------- Home: icon cards ---------- */
+.homeFourCol img { max-width: 92px; height: auto; }
+
+/* ---------- Welcome crest tile ---------- */
+.hideonemobile img[src$="jiddah-crest.svg"] { display: block; margin: 0 auto; width: 100%; max-width: 270px; height: auto; padding: 28px; background: var(--jb-cream); border: 1px solid #E4DCC8; border-top: 6px solid var(--jb-orange); box-shadow: 0 18px 40px rgba(10,36,24,.14); }
+
+/* ---------- Pattern: subtle 8-point-star lattice on deep-green bands ---------- */
+._bg-gray-dark, ._bg-black, .newsletterHolderWrap, .footer._bg-footergrey { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 6l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23C99A2E' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E"); }
+
+/* ---------- Sample / stock / TBC flags ---------- */
+.jbTag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 3px; font: 700 11.5px/1.35 "Jiddah Sans", sans-serif; letter-spacing: .02em; text-transform: none; font-variant: normal; vertical-align: middle; max-width: 100%; white-space: normal; background: #FFF4E5; color: #7A3309; border: 1px dashed #C4561B; }
+.jbTag .jbTagDot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
+.jbTag--bursar { background: #FDF3D8; color: #6B4A05; border-color: #B58310; }
+.jbTag--tbc { background: #E6F2F0; color: #0B4A46; border-color: #17756F; }
+.jbTag--stock { background: #EDEFEA; color: #2B3A31; border-color: #66756B; }
+._bg-gray-dark .jbTag, ._bg-black .jbTag, ._bg-primary .jbTag { background: #FFF4E5; color: #7A3309; }
+[data-stock] { position: relative; }
+[data-stock]::after { content: "Stock — replace with school photo"; position: absolute; left: 8px; bottom: 8px; z-index: 5; padding: 3px 9px; border-radius: 3px; background: rgba(251,248,241,.94); color: #2B3A31; font: 700 10.5px/1.3 "Jiddah Sans", sans-serif; pointer-events: none; border: 1px dashed #66756B; }
+.carouselItem [data-stock]::after, .galleryImg[data-stock]::after, .teamItemImg[data-stock]::after { font-size: 9.5px; }
+img[data-stock] + .jbStockFlag { display: none; }
+
+/* ---------- Tables, stats, callouts, map card (used by interior pages) ---------- */
+.jbTableWrap { overflow-x: auto; border: 1px solid #DDE5DF; border-radius: 4px; background: #fff; }
+.jbTable { width: 100%; border-collapse: collapse; font-size: 15.5px; min-width: 520px; }
+.jbTable caption { text-align: left; padding: 10px 14px; font-weight: 700; color: var(--jb-forest-900); caption-side: top; }
+.jbTable thead th { background: var(--jb-forest-900); color: #fff; font: 700 12px/1.3 "Jiddah Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 12px 14px; border-bottom: 3px solid var(--jb-gold); }
+.jbTable th, .jbTable td { padding: 12px 14px; border-bottom: 1px solid #E4EBE6; text-align: left; vertical-align: top; color: #1F2D25; }
+.jbTable tbody th { font-family: "Jiddah Display", serif; font-weight: 700; color: var(--jb-green); }
+.jbTable tbody tr:nth-child(even) { background: var(--jb-cream); }
+.jbStats { text-align: center; margin: 10px -12px; }
+.jbStat { padding: 26px 12px; }
+.jbStatN { font-family: "Jiddah Display", serif; font-weight: 700; font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--jb-orange); padding-bottom: 12px; border-bottom: 3px solid var(--jb-gold); display: inline-block; min-width: 90px; }
+.jbStatL { margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--jb-forest-900); }
+._bg-gray-dark .jbStatN, ._bg-black .jbStatN { color: var(--jb-orange-bright); }
+._bg-gray-dark .jbStatL, ._bg-black .jbStatL { color: #fff; }
+.jbCallout { border-left: 5px solid var(--jb-green); background: var(--jb-teal-light); padding: 18px 22px; border-radius: 0 4px 4px 0; color: var(--jb-forest-900); }
+.jbCallout p:last-child { margin-bottom: 0; }
+.jbCallout--gold { border-color: var(--jb-gold); background: #FBF3DC; }
+.jbCallout--forest { border-color: var(--jb-orange); background: var(--jb-forest-900); color: #fff; }
+.jbCallout--forest * { color: #fff; }
+.jbMapCard { display: flex; gap: 20px; align-items: stretch; border: 1px solid #DDE5DF; background: var(--jb-cream); border-radius: 4px; overflow: hidden; }
+.jbMapPin { flex: 0 0 120px; display: grid; place-items: center; background: var(--jb-forest-900) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 6l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23C99A2E' stroke-opacity='.25'/%3E%3C/svg%3E"); color: var(--jb-orange-bright); font-size: 44px; }
+.jbMapBody { padding: 22px 24px 22px 0; }
+.jbMapBody h4 { margin: 0 0 8px; }
+.jbBtnRow { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+@media (max-width: 575px) { .jbMapCard { flex-direction: column; } .jbMapPin { flex-basis: 90px; } .jbMapBody { padding: 0 20px 20px; } }
+
+/* ---------- Video poster slot (never loads media) ---------- */
+.jbVideoSlot { position: relative; aspect-ratio: 16 / 9; background: var(--jb-forest-900); overflow: hidden; }
+.jbVideoSlot img { width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+.jbVideoSlotCard { position: absolute; inset: auto 0 0 0; padding: 18px 22px; background: linear-gradient(0deg, rgba(10,36,24,.95), rgba(10,36,24,0)); color: #fff; display: grid; gap: 4px; }
+.jbVideoSlotCard strong { color: var(--jb-gold-light); }
+.jbVideoSlotCard em { color: #F4B07A; font-style: normal; font-size: 13px; }
+
+/* ---------- Forms ---------- */
+.jbFormError { color: #8F1F14; background: #FBE7E4; border-left: 4px solid #B3382C; padding: 10px 14px; margin-bottom: 14px; }
+.jbFormOk { color: var(--jb-forest-900); background: var(--jb-teal-light); border-left: 4px solid var(--jb-green); padding: 10px 14px; margin-bottom: 14px; }
+.jbFormOk a { font-weight: 700; text-decoration: underline; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { outline: 2px solid #B3382C; }
+.jbForm label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; color: var(--jb-forest-900); }
+.jbForm label .req { color: var(--jb-orange); }
+.jbForm input[type=text], .jbForm input[type=tel], .jbForm input[type=email], .jbForm input[type=date], .jbForm select, .jbForm textarea { width: 100%; padding: 13px 14px; border: 1px solid #B9C6BD; border-radius: 3px; background: #fff; font: 400 16px "Jiddah Sans", sans-serif; color: var(--jb-forest-900); }
+.jbForm .row > div { margin-bottom: 18px; }
+.jbForm button[type=submit] { cursor: pointer; border: 0; }
+
+/* ---------- Focus (keyboard) ---------- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--jb-gold); outline-offset: 2px; }
+.skipLink { position: absolute; left: -999px; top: 8px; z-index: 10000; background: var(--jb-forest-900); color: #fff; padding: 10px 16px; }
+.skipLink:focus { left: 8px; }
+
+/* ---------- Motion safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

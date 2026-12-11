@@ -1,0 +1,70 @@
+---
+import type { CalendarEventRow } from '../data/home';
+
+export interface Props {
+  title?: string;
+  rangeLabel?: string;
+  events: CalendarEventRow[];
+}
+
+const {
+  title = 'Calendar',
+  rangeLabel = 'Term 1 · Jan – Apr 2027',
+  events,
+} = Astro.props;
+---
+
+<div class="jb-calendar-box">
+  <div class="jb-cal-card" role="region" aria-label={title}>
+    <div class="jb-cal-toolbar">
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <div class="jb-cal-btn-group">
+          <button type="button" class="jb-cal-btn" aria-label="Previous week">‹</button>
+          <button type="button" class="jb-cal-btn" aria-label="Next week">›</button>
+        </div>
+        <button type="button" class="jb-cal-btn">Today</button>
+      </div>
+
+      <h4 class="jb-cal-title">{rangeLabel}</h4>
+
+      <div class="jb-cal-btn-group">
+        <button type="button" class="jb-cal-btn active">List</button>
+        <button type="button" class="jb-cal-btn">Month</button>
+        <button type="button" class="jb-cal-btn">Week</button>
+        <button type="button" class="jb-cal-btn">Day</button>
+      </div>
+    </div>
+
+    <table class="jb-cal-table">
+      <caption class="_sr-only">{title} upcoming events</caption>
+      <tbody>
+        {events.map((day) => (
+          <>
+            <tr class="jb-cal-day-hdr">
+              <th scope="colgroup" colspan="3">
+                <div class="jb-cal-day-row">
+                  <span>{day.dayHeading}</span>
+                  <span>{day.dateLabel}</span>
+                </div>
+              </th>
+            </tr>
+            {day.items.map((ev) => (
+              <tr class="jb-cal-event">
+                <td class="jb-cal-time">{ev.time}</td>
+                <td class="jb-cal-dot-cell" aria-hidden="true">
+                  <span class="jb-cal-dot"></span>
+                </td>
+                <td>{ev.title}</td>
+              </tr>
+            ))}
+          </>
+        ))}
+      </tbody>
+    </table>
+
+    <div class="jb-cal-footer">
+      <button type="button" class="jb-cal-btn" onclick="window.print()">Print</button>
+      <a href="/calendar" class="jb-cal-btn" style="text-decoration: none;">Subscribe</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,186 @@
+---
+import { SITE_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIAL_LINKS, WHATSAPP } from '../data/navigation';
+import Tag from './Tag.astro';
+---
+
+<footer id="footerArea">
+  <div class="mwPageBlock Include">
+    <div class="blockContents">
+      <div class="footer footerThree content-style _bg-footergrey">
+        <div class="footerWrap">
+          <div class="container">
+            <div class="footerMain">
+              <div class="row">
+                <!-- Col 1 -->
+                <div class="footerCol footerCol1">
+                  <div class="footerColInner">
+                    <div class="footerLogo">
+                      <a href="/">
+                        <img src={SITE_INFO.footerLogo} title={SITE_INFO.schoolName} alt={SITE_INFO.schoolName} />
+                      </a>
+                    </div>
+                    <div class="footerDescription">
+                      <div class="mwPageBlock Content">
+                        <div class="blockContents">
+                          <p>{SITE_INFO.missionShort}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div class="footerCol footerCol2">
+                  <div class="footerColInner">
+                    <div class="mwPageBlock Content">
+                      <div class="blockContents">
+                        <p>
+                          {SITE_INFO.addressLine1}
+                          <br />
+                          {SITE_INFO.addressLine2}
+                        </p>
+                        <p>
+                          WhatsApp (Principal): <a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">{WHATSAPP.display}</a>
+                          <br />
+                          Office line &amp; email: <Tag id="OQ-01" variant="tbc" />
+                        </p>
+                        <hr />
+                        <h6>Our Motto</h6>
+                        <p class="jbFooterMotto">“Strive for Life and the Hereafter”</p>
+                        <p class="jbArabic" lang="ar" dir="rtl">{SITE_INFO.arabicName}</p>
+                        <p>Registration &amp; accreditation: <Tag id="OQ-20" variant="tbc" /></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="footerCol footerCol3">
+                  <div class="footerColInner">
+                    <div class="mwPageBlock Content">
+                      <div class="blockContents">
+                        <ul>
+                          {FOOTER_QUICK_LINKS.map((link) => (
+                            <li>
+                              <a href={link.href}>{link.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="footerCol footerCol4">
+                  <div class="footerColInner">
+                    <div class="footerNewsletter">
+                      <div class="mwPageBlock Contact">
+                        <div class="blockContents">
+                          <form id="footerNewsletterForm" data-wa-form="footer-updates" method="post" novalidate>
+                            <div class="mwFormStatus" aria-live="polite"></div>
+                            <table class="Dialog Tall">
+                              <tbody>
+                                <tr>
+                                  <td class="formGroup">
+                                    <div class="Caption">
+                                      <h6>Circulars &amp; Updates</h6>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                              <tbody>
+                                <tr><th></th></tr>
+                                <tr>
+                                  <td>
+                                    <div class="mwInput text name-name">
+                                      <input
+                                        type="text"
+                                        name="name"
+                                        value=""
+                                        placeholder="Parent / Guardian Name *"
+                                        aria-label="First and Last Name"
+                                        class="mw"
+                                        required
+                                      />
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                              <tbody>
+                                <tr><th></th></tr>
+                                <tr>
+                                  <td>
+                                    <div class="mwInput text name-email">
+                                      <input
+                                        type="tel"
+                                        name="phone"
+                                        value=""
+                                        placeholder="WhatsApp Number *"
+                                        aria-label="WhatsApp Number"
+                                        inputmode="tel"
+                                        pattern="[+0-9 ()-]{9,}"
+                                        class="mw"
+                                        required
+                                      />
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                              <tbody>
+                                <tr>
+                                  <td style="text-align: center;">
+                                    <div class="mwInput button mwFormSubmit" style="float: right;">
+                                      <input type="submit" value="WhatsApp Join" class="mw" />
+                                    </div>
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                            <div class="Clear"></div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="footerSns">
+                      <div class="mwPageBlock Gensoclinks">
+                        <div class="blockContents">
+                          <div class="snsLink snsLinkDefault left">
+                            {FOOTER_SOCIAL_LINKS.map((social) => (
+                              <a
+                                href={social.href}
+                                class="small"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={social.title}
+                                title={social.title}
+                              >
+                                <i class={social.icon} aria-hidden="true"></i>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="footerSecondary">
+          <div class="footerCopyright">
+            <div class="copyrightAutoYear">© Copyright 2026</div>
+            <div class="mwPageBlock Embed">
+              <div class="blockContents">
+                <div class="Container">Jiddah Islamic Schools. All Rights Reserved.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+import Tag from '../components/Tag.astro';
+import { WHATSAPP } from '../data/navigation';
+---
+
+<BaseLayout title="Apply Online | Jiddah Islamic Schools">
+  <PageBanner
+    title="Apply to Jiddah"
+    description="Begin your child’s Term 1 2027 pre-registration and book an admissions interview at our Nsaggu campus along Nakawuka Road."
+    background="/images/site/banner-admissions.webp"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <div class="fourCol row">
+          <div class="fourColItem col-lg-3 col-sm-6">
+            <h4>1. Pre-Register Online</h4>
+            <p>Share your child’s details below to connect directly with the Principal’s admissions desk on WhatsApp.</p>
+          </div>
+          <div class="fourColItem col-lg-3 col-sm-6">
+            <h4>2. Campus Interview</h4>
+            <p>Interviews run Monday – Friday (8:00 AM – 5:00 PM) starting <strong>11 January 2027</strong>. Interview fee: <strong>UGX 20,000</strong>.</p>
+          </div>
+          <div class="fourColItem col-lg-3 col-sm-6">
+            <h4>3. Form &amp; Placement</h4>
+            <p>Confirmed applicants complete the official Admission Form (<strong>UGX 30,000</strong>) and receive their class &amp; requirements circular.</p>
+          </div>
+          <div class="fourColItem col-lg-3 col-sm-6">
+            <h4>4. Term 1 Reporting</h4>
+            <p>Boarders report <strong>30 – 31 January 2027</strong>; Day scholars report <strong>1 February 2027</strong>.</p>
+          </div>
+        </div>
+
+        <div class="mwSpacer medium hor"></div>
+
+        <div class="sidebar sidebarLeft">
+          <div class="sidebarWrap">
+            <div class="row">
+              <div class="sidebarSide col-lg-3">
+                <div class="sidebarSideWrap">
+                  <button class="sidebarOpen" aria-disabled="false">Open Sidebar <i class="fas fa-bars"></i></button>
+                  <div class="sidebarInner">
+                    <button class="sidebarClose" aria-disabled="true"><i class="fas fa-times"></i></button>
+                    <div class="mwPageArea">
+                      <h3>Admissions Desk</h3>
+                      <p>
+                        Review fees, scholastic requirements, and bursary eligibility before your interview at Nsaggu.
+                      </p>
+                      <ul>
+                        <li><a href="/admissions">How to Apply Overview</a></li>
+                        <li><a href="/school-fees">2027 School Fees</a></li>
+                        <li><a href="/requirements-and-buy-out">Requirements &amp; Buy-Out</a></li>
+                        <li><a href="/tahfeedh-admissions-and-fees">Tahfeedh Entry &amp; Fees</a></li>
+                        <li><a href="/orphans-bursary">Orphans Bursary</a></li>
+                        <li><a href="/visit-jiddah">Book a Campus Visit</a></li>
+                        <li><a href="/admissions-faq">Admissions FAQ</a></li>
+                      </ul>
+                      <div class="Clear"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sidebarMain col-lg-9">
+                <div class="sidebarMainWrap">
+                  <div class="sidebarInner">
+                    <div class="lightGreyContent" style="padding: 36px 40px; border-radius: 6px;">
+                      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+                        <h2 style="margin:0;">2027 Pre-Registration &amp; Interview Form</h2>
+                        <Tag id="OQ-13" variant="tbc" text="Interim WhatsApp intake — formal SIS TBC" />
+                      </div>
+                      <p>
+                        Submitting this form formats your child’s application summary for instant delivery to the Principal’s monitored WhatsApp (<strong>{WHATSAPP.display}</strong>). No payment is collected online; interview (<strong>UGX 20,000</strong>) and form fees (<strong>UGX 30,000</strong>) are handled directly with the school office (<Tag id="OQ-04" variant="bursar" />).
+                      </p>
+
+                      <form id="jiddahApplyForm" class="jbForm" data-wa-form="2027-application" method="post" novalidate>
+                        <div class="mwFormStatus" aria-live="polite"></div>
+                        <div class="row">
+                          <div class="col-md-6">
+                            <label for="app_learner">Learner Full Name <span class="req">*</span></label>
+                            <input
+                              id="app_learner"
+                              type="text"
+                              name="learner_name"
+                              data-label="Learner Name"
+                              placeholder="e.g., Zainab Namono"
+                              required
+                            />
+                          </div>
+                          <div class="col-md-3">
+                            <label for="app_gender">Gender <span class="req">*</span></label>
+                            <select id="app_gender" name="gender" data-label="Gender" required>
+                              <option value="">Select…</option>
+                              <option value="Female">Female</option>
+                              <option value="Male">Male</option>
+                            </select>
+                          </div>
+                          <div class="col-md-3">
+                            <label for="app_age">Age / Date of Birth <span class="req">*</span></label>
+                            <input
+                              id="app_age"
+                              type="text"
+                              name="age_or_dob"
+                              data-label="Age / DOB"
+                              placeholder="e.g., 8 yrs / 2018"
+                              required
+                            />
+                          </div>
+
+                          <div class="col-md-6">
+                            <label for="app_section">Section / Class Applying For <span class="req">*</span></label>
+                            <select id="app_section" name="section" data-label="Section / Class" required>
+                              <option value="">Select programme…</option>
+                              <option value="Nursery (Baby / Middle / Top)">Nursery (Baby / Middle / Top)</option>
+                              <option value="Lower Primary (P.1 – P.4)">Lower Primary (P.1 – P.4)</option>
+                              <option value="Upper Primary (P.5 – P.7)">Upper Primary (P.5 – P.7)</option>
+                              <option value="Full-Time Boarding Tahfeedh (Girls <18, Boys <15)">Full-Time Boarding Tahfeedh (Girls &lt;18, Boys &lt;15)</option>
+                            </select>
+                          </div>
+                          <div class="col-md-6">
+                            <label for="app_residency">Residency Option <span class="req">*</span></label>
+                            <select id="app_residency" name="residency" data-label="Residency" required>
+                              <option value="Boarding Scholar">Boarding Scholar</option>
+                              <option value="Day Scholar">Day Scholar (Nursery &amp; Primary — P.6/P.7 boarding rule applies)</option>
+                            </select>
+                          </div>
+
+                          <div class="col-md-6">
+                            <label for="app_guardian">Parent / Guardian Full Name <span class="req">*</span></label>
+                            <input
+                              id="app_guardian"
+                              type="text"
+                              name="guardian_name"
+                              data-label="Parent / Guardian"
+                              placeholder="e.g., Hajjat Aisha"
+                              required
+                            />
+                          </div>
+                          <div class="col-md-6">
+                            <label for="app_phone">Guardian WhatsApp / Phone <span class="req">*</span></label>
+                            <input
+                              id="app_phone"
+                              type="tel"
+                              name="guardian_phone"
+                              data-label="Guardian WhatsApp"
+                              inputmode="tel"
+                              pattern="[+0-9 ()-]{9,}"
+                              placeholder="+256 7XX XXX XXX"
+                              required
+                            />
+                          </div>
+
+                          <div class="col-md-6">
+                            <label for="app_date">Preferred Interview Date (From 11 Jan 2027)</label>
+                            <input
+                              id="app_date"
+                              type="date"
+                              name="preferred_interview_date"
+                              data-label="Preferred Interview Date"
+                              min="2027-01-11"
+                            />
+                          </div>
+                          <div class="col-md-6">
+                            <label for="app_prev">Previous School (If Transferring)</label>
+                            <input
+                              id="app_prev"
+                              type="text"
+                              name="previous_school"
+                              data-label="Previous School"
+                              placeholder="Optional"
+                            />
+                          </div>
+
+                          <div class="col-12">
+                            <label for="app_notes">Additional Notes (Transport Zone, Orphans Bursary Inquiry, or Questions)</label>
+                            <textarea
+                              id="app_notes"
+                              name="notes"
+                              data-label="Notes"
+                              rows="3"
+                              placeholder="Share any details helpful for the interview team…"
+                            ></textarea>
+                          </div>
+                        </div>
+
+                        <div class="btn btnYellow btnRounded">
+                          <button type="submit" class="medium" style="background:var(--color-yellow);color:#fff;padding:13px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i> Submit Application via WhatsApp
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+</BaseLayout>
