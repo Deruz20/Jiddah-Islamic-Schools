@@ -1,7 +1,6 @@
 ---
 import { MEGA_MENU_PILLARS } from '../../data/navigation';
 import Icon from '../ui/Icon.astro';
-import GeometricAccent from '../ui/GeometricAccent.astro';
 
 interface Props {
   scopeId?: string;
@@ -46,17 +45,20 @@ const { scopeId = 'main' } = Astro.props;
           </div>
 
           <aside class="mega-panel__feature" aria-label={pillar.visualStat}>
-            <span class="mega-panel__geo" aria-hidden="true">
-              <GeometricAccent variant="corner" />
-            </span>
             <img
-              src="/brand/jiddah-crest-light.svg"
+              src={pillar.visualImage}
               alt=""
-              width="34"
-              height="42"
-              class="mega-panel__crest"
+              width="240"
+              height="220"
+              loading="lazy"
+              decoding="async"
+              class="mega-panel__bg-img"
               aria-hidden="true"
             />
+            <div class="mega-panel__scrim" aria-hidden="true"></div>
+            {pillar.visualIsStock && (
+              <span class="mega-panel__stock-pill">Stock — replace</span>
+            )}
             <div class="mega-panel__stat stat-underline">{pillar.visualStat}</div>
             <p class="mega-panel__caption">{pillar.visualCaption}</p>
           </aside>
@@ -223,23 +225,38 @@ const { scopeId = 'main' } = Astro.props;
     border: 1px solid rgba(250, 248, 243, 0.12);
   }
 
-  .mega-panel__geo {
+  .mega-panel__bg-img {
     position: absolute;
-    top: -28px;
-    right: -28px;
-    color: var(--color-gold-honor);
-    opacity: 0.16;
-    pointer-events: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
   }
 
-  .mega-panel__crest {
+  .mega-panel__scrim {
     position: absolute;
-    top: 1.1rem;
-    left: 1.2rem;
-    opacity: 0.92;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 32, 21, 0.25) 0%, rgba(11, 32, 21, 0.88) 78%);
+  }
+
+  .mega-panel__stock-pill {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.14rem 0.48rem;
+    border-radius: var(--radius-pill);
+    background: rgba(11, 32, 21, 0.88);
+    border: 1px solid var(--color-orange-uniform);
+    color: var(--color-surface-warm);
   }
 
   .mega-panel__stat {
+    position: relative;
+    z-index: 2;
     font-family: var(--font-display);
     font-size: 1.25rem;
     font-weight: 600;
@@ -248,10 +265,12 @@ const { scopeId = 'main' } = Astro.props;
   }
 
   .mega-panel__caption {
+    position: relative;
+    z-index: 2;
     margin: 0;
     font-size: 0.82rem;
     line-height: 1.48;
-    color: rgba(250, 248, 243, 0.86);
+    color: rgba(250, 248, 243, 0.9);
   }
 
   @media (max-width: 1180px) {

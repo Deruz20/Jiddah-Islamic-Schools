@@ -2,6 +2,7 @@
 import { SCHOOL } from '../../data/school';
 import GeometricAccent from '../ui/GeometricAccent.astro';
 import Icon from '../ui/Icon.astro';
+import VideoPosterSlot from '../ui/VideoPosterSlot.astro';
 
 interface Props {
   compact?: boolean;
@@ -90,6 +91,7 @@ const pathways = [
           <a href="/admissions/fees" class="btn btn--outline-light">
             2027 Fee Estimator
           </a>
+          {!compact && <VideoPosterSlot modalId="hero-campus-film" label="Watch Campus Film" />}
         </div>
       </div>
 

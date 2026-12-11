@@ -11,9 +11,22 @@ export interface InteriorBlock {
   };
 }
 
+export interface InteriorPhotoConfig {
+  slotId: string;
+  mode: 'real' | 'stock' | 'placeholder';
+  src?: string;
+  desktopSrc?: string;
+  alt: string;
+  caption: string;
+  specLabel?: string;
+  credit?: string;
+}
+
 export interface InteriorPageConfig {
   eyebrow: string;
   lead: string;
+  photo?: InteriorPhotoConfig;
+  secondaryPhoto?: InteriorPhotoConfig;
   widget?:
     | 'fees'
     | 'apply'
@@ -28,7 +41,7 @@ export interface InteriorPageConfig {
     | 'results'
     | 'tahfeedh-docs'
     | 'transport-requirements'
-    | 'facilities-photo'
+    | 'mission-values'
     | 'search';
   blocks: InteriorBlock[];
   cta?: { label: string; href: string; secondaryLabel?: string; secondaryHref?: string };
@@ -38,6 +51,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   about: {
     eyebrow: 'About Jiddah Islamic · Est. [year]',
     lead: 'An integrated Nursery, Primary (Day & Boarding), and Full-Time Tahfeedh community along Nsaggu, Nakawuka Road in Wakiso District.',
+    photo: {
+      slotId: 'HERO-01',
+      mode: 'real',
+      src: '/images/preview/campus-facade-wide-mobile.webp',
+      desktopSrc: '/images/preview/campus-facade-wide-desktop.webp',
+      alt: 'Wide rear view of Jiddah Islamic Nursery and Primary School main building facade and assembly courtyard',
+      caption: 'Real 2026 wide campus exterior at Nsaggu, Nakawuka Road (zero child close-ups).',
+    },
     blocks: [
       {
         heading: 'Our Story & Foundation (Est. [year])',
@@ -64,16 +85,10 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   },
 
   'about/mission-and-ethos': {
-    eyebrow: 'Motto & Creed',
-    lead: '“Strive For Life And Here After” — balancing academic excellence (Dunya) with faith, Qur’an, and righteous character (Akhirah).',
+    eyebrow: 'Motto, Vision, Mission & Core Values',
+    lead: '“Strive For Life And Here After” — published verbatim from Jiddah Islamic Schools’ official brochure and circulars.',
+    widget: 'mission-values',
     blocks: [
-      {
-        heading: 'Institutional Mission & Vision',
-        body: [
-          'Sample statement structure: To nurture God-conscious, disciplined, and academically capable learners equipped for top Ugandan secondary schools and lifelong service to Allah and society.',
-        ],
-        sampleTag: { id: 'OQ-08', variant: 'sample' },
-      },
       {
         heading: 'Our “Parent Teachers” Ethos',
         body: [
@@ -100,7 +115,21 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   'about/facilities': {
     eyebrow: 'Nsaggu Campus Environment',
     lead: 'Purpose-built classrooms, mosque worship space, secure boarding quarters, dining kitchen, and 2027 CAPE outdoor play spaces.',
-    widget: 'facilities-photo',
+    photo: {
+      slotId: 'CAMPUS-01',
+      mode: 'real',
+      src: '/images/preview/campus-courtyard-wide-mobile.webp',
+      desktopSrc: '/images/preview/campus-courtyard-wide-desktop.webp',
+      alt: 'Wide rear view of Jiddah Islamic Primary classroom block and paved assembly courtyard',
+      caption: 'Real 2026 wide campus photograph (classroom block & paved courtyard).',
+    },
+    secondaryPhoto: {
+      slotId: 'SLOT-MOSQUE',
+      mode: 'placeholder',
+      alt: 'Nsaggu Campus Mosque Architectural Photo',
+      caption: 'Dedicated placeholder for the actual campus Masjid (no stock mosque clichés used).',
+      specLabel: '960 × 600 px (16:10 landscape, <= 65 KB WebP)',
+    },
     blocks: [
       {
         heading: 'Learning & Worship Spaces',
@@ -164,6 +193,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   admissions: {
     eyebrow: '2027 Admissions Overview',
     lead: 'Clear, transparent entry steps for Nursery, Primary (Day & Boarding), and Full-Time Residential Tahfeedh.',
+    photo: {
+      slotId: 'CAMPUS-01',
+      mode: 'real',
+      src: '/images/preview/campus-courtyard-wide-mobile.webp',
+      desktopSrc: '/images/preview/campus-courtyard-wide-desktop.webp',
+      alt: 'Wide rear view of Jiddah Islamic learners facing Primary classroom block at Nsaggu campus',
+      caption: 'Real 2026 wide campus courtyard photograph along Nakawuka Road.',
+    },
     blocks: [
       {
         heading: 'Four Simple Steps to Enroll for Term 1 2027',
@@ -259,6 +296,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   academics: {
     eyebrow: 'NCDC Secular + Islamic Theology',
     lead: 'Structured Ugandan early childhood and primary progression integrated seamlessly with Qur’an, Yasarnah, Aqeedah, Adab, and P.6 IPLE.',
+    photo: {
+      slotId: 'STOCK-01',
+      mode: 'stock',
+      src: '/images/stock/stock-academics-classroom.webp',
+      alt: 'Sunlit empty classroom wooden desks with geometric window light',
+      caption: 'Editorial classroom atmosphere — replace with wide Jiddah classroom photograph.',
+      credit: 'Unsplash License · Photo by Andrew Bright',
+    },
     blocks: [
       {
         heading: 'Four Clear Academic Stages',
@@ -286,13 +331,20 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
           'Our Nursery section follows Uganda’s NCDC Early Childhood Development framework so children enter Primary 1 reading, counting, sharing, and greeting elders with confidence.',
         ],
         bullets: [
-          'Day and Boarding care options tailored for young learners.',
+          'Day and Boarding care options tailored for young learners (brochure fee tier: UGX 250,000 Day / UGX 550,000 Boarding — pending Bursar confirmation).',
           'Core classroom stationery items conveniently managed directly at school.',
           'Age-appropriate short Surahs, daily Du’a, cleanliness habits, and playful CAPE movement.',
         ],
       },
+      {
+        heading: 'Sample Nursery Day Rhythm & Readiness Goals',
+        body: [
+          'Sample structure adapted for Ugandan ECD families: mornings open with warm welcome Du’a, phonics and picture-story circles, counting games, guided outdoor play, nutritious mid-morning snack, and calm afternoon rest.',
+        ],
+        sampleTag: { id: 'OQ-08', variant: 'sample' },
+      },
     ],
-    cta: { label: 'Check Nursery Fees', href: '/admissions/fees' },
+    cta: { label: 'Check Nursery Fees', href: '/admissions/fees', secondaryLabel: 'Apply for Nursery', secondaryHref: '/admissions/apply' },
   },
 
   'academics/lower-primary': {
@@ -307,16 +359,31 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
         bullets: [
           'Structured morning Yasarnah & Qur’an session (06:10 AM – 07:00 AM) before normal lessons.',
           'Continuous classroom assessment ensuring no child falls behind before the P.4 English transition.',
-          'Available for both Day and Boarding scholars.',
+          'Available for both Day and Boarding scholars (brochure P.1–P.4 tier: UGX 300,000 Day / UGX 650,000 Boarding — pending Bursar confirmation).',
         ],
       },
+      {
+        heading: 'Reading Culture & Homework Partnership',
+        body: [
+          'Sample academic partnership note: Teachers communicate weekly reading milestones and neatness expectations with parents so Day and Boarding learners build strong independent study habits early.',
+        ],
+        sampleTag: { id: 'OQ-08', variant: 'sample' },
+      },
     ],
-    cta: { label: 'View Daily Timetable', href: '/campus-life/daily-programme' },
+    cta: { label: 'View Daily Timetable', href: '/campus-life/daily-programme', secondaryLabel: 'Apply Online', secondaryHref: '/admissions/apply' },
   },
 
   'academics/upper-primary': {
     eyebrow: 'Primary 4 – Primary 7',
     lead: 'Subject-specialized UNEB mastery across English, Mathematics, Integrated Science, and Social Studies—with strictly Boarding P.6–P.7.',
+    photo: {
+      slotId: 'STOCK-01',
+      mode: 'stock',
+      src: '/images/stock/stock-academics-classroom.webp',
+      alt: 'Sunlit classroom wooden desks prepared for upper primary lessons',
+      caption: 'Editorial study environment — replace with wide Jiddah Upper Primary classroom photo.',
+      credit: 'Unsplash License · Photo by Andrew Bright',
+    },
     blocks: [
       {
         heading: 'Transition (P.4–P.5) to Candidate Excellence (P.6–P.7)',
@@ -337,6 +404,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   'academics/theology-and-iple': {
     eyebrow: 'Islamic Studies & P.6 IPLE',
     lead: 'Daily Aqeedah, Adab, Yasarnah, Qur’an, and Hadith woven seamlessly into every learner’s timetable.',
+    photo: {
+      slotId: 'STOCK-02',
+      mode: 'stock',
+      src: '/images/stock/stock-tahfeedh-quran.webp',
+      alt: 'Hardbound Holy Quran resting in warm sunlight',
+      caption: 'Editorial theology visual — replace with wide Jiddah Qur’an study hall photograph.',
+      credit: 'Unsplash License · Photo by Malik Shibly',
+    },
     blocks: [
       {
         heading: 'Structured Theology Across Primary',
@@ -364,6 +439,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   tahfeedh: {
     eyebrow: 'Full-Time Residential Hifdh',
     lead: 'A dedicated boarding Qur’an and Hadith memorization centre on our Nsaggu campus—admitting girls under 18 and boys under 15.',
+    photo: {
+      slotId: 'STOCK-02',
+      mode: 'stock',
+      src: '/images/stock/stock-tahfeedh-quran.webp',
+      alt: 'Hardbound Holy Quran resting in warm sunlight on a prayer rug',
+      caption: 'Editorial Tahfeedh visual — replace with wide Jiddah Tahfeedh hall photograph.',
+      credit: 'Unsplash License · Photo by Malik Shibly',
+    },
     blocks: [
       {
         heading: 'Focused Residential Memorization',
@@ -423,6 +506,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   'campus-life': {
     eyebrow: 'Day & Boarding Experience',
     lead: 'A disciplined, warm residential community balancing prayer, academic focus, healthy meals, and 2027 CAPE enrichment.',
+    photo: {
+      slotId: 'STOCK-03',
+      mode: 'stock',
+      src: '/images/stock/stock-cape-pitch.webp',
+      alt: 'Green outdoor sports pitch with crisp boundary line',
+      caption: 'Editorial athletics ground — replace with wide Nsaggu campus sports field photograph.',
+      credit: 'Unsplash License · Photo by Sandro Schuh',
+    },
     blocks: [
       {
         heading: 'Life Beyond the Classroom',
@@ -450,6 +541,14 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   'campus-life/cape-and-sports': {
     eyebrow: '2027 Creative Art & Physical Education',
     lead: 'Structured sports, life safety skills, and four spirited school sports houses—strictly scoped to CAPE and athletics.',
+    photo: {
+      slotId: 'STOCK-03',
+      mode: 'stock',
+      src: '/images/stock/stock-cape-pitch.webp',
+      alt: 'Green grass sports field with crisp white boundary line',
+      caption: 'Editorial athletics visual — replace with wide Nsaggu sports field photo (no swimming photos in preview).',
+      credit: 'Unsplash License · Photo by Sandro Schuh',
+    },
     widget: 'cape-houses',
     blocks: [],
     cta: { label: 'Book a Campus Visit', href: '/admissions/visit' },
@@ -504,6 +603,21 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
   faith: {
     eyebrow: 'Living Islamic Character',
     lead: 'Five daily congregational prayers, mosque Adhkar, Qur’anic love, and gentle Adab woven into every hour of school life.',
+    photo: {
+      slotId: 'STOCK-04',
+      mode: 'stock',
+      src: '/images/stock/stock-faith-ramadhan.webp',
+      alt: 'Forest-green and gold Holy Quran on a carved wooden rehal beside dates',
+      caption: 'Editorial Faith & Ramadhan visual — replace with real Nsaggu Masjid interior photo.',
+      credit: 'Unsplash License · Photo by Abdullah Arif',
+    },
+    secondaryPhoto: {
+      slotId: 'SLOT-MOSQUE',
+      mode: 'placeholder',
+      alt: 'Nsaggu Campus Mosque Architectural Photo',
+      caption: 'Awaiting wide daylight photograph of the actual school mosque.',
+      specLabel: '960 × 600 px (16:10 landscape, <= 65 KB WebP)',
+    },
     blocks: [
       {
         heading: 'Worship as Daily Rhythm',
@@ -545,9 +659,20 @@ export const INTERIOR_PAGES: Record<string, InteriorPageConfig> = {
         body: [
           'Dedicated morning Aqeedah & Adab sessions (04:50 AM – 05:50 AM) reinforce Islamic etiquette in greeting, cleanliness, speaking truthfully, caring for younger learners, and honoring parents.',
         ],
+        bullets: [
+          'Anchored in Jiddah’s five brochure Core Values: God Fearing, Quality Education, Academic Excellence, Transparency, and Self-Reliance.',
+          'Daily guidance from residential wardens, matrons, and teaching mentors modeling calm discipline.',
+        ],
+      },
+      {
+        heading: 'Sample Pastoral Care & Peer Leadership Framework',
+        body: [
+          'Sample pastoral note: Upper Primary prefects and Qur’an circle leaders model punctuality for Salah, neat uniform standards, and kindness toward younger Nursery and Lower Primary siblings.',
+        ],
+        sampleTag: { id: 'OQ-08', variant: 'sample' },
       },
     ],
-    cta: { label: 'Meet School Leadership', href: '/about/leadership' },
+    cta: { label: 'Meet School Leadership', href: '/about/leadership', secondaryLabel: 'Explore Mission & Values', secondaryHref: '/about/mission-and-ethos' },
   },
 
   families: {

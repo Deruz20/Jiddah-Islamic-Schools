@@ -12,6 +12,18 @@ export const SCHOOL = {
   formalName: 'Jiddah Islamic Nursery and Primary School',
   arabicName: 'مدرسة جدة الإسلامية للروضة الإبتدائية بنساغو - كامبالا',
   motto: 'Strive For Life And Here After',
+  // Verbatim from official school brochure (brochure/DSC_0292.JPG; minor print typos cleaned)
+  vision:
+    'To be one of the leading primary schools in the region combining academic, skills and extra-curricular activities.',
+  mission:
+    'To ensure that every child’s needs are met by keeping children’s interest, safety and happiness central to everything we do.',
+  coreValues: [
+    { title: 'God Fearing', note: 'Grounding every daily action in Taqwa, Salah, and Islamic Adab.' },
+    { title: 'Quality Education', note: 'Competent, experienced teachers delivering strong NCDC & Theology foundations.' },
+    { title: 'Academic Excellence', note: 'Disciplined preparation for both P.6 IPLE and P.7 UNEB PLE.' },
+    { title: 'Transparency', note: 'Clear circulars, structured fee schedules, and open communication with parents.' },
+    { title: 'Self-Reliance', note: 'Building personal discipline, practical CAPE life skills, and leadership.' },
+  ],
   locationShort: 'Nsaggu, Nakawuka Road, Wakiso District',
   postalAddress: 'P.O. Box 34008, Kampala (U)',
   headteacher: {

@@ -155,9 +155,11 @@ img, svg {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
+  text-align: center;
+  max-width: 100%;
   border: 1.5px solid transparent;
   cursor: pointer;
-  line-height: 1.1;
+  line-height: 1.25;
   transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial), border-color 200ms var(--ease-editorial), transform 200ms var(--ease-editorial), box-shadow 200ms var(--ease-editorial);
 }
 

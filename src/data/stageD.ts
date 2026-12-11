@@ -78,6 +78,28 @@ export const TRANSPORT_ZONES_BROCHURE = [
   { route: 'Nakawuka / Kinaawa', range: 'UGX 350,000' },
 ];
 
+// Verbatim general & personal boarding requirements from brochure/DSC_0152.JPG & DSC_0153.JPG
+export const SCHOLASTIC_REQUIREMENTS_BROCHURE = [
+  { item: 'Ream of Paper (Dolphin / Rotatrim)', day: '1 ream or UGX 25,000 (Nursery–P.3 once/yr; P.4–P.7 termly)', boarding: '1 ream or UGX 25,000' },
+  { item: 'Rice (Term 1 2027 Circular)', day: 'N/A', boarding: '5 kg per term' },
+  { item: 'Sugar', day: '3 kg (P.1–P.7)', boarding: '5 kg (Nursery–P.7)' },
+  { item: 'Laundry Soap (White Star) & Omo', day: 'Per circular', boarding: '5 bars White Star + 1 medium tin Omo' },
+  { item: 'Toilet Paper & Brooms', day: '6 rolls · 1 soft & 1 hard broom', boarding: '10 rolls · 1 soft & 1 hard broom' },
+  { item: 'Exercise Books (96-page & Counter)', day: 'P.1–P.2: 2 doz · P.3–P.7: 2 doz + 6 black books', boarding: 'P.1–P.2: 2 doz · P.3–P.7: 2 doz + 6 black books' },
+  { item: 'Mathematical Set, Pens, Pencils & Files', day: 'P.3–P.7: 1 set, 1 doz pens · P.1–P.7: 1 doz pencils & file', boarding: 'P.3–P.7: 1 set, 1 doz pens · P.1–P.7: 1 doz pencils & file' },
+  { item: 'Holiday Package', day: 'UGX 10,000 (P.1–P.7)', boarding: 'UGX 10,000 (P.1–P.7)' },
+];
+
+export const PERSONAL_BOARDING_REQUIREMENTS = [
+  'Suitcase, mattress, blanket & 2 pairs of bed sheets (Light blue for boys; Light pink for girls)',
+  'Round mosquito net (Light blue for boys; Light pink for girls) & night wear',
+  '2 pairs of black shoes, 1 pair of canvas shoes, 1 pair of sandals (Crocs)',
+  '2 black kanzus (boys) or 2 black sharias (girls), vests (3), undergarments, handkerchiefs (2 pairs), sanitary towels (girls)',
+  'Towel, 2 bathing sponges, 5 pieces bathing soap, Vaseline (500g), scrubbing comb & nail cutter',
+  '2 toothbrushes, 2 medium toothpastes, 2 medium shoe polishes, 2 shoe brushes & 1 medium bucket',
+  'Holy Qur’an and Yasarnah (1 piece each)',
+];
+
 // Leadership directory: Headteacher verified ONLY; all other roles are neutral placeholders
 export const LEADERSHIP_ROLES = [
   {

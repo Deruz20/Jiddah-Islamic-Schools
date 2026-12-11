@@ -55,6 +55,7 @@ function initHeaderScope(header: HTMLElement) {
   const panels = Array.from(header.querySelectorAll<HTMLElement>('[data-mega-panel]'));
   let activeId: string | null = null;
   let activeIdx = -1;
+  let openedAt = 0;
   let closeTimer: number | null = null;
 
   const cancelClose = () => {
@@ -68,6 +69,7 @@ function initHeaderScope(header: HTMLElement) {
     cancelClose();
     activeId = null;
     activeIdx = -1;
+    openedAt = 0;
     if (drawer) {
       drawer.hidden = true;
       drawer.removeAttribute('data-slide-dir');
@@ -88,6 +90,7 @@ function initHeaderScope(header: HTMLElement) {
       drawer.removeAttribute('data-slide-dir');
     }
 
+    if (activeId !== id) openedAt = performance.now();
     activeId = id;
     activeIdx = idx;
     drawer.hidden = false;
@@ -112,7 +115,7 @@ function initHeaderScope(header: HTMLElement) {
     btn.addEventListener('focus', () => openMega(id, idx));
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      if (activeId === id) closeMega();
+      if (activeId === id && performance.now() - openedAt > 350) closeMega();
       else openMega(id, idx);
     });
   });
@@ -398,6 +401,23 @@ function initRevealMotion() {
   els.forEach((el) => obs.observe(el));
 }
 
+function initVideoModals() {
+  document.querySelectorAll<HTMLButtonElement>('[data-video-open]').forEach((btn) => {
+    const id = btn.dataset.videoOpen;
+    const dialog = id ? document.getElementById(id) as HTMLDialogElement | null : null;
+    if (!dialog) return;
+    btn.addEventListener('click', () => {
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    });
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-video-close]');
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+}
+
 document.querySelectorAll<HTMLElement>('[data-site-header]').forEach(initHeaderScope);
 initAccessibilityControls();
 initVentureCards();
@@ -406,4 +426,5 @@ initFeeCalculators();
 initDailyFilter();
 initWhatsAppForms();
 initSiteSearch();
+initVideoModals();
 initRevealMotion();

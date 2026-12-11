@@ -36,9 +36,9 @@ import Icon from '../ui/Icon.astro';
       <tbody>
         {DAILY_PROGRAMME.map((slot) => (
           <tr data-daily-cat={slot.category}>
-            <th scope="row">{slot.time}</th>
-            <td><span class={`phase-pill phase-pill--${slot.category}`}>{slot.phase}</span></td>
-            <td>{slot.activity}</td>
+            <th scope="row" class="daily-table__time">{slot.time}</th>
+            <td class="daily-table__phase"><span class={`phase-pill phase-pill--${slot.category}`}>{slot.phase}</span></td>
+            <td class="daily-table__activity">{slot.activity}</td>
           </tr>
         ))}
       </tbody>
@@ -194,5 +194,56 @@ import Icon from '../ui/Icon.astro';
     margin: 0;
     font-size: 0.82rem;
     color: var(--color-ink-muted);
+  }
+
+  @media (max-width: 640px) {
+    .daily-table {
+      min-width: 0;
+    }
+
+    .daily-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .daily-table tbody,
+    .daily-table tbody tr {
+      display: block;
+    }
+
+    .daily-table tbody tr {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.35rem 0.65rem;
+      align-items: center;
+      padding: 0.85rem 0.95rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .daily-table tbody tr[hidden] {
+      display: none;
+    }
+
+    .daily-table tbody th,
+    .daily-table tbody td {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    .daily-table__phase {
+      justify-self: end;
+    }
+
+    .daily-table__activity {
+      grid-column: 1 / -1;
+      font-size: 0.92rem;
+      color: var(--color-ink);
+      line-height: 1.5;
+    }
   }
 </style>

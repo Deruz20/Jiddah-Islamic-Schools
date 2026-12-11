@@ -109,18 +109,29 @@ import { SCHOOL } from '../data/school';
   <!-- Band 5: Interactive Community Voices Q&A + Sample Parent Reflections -->
   <CommunityVoices />
 
-  <!-- Band 6: Full-Width Emerald Mission Banner -->
+  <!-- Band 6: Full-Width Emerald Mission, Vision & Core Values Banner (Verbatim Brochure) -->
   <section class="mission-band" data-reveal>
     <div class="container mission-band__inner">
       <GeometricAccent variant="divider" class="mission-band__div" />
-      <p class="mission-band__label">Our Guiding Motto</p>
+      <p class="mission-band__label">Our Guiding Motto · Vision &amp; Mission</p>
       <h2 class="mission-band__quote">“{SCHOOL.motto}”</h2>
       <p class="mission-band__arabic" lang="ar" dir="rtl">{SCHOOL.arabicName}</p>
-      <p class="mission-band__text">
-        Preparing confident Muslim boys and girls with strong Ugandan primary foundations, Qur’anic
-        fluency, personal integrity, and practical life skills for secondary school and beyond.
-      </p>
-      <a href="/about/mission-and-ethos" class="btn btn--outline-light">Read Mission &amp; Ethos</a>
+      <div class="mission-band__duo">
+        <article>
+          <h3>Our Vision</h3>
+          <p>{SCHOOL.vision}</p>
+        </article>
+        <article>
+          <h3>Our Mission</h3>
+          <p>{SCHOOL.mission}</p>
+        </article>
+      </div>
+      <ul class="mission-values" aria-label="Core Values">
+        {SCHOOL.coreValues.map((v) => (
+          <li>{v.title}</li>
+        ))}
+      </ul>
+      <a href="/about/mission-and-ethos" class="btn btn--outline-light">Explore Vision, Mission &amp; Values</a>
     </div>
   </section>
 
@@ -197,6 +208,24 @@ import { SCHOOL } from '../data/school';
       <div class="admissions-band__grid">
         <FeeMatrix />
         <AdmissionsInquiryForm formId="home-admissions" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 9: Pre-Footer Sanctuary Call to Action -->
+  <section class="prefooter-cta" data-reveal>
+    <div class="container prefooter-cta__inner">
+      <div>
+        <span class="eyebrow">Term 1 2027 Admissions · Interviews Start 11 Jan 2027</span>
+        <h2>Begin Your Child’s Journey at Nsaggu Campus</h2>
+        <p>
+          Speak directly with the Principal’s office on WhatsApp ({SCHOOL.whatsapp.display}),
+          estimate 2027 fees, or book a walk-through along Nakawuka Road.
+        </p>
+      </div>
+      <div class="prefooter-cta__actions">
+        <a href="/admissions/apply" class="btn btn--action">Apply Online Now</a>
+        <a href="/admissions/visit" class="btn btn--outline-forest">Book a Campus Visit</a>
       </div>
     </div>
   </section>
@@ -346,10 +375,95 @@ import { SCHOOL } from '../data/school';
   }
 
   .mission-band__inner {
-    max-width: 760px;
+    max-width: 920px;
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+
+  .mission-band__duo {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+    text-align: left;
+    margin: 0.75rem 0 1.4rem;
+  }
+
+  .mission-band__duo article {
+    background: rgba(11, 32, 21, 0.42);
+    border: 1px solid rgba(250, 248, 243, 0.16);
+    border-top: 2px solid var(--color-gold-honor);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+  }
+
+  .mission-band__duo h3 {
+    font-size: 0.78rem;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-gold-soft);
+    margin: 0 0 0.45rem;
+  }
+
+  .mission-band__duo p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: rgba(250, 248, 243, 0.92);
+  }
+
+  .mission-values {
+    list-style: none;
+    margin: 0 0 1.65rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .mission-values li {
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: rgba(250, 248, 243, 0.1);
+    border: 1px solid rgba(223, 181, 83, 0.42);
+    color: var(--color-surface-warm);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .prefooter-cta {
+    background: var(--color-surface-mint);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+    margin-bottom: -4rem;
+  }
+
+  .prefooter-cta__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .prefooter-cta h2 {
+    color: var(--color-forest-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .prefooter-cta p {
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .prefooter-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .mission-band__div {
@@ -520,7 +634,8 @@ import { SCHOOL } from '../data/school';
   }
 
   @media (max-width: 720px) {
-    .welcome-band__grid {
+    .welcome-band__grid,
+    .mission-band__duo {
       grid-template-columns: minmax(0, 1fr);
     }
     .welcome-band__crest {

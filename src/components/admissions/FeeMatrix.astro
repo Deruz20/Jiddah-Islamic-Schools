@@ -38,10 +38,10 @@ const { showAncillary = true, showEstimator = true } = Astro.props;
       <tbody>
         {SCHOOL.feesDraft2027.map((row) => (
           <tr>
-            <th scope="row">{row.section}</th>
-            <td>{row.day}</td>
-            <td class="fee-table__highlight">{row.boarding}</td>
-            <td>
+            <th scope="row" class="fee-table__section">{row.section}</th>
+            <td data-label="Day Scholar">{row.day}</td>
+            <td class="fee-table__highlight" data-label="Boarding Scholar">{row.boarding}</td>
+            <td class="fee-table__notes" data-label="Notes & Status">
               <span class="fee-table__note-text">{row.note}</span>
               <SampleTag id={row.tbcId} variant="bursar" />
             </td>
@@ -220,6 +220,57 @@ const { showAncillary = true, showEstimator = true } = Astro.props;
     font-size: 0.84rem;
     color: var(--color-ink-muted);
     margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 640px) {
+    .fee-table {
+      min-width: 0;
+    }
+
+    .fee-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .fee-table tbody,
+    .fee-table tbody tr {
+      display: block;
+    }
+
+    .fee-table tbody tr {
+      padding: 1rem;
+      border-bottom: 1px solid var(--color-border-strong);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 0.75rem;
+    }
+
+    .fee-table tbody th,
+    .fee-table tbody td {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    .fee-table__section,
+    .fee-table__notes {
+      grid-column: 1 / -1;
+    }
+
+    .fee-table tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-ink-muted);
+      margin-bottom: 0.15rem;
+    }
   }
 
   /* Interactive Fee Estimator */

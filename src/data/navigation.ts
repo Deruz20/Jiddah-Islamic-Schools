@@ -15,6 +15,8 @@ export interface MegaMenuPillar {
   ctaHref: string;
   visualStat: string;
   visualCaption: string;
+  visualImage: string;
+  visualIsStock?: boolean;
   links: NavLink[];
 }
 
@@ -50,6 +52,7 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
     ctaHref: '/about',
     visualStat: 'Nursery – P.7',
     visualCaption: 'Day & Boarding plus Dedicated Residential Tahfeedh on Nakawuka Road',
+    visualImage: '/images/preview/campus-facade-wide-mobile.webp',
     links: [
       { label: 'Welcome & School Overview', href: '/about' },
       { label: 'Mission, Ethos & Parent Teachers', href: '/about/mission-and-ethos' },
@@ -71,6 +74,7 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
     ctaHref: '/admissions/apply',
     visualStat: '11 Jan 2027',
     visualCaption: 'Term 1 Admissions Interviews open daily, 8:00 AM – 5:00 PM',
+    visualImage: '/images/preview/campus-courtyard-wide-mobile.webp',
     links: [
       { label: 'How to Apply & 2027 Intake', href: '/admissions' },
       { label: 'Online Pre-Registration Form', href: '/admissions/apply' },
@@ -92,6 +96,8 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
     ctaHref: '/academics',
     visualStat: 'P.6 IPLE + P.7 PLE',
     visualCaption: 'Dual Islamic and national primary examination readiness',
+    visualImage: '/images/stock/stock-academics-classroom.webp',
+    visualIsStock: true,
     links: [
       { label: 'Integrated Academic Model', href: '/academics' },
       { label: 'Nursery (Baby, Middle, Top)', href: '/academics/nursery' },
@@ -112,6 +118,8 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
     ctaHref: '/tahfeedh',
     visualStat: '6 Classical Texts',
     visualCaption: 'Full-time Hifdh boarding for girls under 18 and boys under 15',
+    visualImage: '/images/stock/stock-tahfeedh-quran.webp',
+    visualIsStock: true,
     links: [
       { label: 'Programme Overview', href: '/tahfeedh' },
       { label: 'Hifdh & Classical Texts Syllabus', href: '/tahfeedh/curriculum' },
@@ -129,6 +137,8 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
     ctaHref: '/campus-life',
     visualStat: '5 CAPE Disciplines',
     visualCaption: 'Swimming, Football, Netball, Fire Safety & Running',
+    visualImage: '/images/stock/stock-cape-pitch.webp',
+    visualIsStock: true,
     links: [
       { label: 'Day & Boarding Life Overview', href: '/campus-life' },
       { label: 'Daily Boarding Schedule', href: '/campus-life/daily-programme' },
@@ -148,6 +158,8 @@ export const MEGA_MENU_PILLARS: MegaMenuPillar[] = [
     ctaHref: '/faith',
     visualStat: '5 Daily Prayers',
     visualCaption: 'Congregational Salah, Adhkar, and respectful Islamic Adab',
+    visualImage: '/images/stock/stock-faith-ramadhan.webp',
+    visualIsStock: true,
     links: [
       { label: 'Islamic Upbringing & Salah', href: '/faith' },
       { label: 'Ramadhan, Sunnah Fasts & Eid', href: '/faith/ramadhan-and-eid' },
