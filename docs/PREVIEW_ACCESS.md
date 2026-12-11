@@ -1,60 +1,52 @@
-# Client Preview Access Protection & Deployment Guide
+# Client Preview Access Protection & Vercel Deployment Guide
 
-This preview build is strictly private for **Jiddah Islamic Schools** review. Search-engine indexing is blocked at three layers (`<meta name="robots" content="noindex, nofollow, noarchive">`, `dist/robots.txt` `Disallow: /`, and HTTP `X-Robots-Tag: noindex, nofollow, noarchive`).
-
----
-
-## 1. Recommended Real Server-Side Protection (Choose One)
-
-### Option A — Cloudflare Pages + Edge HTTP Basic Auth (Included in Repo, Free Tier)
-This repository already includes [`functions/_middleware.ts`](../functions/_middleware.ts), which enforces real server-side **HTTP 401 Basic Authentication** at the Cloudflare Edge **before** any HTML or asset leaves the server.
-
-1. Connect the GitHub repository to **Cloudflare Pages** (or deploy via `npx wrangler login` -> `npx wrangler pages deploy dist --project-name=jiddah-preview`).
-2. Configure **Build settings**:
-   - **Build command:** `PREVIEW=1 npm run build`
-   - **Build output directory:** `dist`
-3. Under **Settings → Environment variables**, add:
-   - `PREVIEW` = `1`
-   - `PREVIEW_MODE` = `1`
-   - `PREVIEW_BASIC_AUTH` = `jiddah:<choose-a-strong-password>` *(stored as an Encrypted Secret)*
-4. Redeploy. Every visitor hitting the preview URL receives a native browser `401 Unauthorized` prompt before any page HTML is returned.
-
-### Option B — Cloudflare Zero Trust Access (Email OTP Allowlist, Recommended for School Leadership)
-For passwordless one-time email codes (no shared password to leak):
-1. Deploy on **Cloudflare Pages** with `PREVIEW=1 npm run build` (leave `PREVIEW_BASIC_AUTH` unset if using Access).
-2. In **Cloudflare Dashboard → Zero Trust → Access → Applications → Add an application → Self-hosted**:
-   - Set **Application domain** to your preview hostname (e.g., `jiddah-preview.pages.dev`).
-   - Add an **Allow** policy listing only approved reviewer emails (e.g., project lead + school leadership emails).
-   - Enable **One-time PIN** login method.
-3. Cloudflare blocks all unauthenticated traffic at the network edge and emails a 6-digit login code only to allowlisted addresses.
-
-### Option C — Vercel or Netlify Built-In Password Protection
-Both [`vercel.json`](../vercel.json) and [`netlify.toml`](../netlify.toml) are preconfigured with `PREVIEW=1 npm run build` and `X-Robots-Tag: noindex, nofollow, noarchive`:
-- **Vercel:** Project Settings → **Deployment Protection** → enable **Password Protection** (or **Vercel Authentication**) on Preview/Production deployments.
-- **Netlify:** Site Configuration → **Access & security → Visitor access** → enable **Site password protection** (Pro plan).
+This preview build is strictly private for **Jiddah Islamic Schools** review. Search-engine indexing is blocked across all three layers:
+- HTML `<meta name="robots" content="noindex, nofollow, noarchive">` on every page
+- Generated `dist/robots.txt` (`User-agent: *` / `Disallow: /`)
+- HTTP response header `X-Robots-Tag: noindex, nofollow, noarchive` via [`vercel.json`](../vercel.json)
 
 ---
 
-## 2. Build Modes & Production Safety Guard
-- **Client Preview Build (`PREVIEW=1`):**
-  ```bash
-  PREVIEW=1 npm run build
-  # or: npm run build:preview
-  ```
-  Allows tagged sample items (`Sample — school to confirm`, `Pending Bursar confirmation`, `To be confirmed`), keeps hidden `/preview-notes`, writes `Disallow: /` `robots.txt` + `X-Robots-Tag` headers, and strips `/design-lab`.
-- **Production Build (Strict Launch Guard):**
-  ```bash
-  npm run build
-  ```
-  Automatically **fails with exit code `1`** if ANY sample or TBC placeholder remains anywhere in shipped HTML, and removes both `/design-lab` and `/preview-notes`.
+## 1. Deploying & Protecting on Vercel (Primary Method)
 
----
+[`vercel.json`](../vercel.json) is preconfigured with:
+- **Build Command:** `PREVIEW=1 npm run build`
+- **Output Directory:** `dist`
+- **Security & Privacy Headers:** `X-Robots-Tag: noindex, nofollow, noarchive`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`
 
-## 3. Insecure Client-Side Fallback Gate (Disabled by Default)
-> **WARNING — NOT SECURE:** The legacy client-side JS passcode modal inside `src/components/shell/PreviewGate.astro` is **disabled by default**. Client-side JavaScript gates do **not** protect HTML source or assets because the browser downloads the full page before JS runs.
+### Dashboard Setup (Exact Click Path)
+1. Open **[vercel.com/new](https://vercel.com/new)** → **Import Git Repository** → select `Deruz20/Jiddah-Islamic-Schools`.
+2. Confirm **Framework Preset:** `Astro`, **Build Command:** `PREVIEW=1 npm run build`, **Output Directory:** `dist`.
+3. Under **Environment Variables**, add `PREVIEW` = `1` (scoped to Production & Preview), then click **Deploy**.
+4. Open the deployed project → **Settings** → **Deployment Protection**:
+   - Turn ON **Vercel Authentication** (standard free protection: requires invited Vercel reviewers to sign in, returning HTTP `401`/login screen when logged out) **OR** turn ON **Password Protection** (Pro add-on: set a single shared password for school leadership).
+   - Under **Protection Scope**, apply protection to **All Deployments** (both Preview and Production branches) so the preview URL is never publicly readable.
+   - *(Optional)* Under **Settings → Deployment Protection → Protection Bypass for Automation / Shareable Links**, generate a time-limited or revocable reviewer share link for the Headteacher & School Bursar.
+5. Verify while logged out (private/incognito window): visiting the preview URL must return a Vercel login/password gate or `401` and carry `X-Robots-Tag: noindex, nofollow, noarchive`.
 
-Enable it **strictly** for offline/local static demos where no server/edge middleware exists:
+### CLI Deploy Option
 ```bash
-PREVIEW=1 PREVIEW_CLIENT_FALLBACK=1 PREVIEW_PASSCODE=JIDDAH2027 npm run build
+npx vercel login
+npx vercel link
+npx vercel env add PREVIEW production   # enter: 1
+npx vercel --prod
 ```
-Never rely on `PREVIEW_CLIENT_FALLBACK=1` on a publicly reachable host.
+
+---
+
+## 2. Reviewing Preview Notes & Asset Inventory
+Once authenticated into the protected preview:
+- **School Content Checklist (hidden from nav, printable PDF):** `/preview-notes`
+- **Complete Image & Video Slots Inventory (hidden from nav):** `/preview-notes/assets`
+- **Offline Printable Checklist PDF:** [`docs/Jiddah_Website_Client_Content_Checklist.pdf`](./Jiddah_Website_Client_Content_Checklist.pdf)
+
+---
+
+## 3. Production Build Safety Guard
+- **Client Preview Build:** `PREVIEW=1 npm run build` (passes with tagged samples, keeps `/preview-notes` & `/preview-notes/assets`, writes `Disallow: /` `robots.txt`, removes `/design-lab`).
+- **Normal Production Build:** `npm run build` **fails automatically** while any sample/stock/TBC placeholder remains anywhere in shipped HTML, and removes `/design-lab` and `/preview-notes`.
+
+---
+
+## 4. Insecure Client-Side Fallback Gate (Disabled by Default)
+> **WARNING — NOT SECURE:** The legacy client-side JS passcode modal inside `src/components/shell/PreviewGate.astro` is **disabled by default**. Client-side JavaScript gates do **not** protect HTML source or assets and must **never** replace Vercel Deployment Protection on a hosted URL. Enable with `PREVIEW=1 PREVIEW_CLIENT_FALLBACK=1 npm run build` strictly for offline local demos.
