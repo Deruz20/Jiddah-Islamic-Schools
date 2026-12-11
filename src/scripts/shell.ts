@@ -213,6 +213,8 @@ function initFeeCalculators() {
     const resEl = calc.querySelector<HTMLSelectElement>('[data-calc-residency]');
     const newEl = calc.querySelector<HTMLInputElement>('[data-calc-new]');
     const ramEl = calc.querySelector<HTMLInputElement>('[data-calc-ramadhan]');
+    const ipleEl = calc.querySelector<HTMLInputElement>('[data-calc-iple]');
+    const pleEl = calc.querySelector<HTMLInputElement>('[data-calc-ple]');
     const totalEl = calc.querySelector<HTMLElement>('[data-calc-total]');
     const breakEl = calc.querySelector<HTMLElement>('[data-calc-breakdown]');
     const waEl = calc.querySelector<HTMLAnchorElement>('[data-calc-wa-link]');
@@ -222,7 +224,7 @@ function initFeeCalculators() {
 
     const update = () => {
       const tier = tierEl.value;
-      const boardingOnly = tier === 'p6' || tier === 'p7' || tier === 'tahfeedh';
+      const boardingOnly = tier === 'tahfeedh';
       if (boardingOnly && resEl.value === 'day') resEl.value = 'boarding';
       const dayOption = resEl.querySelector<HTMLOptionElement>('option[value="day"]');
       if (dayOption) dayOption.disabled = boardingOnly;
@@ -238,12 +240,11 @@ function initFeeCalculators() {
         total = 1476600;
         items.push('Tahfeedh New Comer Package (Tuition, Admission, Development, Uniforms & Items) UGX 1,476,600');
       } else {
+        // Strictly brochure tier mapping: Nursery / P.1–P.4 / P.5–P.7 + Tahfeedh
         const tuitionMap: Record<string, { day: number; boarding: number }> = {
           nursery: { day: 250000, boarding: 550000 },
           p1p4: { day: 300000, boarding: 650000 },
-          p5: { day: 350000, boarding: 750000 },
-          p6: { day: 750000, boarding: 750000 },
-          p7: { day: 750000, boarding: 750000 },
+          p5p7: { day: 350000, boarding: 750000 },
           tahfeedh: { day: 750000, boarding: 750000 },
         };
         const t = isBoarding ? tuitionMap[tier].boarding : tuitionMap[tier].day;
@@ -259,11 +260,11 @@ function initFeeCalculators() {
         }
       }
 
-      if (tier === 'p6') {
+      if (ipleEl?.checked) {
         total += 125000;
         items.push('P.6 IPLE + Question Banks UGX 125,000');
       }
-      if (tier === 'p7') {
+      if (pleEl?.checked) {
         total += 150000;
         items.push('P.7 UNEB PLE & Mock UGX 150,000');
       }
@@ -282,7 +283,7 @@ function initFeeCalculators() {
       }
     };
 
-    [tierEl, resEl, newEl, ramEl].forEach((el) => el.addEventListener('change', update));
+    [tierEl, resEl, newEl, ramEl, ipleEl, pleEl].filter(Boolean).forEach((el) => el!.addEventListener('change', update));
     update();
   });
 }

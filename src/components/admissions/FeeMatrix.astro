@@ -63,14 +63,12 @@ const { showAncillary = true, showEstimator = true } = Astro.props;
 
       <div class="fee-calc__controls">
         <div class="calc-field">
-          <label for="calc-tier">Class / Programme</label>
+          <label for="calc-tier">Brochure Fee Tier / Programme</label>
           <select id="calc-tier" data-calc-tier>
-            <option value="nursery">Nursery (ECD)</option>
-            <option value="p1p4" selected>Lower &amp; Middle Primary (P.1 – P.4)</option>
-            <option value="p5">Primary 5 (Day or Boarding)</option>
-            <option value="p6">Primary 6 (Boarding Only + IPLE)</option>
-            <option value="p7">Primary 7 (Boarding Only + UNEB PLE)</option>
-            <option value="tahfeedh">Full-Time Boarding Tahfeedh</option>
+            <option value="nursery">Nursery (Brochure Tier)</option>
+            <option value="p1p4" selected>P.1 – P.4 (Brochure Tier)</option>
+            <option value="p5p7">P.5 – P.7 (Brochure Tier — P.6/P.7 boarding rule to confirm)</option>
+            <option value="tahfeedh">Full-Time Boarding Tahfeedh (Boarding Only)</option>
           </select>
         </div>
 
@@ -78,13 +76,15 @@ const { showAncillary = true, showEstimator = true } = Astro.props;
           <label for="calc-residency">Residency</label>
           <select id="calc-residency" data-calc-residency>
             <option value="boarding" selected>Boarding Scholar</option>
-            <option value="day">Day Scholar (Nursery – P.5)</option>
+            <option value="day">Day Scholar (to confirm for P.5–P.7)</option>
           </select>
         </div>
 
         <div class="calc-checks">
           <label><input type="checkbox" data-calc-new checked /> New Applicant (Interview + Form + Uniform)</label>
           <label><input type="checkbox" data-calc-ramadhan checked /> Term 1 Ramadhan Contribution (UGX 50,000)</label>
+          <label><input type="checkbox" data-calc-iple /> Candidate P.6 IPLE + Question Banks (UGX 125,000 — to confirm)</label>
+          <label><input type="checkbox" data-calc-ple /> Candidate P.7 UNEB PLE &amp; Mock (UGX 150,000 — to confirm)</label>
         </div>
       </div>
 

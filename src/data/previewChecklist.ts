@@ -59,9 +59,9 @@ export const PREVIEW_CHECKLIST: PreviewChecklistItem[] = [
   },
   {
     id: 'OQ-05',
-    item: '2027 Class-to-Tuition Tier Confirmation',
+    item: '2027 Brochure Fee Tier Confirmation (Nursery / P.1–P.4 / P.5–P.7)',
     whatToProvide:
-      'Confirm the brochure class-tier grouping still holds for 2027: Nursery (250k Day / 550k Boarding), P.1–P.4 (300k / 650k), P.5–P.7 (350k P.5 Day / 750k Boarding, with P.6–P.7 strictly Boarding).',
+      'Confirm the brochure fee tier mapping for 2027: Nursery (UGX 250,000 Day / 550,000 Boarding), P.1–P.4 (UGX 300,000 Day / 650,000 Boarding), and P.5–P.7 (UGX 350,000 Day / 750,000 Boarding). Anything beyond this brochure grouping (such as exact P.5 Day vs Boarding alongside the P.6–P.7 boarding rule) remains to confirm.',
     owner: 'School Bursar',
     pages: [
       { label: '2027 Fee Structure & Tool', href: '/admissions/fees' },
@@ -92,9 +92,9 @@ export const PREVIEW_CHECKLIST: PreviewChecklistItem[] = [
   },
   {
     id: 'OQ-08',
-    item: 'Founding Year, School History & Headteacher Welcome',
+    item: 'Founding Year, School History & Headteacher Welcome Letter',
     whatToProvide:
-      'Confirm the school’s exact founding year ("Est. [year]"), founder(s), a short 2–3 paragraph approved history, and review/edit Headteacher Luqman Swaleh Ngobi’s welcome letter.',
+      'Confirm the school’s exact founding year ("Est. [year]"), founder(s), a short 2–3 paragraph approved school history, and supply the Headteacher’s official welcome letter (currently a generic unattributed sample block).',
     owner: 'Headteacher & Founders / Directors',
     pages: [
       { label: 'Homepage', href: '/' },

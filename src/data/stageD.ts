@@ -85,7 +85,7 @@ export const LEADERSHIP_ROLES = [
     verified: true,
     role: 'Headteacher / Principal',
     summary:
-      'Leads institutional vision, academic oversight across Nursery through P.7 and Tahfeedh, boarding welfare standards, and parent partnership.',
+      'Verified name and title from official school circulars. Approved role bio and portrait to be provided by the Headteacher.',
     bioTbc: 'OQ-10' as const,
   },
   {
@@ -150,8 +150,8 @@ export const COMMUNITY_VOICES = [
     ],
   },
   {
-    id: 'headteacher-office',
-    speaker: 'Ask the Headteacher’s Office',
+    id: 'admissions-academics',
+    speaker: 'Ask Admissions & Academics',
     subtitle: 'Academic readiness, P.6 IPLE & P.7 UNEB PLE',
     qas: [
       {

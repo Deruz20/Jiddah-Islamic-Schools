@@ -50,10 +50,9 @@ const { formId = 'admissions-inquiry' } = Astro.props;
       <label for={`${formId}-track`}>Programme / Class Applying For <span aria-hidden="true">*</span></label>
       <select id={`${formId}-track`} name="track" required>
         <option value="">Select programme</option>
-        <option value="Nursery (Baby / Middle / Top)">Nursery (Baby / Middle / Top)</option>
-        <option value="Lower Primary (P.1 – P.3)">Lower Primary (P.1 – P.3)</option>
-        <option value="Middle Primary (P.4 – P.5)">Middle Primary (P.4 – P.5)</option>
-        <option value="Upper Primary (P.6 – P.7 — Boarding Only)">Upper Primary (P.6 – P.7 — Boarding Only)</option>
+        <option value="Nursery">Nursery (Baby / Middle / Top)</option>
+        <option value="P.1 – P.4">Primary (P.1 – P.4)</option>
+        <option value="P.5 – P.7">Upper Primary (P.5 – P.7)</option>
         <option value="Full-Time Boarding Tahfeedh">Full-Time Boarding Tahfeedh</option>
       </select>
     </div>
@@ -62,7 +61,7 @@ const { formId = 'admissions-inquiry' } = Astro.props;
       <label for={`${formId}-residency`}>Residency Option <span aria-hidden="true">*</span></label>
       <select id={`${formId}-residency`} name="residency" required>
         <option value="Boarding Scholar">Boarding Scholar</option>
-        <option value="Day Scholar">Day Scholar (Nursery – P.5)</option>
+        <option value="Day Scholar">Day Scholar (where applicable)</option>
       </select>
     </div>
 

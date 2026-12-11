@@ -35,34 +35,34 @@ export const SCHOOL = {
     { date: '27 Mar 2027', label: 'Visitation & Careers Day', detail: 'Parent visitation & learner career mentorship' },
     { date: '30 Apr 2027', label: 'End of Term 1 2027', detail: 'Term closing & holiday circular issue' },
   ],
-  // Circular-referenced fee schedule (flagged OQ-04 / OQ-05 until Bursar final 2027 lock)
+  // Strict brochure tier mapping ONLY (brochure/DSC_0152.JPG) + Tahfeedh circular; anything beyond is marked "to confirm"
   feesDraft2027: [
     {
-      section: 'Nursery (ECD)',
+      section: 'Nursery',
       day: 'UGX 250,000',
       boarding: 'UGX 550,000',
-      note: 'Day & Boarding available; nursery class items handled at school',
+      note: 'Brochure tier mapping; nursery class items handled at school (sub-class variations to confirm).',
       tbcId: 'OQ-05' as const,
     },
     {
-      section: 'Lower & Middle Primary (P.1 – P.4)',
+      section: 'P.1 – P.4',
       day: 'UGX 300,000',
       boarding: 'UGX 650,000',
-      note: 'NCDC Thematic (P.1–P.3) & P.4 English transition + Theology',
+      note: 'Brochure tier mapping; NCDC Thematic (P.1–P.3) & P.4 transition + Theology.',
       tbcId: 'OQ-05' as const,
     },
     {
-      section: 'Upper Primary (P.5 – P.7)',
-      day: 'UGX 350,000 (P.5)',
+      section: 'P.5 – P.7',
+      day: 'UGX 350,000',
       boarding: 'UGX 750,000',
-      note: 'P.6 & P.7 are strictly Boarding for IPLE & UNEB PLE focus',
+      note: 'Brochure tier mapping; 2027 circular notes P.6 & P.7 are boarding — exact 2027 P.5–P.7 Day/Boarding policy to confirm.',
       tbcId: 'OQ-05' as const,
     },
     {
       section: 'Full-Time Boarding Tahfeedh',
       day: 'Boarding Only',
       boarding: 'UGX 750,000',
-      note: 'Girls under 18, Boys under 15; New Comer itemized package UGX 1,476,600',
+      note: 'Tahfeedh circular (girls <18, boys <15); itemized New Comer package UGX 1,476,600 — to confirm for 2027.',
       tbcId: 'OQ-04' as const,
     },
   ],
