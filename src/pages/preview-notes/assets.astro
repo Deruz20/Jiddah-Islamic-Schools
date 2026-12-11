@@ -1,0 +1,138 @@
+---
+/**
+ * Hidden Media & Assets Inventory (/preview-notes/assets)
+ * Lists every image and video slot across the entire preview site with
+ * page, purpose, exact spec, current source/license, and what the school must supply.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ASSET_SLOTS } from '../../data/assetsInventory';
+---
+
+<BaseLayout
+  title="Preview Assets & Media Slots"
+  description="Complete inventory of every image and video slot in the Jiddah Islamic Schools client preview."
+  headerMode="solid"
+  noindex
+>
+  <section class="notes-hero">
+    <div class="container notes-hero__inner">
+      <div>
+        <span class="eyebrow">Private Client Review · Hidden &amp; Noindex</span>
+        <h1>Image &amp; Video Slots Inventory</h1>
+        <p>
+          Every visual slot across the preview—separating verified 2026 wide campus photos,
+          license-checked Unsplash editorial stock (tagged <em>“Stock — replace with school photo”</em>),
+          click-to-play video posters, and designed placeholders awaiting real campus photography.
+        </p>
+      </div>
+      <div class="notes-hero__actions">
+        <a href="/preview-notes" class="btn btn--outline-light">&larr; Content Checklist</a>
+        <button type="button" class="btn btn--action" onclick="window.print()">Print Asset Sheet</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container notes-section">
+    <div class="notes-table-wrap" role="region" aria-label="Image and video slots table" tabindex="0">
+      <table class="notes-table">
+        <thead>
+          <tr>
+            <th scope="col">Slot &amp; Name</th>
+            <th scope="col">Page(s)</th>
+            <th scope="col">Purpose &amp; Spec</th>
+            <th scope="col">Current Source &amp; License</th>
+            <th scope="col">What the School Must Supply</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ASSET_SLOTS.map((slot) => (
+            <tr>
+              <th scope="row">
+                <span class="notes-id">{slot.slotId}</span>
+                <strong>{slot.name}</strong>
+              </th>
+              <td>
+                <ul class="notes-pages">
+                  {slot.pages.map((p) => (
+                    <li><a href={p.href}>{p.label}</a></li>
+                  ))}
+                </ul>
+              </td>
+              <td>
+                <p class="asset-purpose">{slot.purpose}</p>
+                <p class="asset-spec">{slot.spec}</p>
+              </td>
+              <td>
+                <span class="source-pill">{slot.sourceType}</span>
+                <p class="asset-path"><code>{slot.currentPath}</code></p>
+                <p class="asset-lic">{slot.licenseNote}</p>
+              </td>
+              <td>{slot.schoolMustSupply}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notes-hero {
+    background: linear-gradient(155deg, var(--color-forest-deep) 0%, var(--color-forest-primary) 100%);
+    color: var(--color-surface-warm);
+    padding: clamp(3rem, 5vw, 4.25rem) 0 2.75rem;
+    border-bottom: 3px solid var(--color-gold-honor);
+  }
+  .notes-hero__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .notes-hero h1 { color: var(--color-surface-warm); margin-bottom: 0.6rem; }
+  .notes-hero p { color: rgba(250, 248, 243, 0.9); margin: 0; }
+  .notes-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .notes-section { padding-block: 2.5rem 1rem; }
+  .notes-table-wrap {
+    overflow-x: auto;
+    background: var(--color-surface-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .notes-table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.88rem; }
+  .notes-table thead { background: var(--color-forest-deep); color: var(--color-surface-warm); }
+  .notes-table th, .notes-table td { text-align: left; padding: 0.95rem 1rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .notes-table thead th { font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--color-gold-honor); }
+  .notes-table tbody tr:nth-child(even) { background: var(--color-surface-warm); }
+  .notes-table tbody th { font-family: var(--font-sans); min-width: 175px; }
+  .notes-id {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.12rem 0.42rem;
+    border-radius: 4px;
+    background: var(--color-orange-action);
+    color: #FFFFFF;
+    margin-bottom: 0.35rem;
+  }
+  .notes-table tbody th strong { display: block; color: var(--color-forest-primary); font-size: 0.92rem; }
+  .notes-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.2rem; min-width: 140px; }
+  .notes-pages a { font-size: 0.82rem; font-weight: 600; }
+  .asset-purpose { margin: 0 0 0.35rem; color: var(--color-ink); }
+  .asset-spec { margin: 0; font-size: 0.78rem; font-weight: 700; color: var(--color-ink-muted); }
+  .source-pill {
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-surface-mint);
+    color: var(--color-forest-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+  .asset-path { margin: 0 0 0.3rem; font-size: 0.76rem; word-break: break-all; }
+  .asset-lic { margin: 0; font-size: 0.76rem; color: var(--color-ink-muted); }
+</style>

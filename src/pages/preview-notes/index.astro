@@ -1,13 +1,14 @@
 ---
 /**
  * Hidden Client Preview Notes (/preview-notes)
- * - Not linked from primary navigation, MegaMenus, or footer
+ * - Hidden from main navigation & footer
  * - Always noindex, nofollow
- * - Automatically removed from production builds (PREVIEW !== '1')
+ * - Removed from production builds (PREVIEW !== '1')
  */
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { PREVIEW_CHECKLIST } from '../data/previewChecklist';
-import { SCHOOL } from '../data/school';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PREVIEW_CHECKLIST } from '../../data/previewChecklist';
+import { ASSET_SLOTS } from '../../data/assetsInventory';
+import { SCHOOL } from '../../data/school';
 ---
 
 <BaseLayout
@@ -23,16 +24,17 @@ import { SCHOOL } from '../data/school';
         <h1>What the School Still Needs to Send</h1>
         <p>
           Everything visible in this preview reflects real facts from {SCHOOL.formalName}’s
-          December 2026 circulars and 2026 campus photos. Items marked
-          <strong>“Sample — school to confirm”</strong> or <strong>“Pending Bursar confirmation”</strong>
-          show exactly how each section will look once the school supplies the confirmed details below.
+          brochure, circulars, and wide 2026 campus photos. Every sample item is tagged visibly
+          and mapped below with who should confirm it and how it is replaced.
         </p>
       </div>
       <div class="notes-hero__actions">
-        <button type="button" class="btn btn--action" onclick="window.print()">
-          Print / Save Checklist as PDF
+        <a href="/preview-notes/assets" class="btn btn--action">
+          Assets &amp; Photo Slots ({ASSET_SLOTS.length}) &rarr;
+        </a>
+        <button type="button" class="btn btn--outline-light" onclick="window.print()">
+          Print / Save PDF
         </button>
-        <a href="/" class="btn btn--outline-light">Return to Preview Home</a>
       </div>
     </div>
   </section>
@@ -40,14 +42,15 @@ import { SCHOOL } from '../data/school';
   <section class="container notes-section">
     <div class="notes-summary">
       <div class="notes-summary__box">
-        <strong>{PREVIEW_CHECKLIST.length} Open Items</strong>
-        <span>Production publishing is automatically locked until every item below is confirmed.</span>
+        <strong>{PREVIEW_CHECKLIST.length} Open Content Items</strong>
+        <span>Normal production builds fail automatically until every sample/TBC tag below is resolved.</span>
       </div>
       <div class="notes-summary__box">
-        <strong>Already Verified &amp; Active</strong>
+        <strong>Already Verified &amp; Live</strong>
         <span>
-          Principal WhatsApp ({SCHOOL.whatsapp.display}), Headteacher ({SCHOOL.headteacher.name}),
-          Official Vector Crest, Term 1 2027 dates, Daily Boarding Schedule, Tahfeedh texts, &amp; 2 wide 2026 campus photos.
+          Official Crest, Motto, Brochure Vision/Mission/Core Values, Principal WhatsApp ({SCHOOL.whatsapp.display}),
+          Headteacher ({SCHOOL.headteacher.name}), Term 1 2027 dates, 23-slot Daily Programme, 6 Tahfeedh texts,
+          brochure requirements &amp; transport zones, &amp; 2 wide 2026 campus photos.
         </span>
       </div>
     </div>
@@ -57,7 +60,7 @@ import { SCHOOL } from '../data/school';
         <thead>
           <tr>
             <th scope="col">Item</th>
-            <th scope="col">What the School Must Provide</th>
+            <th scope="col">What to Supply &amp; How to Replace</th>
             <th scope="col">Who Should Provide It</th>
             <th scope="col">Pages Affected</th>
           </tr>
@@ -93,7 +96,6 @@ import { SCHOOL } from '../data/school';
     padding: clamp(3rem, 5vw, 4.25rem) 0 2.75rem;
     border-bottom: 3px solid var(--color-gold-honor);
   }
-
   .notes-hero__inner {
     display: flex;
     flex-wrap: wrap;
@@ -101,34 +103,16 @@ import { SCHOOL } from '../data/school';
     justify-content: space-between;
     gap: 1.5rem;
   }
-
-  .notes-hero h1 {
-    color: var(--color-surface-warm);
-    margin-bottom: 0.6rem;
-  }
-
-  .notes-hero p {
-    color: rgba(250, 248, 243, 0.9);
-    margin: 0;
-  }
-
-  .notes-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .notes-section {
-    padding-block: 2.5rem 1rem;
-  }
-
+  .notes-hero h1 { color: var(--color-surface-warm); margin-bottom: 0.6rem; }
+  .notes-hero p { color: rgba(250, 248, 243, 0.9); margin: 0; }
+  .notes-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .notes-section { padding-block: 2.5rem 1rem; }
   .notes-summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-bottom: 1.75rem;
   }
-
   .notes-summary__box {
     background: var(--color-surface-card);
     border: 1px solid var(--color-border);
@@ -141,12 +125,7 @@ import { SCHOOL } from '../data/school';
     font-size: 0.9rem;
     color: var(--color-ink-muted);
   }
-
-  .notes-summary__box strong {
-    color: var(--color-forest-primary);
-    font-size: 1rem;
-  }
-
+  .notes-summary__box strong { color: var(--color-forest-primary); font-size: 1rem; }
   .notes-table-wrap {
     overflow-x: auto;
     background: var(--color-surface-card);
@@ -154,43 +133,12 @@ import { SCHOOL } from '../data/school';
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
   }
-
-  .notes-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 720px;
-    font-size: 0.9rem;
-  }
-
-  .notes-table thead {
-    background: var(--color-forest-deep);
-    color: var(--color-surface-warm);
-  }
-
-  .notes-table th,
-  .notes-table td {
-    text-align: left;
-    padding: 1rem 1.05rem;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: top;
-  }
-
-  .notes-table thead th {
-    font-size: 0.76rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--color-gold-honor);
-  }
-
-  .notes-table tbody tr:nth-child(even) {
-    background: var(--color-surface-warm);
-  }
-
-  .notes-table tbody th {
-    font-family: var(--font-sans);
-    min-width: 190px;
-  }
-
+  .notes-table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.9rem; }
+  .notes-table thead { background: var(--color-forest-deep); color: var(--color-surface-warm); }
+  .notes-table th, .notes-table td { text-align: left; padding: 1rem 1.05rem; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .notes-table thead th { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--color-gold-honor); }
+  .notes-table tbody tr:nth-child(even) { background: var(--color-surface-warm); }
+  .notes-table tbody th { font-family: var(--font-sans); min-width: 195px; }
   .notes-id {
     display: inline-block;
     font-size: 0.7rem;
@@ -202,55 +150,9 @@ import { SCHOOL } from '../data/school';
     color: #FFFFFF;
     margin-bottom: 0.35rem;
   }
-
-  .notes-table tbody th strong {
-    display: block;
-    color: var(--color-forest-primary);
-    font-size: 0.94rem;
-  }
-
-  .notes-owner {
-    font-weight: 700;
-    color: var(--color-ink);
-    min-width: 160px;
-  }
-
-  .notes-pages {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 155px;
-  }
-
-  .notes-pages a {
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-
-  @media (max-width: 768px) {
-    .notes-summary {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  @media print {
-    :global(.site-header),
-    :global(.site-footer),
-    :global(.preview-ribbon),
-    .notes-hero__actions {
-      display: none !important;
-    }
-    .notes-hero {
-      padding: 1rem 0;
-      background: #FFFFFF;
-      color: var(--color-ink);
-    }
-    .notes-hero h1,
-    .notes-hero p {
-      color: var(--color-ink);
-    }
-  }
+  .notes-table tbody th strong { display: block; color: var(--color-forest-primary); font-size: 0.94rem; }
+  .notes-owner { font-weight: 700; color: var(--color-ink); min-width: 160px; }
+  .notes-pages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; min-width: 155px; }
+  .notes-pages a { font-size: 0.84rem; font-weight: 600; }
+  @media (max-width: 768px) { .notes-summary { grid-template-columns: minmax(0, 1fr); } }
 </style>
