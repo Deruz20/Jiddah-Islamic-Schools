@@ -4,8 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "node ./node_modules/astro/bin/astro.mjs dev",
+    "dev": "PREVIEW=1 node ./node_modules/astro/bin/astro.mjs dev",
     "build": "node ./node_modules/astro/bin/astro.mjs build",
+    "build:preview": "PREVIEW=1 node ./node_modules/astro/bin/astro.mjs build",
     "preview": "node ./node_modules/astro/bin/astro.mjs preview",
     "check": "node ./node_modules/astro/bin/astro.mjs check"
   },
