@@ -1,28 +1,38 @@
 ---
 /**
- * Client Preview Access Gate & Slim Review Ribbon.
- * Rendered ONLY when PREVIEW=1 (import.meta.env / __PREVIEW_MODE__).
- * Supports:
- * 1) Shareable unguessable review link: ?access=<PREVIEW_TOKEN> (unlocks immediately in sessionStorage)
- * 2) Simple passcode entry (default: JIDDAH2027) for manual client entry
+ * Client Preview Top Ribbon + Optional Insecure Client-Side Fallback Gate.
+ *
+ * SECURITY NOTE:
+ * - Real preview protection is enforced server-side (Cloudflare Zero Trust Access,
+ *   Cloudflare Pages Functions Basic Auth in functions/_middleware.ts, or
+ *   Vercel/Netlify Password Protection). See docs/PREVIEW_ACCESS.md.
+ * - The client-side JS passcode modal below is DISABLED BY DEFAULT and activates
+ *   ONLY when PREVIEW_CLIENT_FALLBACK=1 is explicitly set. Client-side JS gates
+ *   are NOT secure (HTML remains in the response) and exist strictly as a visual
+ *   fallback for offline/local static review.
  */
 const isPreview = typeof __PREVIEW_MODE__ !== 'undefined' && __PREVIEW_MODE__;
+const useClientFallback =
+  typeof __PREVIEW_CLIENT_FALLBACK__ !== 'undefined' && __PREVIEW_CLIENT_FALLBACK__;
 const passcode = typeof __PREVIEW_PASSCODE__ !== 'undefined' ? __PREVIEW_PASSCODE__ : 'JIDDAH2027';
-const token = typeof __PREVIEW_TOKEN__ !== 'undefined' ? __PREVIEW_TOKEN__ : 'jiddah-nsaggu-2027-review';
+const token =
+  typeof __PREVIEW_TOKEN__ !== 'undefined' ? __PREVIEW_TOKEN__ : 'jiddah-nsaggu-2027-review';
 ---
 
 {isPreview && (
-  <>
-    <div class="preview-ribbon" id="preview-ribbon" role="region" aria-label="Client preview notice">
-      <div class="container preview-ribbon__inner">
-        <p>
-          <strong>Client Preview Mode</strong> — Private review build (noindex). Items marked
-          <em>“Sample — school to confirm”</em> show where school content is still needed.
-        </p>
-        <a href="/preview-notes" class="preview-ribbon__link">Open School Content Checklist &rarr;</a>
-      </div>
+  <div class="preview-ribbon" id="preview-ribbon" role="region" aria-label="Client preview notice">
+    <div class="container preview-ribbon__inner">
+      <p>
+        <strong>Client Preview Mode</strong> — Private review build (noindex). Items marked
+        <em>“Sample — school to confirm”</em> or <em>“Pending Bursar confirmation”</em> show where school content is still needed.
+      </p>
+      <a href="/preview-notes" class="preview-ribbon__link">Open School Content Checklist &rarr;</a>
     </div>
+  </div>
+)}
 
+{useClientFallback && (
+  <>
     <div
       class="preview-gate"
       id="preview-gate"
@@ -35,11 +45,11 @@ const token = typeof __PREVIEW_TOKEN__ !== 'undefined' ? __PREVIEW_TOKEN__ : 'ji
     >
       <div class="preview-gate__card">
         <img src="/brand/jiddah-crest.svg" alt="Jiddah Islamic Schools Crest" width="64" height="80" />
-        <p class="preview-gate__eyebrow">Private Client Review · Not Indexed</p>
+        <p class="preview-gate__eyebrow">Offline Fallback Gate · Not Secure for Public Hosting</p>
         <h2 id="preview-gate-title">Jiddah Islamic Schools — Website Preview</h2>
         <p class="preview-gate__desc">
-          Enter the review passcode shared with school leadership to inspect the Stage D preview
-          and content checklist.
+          Enter the review passcode to inspect the preview. For hosted previews, use Cloudflare
+          Access or Edge Basic Auth (<code>docs/PREVIEW_ACCESS.md</code>).
         </p>
 
         <form class="preview-gate__form" id="preview-gate-form">
@@ -54,7 +64,7 @@ const token = typeof __PREVIEW_TOKEN__ !== 'undefined' ? __PREVIEW_TOKEN__ : 'ji
           <button type="submit" class="btn btn--action">Enter Preview</button>
         </form>
         <p class="preview-gate__err" id="preview-gate-err" hidden>
-          Incorrect passcode. Please use the passcode or direct preview link provided.
+          Incorrect passcode. Please use the passcode provided.
         </p>
       </div>
     </div>
@@ -71,7 +81,10 @@ const token = typeof __PREVIEW_TOKEN__ !== 'undefined' ? __PREVIEW_TOKEN__ : 'ji
           if (params.get('access') === tok) {
             sessionStorage.setItem(key, '1');
             params.delete('access');
-            var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+            var clean =
+              window.location.pathname +
+              (params.toString() ? '?' + params.toString() : '') +
+              window.location.hash;
             window.history.replaceState({}, '', clean);
           }
           var unlocked = sessionStorage.getItem(key) === '1';

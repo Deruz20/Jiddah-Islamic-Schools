@@ -17,6 +17,7 @@ function walkFiles(dir, ext, results = []) {
 }
 
 const isPreview = process.env.PREVIEW === '1';
+const enableClientFallback = process.env.PREVIEW_CLIENT_FALLBACK === '1';
 const previewPasscode = process.env.PREVIEW_PASSCODE || 'JIDDAH2027';
 const previewToken = process.env.PREVIEW_TOKEN || 'jiddah-nsaggu-2027-review';
 
@@ -126,6 +127,7 @@ export default defineConfig({
   vite: {
     define: {
       __PREVIEW_MODE__: JSON.stringify(isPreview),
+      __PREVIEW_CLIENT_FALLBACK__: JSON.stringify(isPreview && enableClientFallback),
       __PREVIEW_PASSCODE__: JSON.stringify(previewPasscode),
       __PREVIEW_TOKEN__: JSON.stringify(previewToken),
     },
