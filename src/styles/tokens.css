@@ -1,64 +1,60 @@
-/* Jiddah Islamic Schools — design tokens.
-   Structure inherited from the reference template; palette = forest green + uniform orange + honor gold + turquoise accent. */
-h1, h2, h3, h4, h5 { font-family: "Jiddah Display", Georgia, serif; }
-div, ul, li, ol, p, h6 { font-family: "Jiddah Sans", system-ui, sans-serif; }
-body { font-family: "Jiddah Sans", system-ui, sans-serif; position: relative; }
+h1, h2, h3, h4, h5 { font-family: "ITC Leawood W03 Bold", serif; }
+div, ul, li, ol, p, h6 { font-family: museo-sans, sans-serif; }
+body { font-family: museo-sans, "Work Sans", sans-serif; position: relative; }
 .trans { -webkit-transition: all 0.3s ease; -moz-transition: all 0.3s ease; -o-transition: all 0.3s ease; transition: all 0.3s ease; }
 
 :root {
-  --color-gray-1: #f8f9f7;
-  --color-gray-2: #e8ede9;
-  --color-gray-3: #dbe3dd;
-  --color-gray-4: #c6d1c9;
-  --color-gray-5: #FBF8F1;
-  --color-gray-6: #66756b;
-  --color-gray-7: #46564c;
-  --color-gray-8: #46564c;
-  --color-gray-9: #1b2a21;
-  --color-gray-10: #0F2E20;
+  --color-gray-1: #f8faf8;
+  --color-gray-2: #e9efec;
+  --color-gray-3: #dce5e0;
+  --color-gray-4: #c6d3cc;
+  --color-gray-5: #FAF8F3;
+  --color-gray-6: #637369;
+  --color-gray-7: #3f5147;
+  --color-gray-8: #36473d;
+  --color-gray-9: #16281e;
+  --color-gray-10: #0A2517;
   --color-white: #ffffff;
-  --color-light: #e8ede9;
-  --color-dark: #0F2E20;
-  --color-black: #0A2418;
+  --color-light: #e9efec;
+  --color-dark: #0A2517;
+  --color-black: #061A10;
 
-  --color-primary-lightest: #D7EEEA;
-  --color-primary-lighter: #9ED6CF;
-  --color-primary-light: #E6F2F0;
-  --color-primary: #2FA39A;
-  --color-primary-dark: #1E8A82;
-  --color-primary-darker: #17756F;
-  --color-primary-darkest: #0B2D28;
-  --color-secondary-lightest: #F8D2B4;
-  --color-secondary-lighter: #F2A266;
-  --color-secondary-light: #EC8A44;
-  --color-secondary: #E8803A;
-  --color-secondary-dark: #C4561B;
-  --color-secondary-darker: #A8470F;
-  --color-secondary-darkest: #7A3309;
-  --color-vibrant: #E8803A;
-  --color-red: #B3382C;
-  --color-other: #2FA39A;
+  --color-primary-lightest: #D7EFE9;
+  --color-primary-lighter: #9AD8CB;
+  --color-primary-light: #E7F4F4;
+  --color-primary: #14968F;
+  --color-primary-dark: #0F7B76;
+  --color-primary-darker: #0B5D69;
+  --color-primary-darkest: #062520;
 
-  /* Brand: orange is the action colour; gold is reserved for honours, rules and ornaments. */
-  --color-yellow: #C4561B;
-  --color-yellow-light: #E8803A;
-  --color-yellowest: #A8470F;
-  --color-gold: #C99A2E;
-  --color-gold-light: #E3BC62;
-  --color-green: #14452B;
-  --color-green-deep: #0F2E20;
-  --color-teal: #17756F;
-  --color-blue: #0F5F63;
-  --color-footergrey: #16402B;
-  --color-brown: #14452B;
+  --color-secondary-lightest: #FBE0C4;
+  --color-secondary-lighter: #F5AE6C;
+  --color-secondary-light: #EE8833;
+  --color-secondary: #E57217;
+  --color-secondary-dark: #C85D0B;
+  --color-secondary-darker: #9E4706;
+  --color-secondary-darkest: #6E3003;
+
+  --color-vibrant: #E57217;
+  --color-red: #C0352B;
+  --color-other: #14968F;
+
+  /* 4-Color Enterprise Architecture:
+     1. Obsidian & Jewel Emerald (--color-black / --color-brown / --color-footergrey)
+     2. Unified Vibrant Amber-Orange (--color-yellow: #E57217 — ZERO pastel salmon clash)
+     3. Royal Islamic Gold (--color-gold: #F2B830)
+     4. Deep Bosphorus Teal Accent (--color-blue: #0B5D69) */
+  --color-yellow: #E57217;
+  --color-yellow-light: #F28B30;
+  --color-yellowest: #C25A0A;
+  --color-gold: #F2B830;
+  --color-gold-light: #F7CB59;
+  --color-green: #0C6B3C;
+  --color-green-deep: #08331E;
+  --color-blue: #0B5D69;
+  --color-footergrey: #0D3822;
+  --color-brown: #0C6B3C;
   --white: #ffffff;
   --primecolor: #ffffff;
   --headerHeight: 0px;
-}
-
-/* On deep-green surfaces the brand orange lifts to its bright tint so text keeps AA contrast. */
-.header, .headerWrap, #footerArea, footer, .footer, .subfooter,
-.contentArea._bg-black, .contentArea._bg-gray-dark, .contentArea._bg-gray-darker, .contentArea._bg-gray-darkest,
-.pageBanner, .videoBanner, .mobileMenu, .jbHero {
-  --color-yellow: #EE8A42;
 }

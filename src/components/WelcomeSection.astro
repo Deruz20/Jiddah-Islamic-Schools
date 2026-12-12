@@ -13,9 +13,14 @@ import { WELCOME_DATA } from '../data/home';
                 <div class="twoCol row _align-items-center">
                   <div class="twoColLeft col-lg-4">
                     <div class="mwPageArea">
-                      <div class="animate aos-init" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+                      <div class="animate aos-init" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
                         <div class="hideonemobile">
-                          <img src={WELCOME_DATA.image} alt="Jiddah Islamic Schools crest" />
+                          <div class="jbWelcomePortrait">
+                            <img src={WELCOME_DATA.image} alt="Jiddah Islamic Schools student prefect addressing campus assembly" />
+                            <div class="jbWelcomeSeal" aria-hidden="true">
+                              <img src="/brand/jiddah-crest-light.svg" alt="" />
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -23,7 +28,7 @@ import { WELCOME_DATA } from '../data/home';
 
                   <div class="twoColRight col-lg-8">
                     <div class="mwPageArea">
-                      <div class="animate aos-init" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+                      <div class="animate aos-init" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
                         <div class="mwPageBlock Content">
                           <div class="blockContents">
                             <h6>{WELCOME_DATA.eyebrow}</h6>
@@ -56,15 +61,11 @@ import { WELCOME_DATA } from '../data/home';
                             </div>
                           </div>
                         </div>
+                        <div class="Clear"></div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div class="mwPageBlock Spacer">
-              <div class="blockContents">
-                <div class="mwSpacer medium hor"></div>
               </div>
             </div>
             <div class="Clear"></div>

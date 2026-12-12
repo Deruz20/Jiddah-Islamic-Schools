@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" width="1100" height="260" role="img" aria-label="Jiddah Islamic Schools Institutional Journey">
+  <rect width="1100" height="260" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(242,184,48,0.4)" stroke-width="1.5"/>
+  <line x1="70" y1="130" x2="1030" y2="130" stroke="#F2B830" stroke-width="4"/>
+  <g>
+    <line x1="110" y1="130" x2="110" y2="88" stroke="#E57217" stroke-width="2.5"/>
+    <circle cx="110" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
+    <text x="110" y="40" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">FOUNDATION</text>
+    <text x="110" y="60" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">Nsaggu Campus</text>
+    <text x="110" y="79" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Established along Nakawuka Rd</text>
+  </g>
+  <g>
+    <line x1="330" y1="130" x2="330" y2="172" stroke="#E57217" stroke-width="2.5"/>
+    <circle cx="330" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
+    <text x="330" y="188" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">DUAL TRACK</text>
+    <text x="330" y="208" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">NCDC &amp; Theology</text>
+    <text x="330" y="227" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Nursery to P.7 Day &amp; Boarding</text>
+  </g>
+  <g>
+    <line x1="550" y1="130" x2="550" y2="88" stroke="#E57217" stroke-width="2.5"/>
+    <circle cx="550" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
+    <text x="550" y="40" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">TAHFEEDH WING</text>
+    <text x="550" y="60" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">Hifdh &amp; 6 Mutuun</text>
+    <text x="550" y="79" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Full-time residential centre</text>
+  </g>
+  <g>
+    <line x1="770" y1="130" x2="770" y2="172" stroke="#E57217" stroke-width="2.5"/>
+    <circle cx="770" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
+    <text x="770" y="188" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">DUAL EXAMS</text>
+    <text x="770" y="208" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">P.6 IPLE &amp; P.7 PLE</text>
+    <text x="770" y="227" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">National &amp; Islamic distinction</text>
+  </g>
+  <g>
+    <line x1="990" y1="130" x2="990" y2="88" stroke="#E57217" stroke-width="2.5"/>
+    <circle cx="990" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
+    <text x="990" y="40" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">2027 VISION</text>
+    <text x="990" y="60" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">CAPE &amp; Growth</text>
+    <text x="990" y="79" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Swimming, ICT, Sports &amp; Bursary</text>
+  </g>
+</svg>

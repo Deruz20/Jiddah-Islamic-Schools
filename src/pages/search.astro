@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
-import { MEGA_MENUS, CURRENT_FAMILIES_LINKS, UTILITY_LEFT_LINKS, UTILITY_RIGHT_LINKS } from '../data/navigation';
+import { MEGA_MENUS, CURRENT_FAMILIES_LINKS, UTILITY_LEFT_LINKS, UTILITY_RIGHT_LINKS, HEADER_CTAS } from '../data/navigation';
 import subpagesRaw from '../data/subpages.json';
 
 interface RawPage {
@@ -25,11 +25,11 @@ const navItems = [
     href: l.href,
     summary: `Resources for Jiddah families: ${l.label}`,
   })),
-  ...[...UTILITY_LEFT_LINKS, ...UTILITY_RIGHT_LINKS].map((l) => ({
+  ...[...UTILITY_LEFT_LINKS, ...UTILITY_RIGHT_LINKS, HEADER_CTAS.apply, HEADER_CTAS.support].map((l) => ({
     title: l.label,
-    category: 'Quick Links',
+    category: 'Portals & Quick Access',
     href: l.href,
-    summary: `Quick access: ${l.label}`,
+    summary: `Direct portal & quick access: ${l.label}`,
   })),
 ];
 
@@ -51,8 +51,8 @@ const allSearchItems = [...uniqueNav, ...extraSubpageItems];
 <BaseLayout title="Search | Jiddah Islamic Schools">
   <PageBanner
     title="Search Jiddah"
-    description="Search admissions, school fees, Nursery–P.7 academics, Full-Time Tahfeedh, daily boarding schedules, and parent resources."
-    background="/images/site/banner-campus.webp"
+    description="Search admissions portals, 2027 tuition schedules, Nursery–P.7 academics, Full-Time Tahfeedh, daily boarding life, and parent resources."
+    background="/images/real/campus-sky.webp"
   />
 
   <div class="contentArea contentAreaLarge _bg-white content-style">

@@ -1,100 +1,294 @@
 /* ==========================================================================
-   Jiddah Islamic Schools — identity layer on top of the template stylesheet.
-   Palette: forest green (structure) · uniform orange (action) · honor gold (rules, stats, ornament) · turquoise (accent)
+   Jiddah Islamic Schools — Enterprise Design Polish on the Master Template
+   4-Color Harmony: Obsidian/Emerald (#061A10 / #0C6B3C) · Vibrant Amber-Orange (#E57217)
+   · Royal Islamic Gold (#F2B830) · Bosphorus Teal Accent (#0B5D69)
    ========================================================================== */
 :root {
-  --jb-forest-950: #0A2418;
-  --jb-forest-900: #0F2E20;
-  --jb-forest-800: #16402B;
-  --jb-forest-700: #1F5A3A;
-  --jb-green: #14452B;
-  --jb-orange: #C4561B;
-  --jb-orange-bright: #EE8A42;
-  --jb-gold: #C99A2E;
-  --jb-gold-light: #E3BC62;
-  --jb-teal: #17756F;
-  --jb-teal-light: #E6F2F0;
-  --jb-cream: #FBF8F1;
+  --jb-obsidian: #061A10;
+  --jb-forest-900: #0A2819;
+  --jb-forest-800: #0D3822;
+  --jb-emerald: #0C6B3C;
+  --jb-emerald-bright: #118A47;
+  --jb-orange: #E57217;
+  --jb-orange-dark: #C25A0A;
+  --jb-gold: #F2B830;
+  --jb-gold-deep: #C89214;
+  --jb-teal: #0B5D69;
+  --jb-teal-tint: #E7F4F4;
+  --jb-emerald-tint: #EAF5EE;
+  --jb-cream: #FCF9F2;
 }
 
-/* ---------- Arabic + ornaments ---------- */
-.jbArabic, [lang="ar"] { font-family: "Jiddah Arabic", "Amiri", "Noto Naskh Arabic", serif; font-weight: 400; letter-spacing: 0; font-variant: normal; }
-.jbHeroArabic { color: var(--jb-gold-light); font-size: clamp(22px, 3vw, 34px); margin: 0 0 12px; line-height: 1.5; text-align: center; text-shadow: 0 2px 12px rgba(10,36,24,.6); }
-.jbFooterMotto { font-family: "Jiddah Display", serif; font-style: italic; font-size: 19px; color: var(--jb-gold-light) !important; }
-#footerArea .jbArabic { font-size: 22px; color: #fff; }
-.decoLine._bg-secondary { background: var(--jb-gold) !important; }
-
-/* ---------- Header lockup (crest + wordmark, matches template header behaviour) ---------- */
-.jbLockup { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.headerTwo .headerLogo img.jbLockupCrest { width: auto !important; max-width: none !important; height: clamp(48px, 4.3vw, 68px); flex: 0 0 auto; transition: height .25s ease; filter: drop-shadow(0 2px 6px rgba(10,36,24,.35)); }
-.jbLockupText { display: flex; flex-direction: column; line-height: 1.05; }
-.jbLockupText b { font-family: "Jiddah Display", serif; font-weight: 700; font-size: clamp(15.5px, 1.32vw, 22px); letter-spacing: .05em; text-transform: uppercase; color: #fff; white-space: nowrap; transition: color .25s ease, font-size .25s ease; }
-.jbLockupText i { font-family: "Jiddah Sans", sans-serif; font-style: normal; font-size: clamp(7.2px, 0.58vw, 9px); letter-spacing: .2em; text-transform: uppercase; color: var(--jb-gold-light); margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(227,188,98,.7); white-space: nowrap; }
-.headerTwo .headerLogo { width: auto !important; padding: 0 clamp(8px, 1vw, 18px) 0 0 !important; }
-.headerTwo .headerLogo a { display: block; }
-.headerTwo.stuck .headerLogo { width: auto !important; }
-.headerTwo.stuck .headerLogo img.jbLockupCrest { height: 46px; }
-.headerTwo.stuck .jbLockupText b { font-size: clamp(15px, 1.18vw, 19px); color: var(--jb-forest-900); }
-.headerTwo.stuck .jbLockupText i { color: var(--jb-orange); border-color: var(--jb-orange); }
-.headerTwo .utilityBarSearch { margin-left: 8px; margin-right: clamp(14px, 1.7vw, 26px) !important; }
-.headerTwo .utilityBarSearch .searchBtn { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24); color: #fff; }
-.headerTwo.stuck .utilityBarSearch .searchBtn { background: #fff; border-color: #DDE5DF; color: var(--jb-forest-900); }
-@media (max-width: 1023px) { .headerTwo .headerLogo img.jbLockupCrest { height: 50px; } .jbLockupText b { font-size: 18px; } .jbLockupText i { font-size: 8px; letter-spacing: .16em; } }
-@media (max-width: 575px) { .headerTwo .headerLogo img.jbLockupCrest { height: 42px; } .jbLockupText b { font-size: 14.5px; } .jbLockupText i { display: none; } }
-
-/* ---------- Hero ---------- */
-.videoBannerOne .videoBannerTitle { color: #fff !important; }
-.videoBannerOne.videoBannerLarge .videoBannerParagraph {
-  color: var(--jb-forest-950) !important;
-  -webkit-text-stroke: 1.5px var(--jb-gold-light) !important;
-  text-shadow: 0 2px 16px rgba(10, 36, 24, 0.78), 0 0 24px rgba(212, 160, 36, 0.28) !important;
+/* ---------- Arabic Typography & Gold Ornaments ---------- */
+.jbArabic, [lang="ar"] {
+  font-family: "Jiddah Arabic", "Amiri", serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant: normal;
 }
-.videoBannerWrap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,36,24,.62) 0%, rgba(10,36,24,.38) 42%, rgba(10,36,24,.78) 100%) !important; z-index: 1; pointer-events: none; }
-.videoBannerInner, .playbutton { z-index: 2; }
+.decoLine._bg-secondary {
+  background: var(--jb-gold) !important;
+}
 
-/* ---------- Navbar Gold Hairlines & 4-Color MegaMenu Harmony ---------- */
-.headerTwo .headerMenu > .Menu > .blockContents > ul > li {
-  border-right-color: rgba(227, 188, 98, 0.65) !important;
+/* ---------- Commanding Architectural Header Logo (277x140 Bishop Foley Scale) ---------- */
+.headerTwo .headerLogo a {
+  display: block;
+  position: relative;
 }
-.headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li {
-  border-right-color: var(--jb-gold) !important;
+.headerTwo .headerLogo img.logoOnDark,
+.headerTwo .headerLogo img.logoOnLight {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  filter: drop-shadow(0 3px 10px rgba(6, 26, 16, 0.45));
 }
-.headerTwo .headerMenu > .Menu > .blockContents > ul > li:last-child {
+.headerTwo .headerLogo img.logoOnLight {
+  display: none;
+  filter: none;
+}
+.headerTwo.stuck .headerLogo img.logoOnDark {
+  display: none;
+}
+.headerTwo.stuck .headerLogo img.logoOnLight {
+  display: block;
+}
+@media (min-width: 1024px) {
+  .headerTwo .headerLogo {
+    width: clamp(205px, 17.5vw, 285px) !important;
+    padding: 4px 16px 0 0 !important;
+  }
+  .headerTwo.stuck .headerLogo {
+    width: clamp(175px, 14vw, 215px) !important;
+    padding-top: 2px !important;
+  }
+}
+@media (max-width: 1023px) {
+  .headerTwo .headerLogo {
+    width: 195px !important;
+    padding: 4px 10px 0 0 !important;
+  }
+}
+@media (max-width: 575px) {
+  .headerTwo .headerLogo {
+    width: 162px !important;
+    padding: 2px 6px 0 0 !important;
+  }
+}
+
+/* ---------- Navbar Gold Hairlines, Search Circle & 4-Color MegaMenus ---------- */
+.headerTwo .headerMenu > .Menu > .blockContents > ul > li > a {
+  border-right: 1px solid rgba(242, 184, 48, 0.72) !important;
+  font-weight: 600;
+  padding-left: clamp(8px, 0.85vw, 14px) !important;
+  padding-right: clamp(8px, 0.85vw, 14px) !important;
+}
+.headerTwo .headerMenu {
+  margin-right: clamp(18px, 1.8vw, 34px) !important;
+}
+.headerTwo .utilityBarSearch {
+  margin-right: clamp(12px, 1.2vw, 22px) !important;
+  flex-shrink: 0;
+}
+.headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a {
+  border-right-color: var(--jb-gold-deep) !important;
+}
+.headerTwo .headerMenu > .Menu > .blockContents > ul > li:last-child > a {
   border-right: none !important;
 }
-.mma .mmContentWrap, .mma .mmContentImage { background: #FCF9F2; }
-.mmb .mmContentWrap, .mmb .mmContentImage { background: #FDF4EB; }
-.mmb .mmMenuWrap { border-right: 2px solid var(--jb-orange); }
-.mmb h3 { color: var(--jb-orange); }
-.mmb p a { border-color: var(--jb-orange); color: var(--jb-orange); }
-.mmb p a:hover { background: var(--jb-forest-950); border-color: var(--jb-forest-950); color: #fff; }
-.mmd .mmContentWrap, .mmd .mmContentImage { background: #FBF5E4; }
-.mmd .mmMenuWrap { border-right: 2px solid #9A6F0B; }
-.mmd h3 { color: #8A6208; }
-.mmd p a { border-color: #8A6208; color: #8A6208; }
-.mmd p a:hover { background: var(--jb-forest-950); border-color: var(--jb-forest-950); color: #fff; }
-
-/* ---------- Animated 3-Color Scroll Bars (Gold + Uniform Orange + Forest Emerald) ---------- */
-.start_animation .bar-1 { background: #D4A024 !important; }
-.animated-bars .aba .bar-1::after { border-left-color: #D4A024 !important; }
-.start_animation .bar-2 { background: #D85F1E !important; }
-.animated-bars .abb .bar-2::after { border-left-color: #D85F1E !important; }
-.start_animation .bar-3 { background: #14452B !important; }
-.animated-bars > .bar-3::after { border-left-color: #14452B !important; }
-
-/* ---------- Subfooter, Testimonial & Footer Refinements ---------- */
-.subfooterContent {
-  background:
-    linear-gradient(90deg, rgba(10, 36, 24, 0.94) 0%, rgba(10, 36, 24, 0.84) 50%, rgba(20, 69, 43, 0.62) 100%),
-    url('/images/site/school-facade-wide.webp') center center / cover no-repeat !important;
+.headerTwo .utilityBarSearch .searchBtn {
+  background: rgba(6, 26, 16, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
 }
-.subfooterContent h2 { color: #fff !important; }
+.headerTwo.stuck .utilityBarSearch .searchBtn {
+  background: #ffffff;
+  border: 1px solid #DCE5E0;
+  color: var(--jb-obsidian);
+}
+
+/* MegaMenu 4-Color Pillar Rotation (matching Bishop Foley's color-coded right panels) */
+.mma .mmContentWrap, .mma .mmContentImage { background: #FCF8EF; }
+.mma .mmMenuWrap { border-right: 2px solid var(--jb-orange); }
+.mma h3 { color: var(--jb-orange); }
+
+.mmb .mmContentWrap, .mmb .mmContentImage { background: var(--jb-teal-tint); }
+.mmb .mmMenuWrap { border-right: 2px solid var(--jb-teal); }
+.mmb h3 { color: var(--jb-teal); }
+.mmb p a { border-color: var(--jb-teal); color: var(--jb-teal); }
+
+.mmc .mmContentWrap, .mmc .mmContentImage { background: var(--jb-emerald-tint); }
+.mmc .mmMenuWrap { border-right: 2px solid var(--jb-emerald); }
+.mmc h3 { color: var(--jb-emerald); }
+.mmc p a { border-color: var(--jb-emerald); color: var(--jb-emerald); }
+
+.mmd .mmContentWrap, .mmd .mmContentImage { background: #FBF4E1; }
+.mmd .mmMenuWrap { border-right: 2px solid #B07D08; }
+.mmd h3 { color: #9A6C05; }
+.mmd p a { border-color: #9A6C05; color: #9A6C05; }
+
+.mme .mmContentWrap, .mme .mmContentImage { background: var(--jb-emerald-tint); }
+.mme .mmMenuWrap { border-right: 2px solid var(--jb-emerald); }
+.mme h3 { color: var(--jb-emerald); }
+.mme p a { border-color: var(--jb-emerald); color: var(--jb-emerald); }
+
+.mmf .mmContentWrap, .mmf .mmContentImage { background: #FCF8EF; }
+.mmf .mmMenuWrap { border-right: 2px solid var(--jb-orange); }
+.mmf h3 { color: var(--jb-orange); }
+.mmf p a { border-color: var(--jb-orange); color: var(--jb-orange); }
+
+.mmh .mmContentWrap, .mmh .mmContentImage { background: var(--jb-teal-tint); }
+.mmh .mmMenuWrap { border-right: 2px solid var(--jb-teal); }
+.mmh h3 { color: var(--jb-teal); }
+.mmh p a { border-color: var(--jb-teal); color: var(--jb-teal); }
+
+.megaMenu .mmInner,
+.megaMenu .mmContentWrap,
+.megaMenu .mmContentImage {
+  height: auto !important;
+  min-height: 380px;
+}
+.megaMenu .mmMenuWrap {
+  height: auto !important;
+  min-height: 380px;
+  padding: 20px 0 !important;
+}
+.megaMenu .mmMenuWrap li {
+  padding: 6px 14px 6px 26px !important;
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+}
+.megaMenu .mmContentImage img {
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(6, 26, 16, 0.14);
+}
+
+/* ---------- Hero Stage — Crystal-Clear Center Video + Monumental ITC Leawood Headline ---------- */
+.videoBannerOne .videoBannerWrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 26, 16, 0.82) 0%,
+    rgba(6, 26, 16, 0.22) 24%,
+    rgba(6, 26, 16, 0.12) 54%,
+    rgba(6, 26, 16, 0.84) 100%
+  ) !important;
+  z-index: 1;
+  pointer-events: none;
+}
+.videoBannerOne .videoBannerTitle {
+  color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(6, 26, 16, 0.9) !important;
+}
+.videoBannerOne.videoBannerLarge .videoBannerParagraph {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-weight: 900 !important;
+  font-variant: normal !important;
+  text-transform: uppercase !important;
+  font-size: clamp(46px, 6.4vw, 88px) !important;
+  max-width: min(820px, 94vw) !important;
+  color: #05160E !important;
+  -webkit-text-fill-color: #05160E !important;
+  -webkit-text-stroke: 2.2px var(--jb-gold) !important;
+  paint-order: stroke fill;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(242, 184, 48, 0.22) !important;
+  letter-spacing: 0.03em;
+  line-height: 1 !important;
+}
+.videoBannerOne.videoBannerLarge .videoBannerParagraph .hero-lead-cap {
+  font-size: 1.24em;
+}
+.videoBannerOne .playbutton a {
+  color: var(--jb-gold) !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Venture Floating Cards & 3-Color Animated Scroll Bars ---------- */
+.homeFourCol img {
+  width: 88px;
+  height: 82px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+.start_animation .bar-1 { background: var(--jb-gold) !important; }
+.animated-bars .aba .bar-1::after { border-left-color: var(--jb-gold) !important; }
+.start_animation .bar-2 { background: var(--jb-orange) !important; }
+.animated-bars .abb .bar-2::after { border-left-color: var(--jb-orange) !important; }
+.start_animation .bar-3 { background: var(--jb-emerald) !important; }
+.animated-bars > .bar-3::after { border-left-color: var(--jb-emerald) !important; }
+
+/* ---------- Welcome Portrait Frame ---------- */
+.jbWelcomePortrait {
+  position: relative;
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #E2E9E4;
+  border-top: 6px solid var(--jb-orange);
+  box-shadow: 0 20px 48px rgba(6, 26, 16, 0.15);
+}
+.jbWelcomePortrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.jbWelcomeSeal {
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  width: 86px;
+  height: 86px;
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--jb-obsidian);
+  border: 3px solid var(--jb-gold);
+  box-shadow: 0 10px 25px rgba(6, 26, 16, 0.35);
+}
+.jbWelcomeSeal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- StatsTabs 3-Color Harmony (Amber-Orange · Jewel Emerald · Bosphorus Teal) ---------- */
+.tabsLeft.Academics { background: var(--jb-orange) !important; }
+.tabBtnAcademics { color: var(--jb-orange) !important; }
+.tabAcademics .countUpNum, .tabAcademics .countUpSymbol { color: var(--jb-orange) !important; }
+
+.tabsLeft.Athletics { background: var(--jb-emerald) !important; }
+.tabBtnAthletics { color: var(--jb-emerald) !important; }
+.tabAthletics { background: var(--jb-emerald-tint) !important; }
+.tabBtnAthletics.active { background: var(--jb-emerald-tint) !important; }
+.tabAthletics .countUpNum, .tabAthletics .countUpSymbol { color: var(--jb-emerald) !important; }
+
+.tabsLeft.Extracurricular { background: var(--jb-teal) !important; }
+.tabBtnExtracurricular { color: var(--jb-teal) !important; }
+.tabExtracurricular { background: var(--jb-teal-tint) !important; }
+.tabBtnExtracurricular.active { background: var(--jb-teal-tint) !important; }
+.tabExtracurricular .countUpNum, .tabExtracurricular .countUpSymbol { color: var(--jb-teal) !important; }
+
+/* ---------- Experience CTA, Perspectives, Testimonials & Subfooter ---------- */
+.homeCTAWrap {
+  background: url('/images/real/assembly-uniforms.webp') center center / cover no-repeat !important;
+}
+.homeCTAInner {
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0.72) 0%, rgba(12, 68, 39, 0.78) 100%) !important;
+}
+.PerspectivesInner {
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0.14) 0%, rgba(6, 26, 16, 0.52) 48%, rgba(6, 26, 16, 0.93) 100%) !important;
+}
+.PerspectivesWrap h6 {
+  color: var(--jb-gold) !important;
+}
 .studentCarousel .studentOverlay {
-  background: linear-gradient(180deg, rgba(10, 36, 24, 0) 0%, rgba(10, 36, 24, 0.62) 100%) !important;
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0.05) 0%, rgba(6, 26, 16, 0.58) 100%) !important;
 }
 .studentCarousel .twoColRight {
   background: var(--jb-forest-900);
-  border-color: rgba(227, 188, 98, 0.32) !important;
+  border-color: rgba(242, 184, 48, 0.35) !important;
 }
 .studentCarousel .twoColRight .studentInfo h1,
 .studentCarousel .twoColRight .studentInfo h2,
@@ -102,12 +296,31 @@
 .studentCarousel .twoColRight .studentInfo h4,
 .studentCarousel .twoColRight .studentInfo h5,
 .studentCarousel .twoColRight .studentInfo h6 {
-  font-family: "Jiddah Display", Georgia, serif !important;
-  font-style: italic;
+  font-family: "ITC Leawood W03 Bold Italic", Georgia, serif !important;
 }
-.newsletterHolder h3, .newsletterHolder p { color: #fff !important; }
-.newsletterHolder .snsLink a { color: #fff !important; border-color: rgba(255,255,255,0.55) !important; }
-.newsletterHolder .inputGroup .mwInput.button input { width: auto !important; min-width: 178px; padding: 0 24px !important; white-space: nowrap; }
+.subfooterContent {
+  background:
+    linear-gradient(90deg, rgba(6, 26, 16, 0.94) 0%, rgba(6, 26, 16, 0.82) 46%, rgba(12, 68, 39, 0.55) 100%),
+    url('/images/real/campus-facade.webp') center center / cover no-repeat !important;
+}
+.subfooterContent h2 {
+  color: #ffffff !important;
+}
+
+/* ---------- Subtle 8-Point Islamic Star Lattice on Deep Emerald Surfaces ---------- */
+._bg-gray-dark, ._bg-gray-darkest, ._bg-black, .footer._bg-footergrey {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 6l6.5 15 15-6.5-6.5 15 15 6.5-15 6.5 6.5 15-15-6.5-6.5 15-6.5-15-15 6.5 6.5-15-15-6.5 15-6.5-6.5-15 15 6.5z' fill='none' stroke='%23F2B830' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* ---------- Newsletter & Footer Polish ---------- */
+.newsletterHolder h3, .newsletterHolder p { color: #ffffff !important; }
+.newsletterHolder .snsLink a { color: #ffffff !important; border-color: rgba(255, 255, 255, 0.6) !important; }
+.newsletterHolder .inputGroup .mwInput.button input {
+  width: auto !important;
+  min-width: 145px;
+  padding: 0 28px !important;
+  background: var(--jb-obsidian) !important;
+}
 @media (max-width: 575px) {
   .newsletterHolderWrap { padding: 36px 20px 20px !important; }
   .newsletterHolder .inputGroup { display: flex; flex-direction: column; gap: 10px; }
@@ -115,11 +328,12 @@
   .newsletterHolder .inputGroup .mwInput.button,
   .newsletterHolder .inputGroup .mwInput.button input { width: 100% !important; margin-left: 0 !important; }
 }
-.PerspectivesInner {
-  background: linear-gradient(180deg, rgba(10, 36, 24, 0.22) 0%, rgba(10, 36, 24, 0.55) 48%, rgba(10, 36, 24, 0.92) 100%) !important;
-}
-.PerspectivesWrap h6 { color: var(--jb-gold-light) !important; }
-.sidebarSide .quickMenuHolder { display: block; border-radius: 4px; overflow: hidden; border: 1px solid #DDE5DF; margin-top: 18px; }
+.footerThree ul li { border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
+.footerThree .footerSecondary { background: var(--jb-obsidian) !important; border-top-color: rgba(242, 184, 48, 0.25) !important; }
+.footerThree .footerLogo img { max-width: 145px; height: auto; }
+
+/* ---------- Interior Tables, Stat Blocks, Callouts, Sidebar Menus & Orthodox Forms ---------- */
+.sidebarSide .quickMenuHolder { display: block; border-radius: 4px; overflow: hidden; border: 1px solid #DCE5E0; margin-top: 18px; }
 .sidebarSide .quickMenuHolder h5 { width: 100%; padding: 13px 18px; font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .sidebarSide .qmHolder { max-width: 100%; margin: 0; }
 .sidebarSide .qmHolder ul { text-align: left; padding: 0; margin: 0; }
@@ -127,82 +341,40 @@
 .sidebarSide .qmHolder ul li:last-child { border-bottom: 0; }
 .sidebarSide .quickMenuHolder a { display: block; padding: 10px 18px; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--jb-forest-900); }
 .sidebarSide .quickMenuHolder a:hover { background: var(--jb-cream); color: var(--jb-orange); }
+.jbBtnRow { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
 .jbBtnRow .btnHalfRoundBlack a, .jbBtnRow .btnHalfRoundYellow a { border-radius: 30px; }
-.footerThree ul li { border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
-.footerThree .footerSecondary { background: var(--jb-forest-950) !important; border-top-color: rgba(227, 188, 98, 0.25) !important; }
-.footerThree .footerLogo img { max-width: 148px; height: auto; filter: drop-shadow(0 2px 6px rgba(10,36,24,.35)); }
 
-/* ---------- Home: icon cards ---------- */
-.homeFourCol img { max-width: 92px; height: auto; }
-
-/* ---------- Welcome crest tile ---------- */
-.hideonemobile img[src$="jiddah-crest.svg"] { display: block; margin: 0 auto; width: 100%; max-width: 270px; height: auto; padding: 28px; background: var(--jb-cream); border: 1px solid #E4DCC8; border-top: 6px solid var(--jb-orange); box-shadow: 0 18px 40px rgba(10,36,24,.14); }
-
-/* ---------- Pattern: subtle 8-point-star lattice on deep-green bands ---------- */
-._bg-gray-dark, ._bg-black, .newsletterHolderWrap, .footer._bg-footergrey { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 6l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23C99A2E' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E"); }
-
-/* ---------- Sample / stock / TBC flags ---------- */
-.jbTag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 3px; font: 700 11.5px/1.35 "Jiddah Sans", sans-serif; letter-spacing: .02em; text-transform: none; font-variant: normal; vertical-align: middle; max-width: 100%; white-space: normal; background: #FFF4E5; color: #7A3309; border: 1px dashed #C4561B; }
-.jbTag .jbTagDot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
-.jbTag--bursar { background: #FDF3D8; color: #6B4A05; border-color: #B58310; }
-.jbTag--tbc { background: #E6F2F0; color: #0B4A46; border-color: #17756F; }
-.jbTag--stock { background: #EDEFEA; color: #2B3A31; border-color: #66756B; }
-._bg-gray-dark .jbTag, ._bg-black .jbTag, ._bg-primary .jbTag { background: #FFF4E5; color: #7A3309; }
-[data-stock] { position: relative; }
-[data-stock]::after { content: "Stock — replace with school photo"; position: absolute; left: 8px; bottom: 8px; z-index: 5; padding: 3px 9px; border-radius: 3px; background: rgba(251,248,241,.94); color: #2B3A31; font: 700 10.5px/1.3 "Jiddah Sans", sans-serif; pointer-events: none; border: 1px dashed #66756B; }
-.carouselItem [data-stock]::after, .galleryImg[data-stock]::after, .teamItemImg[data-stock]::after { font-size: 9.5px; }
-img[data-stock] + .jbStockFlag { display: none; }
-
-/* ---------- Tables, stats, callouts, map card (used by interior pages) ---------- */
-.jbTableWrap { overflow-x: auto; border: 1px solid #DDE5DF; border-radius: 4px; background: #fff; }
+.jbTableWrap { overflow-x: auto; border: 1px solid #DCE5E0; border-radius: 4px; background: #fff; box-shadow: 0 6px 20px rgba(6,26,16,.05); }
 .jbTable { width: 100%; border-collapse: collapse; font-size: 15.5px; min-width: 520px; }
-.jbTable caption { text-align: left; padding: 10px 14px; font-weight: 700; color: var(--jb-forest-900); caption-side: top; }
-.jbTable thead th { background: var(--jb-forest-900); color: #fff; font: 700 12px/1.3 "Jiddah Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 12px 14px; border-bottom: 3px solid var(--jb-gold); }
-.jbTable th, .jbTable td { padding: 12px 14px; border-bottom: 1px solid #E4EBE6; text-align: left; vertical-align: top; color: #1F2D25; }
-.jbTable tbody th { font-family: "Jiddah Display", serif; font-weight: 700; color: var(--jb-green); }
+.jbTable caption { text-align: left; padding: 12px 16px; font-weight: 700; color: var(--jb-forest-900); caption-side: top; }
+.jbTable thead th { background: var(--jb-forest-900); color: #fff; font: 700 12px/1.3 museo-sans, sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: left; padding: 13px 16px; border-bottom: 3px solid var(--jb-gold); }
+.jbTable th, .jbTable td { padding: 13px 16px; border-bottom: 1px solid #E4EBE6; text-align: left; vertical-align: top; color: #1B2B22; }
+.jbTable tbody th { font-family: "ITC Leawood W03 Bold", serif; font-weight: 700; color: var(--jb-emerald); }
 .jbTable tbody tr:nth-child(even) { background: var(--jb-cream); }
+
 .jbStats { text-align: center; margin: 10px -12px; }
 .jbStat { padding: 26px 12px; }
-.jbStatN { font-family: "Jiddah Display", serif; font-weight: 700; font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--jb-orange); padding-bottom: 12px; border-bottom: 3px solid var(--jb-gold); display: inline-block; min-width: 90px; }
-.jbStatL { margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--jb-forest-900); }
-._bg-gray-dark .jbStatN, ._bg-black .jbStatN { color: var(--jb-orange-bright); }
+.jbStatN { font-family: "ITC Leawood W03 Bold", serif; font-weight: 700; font-size: clamp(44px, 5.5vw, 68px); line-height: 1; color: var(--jb-orange); padding-bottom: 12px; border-bottom: 3px solid var(--jb-gold); display: inline-block; min-width: 90px; }
+.jbStatL { margin-top: 14px; font-size: 16px; font-weight: 700; color: var(--jb-forest-900); }
+._bg-gray-dark .jbStatN, ._bg-black .jbStatN { color: var(--jb-gold); }
 ._bg-gray-dark .jbStatL, ._bg-black .jbStatL { color: #fff; }
-.jbCallout { border-left: 5px solid var(--jb-green); background: var(--jb-teal-light); padding: 18px 22px; border-radius: 0 4px 4px 0; color: var(--jb-forest-900); }
+
+.jbCallout { border-left: 5px solid var(--jb-emerald); background: var(--jb-emerald-tint); padding: 18px 22px; border-radius: 0 4px 4px 0; color: var(--jb-forest-900); }
 .jbCallout p:last-child { margin-bottom: 0; }
-.jbCallout--gold { border-color: var(--jb-gold); background: #FBF3DC; }
+.jbCallout--gold { border-color: var(--jb-gold-deep); background: #FCF4DD; }
 .jbCallout--forest { border-color: var(--jb-orange); background: var(--jb-forest-900); color: #fff; }
 .jbCallout--forest * { color: #fff; }
-.jbMapCard { display: flex; gap: 20px; align-items: stretch; border: 1px solid #DDE5DF; background: var(--jb-cream); border-radius: 4px; overflow: hidden; }
-.jbMapPin { flex: 0 0 120px; display: grid; place-items: center; background: var(--jb-forest-900) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cpath d='M36 6l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23C99A2E' stroke-opacity='.25'/%3E%3C/svg%3E"); color: var(--jb-orange-bright); font-size: 44px; }
-.jbMapBody { padding: 22px 24px 22px 0; }
-.jbMapBody h4 { margin: 0 0 8px; }
-.jbBtnRow { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-@media (max-width: 575px) { .jbMapCard { flex-direction: column; } .jbMapPin { flex-basis: 90px; } .jbMapBody { padding: 0 20px 20px; } }
 
-/* ---------- Video poster slot (never loads media) ---------- */
-.jbVideoSlot { position: relative; aspect-ratio: 16 / 9; background: var(--jb-forest-900); overflow: hidden; }
-.jbVideoSlot img { width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-.jbVideoSlotCard { position: absolute; inset: auto 0 0 0; padding: 18px 22px; background: linear-gradient(0deg, rgba(10,36,24,.95), rgba(10,36,24,0)); color: #fff; display: grid; gap: 4px; }
-.jbVideoSlotCard strong { color: var(--jb-gold-light); }
-.jbVideoSlotCard em { color: #F4B07A; font-style: normal; font-size: 13px; }
-
-/* ---------- Forms ---------- */
-.jbFormError { color: #8F1F14; background: #FBE7E4; border-left: 4px solid #B3382C; padding: 10px 14px; margin-bottom: 14px; }
-.jbFormOk { color: var(--jb-forest-900); background: var(--jb-teal-light); border-left: 4px solid var(--jb-green); padding: 10px 14px; margin-bottom: 14px; }
-.jbFormOk a { font-weight: 700; text-decoration: underline; }
-input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { outline: 2px solid #B3382C; }
 .jbForm label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; color: var(--jb-forest-900); }
 .jbForm label .req { color: var(--jb-orange); }
-.jbForm input[type=text], .jbForm input[type=tel], .jbForm input[type=email], .jbForm input[type=date], .jbForm select, .jbForm textarea { width: 100%; padding: 13px 14px; border: 1px solid #B9C6BD; border-radius: 3px; background: #fff; font: 400 16px "Jiddah Sans", sans-serif; color: var(--jb-forest-900); }
+.jbForm input[type=text], .jbForm input[type=tel], .jbForm input[type=email], .jbForm input[type=date], .jbForm input[type=password], .jbForm select, .jbForm textarea {
+  width: 100%; padding: 12px 14px; border: 1px solid #BCCAC1; border-radius: 4px; background: #fff; font: 400 15.5px museo-sans, sans-serif; color: var(--jb-forest-900);
+}
 .jbForm .row > div { margin-bottom: 18px; }
-.jbForm button[type=submit] { cursor: pointer; border: 0; }
+.jbFormError { color: #8F1F14; background: #FBE7E4; border-left: 4px solid #C0352B; padding: 10px 14px; margin-bottom: 14px; }
+.jbFormOk { color: var(--jb-forest-900); background: var(--jb-emerald-tint); border-left: 4px solid var(--jb-emerald); padding: 12px 16px; margin-bottom: 14px; font-weight: 600; }
 
-/* ---------- Focus (keyboard) ---------- */
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--jb-gold); outline-offset: 2px; }
-.skipLink { position: absolute; left: -999px; top: 8px; z-index: 10000; background: var(--jb-forest-900); color: #fff; padding: 10px 16px; }
-.skipLink:focus { left: 8px; }
-
-/* ---------- Motion safety ---------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--jb-gold);
+  outline-offset: 2px;
 }

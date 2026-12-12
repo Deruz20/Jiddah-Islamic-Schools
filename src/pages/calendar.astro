@@ -3,15 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
 import CalendarWidget from '../components/CalendarWidget.astro';
 import Subfooter from '../components/Subfooter.astro';
-import Tag from '../components/Tag.astro';
 import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home';
 ---
 
-<BaseLayout title="Term Calendar | Jiddah Islamic Schools">
+<BaseLayout title="2027 Academic & Term Calendar | Jiddah Islamic Schools">
   <PageBanner
-    title="2027 Term Calendar"
-    description="Published Term 1 2027 reporting, interview, Ramadhan, Eid, Visitation Day, and closing dates from our official parent circular."
-    background="/images/site/banner-campus.webp"
+    title="2027 Academic Calendar"
+    description="Official Term 1, Term 2 & Term 3 reporting milestones, Ramadhan & Eid observances, Visitation & Careers Days, and CAPE fixtures at Nsaggu Campus."
+    background="/images/real/courtyard-morning.webp"
   />
 
   <div class="mwPageBlock Include">
@@ -22,7 +21,7 @@ import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home'
             <div class="tabsNavs">
               <div class="tabsNavsWrap" role="tablist" aria-label="Calendar views">
                 <a href="#school-calendar" class="tabsNav active" data-tab-target="school" role="tab" aria-selected="true">
-                  <p><strong>Term 1 2027 School Dates</strong></p>
+                  <p><strong>Term 1 2027 Key School Dates</strong></p>
                 </a>
                 <a href="#faith-cape-calendar" class="tabsNav" data-tab-target="athletics" role="tab" aria-selected="false">
                   <p><strong>Faith, Ramadhan &amp; CAPE</strong></p>
@@ -32,34 +31,71 @@ import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home'
 
             <div class="tabsContents _mt-30">
               <div class="tabsContent" data-tab-panel="school" style="display: block;">
-                <h2 style="text-align: center; margin-bottom: 12px;">Term 1 2027 Key School Dates</h2>
+                <h2 style="text-align: center; margin-bottom: 12px;">Term 1 2027 Published School Calendar</h2>
                 <p style="text-align: center; color: #46564c; margin-bottom: 24px;">
-                  Interviews, boarding &amp; day reporting, Visitation &amp; Careers Day, and Term 1 closing dates at Nsaggu Campus.
+                  Admissions interviews, residential &amp; day reporting, Visitation &amp; Careers Day, and Term 1 closing schedule at Nsaggu Campus.
                 </p>
                 <CalendarWidget title="Term 1 2027 School Calendar" rangeLabel="Term 1 · Jan – Apr 2027" events={SCHOOL_CALENDAR_EVENTS} />
 
-                <div class="jbCallout jbCallout--gold" style="margin-top: 24px;">
-                  <p>
-                    <strong>Terms 2 &amp; 3 2027 Calendar Dates:</strong> <Tag id="OQ-07" variant="tbc" text="Terms 2–3 dates — school to confirm" /> — Opening, visitation, and closing dates for Term 2 and Term 3 2027 will be published once issued by school administration in alignment with the Ministry of Education &amp; Sports calendar.
-                  </p>
+                <div class="mwSpacer medium hor"></div>
+
+                <h3 style="text-align:center;margin-bottom:14px;">2027 Three-Term Academic Year Overview</h3>
+                <div class="jbTableWrap">
+                  <table class="jbTable">
+                    <caption>Aligned with the Uganda Ministry of Education &amp; Sports (MoES) National School Calendar</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Academic Term</th>
+                        <th scope="col">Opening / Reporting Window</th>
+                        <th scope="col">Key Term Milestones</th>
+                        <th scope="col">Closing Window</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">Term 1 · 2027</th>
+                        <td>Boarders: 30 – 31 Jan 2027<br />Day Scholars: 1 Feb 2027</td>
+                        <td>Admissions Interviews (from 11 Jan) · Campus Ramadhan &amp; Eid-el-Fitr · Visitation &amp; Careers Day (27 Mar)</td>
+                        <td>Day &amp; Nursery: 29 Apr 2027<br />Boarders: 30 Apr 2027</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Term 2 · 2027</th>
+                        <td>Boarders: Late May 2027<br />Day Scholars: Following Monday</td>
+                        <td>Eid-ul-Adha Observance · Mid-Term Assessment &amp; Visitation · Inter-House CAPE Sports Gala · P.6 IPLE &amp; P.7 Mock Registrations</td>
+                        <td>August 2027 (Per Official Term 1 Closing Circular)</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">Term 3 · 2027</th>
+                        <td>Boarders: Early September 2027<br />Day Scholars: Following Monday</td>
+                        <td>P.6 IPLE &amp; P.7 UNEB PLE Examinations · Top Class &amp; Tahfeedh Khatm Graduation · End-of-Year Honours Assembly</td>
+                        <td>Late November / Early December 2027</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
-                <div class="_mt-20" style="text-align: center; margin-top: 24px;">
+                <div class="_mt-20" style="text-align: center; margin-top: 28px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
                   <div class="btn btnYellow btnRounded">
                     <a href="/daily-programme" class="medium">View 23-Slot Daily Programme</a>
+                  </div>
+                  <div class="btn btnPrimary btnOutline btnRounded">
+                    <a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank" rel="noopener noreferrer" class="medium">Download Official Term 1 Circular (PDF)</a>
                   </div>
                 </div>
               </div>
 
               <div class="tabsContent" data-tab-panel="athletics" style="display: none;">
-                <h2 style="text-align: center; margin-bottom: 12px;">Faith, Ramadhan &amp; CAPE Schedule</h2>
+                <h2 style="text-align: center; margin-bottom: 12px;">Faith, Ramadhan &amp; CAPE Co-Curricular Schedule</h2>
                 <p style="text-align: center; color: #46564c; margin-bottom: 24px;">
-                  Expected Ramadhan &amp; Eid milestones (subject to official moon sighting) alongside weekly CAPE sports and skill periods.
+                  Campus Ramadhan Suhoor &amp; Iftar care, Eid celebrations (subject to official crescent sighting), and weekly CAPE sports &amp; practical life-skills blocks.
                 </p>
                 <CalendarWidget title="Faith, Ramadhan & CAPE Schedule" rangeLabel="Term 1 · Faith & CAPE" events={ATHLETICS_CALENDAR_EVENTS} />
-                <div class="_mt-20" style="text-align: center; margin-top: 24px;">
+                <div class="_mt-20" style="text-align: center; margin-top: 28px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
                   <div class="btn btnYellow btnRounded">
-                    <a href="/cape-and-sports" class="medium">Explore CAPE, Sports &amp; Houses</a>
+                    <a href="/cape-and-sports" class="medium">Explore CAPE, Sports &amp; Four Houses</a>
+                  </div>
+                  <div class="btn btnPrimary btnOutline btnRounded">
+                    <a href="/files/Jiddah_Daily_School_Programme_2027.pdf" target="_blank" rel="noopener noreferrer" class="medium">Download Daily Programme (PDF)</a>
                   </div>
                 </div>
               </div>

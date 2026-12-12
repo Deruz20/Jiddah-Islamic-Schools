@@ -2,21 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Subfooter from '../components/Subfooter.astro';
-import Tag from '../components/Tag.astro';
-import { SITE_INFO, WHATSAPP } from '../data/navigation';
+import { SITE_INFO } from '../data/navigation';
 ---
 
 <BaseLayout title="Contact Us | Jiddah Islamic Schools">
   <PageBanner
     title="Contact Us"
-    description="Reach the Principal’s office on WhatsApp, plan a campus walk-through along Nakawuka Road, or send an inquiry below."
-    background="/images/site/banner-campus.webp"
+    description="Connect with our Main Office & Admissions Team at Nsaggu along Nakawuka Road, Wakiso District."
+    background="/images/real/campus-facade.webp"
   />
 
   <div class="contentArea contentAreaLarge _bg-white content-style">
     <div class="contentAreaWrap">
       <div class="container">
-        <h2>Contact the School Office</h2>
+        <h2>Contact Main Office</h2>
         <div class="mwSpacer small hor"></div>
 
         <div class="twoCol row">
@@ -28,62 +27,41 @@ import { SITE_INFO, WHATSAPP } from '../data/navigation';
               {SITE_INFO.addressLine2}
             </p>
             <p>
-              <strong>Principal’s WhatsApp (Monitored):</strong><br />
-              <a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">{WHATSAPP.display}</a>
+              <strong>Main Office &amp; Admissions:</strong><br />
+              <a href="tel:+256705399893">+256 705 399 893</a><br />
+              <a href="tel:+256745527821">+256 745 527 821</a><br />
+              <a href="tel:+256788057499">+256 788 057 499</a>
             </p>
             <p>
-              <strong>Secondary Office / Bursar Line:</strong><br />
-              <Tag id="OQ-01" variant="tbc" text="Office phone — school to confirm" />
+              <strong>Email:</strong><br />
+              <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a><br />
+              <a href={`mailto:${SITE_INFO.admissionsEmail}`}>{SITE_INFO.admissionsEmail}</a>
             </p>
             <p>
-              <strong>Official Domain Email:</strong><br />
-              <Tag id="OQ-02" variant="tbc" text="Formal email — pending school domain" />
-            </p>
-            <p>
-              <strong>Admissions &amp; Interview Hours:</strong><br />
-              Monday – Friday, 8:00 AM – 5:00 PM<br />
-              <em>Term 1 2027 interviews begin 11 January 2027.</em>
+              <strong>Office &amp; Interview Hours:</strong><br />
+              Monday – Sunday, 8:00 AM – 5:00 PM
             </p>
             <hr />
             <h4>Quick Links</h4>
             <p>
-              <a href="/staff-directory">Leadership &amp; Staff</a> &nbsp;|&nbsp;
-              <a href="/school-fees">School Fees</a> &nbsp;|&nbsp;
-              <a href="/visit-jiddah">Book a Visit</a>
+              <a href="/staff-directory">Staff Directory</a> &nbsp;|&nbsp;
+              <a href="/admissions-portal">Admissions Portal</a> &nbsp;|&nbsp;
+              <a href="/visit-jiddah">Visit Jiddah</a>
             </p>
           </div>
 
           <div class="twoColRight col-lg-8 _mb-30">
-            <div class="jbMapCard">
-              <div class="jbMapPin" aria-hidden="true">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <div class="jbMapBody">
-                <h4>Nsaggu Campus · Nakawuka Road</h4>
-                <p>
-                  <strong>Address:</strong> Nsaggu, Nakawuka Road, Wakiso District · P.O. Box 34008, Kampala (U)
-                </p>
-                <p>
-                  <strong>Approach &amp; Landmarks:</strong> Travel from <strong>Natete</strong> toward <strong>Munkabira</strong> along Nakawuka Road into Nsaggu. Families travelling by taxi or private car can request live turn-by-turn guidance from the Principal’s office via WhatsApp before setting off.
-                </p>
-                <p>
-                  <Tag id="OQ-03" variant="tbc" text="Exact gate GPS pin — school to confirm" />
-                </p>
-                <div class="mwBtnLeft" style="margin-top: 14px;">
-                  <div class="btn btnYellow btnRounded">
-                    <a href={WHATSAPP.href} class="medium" target="_blank" rel="noopener noreferrer">
-                      <i class="fab fa-whatsapp" aria-hidden="true"></i> Request Live Directions on WhatsApp
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mwSpacer small hor"></div>
-            <div class="jbCallout">
-              <p>
-                <strong>Visiting Boarding Scholars:</strong> Please remember that Term 1 2027 Visitation &amp; Careers Day is scheduled for <strong>27 March 2027</strong>, and external snacks or drinks are strictly not permitted on campus for learner health and food safety. See <a href="/visitation-day">Visitation Day</a> for full details.
-              </p>
+            <div class="Container">
+              <iframe
+                src="https://www.google.com/maps?q=Nsaggu,+Nakawuka+Road,+Wakiso,+Uganda&output=embed"
+                title="Jiddah Islamic Schools Nsaggu Campus Map"
+                width="100%"
+                height="440"
+                style="border: 1px solid #DCE5E0; background: #EAF0EC; border-radius: 6px; box-shadow: 0 6px 20px rgba(6, 26, 16, 0.1);"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
         </div>
@@ -93,78 +71,41 @@ import { SITE_INFO, WHATSAPP } from '../data/navigation';
         </div>
 
         <div class="lightGreyContent" style="padding: 36px 40px; border-radius: 6px;">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
-            <h3 style="margin:0;">Send a Message to the School Office</h3>
-            <Tag id="OQ-13" variant="tbc" text="Interim WhatsApp handoff — formal inbox TBC" />
-          </div>
-          <p>
-            Complete the form below to prepare a structured inquiry directly for the Principal’s monitored WhatsApp (<strong>{WHATSAPP.display}</strong>).
-          </p>
-
-          <form id="contactUsForm" class="jbForm" data-wa-form="contact-inquiry" method="post" novalidate>
+          <h3>Get In Touch</h3>
+          <p>Complete the form below and our Main Office or Admissions Team will respond promptly.</p>
+          <form id="contactUsForm" class="jbForm" data-orthodox-form="contact" method="post">
             <div class="mwFormStatus" aria-live="polite"></div>
             <div class="row">
               <div class="col-md-6">
-                <label for="contact_name">Parent / Guardian Full Name <span class="req">*</span></label>
-                <input
-                  id="contact_name"
-                  type="text"
-                  name="guardian_name"
-                  data-label="Parent / Guardian"
-                  placeholder="e.g., Hajji Musa / Hajjat Amina"
-                  required
-                />
+                <label for="contact_name">Full Name <span class="req">*</span></label>
+                <input id="contact_name" type="text" name="name" placeholder="First and Last Name *" required />
               </div>
               <div class="col-md-6">
-                <label for="contact_phone">WhatsApp / Phone Number <span class="req">*</span></label>
-                <input
-                  id="contact_phone"
-                  type="tel"
-                  name="phone"
-                  data-label="WhatsApp / Phone"
-                  inputmode="tel"
-                  pattern="[+0-9 ()-]{9,}"
-                  placeholder="+256 7XX XXX XXX"
-                  required
-                />
+                <label for="contact_email">Email Address <span class="req">*</span></label>
+                <input id="contact_email" type="email" name="email" placeholder="parent@example.com *" required />
               </div>
               <div class="col-md-6">
-                <label for="contact_topic">Topic <span class="req">*</span></label>
-                <select id="contact_topic" name="topic" data-label="Topic" required>
-                  <option value="">Select a topic…</option>
-                  <option value="2027 Admissions & Interviews">2027 Admissions &amp; Interviews</option>
-                  <option value="School Fees & Requirements Buy-Out">School Fees &amp; Requirements Buy-Out</option>
-                  <option value="Full-Time Boarding Tahfeedh">Full-Time Boarding Tahfeedh</option>
-                  <option value="Orphans Bursary">Orphans Bursary</option>
-                  <option value="Transport Zones">Transport Zones</option>
-                  <option value="Current Parent Inquiry">Current Parent Inquiry</option>
+                <label for="contact_phone">Telephone Number <span class="req">*</span></label>
+                <input id="contact_phone" type="tel" name="phone" placeholder="+256 7XX XXX XXX *" required />
+              </div>
+              <div class="col-md-6">
+                <label for="contact_dept">Department <span class="req">*</span></label>
+                <select id="contact_dept" name="department" required>
+                  <option value="Admissions Office">Admissions Office</option>
+                  <option value="Headteacher / Principal's Office">Headteacher / Principal’s Office</option>
+                  <option value="School Bursar & Accounts">School Bursar &amp; Accounts</option>
+                  <option value="Tahfeedh & Theology Department">Tahfeedh &amp; Theology Department</option>
+                  <option value="Boarding & Matron Welfare">Boarding &amp; Matron Welfare</option>
                 </select>
               </div>
-              <div class="col-md-6">
-                <label for="contact_class">Child’s Current / Target Class (Optional)</label>
-                <input
-                  id="contact_class"
-                  type="text"
-                  name="learner_class"
-                  data-label="Learner Class"
-                  placeholder="e.g., Nursery, P.3 Day, P.6 Boarding, Tahfeedh"
-                />
-              </div>
               <div class="col-12">
-                <label for="contact_message">Your Message <span class="req">*</span></label>
-                <textarea
-                  id="contact_message"
-                  name="message"
-                  data-label="Message"
-                  rows="4"
-                  placeholder="How can our school office assist your family?"
-                  required
-                ></textarea>
+                <label for="contact_message">Message <span class="req">*</span></label>
+                <textarea id="contact_message" name="message" rows="5" placeholder="How can we help your family?" required></textarea>
               </div>
             </div>
             <div class="btn btnYellow btnRounded">
-              <button type="submit" class="medium" style="background:var(--color-yellow);color:#fff;padding:13px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i> Send Inquiry via WhatsApp
+              <button type="submit" class="medium" style="background:var(--color-yellow);color:#fff;padding:13px 34px;border-radius:30px;font-weight:700;text-transform:uppercase;border:0;cursor:pointer;">
+                Submit Message
               </button>
             </div>
           </form>

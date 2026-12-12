@@ -1,0 +1,79 @@
+---
+import '../styles/fonts.css';
+import '../styles/support.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Events &amp; Support Us | Jiddah Islamic Schools</title>
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+  </head>
+  <body class="support-body">
+    <header class="support-header">
+      <h1 class="support-title">Support Jiddah Islamic Schools</h1>
+      <div class="support-mark">Strive For Life And Here After</div>
+    </header>
+
+    <a class="support-tooltip-link" href="/">
+      <div class="support-tooltip-box">Back to Jiddah Website</div>
+    </a>
+
+    <main class="support-launchpad is-hovering" aria-label="Support Jiddah Islamic Schools">
+      <a class="support-panel" href="/orphans-bursary" aria-label="Sponsor an Orphan Scholar through the Orphans Bursary Fund">
+        <img src="/images/real/podium-scholar.webp" alt="Jiddah Islamic Schools scholar speaking at campus podium" />
+        <section class="support-panel-content">
+          <p class="support-panel-kicker">Sadaqah Jariyah</p>
+          <div class="support-panel-title">Orphans Bursary</div>
+          <p class="support-panel-description">
+            Sponsor tuition, boarding care, and Qur’anic education for orphaned and vulnerable scholars across Wakiso and Greater Kampala.
+          </p>
+          <span class="support-button">Sponsor a Scholar</span>
+        </section>
+      </a>
+
+      <a class="support-panel is-active" href="/community-events" aria-label="Attend a Jiddah Islamic Schools community event">
+        <img src="/images/real/iftar-fruits.webp" alt="Ramadhan Iftar and community gathering at Nsaggu Campus" />
+        <section class="support-panel-content">
+          <p class="support-panel-kicker">Community</p>
+          <div class="support-panel-title">Attend an Event</div>
+          <p class="support-panel-description">
+            Join parents, teachers, and alumni for Annual Visitation &amp; Careers Day, Campus Ramadhan Iftar, Sports Day, and Graduation ceremonies.
+          </p>
+          <span class="support-button">View Events</span>
+        </section>
+      </a>
+
+      <a class="support-panel" href="/masjid-endowment" aria-label="Support the Campus Masjid and Waqf Endowment Fund">
+        <img src="/images/real/campus-sky.webp" alt="Jiddah Islamic Schools Nsaggu Campus architecture" />
+        <section class="support-panel-content">
+          <p class="support-panel-kicker">Jiddah For The Future</p>
+          <div class="support-panel-title">Masjid &amp; Waqf Fund</div>
+          <p class="support-panel-description">
+            Partner in ongoing campus expansion — supporting our campus Masjid, Tahfeedh library Mushafs, ICT lab workstations, and clean-water facilities.
+          </p>
+          <span class="support-button">Explore Waqf Giving</span>
+        </section>
+      </a>
+    </main>
+
+    <script>
+      const launchpad = document.querySelector('.support-launchpad');
+      const panels = document.querySelectorAll('.support-panel');
+      panels.forEach((panel) => {
+        panel.addEventListener('mouseenter', () => {
+          panels.forEach((p) => p.classList.remove('is-active'));
+          launchpad?.classList.add('is-hovering');
+          panel.classList.add('is-active');
+        });
+        panel.addEventListener('focus', () => {
+          panels.forEach((p) => p.classList.remove('is-active'));
+          launchpad?.classList.add('is-hovering');
+          panel.classList.add('is-active');
+        });
+      });
+    </script>
+  </body>
+</html>

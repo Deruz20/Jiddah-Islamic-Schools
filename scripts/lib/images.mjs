@@ -1,35 +1,58 @@
-// Image registry. Every page refers to images by KEY so the files can be swapped for real school photos later.
-// real:  consent-safe wide school photographs (no close-ups of children).
-// stock: licensed Unsplash editorial images (people-free) — auto-tagged "Stock — replace with school photo".
+// Enterprise Image Registry — backed by real 2026 Jiddah campus, classroom, swimming, Ramadhan Iftar & graduation photography.
+const R = '/images/real';
 const S = '/images/site';
+
 export const IMG = {
-  courtyard: `${S}/school-courtyard-wide.webp`, // REAL 2026 campus photo (wide)
-  facade: `${S}/school-facade-wide.webp`, //       REAL 2026 campus photo (wide)
+  // Real 2026 Jiddah Islamic Schools photographs
+  courtyard: `${R}/courtyard-morning.webp`,
+  facade: `${R}/campus-facade.webp`,
+  campusSky: `${R}/campus-sky.webp`,
+  assembly: `${R}/assembly-uniforms.webp`,
+  assemblyLineup: `${R}/assembly-lineup.webp`,
+  nurseryCircle: `${R}/nursery-circle.webp`,
+  nurseryPlay: `${R}/nursery-play.webp`,
+  nurseryTeacher: `${R}/nursery-teacher.webp`,
+  podium: `${R}/podium-scholar.webp`,
+  iftarFruits: `${R}/iftar-fruits.webp`,
+  iftarHall: `${R}/iftar-hall.webp`,
+  gradBanner: `${R}/grad-banner.webp`,
+  gradProcession: `${R}/grad-procession.webp`,
+  grad2026: `${R}/grad-2026.webp`,
+  swimPool: `${R}/swim-pool-wide.webp`,
+  swimLesson: `${R}/swim-lesson.webp`,
+  van: `${R}/brochure-van.webp`,
+  roadmap: `${R}/brochure-roadmap.webp`,
+
+  // Mapped semantic keys used across interior modules
+  classroom: `${R}/nursery-teacher.webp`,
+  blocks: `${R}/nursery-circle.webp`,
+  building: `${R}/campus-sky.webp`,
+  pitch: `${R}/swim-pool-wide.webp`,
+  meal: `${R}/iftar-fruits.webp`,
+  lanterns: `${R}/iftar-hall.webp`,
+  garden: `${R}/assembly-lineup.webp`,
+  gate: `${R}/brochure-van.webp`,
+
+  // Clean people-free study & sacred text close-ups
   quran: `${S}/stock-quran.webp`,
-  classroom: `${S}/stock-classroom.webp`,
   notebooks: `${S}/stock-notebooks.webp`,
-  building: `${S}/stock-building.webp`,
-  pitch: `${S}/stock-pitch.webp`,
-  meal: `${S}/stock-meal.webp`,
   prayerMat: `${S}/stock-prayer-mat.webp`,
   calligraphy: `${S}/stock-calligraphy.webp`,
-  garden: `${S}/stock-garden.webp`,
   library: `${S}/stock-library.webp`,
-  blocks: `${S}/stock-blocks.webp`,
   globe: `${S}/stock-globe.webp`,
-  lanterns: `${S}/stock-lanterns.webp`,
-  gate: `${S}/stock-road.webp`,
   hands: `${S}/stock-hands-writing.webp`,
   books: `${S}/stock-books.webp`,
 };
+
 export const BANNER = {
-  default: `${S}/banner-campus.webp`,
-  about: `${S}/banner-about.webp`,
-  admissions: `${S}/banner-admissions.webp`,
-  academics: `${S}/banner-academics.webp`,
-  tahfeedh: `${S}/banner-tahfeedh.webp`,
-  campus: `${S}/banner-campus-life.webp`,
-  faith: `${S}/banner-faith.webp`,
-  parents: `${S}/banner-parents.webp`,
+  default: `${R}/campus-sky.webp`,
+  about: `${R}/campus-facade.webp`,
+  admissions: `${R}/assembly-uniforms.webp`,
+  academics: `${R}/nursery-teacher.webp`,
+  tahfeedh: `${R}/podium-scholar.webp`,
+  campus: `${R}/courtyard-morning.webp`,
+  faith: `${R}/iftar-hall.webp`,
+  parents: `${R}/grad-banner.webp`,
 };
+
 export const SILHOUETTE = '/images/people/silhouette.svg';

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 220" width="1600" height="220" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FDF4E3" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="220" fill="url(#skyGlow)"/>
+  <!-- Distant Wakiso Hills -->
+  <path d="M0 190 Q240 135 520 175 T1080 160 T1600 178 L1600 220 L0 220 Z" fill="#D7E8DD"/>
+  <!-- Mid-ground Academic Blocks & Arches -->
+  <path d="M40 220 V148 L120 118 L200 148 V220 Z M230 220 V152 H440 V220 Z M1160 220 V150 H1380 V220 Z M1410 220 V146 L1490 118 L1570 146 V220 Z" fill="#1A5C38" opacity="0.85"/>
+  <!-- Central Campus Masjid Dome & Twin Minarets Silhouette -->
+  <rect x="650" y="72" width="18" height="148" fill="#0F3522"/>
+  <polygon points="659,42 647,72 671,72" fill="#E57217"/>
+  <circle cx="659" cy="36" r="5" fill="#F2B830"/>
+  <rect x="932" y="72" width="18" height="148" fill="#0F3522"/>
+  <polygon points="941,42 929,72 953,72" fill="#E57217"/>
+  <circle cx="941" cy="36" r="5" fill="#F2B830"/>
+  <path d="M700 220 V142 C700 84 900 84 900 142 V220 Z" fill="#0F3522"/>
+  <circle cx="800" cy="78" r="6" fill="#F2B830"/>
+  <!-- Foreground Arcade & Base -->
+  <path d="M0 206 H1600 V220 H0 Z" fill="#0F3522"/>
+  <rect y="203" width="1600" height="4" fill="#E57217"/>
+</svg>

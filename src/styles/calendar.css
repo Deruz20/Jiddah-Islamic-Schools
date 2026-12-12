@@ -12,8 +12,8 @@
   --sc-main-padding: 20px;
   --sc-main-border: 1px solid #DDDDDD;
   --sc-main-border-radius: 0px;
-  --sc-body-font-family: Roboto, "Jiddah Sans", sans-serif;
-  --sc-title-font-family: Roboto, "Jiddah Sans", sans-serif;
+  --sc-body-font-family: Roboto, museo-sans, sans-serif;
+  --sc-title-font-family: Roboto, museo-sans, sans-serif;
   --sc-body-font-size: 16px;
   --sc-title-font-size: 24px;
   --sc-body-font-weight: 400;

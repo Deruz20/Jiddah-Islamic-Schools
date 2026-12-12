@@ -1,6 +1,5 @@
 ---
-import { SITE_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIAL_LINKS, WHATSAPP } from '../data/navigation';
-import Tag from './Tag.astro';
+import { SITE_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIAL_LINKS } from '../data/navigation';
 ---
 
 <footer id="footerArea">
@@ -11,7 +10,6 @@ import Tag from './Tag.astro';
           <div class="container">
             <div class="footerMain">
               <div class="row">
-                <!-- Col 1 -->
                 <div class="footerCol footerCol1">
                   <div class="footerColInner">
                     <div class="footerLogo">
@@ -29,7 +27,6 @@ import Tag from './Tag.astro';
                   </div>
                 </div>
 
-                <!-- Col 2 -->
                 <div class="footerCol footerCol2">
                   <div class="footerColInner">
                     <div class="mwPageBlock Content">
@@ -40,21 +37,24 @@ import Tag from './Tag.astro';
                           {SITE_INFO.addressLine2}
                         </p>
                         <p>
-                          WhatsApp (Principal): <a href={WHATSAPP.href} target="_blank" rel="noopener noreferrer">{WHATSAPP.display}</a>
+                          Tel: {SITE_INFO.phone}
                           <br />
-                          Office line &amp; email: <Tag id="OQ-01" variant="tbc" />
+                          Office: {SITE_INFO.altPhone}
+                          <br />
+                          Email: <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>
                         </p>
                         <hr />
-                        <h6>Our Motto</h6>
-                        <p class="jbFooterMotto">“Strive for Life and the Hereafter”</p>
-                        <p class="jbArabic" lang="ar" dir="rtl">{SITE_INFO.arabicName}</p>
-                        <p>Registration &amp; accreditation: <Tag id="OQ-20" variant="tbc" /></p>
+                        <h6>An Accredited Islamic School</h6>
+                        <p>
+                          <a href="/about-jiddah">
+                            <img src={SITE_INFO.accreditationLogo} alt="UNEB, MoES and UMEA Accredited Institution" width="215" height="122" />
+                          </a>
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Col 3 -->
                 <div class="footerCol footerCol3">
                   <div class="footerColInner">
                     <div class="mwPageBlock Content">
@@ -71,20 +71,19 @@ import Tag from './Tag.astro';
                   </div>
                 </div>
 
-                <!-- Col 4 -->
                 <div class="footerCol footerCol4">
                   <div class="footerColInner">
                     <div class="footerNewsletter">
                       <div class="mwPageBlock Contact">
                         <div class="blockContents">
-                          <form id="footerNewsletterForm" data-wa-form="footer-updates" method="post" novalidate>
+                          <form id="footerNewsletterForm" data-jb-form="newsletter" method="post">
                             <div class="mwFormStatus" aria-live="polite"></div>
                             <table class="Dialog Tall">
                               <tbody>
                                 <tr>
                                   <td class="formGroup">
                                     <div class="Caption">
-                                      <h6>Circulars &amp; Updates</h6>
+                                      <h6>Newsletter Sign-up</h6>
                                     </div>
                                   </td>
                                 </tr>
@@ -98,7 +97,7 @@ import Tag from './Tag.astro';
                                         type="text"
                                         name="name"
                                         value=""
-                                        placeholder="Parent / Guardian Name *"
+                                        placeholder="First/Last Name"
                                         aria-label="First and Last Name"
                                         class="mw"
                                         required
@@ -113,13 +112,11 @@ import Tag from './Tag.astro';
                                   <td>
                                     <div class="mwInput text name-email">
                                       <input
-                                        type="tel"
-                                        name="phone"
+                                        type="email"
+                                        name="email"
                                         value=""
-                                        placeholder="WhatsApp Number *"
-                                        aria-label="WhatsApp Number"
-                                        inputmode="tel"
-                                        pattern="[+0-9 ()-]{9,}"
+                                        placeholder="Email Address"
+                                        aria-label="Email Address"
                                         class="mw"
                                         required
                                       />
@@ -131,7 +128,7 @@ import Tag from './Tag.astro';
                                 <tr>
                                   <td style="text-align: center;">
                                     <div class="mwInput button mwFormSubmit" style="float: right;">
-                                      <input type="submit" value="WhatsApp Join" class="mw" />
+                                      <input type="submit" value="Submit" class="mw" />
                                     </div>
                                   </td>
                                 </tr>

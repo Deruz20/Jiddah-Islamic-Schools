@@ -6,13 +6,25 @@ import { HERO_DATA } from '../data/home';
   <div class="blockContents">
     <div class="videoBanner videoBannerOne videoBannerLarge content-style">
       <div class="videoBannerWrap" style={`background-image: url('${HERO_DATA.poster}')`} data-fit-img="">
-        
+        <video
+          autoplay
+          loop
+          muted
+          playsinline
+          poster={HERO_DATA.poster}
+          style="width: 100%; height: auto; min-width: 100%; min-height: 100%; object-fit: cover; object-position: center center;"
+        >
+          <source src={HERO_DATA.videoSrc} type="video/webm" />
+          <source src={HERO_DATA.videoMp4} type="video/mp4" />
+          <img class="_img-fluid" alt="Jiddah Islamic Schools campus life" src={HERO_DATA.poster} />
+        </video>
 
         <div class="videoBannerInner">
           <div class="container">
-            <p class="jbArabic jbHeroArabic" lang="ar" dir="rtl">{HERO_DATA.arabic}</p>
             <h1 class="videoBannerTitle">{HERO_DATA.eyebrow}</h1>
-            <p class="videoBannerParagraph">{HERO_DATA.highlight}</p>
+            <p class="videoBannerParagraph">
+              <span class="hero-lead-cap">{HERO_DATA.highlight.slice(0, 1)}</span>{HERO_DATA.highlight.slice(1)}
+            </p>
 
             <div class="decoration">
               <div class="decoLine _mx-auto _mb-30 _bg-secondary" style="width: 2px; height: 128.5px;"></div>
@@ -24,11 +36,11 @@ import { HERO_DATA } from '../data/home';
 
         <div class="playbutton">
           <a
-            href="#school-film"
+            href={HERO_DATA.fullVideoFallback}
             class="video-popup"
-            data-video-src="slot"
-            data-video-title="Jiddah Islamic Schools — Campus Film (VIDEO-01)"
-            data-video-summary="A short campus film will play here once the school supplies approved footage. Video never loads until you press play."
+            data-video-src={HERO_DATA.fullVideoFallback}
+            data-video-title="Jiddah Islamic Schools — Strive For Life And Here After"
+            data-video-summary="Explore daily campus life, NCDC & Theology academics, Full-Time Tahfeedh, CAPE sports, and graduation milestones at Nsaggu Campus."
           >
             <img src="/images/play-button.png" alt="" aria-hidden="true" /> {HERO_DATA.fullVideoLabel}
           </a>

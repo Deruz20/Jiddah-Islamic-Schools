@@ -1,5 +1,5 @@
 ---
-import { WHATSAPP } from '../data/navigation';
+import { FOOTER_SOCIAL_LINKS } from '../data/navigation';
 ---
 
 <div class="mwPageBlock Include">
@@ -23,15 +23,19 @@ import { WHATSAPP } from '../data/navigation';
                                     <div class="blockContents">
                                       <h3>STAY UPDATED</h3>
                                       <p>
-                                        Share your name and WhatsApp number and the school office will send you circulars, term dates and news.
+                                        Sign up for our school newsletter to receive termly circulars, admissions dates, and campus news.
                                       </p>
                                     </div>
                                   </div>
                                   <div class="mwPageBlock Gensoclinks">
                                     <div class="blockContents">
                                       <div class="snsLink snsLinkDefault left">
-<a href={WHATSAPP.href} class="small" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
-</div>
+                                        {FOOTER_SOCIAL_LINKS.map((s) => (
+                                          <a href={s.href} class="small" target="_blank" rel="noopener noreferrer" aria-label={s.title} title={s.title}>
+                                            <i class={s.icon} aria-hidden="true"></i>
+                                          </a>
+                                        ))}
+                                      </div>
                                     </div>
                                   </div>
                                 </div>
@@ -41,7 +45,7 @@ import { WHATSAPP } from '../data/navigation';
                                 <div class="newsletterFormInput">
                                   <div class="mwPageBlock Contact">
                                     <div class="blockContents">
-                                      <form id="homeNewsletterForm" data-wa-form="newsletter" method="post" novalidate>
+                                      <form id="homeNewsletterForm" data-jb-form="home-newsletter" method="post">
                                         <div class="mwFormStatus" aria-live="polite"></div>
                                         <table class="Dialog tall">
                                           <tbody>
@@ -53,7 +57,7 @@ import { WHATSAPP } from '../data/navigation';
                                                     name="name"
                                                     value=""
                                                     title="Name"
-                                                    placeholder="Parent / Guardian Name *"
+                                                    placeholder="First Name and Last Name *"
                                                     class="mw"
                                                     required
                                                   />
@@ -63,21 +67,19 @@ import { WHATSAPP } from '../data/navigation';
                                             <tr>
                                               <td>
                                                 <div class="inputGroup">
-                                                  <div class="mwInput text name-phone">
+                                                  <div class="mwInput text name-email">
                                                     <input
-                                                      type="tel"
-                                                      name="phone"
+                                                      type="email"
+                                                      name="email"
                                                       value=""
-                                                      title="WhatsApp number"
-                                                      placeholder="WhatsApp Number *"
-                                                      inputmode="tel"
-                                                      pattern="[+0-9 ()-]{9,}"
+                                                      title="Email"
+                                                      placeholder="Email Address *"
                                                       class="mw"
                                                       required
                                                     />
                                                   </div>
                                                   <div class="mwInput button mwFormSubmit">
-                                                    <input type="submit" value="Send on WhatsApp" class="mw" />
+                                                    <input type="submit" value="Submit" class="mw" />
                                                   </div>
                                                 </div>
                                               </td>

@@ -690,7 +690,7 @@ export function initSiteInteractions(): void {
     if (e.target === tyPopup) closeThankYouModal();
   });
 
-  document.querySelectorAll('form[data-jb-form]:not([data-wa-form]), main form:not([action="/search"]):not(#pageSearchForm):not([data-wa-form])').forEach((form) => {
+  document.querySelectorAll('form[data-jb-form]:not([data-wa-form]):not([data-orthodox-form]), main form:not([action="/search"]):not(#pageSearchForm):not([data-wa-form]):not([data-orthodox-form])').forEach((form) => {
     form.removeAttribute('onsubmit');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -835,7 +835,7 @@ export function initSiteInteractions(): void {
   };
 
   if (winAnim.AOS && !prefersReducedMotion) {
-    winAnim.AOS.init({ duration: 700, once: false, offset: 80 });
+    winAnim.AOS.init({ duration: 650, once: true, offset: 40 });
   } else {
     document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
   }

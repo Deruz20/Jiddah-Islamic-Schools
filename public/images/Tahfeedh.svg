@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" width="96" height="88">
+  <!-- Radiant 8-point Rub el Hizb star above open Qur'an on Rehal -->
+  <polygon points="50,3 54,11 62,11 56,17 58,25 50,20 42,25 44,17 38,11 46,11" fill="#E57217"/>
+  <path d="M12 30 C26 25 40 28 50 36 C60 28 74 25 88 30 L88 62 C74 57 60 60 50 68 C40 60 26 57 12 62 Z" fill="none" stroke="#162A1F" stroke-width="7" stroke-linejoin="round"/>
+  <line x1="50" y1="36" x2="50" y2="68" stroke="#162A1F" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M22 41 C30 39 37 40 42 44 M22 50 C30 48 37 49 42 53 M78 41 C70 39 63 40 58 44 M78 50 C70 48 63 49 58 53" stroke="#162A1F" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Carved Wooden Rehal X-Stand -->
+  <path d="M22 86 L74 64 M78 86 L26 64" stroke="#162A1F" stroke-width="7.5" stroke-linecap="round"/>
+</svg>
