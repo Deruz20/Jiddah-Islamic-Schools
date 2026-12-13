@@ -1,5 +1,8 @@
 ---
-import { HERO_DATA } from '../data/home';
+import { HERO_DATA, splitSmallCaps } from '../data/home';
+
+const eyebrowParts = splitSmallCaps(HERO_DATA.eyebrow);
+const highlightParts = splitSmallCaps(HERO_DATA.highlight);
 ---
 
 <div class="mwPageBlock Include">
@@ -21,9 +24,15 @@ import { HERO_DATA } from '../data/home';
 
         <div class="videoBannerInner">
           <div class="container">
-            <h1 class="videoBannerTitle">{HERO_DATA.eyebrow}</h1>
+            <h1 class="videoBannerTitle">
+              {eyebrowParts.map((seg) =>
+                seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text
+              )}
+            </h1>
             <p class="videoBannerParagraph">
-              <span class="hero-lead-cap">{HERO_DATA.highlight.slice(0, 1)}</span>{HERO_DATA.highlight.slice(1)}
+              {highlightParts.map((seg) =>
+                seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text
+              )}
             </p>
 
             <div class="decoration">

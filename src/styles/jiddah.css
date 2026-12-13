@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Jiddah Islamic Schools — Enterprise Design Polish on the Master Template
-   4-Color Harmony: Obsidian/Emerald (#061A10 / #0C6B3C) · Vibrant Amber-Orange (#E57217)
-   · Royal Islamic Gold (#F2B830) · Bosphorus Teal Accent (#0B5D69)
+   Jiddah Islamic Schools — Executive Brand & Bishop Foley Parity Polish
+   4-Color Harmony: Obsidian/Emerald (#061A10 / #099847 / #0D3822)
+   · Amber-Orange (#E57217) · Royal Islamic Gold (#F2B830) · Bosphorus Teal (#0B5D69)
    ========================================================================== */
 :root {
   --jb-obsidian: #061A10;
   --jb-forest-900: #0A2819;
   --jb-forest-800: #0D3822;
   --jb-emerald: #0C6B3C;
-  --jb-emerald-bright: #118A47;
+  --jb-emerald-bright: #099847;
   --jb-orange: #E57217;
-  --jb-orange-dark: #C25A0A;
+  --jb-orange-dark: #B85008;
   --jb-gold: #F2B830;
   --jb-gold-deep: #C89214;
   --jb-teal: #0B5D69;
@@ -19,7 +19,7 @@
   --jb-cream: #FCF9F2;
 }
 
-/* ---------- Arabic Typography & Gold Ornaments ---------- */
+/* ---------- Arabic Typography & Gold Vertical Ornaments ---------- */
 .jbArabic, [lang="ar"] {
   font-family: "Jiddah Arabic", "Amiri", serif;
   font-weight: 400;
@@ -30,83 +30,169 @@
   background: var(--jb-gold) !important;
 }
 
-/* ---------- Commanding Architectural Header Logo (277x140 Bishop Foley Scale) ---------- */
+/* ---------- Monumental Architectural Logo & Silky Scroll Transform ---------- */
+.headerTwo .headerMainLeft {
+  align-self: flex-start !important;
+  height: auto !important;
+  min-height: 80px;
+}
+.headerTwo .headerLogo {
+  display: block !important;
+  flex-shrink: 0;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), padding 260ms ease !important;
+}
 .headerTwo .headerLogo a {
-  display: block;
+  display: grid !important;
+  width: 100%;
   position: relative;
 }
 .headerTwo .headerLogo img.logoOnDark,
 .headerTwo .headerLogo img.logoOnLight {
+  grid-area: 1 / 1;
   width: 100% !important;
   height: auto !important;
-  display: block;
-  filter: drop-shadow(0 3px 10px rgba(6, 26, 16, 0.45));
+  display: block !important;
+  transition: opacity 220ms ease, filter 220ms ease !important;
+}
+.headerTwo .headerLogo img.logoOnDark {
+  opacity: 1;
+  filter: drop-shadow(0 4px 12px rgba(6, 26, 16, 0.55));
 }
 .headerTwo .headerLogo img.logoOnLight {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
   filter: none;
 }
 .headerTwo.stuck .headerLogo img.logoOnDark {
-  display: none;
+  opacity: 0;
+  pointer-events: none;
 }
 .headerTwo.stuck .headerLogo img.logoOnLight {
-  display: block;
+  opacity: 1;
 }
+
 @media (min-width: 1024px) {
   .headerTwo .headerLogo {
-    width: clamp(205px, 17.5vw, 285px) !important;
-    padding: 4px 16px 0 0 !important;
+    width: clamp(180px, 15.2vw, 240px) !important;
+    padding: 5px 0 0 0 !important;
+  }
+  .headerTwo.stuck .headerMainLeft {
+    align-self: center !important;
+    height: 76px !important;
+    min-height: 76px;
+    display: flex !important;
+    align-items: center !important;
   }
   .headerTwo.stuck .headerLogo {
-    width: clamp(175px, 14vw, 215px) !important;
-    padding-top: 2px !important;
+    width: clamp(138px, 11vw, 162px) !important;
+    padding: 0 !important;
   }
 }
 @media (max-width: 1023px) {
   .headerTwo .headerLogo {
-    width: 195px !important;
-    padding: 4px 10px 0 0 !important;
+    width: 192px !important;
+    padding: 4px 0 0 0 !important;
+  }
+  .headerTwo.stuck .headerLogo {
+    width: 148px !important;
   }
 }
 @media (max-width: 575px) {
   .headerTwo .headerLogo {
-    width: 162px !important;
-    padding: 2px 6px 0 0 !important;
+    width: 158px !important;
+    padding: 3px 0 0 0 !important;
+  }
+  .headerTwo.stuck .headerLogo {
+    width: 132px !important;
   }
 }
 
-/* ---------- Navbar Gold Hairlines, Search Circle & 4-Color MegaMenus ---------- */
-.headerTwo .headerMenu > .Menu > .blockContents > ul > li > a {
-  border-right: 1px solid rgba(242, 184, 48, 0.72) !important;
-  font-weight: 600;
-  padding-left: clamp(8px, 0.85vw, 14px) !important;
-  padding-right: clamp(8px, 0.85vw, 14px) !important;
-}
-.headerTwo .headerMenu {
-  margin-right: clamp(18px, 1.8vw, 34px) !important;
-}
-.headerTwo .utilityBarSearch {
-  margin-right: clamp(12px, 1.2vw, 22px) !important;
-  flex-shrink: 0;
-}
-.headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a {
-  border-right-color: var(--jb-gold-deep) !important;
-}
-.headerTwo .headerMenu > .Menu > .blockContents > ul > li:last-child > a {
-  border-right: none !important;
-}
-.headerTwo .utilityBarSearch .searchBtn {
-  background: rgba(6, 26, 16, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #fff;
-}
-.headerTwo.stuck .utilityBarSearch .searchBtn {
-  background: #ffffff;
-  border: 1px solid #DCE5E0;
-  color: var(--jb-obsidian);
+/* ---------- Header Nav Positioning, Link Clarity & Utility Alignment ---------- */
+@media (min-width: 1024px) {
+  .headerTwo .headerMain {
+    padding: 0 clamp(16px, 2vw, 34px) !important;
+    align-items: center;
+  }
+  .headerTwo .headerMainRight {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(10px, 1.15vw, 20px);
+    min-width: 0;
+  }
+  .headerTwo .headerMenu {
+    margin-left: clamp(8px, 1.3vw, 24px) !important;
+    margin-right: auto !important;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .headerTwo .headerMenu > .Menu > .blockContents > ul {
+    display: flex;
+    align-items: center;
+  }
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a {
+    position: relative;
+    border-right: none !important;
+    font-weight: 500 !important;
+    font-size: clamp(12.2px, 0.94vw, 14.6px) !important;
+    letter-spacing: 0.01em;
+    padding: 0 clamp(6px, 0.72vw, 12px) !important;
+    height: 40px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 22px;
+    background: rgba(242, 184, 48, 0.72);
+    transition: background-color 200ms ease;
+  }
+  .headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a::after {
+    background: rgba(200, 146, 20, 0.75);
+  }
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li:last-child > a::after {
+    display: none;
+  }
+  .headerTwo .utilityBarSearch {
+    margin-right: 0 !important;
+    flex-shrink: 0;
+  }
+  .headerTwo .headerBtns .btn a.medium {
+    padding: 9.5px clamp(13px, 1.4vw, 24px) !important;
+    font-size: clamp(12px, 0.95vw, 14.5px) !important;
+  }
 }
 
-/* MegaMenu 4-Color Pillar Rotation (matching Bishop Foley's color-coded right panels) */
+/* Search icon matches BFC: borderless white on hero -> clean elevated pill when scrolled */
+.headerTwo .utilityBarSearch .searchBtn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff;
+  font-size: 16px;
+}
+.headerTwo .utilityBarSearch .searchBtn:hover {
+  color: var(--jb-gold);
+}
+.headerTwo.stuck .utilityBarSearch .searchBtn {
+  background: #ffffff !important;
+  border: 1px solid #E2EAE5 !important;
+  box-shadow: 0 2px 10px rgba(6, 26, 16, 0.16) !important;
+  color: var(--jb-obsidian) !important;
+}
+
+/* Subtle accessibility tab tucking well below hero CTA & video play control */
+#accessibility {
+  top: 66% !important;
+}
+
+/* ---------- 4-Color Pillar MegaMenus ---------- */
 .mma .mmContentWrap, .mma .mmContentImage { background: #FCF8EF; }
 .mma .mmMenuWrap { border-right: 2px solid var(--jb-orange); }
 .mma h3 { color: var(--jb-orange); }
@@ -162,47 +248,63 @@
   box-shadow: 0 10px 24px rgba(6, 26, 16, 0.14);
 }
 
-/* ---------- Hero Stage — Crystal-Clear Center Video + Monumental ITC Leawood Headline ---------- */
+/* ---------- Cinema Hero Stage — Monumental BFC Small-Caps ADVENTURE? ---------- */
+.sc-sm {
+  text-transform: uppercase;
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+}
 .videoBannerOne .videoBannerWrap::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(6, 26, 16, 0.82) 0%,
-    rgba(6, 26, 16, 0.22) 24%,
-    rgba(6, 26, 16, 0.12) 54%,
-    rgba(6, 26, 16, 0.84) 100%
-  ) !important;
+  background:
+    radial-gradient(ellipse 68% 40% at 50% 48%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 54%, transparent 80%),
+    linear-gradient(
+      180deg,
+      rgba(6, 26, 16, 0.80) 0%,
+      rgba(6, 26, 16, 0.22) 22%,
+      rgba(6, 26, 16, 0.06) 52%,
+      rgba(6, 26, 16, 0.78) 100%
+    ) !important;
   z-index: 1;
   pointer-events: none;
 }
-.videoBannerOne .videoBannerTitle {
+.videoBannerOne.videoBannerLarge .videoBannerTitle {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-variant: normal !important;
+  font-size: clamp(23px, 2.4vw, 34px) !important;
+  letter-spacing: 0.04em;
   color: #ffffff !important;
-  text-shadow: 0 2px 16px rgba(6, 26, 16, 0.9) !important;
+  text-shadow: 0 2px 16px rgba(6, 26, 16, 0.88) !important;
 }
 .videoBannerOne.videoBannerLarge .videoBannerParagraph {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-weight: 900 !important;
   font-variant: normal !important;
-  text-transform: uppercase !important;
-  font-size: clamp(46px, 6.4vw, 88px) !important;
-  max-width: min(820px, 94vw) !important;
+  text-transform: none !important;
+  font-size: clamp(54px, 7.2vw, 100px) !important;
+  max-width: min(780px, 94vw) !important;
   color: #05160E !important;
   -webkit-text-fill-color: #05160E !important;
-  -webkit-text-stroke: 2.2px var(--jb-gold) !important;
+  -webkit-text-stroke: 1.45px var(--jb-gold) !important;
   paint-order: stroke fill;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(242, 184, 48, 0.22) !important;
-  letter-spacing: 0.03em;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.28), 0 6px 28px rgba(6, 26, 16, 0.56) !important;
+  letter-spacing: 0.02em;
   line-height: 1 !important;
 }
-.videoBannerOne.videoBannerLarge .videoBannerParagraph .hero-lead-cap {
-  font-size: 1.24em;
+.videoBannerOne.videoBannerLarge .videoBannerParagraph .sc-sm {
+  font-size: 0.76em;
+  letter-spacing: 0.025em;
+}
+.homeFourCol:first-child {
+  font-variant: normal !important;
 }
 .videoBannerOne .playbutton a {
   color: var(--jb-gold) !important;
   font-weight: 800;
   letter-spacing: 0.06em;
+  text-shadow: 0 2px 10px rgba(6, 26, 16, 0.9);
 }
 
 /* ---------- Venture Floating Cards & 3-Color Animated Scroll Bars ---------- */
@@ -212,6 +314,9 @@
   object-fit: contain;
   margin-bottom: 4px;
 }
+.homeFourCol .plus {
+  bottom: 0 !important;
+}
 .start_animation .bar-1 { background: var(--jb-gold) !important; }
 .animated-bars .aba .bar-1::after { border-left-color: var(--jb-gold) !important; }
 .start_animation .bar-2 { background: var(--jb-orange) !important; }
@@ -219,38 +324,25 @@
 .start_animation .bar-3 { background: var(--jb-emerald) !important; }
 .animated-bars > .bar-3::after { border-left-color: var(--jb-emerald) !important; }
 
-/* ---------- Welcome Portrait Frame ---------- */
-.jbWelcomePortrait {
+/* ---------- Welcome Floating Sculpted Student Composition (No Box Frame) ---------- */
+.jbWelcomeCutout {
   position: relative;
-  max-width: 340px;
+  max-width: 390px;
   margin: 0 auto;
-  padding: 12px;
-  background: #ffffff;
-  border: 1px solid #E2E9E4;
-  border-top: 6px solid var(--jb-orange);
-  box-shadow: 0 20px 48px rgba(6, 26, 16, 0.15);
 }
-.jbWelcomePortrait img {
+.jbWelcomeCutout img.jbWelcomeMain {
   display: block;
   width: 100%;
   height: auto;
+  filter: drop-shadow(0 16px 32px rgba(6, 26, 16, 0.14));
 }
-.jbWelcomeSeal {
+.jbWelcomeCutout img.jbWelcomeCrest {
   position: absolute;
-  right: -16px;
-  bottom: -16px;
-  width: 86px;
-  height: 86px;
-  padding: 10px;
-  border-radius: 50%;
-  background: var(--jb-obsidian);
-  border: 3px solid var(--jb-gold);
-  box-shadow: 0 10px 25px rgba(6, 26, 16, 0.35);
-}
-.jbWelcomeSeal img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  left: -10px;
+  bottom: 6px;
+  width: 78px;
+  height: auto;
+  filter: drop-shadow(0 6px 14px rgba(6, 26, 16, 0.22));
 }
 
 /* ---------- StatsTabs 3-Color Harmony (Amber-Orange · Jewel Emerald · Bosphorus Teal) ---------- */
@@ -272,19 +364,29 @@
 
 /* ---------- Experience CTA, Perspectives, Testimonials & Subfooter ---------- */
 .homeCTAWrap {
-  background: url('/images/real/assembly-uniforms.webp') center center / cover no-repeat !important;
+  background: url('/images/home/experience-campus.webp') center center / cover no-repeat !important;
 }
 .homeCTAInner {
-  background: linear-gradient(180deg, rgba(6, 26, 16, 0.72) 0%, rgba(12, 68, 39, 0.78) 100%) !important;
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0.72) 0%, rgba(12, 68, 39, 0.76) 100%) !important;
+}
+.homeCTAWrap .btnOutline.btnYellow > a {
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  background: rgba(6, 26, 16, 0.34) !important;
+}
+.homeCTAWrap .btnOutline.btnYellow > a:hover {
+  background: var(--jb-orange) !important;
+  border-color: var(--jb-orange) !important;
+  color: #ffffff !important;
 }
 .PerspectivesInner {
-  background: linear-gradient(180deg, rgba(6, 26, 16, 0.14) 0%, rgba(6, 26, 16, 0.52) 48%, rgba(6, 26, 16, 0.93) 100%) !important;
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0.12) 0%, rgba(6, 26, 16, 0.52) 48%, rgba(6, 26, 16, 0.92) 100%) !important;
 }
 .PerspectivesWrap h6 {
   color: var(--jb-gold) !important;
 }
 .studentCarousel .studentOverlay {
-  background: linear-gradient(180deg, rgba(6, 26, 16, 0.05) 0%, rgba(6, 26, 16, 0.58) 100%) !important;
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0.04) 0%, rgba(6, 26, 16, 0.50) 100%) !important;
 }
 .studentCarousel .twoColRight {
   background: var(--jb-forest-900);
@@ -298,6 +400,18 @@
 .studentCarousel .twoColRight .studentInfo h6 {
   font-family: "ITC Leawood W03 Bold Italic", Georgia, serif !important;
 }
+
+/* Subfooter button contrast & interior general banner backdrop */
+.subfooter .btnOutline.btnYellow > a {
+  color: var(--jb-orange-dark) !important;
+  border: 2px solid var(--jb-orange) !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+}
+.subfooter .btnOutline.btnYellow > a:hover {
+  background: var(--jb-orange) !important;
+  border-color: var(--jb-orange) !important;
+  color: #ffffff !important;
+}
 .subfooterContent {
   background:
     linear-gradient(90deg, rgba(6, 26, 16, 0.94) 0%, rgba(6, 26, 16, 0.82) 46%, rgba(12, 68, 39, 0.55) 100%),
@@ -305,6 +419,11 @@
 }
 .subfooterContent h2 {
   color: #ffffff !important;
+}
+.subfooterContent .btnOutline.btnYellow > a {
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  background: rgba(6, 26, 16, 0.32) !important;
 }
 
 /* ---------- Subtle 8-Point Islamic Star Lattice on Deep Emerald Surfaces ---------- */
@@ -330,7 +449,7 @@
 }
 .footerThree ul li { border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
 .footerThree .footerSecondary { background: var(--jb-obsidian) !important; border-top-color: rgba(242, 184, 48, 0.25) !important; }
-.footerThree .footerLogo img { max-width: 145px; height: auto; }
+.footerThree .footerLogo img { max-width: 138px; height: auto; }
 
 /* ---------- Interior Tables, Stat Blocks, Callouts, Sidebar Menus & Orthodox Forms ---------- */
 .sidebarSide .quickMenuHolder { display: block; border-radius: 4px; overflow: hidden; border: 1px solid #DCE5E0; margin-top: 18px; }

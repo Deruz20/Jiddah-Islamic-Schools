@@ -218,6 +218,7 @@ try {
         const overflow = document.documentElement.scrollWidth - window.innerWidth;
         const logo = document.querySelector('.headerLogo');
         const nav = document.querySelector('.mainMenu');
+        const search = document.querySelector('.utilityBarSearch');
         const cta = document.querySelector('.mainHeaderBtns');
         const headerRect = (el) => (el ? el.getBoundingClientRect() : null);
         return {
@@ -225,6 +226,7 @@ try {
           w: window.innerWidth,
           logo: headerRect(logo),
           nav: headerRect(nav),
+          search: headerRect(search),
           cta: headerRect(cta),
         };
       });
@@ -234,6 +236,12 @@ try {
       if (r === '/' && vp.w >= 1024 && metrics.logo && metrics.nav && metrics.cta) {
         if (metrics.logo.right > metrics.nav.left + 2) {
           headerIssues.push({ vp: vp.w, issue: `logo.right(${Math.round(metrics.logo.right)}) > nav.left(${Math.round(metrics.nav.left)})` });
+        }
+        if (vp.w >= 1280 && metrics.search && metrics.nav.right > metrics.search.left - 8) {
+          headerIssues.push({ vp: vp.w, issue: `nav.right(${Math.round(metrics.nav.right)}) collides with search.left(${Math.round(metrics.search.left)})` });
+        }
+        if (vp.w >= 1280 && metrics.search && metrics.search.right > metrics.cta.left - 8) {
+          headerIssues.push({ vp: vp.w, issue: `search.right(${Math.round(metrics.search.right)}) collides with cta.left(${Math.round(metrics.cta.left)})` });
         }
         if (metrics.cta.right > vp.w + 1) {
           headerIssues.push({ vp: vp.w, issue: `cta.right(${Math.round(metrics.cta.right)}) > viewport(${vp.w})` });
@@ -249,8 +257,11 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
-  // Capture Hero above-the-fold, then smoothly scroll so AOS reveals Welcome & Perspectives before Full-page Home
+  // Capture Hero above-the-fold (unscrolled AND scrolled sticky header!), then smoothly scroll for Full-page Home
   await page.screenshot({ path: path.join(SHOTS, 'home-hero-1440.png'), fullPage: false });
+  await page.evaluate(() => window.scrollTo(0, 120));
+  await page.waitForTimeout(380);
+  await page.screenshot({ path: path.join(SHOTS, 'home-stuck-header-1440.png'), fullPage: false });
   await page.evaluate(async () => {
     for (let y = 0; y <= document.body.scrollHeight; y += 500) {
       window.scrollTo(0, y);

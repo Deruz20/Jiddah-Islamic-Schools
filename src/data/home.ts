@@ -78,7 +78,7 @@ export const VENTURE_DATA = {
 };
 
 export const WELCOME_DATA = {
-  image: '/images/home/welcome-scholar.webp',
+  image: '/images/home/welcome-students.webp',
   eyebrow: 'Welcome to',
   title: 'Jiddah Islamic Nursery & Primary School',
   body:
@@ -176,13 +176,13 @@ export const PERSPECTIVES_DATA = {
   items: [
     {
       id: 'scholar',
-      title: 'Ask Maishara',
-      subtitle: 'Upper Primary Prefect',
-      gif: '/images/real/podium-scholar.webp',
-      poster: '/images/real/podium-scholar.webp',
+      title: 'Ask Amina',
+      subtitle: 'Upper Primary Scholar',
+      gif: '/images/home/perspective-scholar.webp',
+      poster: '/images/home/perspective-scholar.webp',
       mainVideo: '/videos/Perspective_Scholar.mp4',
       topics: [
-        { label: 'Why I Love Jiddah', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'Maishara shares how Jiddah builds public-speaking confidence, academic discipline, and strong Islamic sisterhood.' },
+        { label: 'Why I Love Jiddah', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'Amina shares how Jiddah builds public-speaking confidence, academic discipline, and warm Islamic sisterhood.' },
         { label: 'Jiddah Family Means…', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'How teachers and matrons care for every boarding and day pupil like their own child.' },
         { label: 'Preparing for PLE & IPLE', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'Balancing NCDC Mathematics, English, Science, and Social Studies with Theology and Qur’an.' },
         { label: 'Favourite CAPE Activities', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'Afternoon swimming lessons, netball house matches, debate club, and Careers Day.' },
@@ -194,8 +194,8 @@ export const PERSPECTIVES_DATA = {
       id: 'graduates',
       title: 'Ask Our Graduates',
       subtitle: 'Class of 2026',
-      gif: '/images/real/grad-banner.webp',
-      poster: '/images/real/grad-banner.webp',
+      gif: '/images/home/perspective-graduates.webp',
+      poster: '/images/home/perspective-graduates.webp',
       mainVideo: '/videos/Perspective_Graduation.mp4',
       topics: [
         { label: 'Transition Milestones', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Celebrating Top Class ECD and Primary 7 milestones with families and teachers at Nsaggu.' },
@@ -210,8 +210,8 @@ export const PERSPECTIVES_DATA = {
       id: 'educator',
       title: 'Ask Ustadh Luqman',
       subtitle: 'Principal & Parent-Teachers',
-      gif: '/images/real/campus-sky.webp',
-      poster: '/images/real/campus-sky.webp',
+      gif: '/images/home/perspective-educator.webp',
+      poster: '/images/home/perspective-educator.webp',
       mainVideo: '/videos/Perspective_Campus.mp4',
       topics: [
         { label: 'Our “Parent-Teachers” Ethos', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Why every educator at Jiddah serves as both an academic teacher and a compassionate moral mentor.' },
@@ -227,37 +227,37 @@ export const PERSPECTIVES_DATA = {
 
 export const STUDENT_TESTIMONIALS: StudentTestimonial[] = [
   {
-    image: '/images/real/assembly-uniforms.webp',
+    image: '/images/home/test-1.webp',
     quote:
       'From the very first week at Nsaggu, we saw a remarkable change in our daughter. She wakes up for Subhi on her own, recites her Juz with confidence, and excels in Mathematics and English. Jiddah truly nurtures both Deen and Dunya.',
     author: '— Hajjat Amina Namukasa, P.6 Boarding Parent (Wakiso)',
   },
   {
-    image: '/images/real/grad-banner.webp',
+    image: '/images/home/test-2.webp',
     quote:
       'What convinced our family was the discipline and warmth of the teachers. Class sizes allow real personal attention, and preparing for both P.6 IPLE and P.7 UNEB PLE gave our son an extraordinary academic foundation.',
     author: '— Hajji Sulaiman Kiggundu, Class of 2026 Graduate Parent',
   },
   {
-    image: '/images/real/swim-pool-wide.webp',
+    image: '/images/home/test-3.webp',
     quote:
       'Our children love the CAPE swimming, football, and fire-safety sessions just as much as their classroom lessons. Seeing an Islamic primary school invest so seriously in practical life skills and physical fitness is refreshing.',
     author: '— Eng. Yusuf Ssemakula, P.4 & Nursery Parent (Kampala)',
   },
   {
-    image: '/images/real/iftar-fruits.webp',
+    image: '/images/home/test-4.webp',
     quote:
       'As boarding parents, food safety and night supervision were our biggest concerns. Jiddah’s zero-outside-snacks policy, fresh campus meals, and Ramadhan Iftar care gave our entire household complete peace of mind.',
     author: '— Mariam Nabatanzi, Tahfeedh & P.5 Boarding Parent',
   },
   {
-    image: '/images/real/nursery-circle.webp',
+    image: '/images/home/test-5.webp',
     quote:
       'Our little one started in Baby Class shy and quiet; within one term she was reading phonics, greeting elders with beautiful Islamic Adab, and excited to board the school van every morning.',
     author: '— Abubakar & Sarah Nsubuga, ECD Nursery Family (Nateete)',
   },
   {
-    image: '/images/real/courtyard-morning.webp',
+    image: '/images/home/test-6.webp',
     quote:
       'Every circular is transparent down to the last shilling, and the optional requirements buy-out saved us days of back-to-school shopping. Jiddah treats parents as genuine partners.',
     author: '— Sheikh Ibrahim Lule, P.7 Candidate Parent (Nsangi)',
@@ -341,3 +341,17 @@ export const SUBFOOTER_DATA = {
   secondaryCta: { label: 'Plan a Visit', href: '/visit-jiddah' },
   tertiaryCta: { label: 'EXPLORE ACADEMICS', href: '/academics' },
 };
+
+/** Splits a string into tall-cap vs lowercase small-caps segments for fonts without OpenType smcp glyphs. */
+export function splitSmallCaps(text: string): Array<{ text: string; small: boolean }> {
+  const parts: Array<{ text: string; small: boolean }> = [];
+  for (const ch of text) {
+    const isLower = ch >= 'a' && ch <= 'z';
+    if (parts.length && parts[parts.length - 1].small === isLower) {
+      parts[parts.length - 1].text += ch;
+    } else {
+      parts.push({ text: ch, small: isLower });
+    }
+  }
+  return parts;
+}
