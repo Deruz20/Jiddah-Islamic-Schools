@@ -30,103 +30,43 @@
   background: var(--jb-gold) !important;
 }
 
-/* ---------- Pure-Code Heraldic Crest (.jb-brand-crest) & Architectural Logo (.jb-brand-logo) ---------- */
+/* ---------- Precision Claude-Vector Heraldic Crest (.jb-brand-crest) & Architectural Lockups ---------- */
 .jb-brand-crest {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
-.jb-brand-crest .bc-outer,
-.jb-brand-crest .bc-trim,
-.jb-brand-crest .bc-field,
-.jb-brand-crest .bc-paper,
-.jb-brand-crest .bc-crescent,
-.jb-brand-crest .bc-star,
-.jb-brand-crest .bc-pen,
-.jb-brand-crest .bc-book,
-.jb-brand-crest .bc-ribbon,
-.jb-brand-crest .bc-ribbon-fold,
-.jb-brand-crest .bc-title,
-.jb-brand-crest .bc-subtitle,
-.jb-brand-crest .bc-motto {
-  transition: fill 240ms ease, stroke 240ms ease;
+.jb-brand-crest .jd-s {
+  fill: var(--jd-color, #099847);
+  transition: fill 260ms ease;
 }
-.jb-crest--full {
-  --cr-outer: #099847;
-  --cr-trim: #ffffff;
-  --cr-field: #099847;
-  --cr-paper: #ffffff;
-  --cr-crescent: #099847;
-  --cr-star: #099847;
-  --cr-pen: #099847;
-  --cr-ribbon: #099847;
-  --cr-ribbon-fold: #06632E;
-  --cr-ink: #ffffff;
+.jb-brand-crest .jd-acc {
+  fill: var(--jd-acc, var(--jd-color, #099847));
+  transition: fill 260ms ease;
 }
-.jb-crest--gold {
-  --cr-outer: #F2B830;
-  --cr-trim: #0A2819;
-  --cr-field: #E5A81E;
-  --cr-paper: #FFFFFF;
-  --cr-crescent: #0A2819;
-  --cr-star: #E57217;
-  --cr-pen: #0A2819;
-  --cr-ribbon: #F2B830;
-  --cr-ribbon-fold: #B57B09;
-  --cr-ink: #061A10;
+.jb-brand-crest .jd-o {
+  fill: none;
+  stroke: var(--jd-color, #099847);
+  stroke-width: var(--jd-line, 6.5px);
+  stroke-linejoin: round;
+  transition: stroke 260ms ease;
 }
-.jb-crest--forest {
-  --cr-outer: #0A2819;
-  --cr-trim: #FFFFFF;
-  --cr-field: #0A2819;
-  --cr-paper: #FFFFFF;
-  --cr-crescent: #0A2819;
-  --cr-star: #E57217;
-  --cr-pen: #0A2819;
-  --cr-ribbon: #0A2819;
-  --cr-ribbon-fold: #04130B;
-  --cr-ink: #FFFFFF;
-}
-.jb-brand-crest .bc-outer { fill: var(--cr-outer); }
-.jb-brand-crest .bc-trim { fill: var(--cr-trim); }
-.jb-brand-crest .bc-field { fill: var(--cr-field); }
-.jb-brand-crest .bc-paper,
-.jb-brand-crest .bc-book { fill: var(--cr-paper); }
-.jb-brand-crest .bc-crescent { fill: var(--cr-crescent); }
-.jb-brand-crest .bc-star { fill: var(--cr-star); }
-.jb-brand-crest .bc-pen { fill: var(--cr-pen); }
-.jb-brand-crest .bc-pen-detail { stroke: var(--cr-paper); }
-.jb-brand-crest .bc-ribbon { fill: var(--cr-ribbon); }
-.jb-brand-crest .bc-ribbon-fold { fill: var(--cr-ribbon-fold); }
-.jb-brand-crest .bc-title {
-  fill: var(--cr-ink);
-  font-family: "museo-sans", Arial, sans-serif;
-  font-size: 16.5px;
-  font-weight: 800;
-  letter-spacing: 0.7px;
-}
-.jb-brand-crest .bc-subtitle {
-  fill: var(--cr-ink);
-  font-family: "museo-sans", Arial, sans-serif;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-}
-.jb-brand-crest .bc-motto {
-  fill: var(--cr-ink);
-  font-family: "museo-sans", Arial, sans-serif;
-  font-size: 10.6px;
-  font-weight: 700;
-  letter-spacing: 0.35px;
-}
+.jb-crest--emerald { --jd-color: #099847; --jd-acc: #E57217; --jd-line: 7px; }
+.jb-crest--forest  { --jd-color: #0A2819; --jd-acc: #099847; --jd-line: 7px; }
+.jb-crest--white   { --jd-color: #FFFFFF; --jd-acc: #F2B830; --jd-line: 7px; }
+.jb-crest--gold    { --jd-color: #FFFFFF; --jd-acc: #F2B830; --jd-line: 7.5px; }
+.jb-crest--bicolor { --jd-color: #099847; --jd-acc: #E57217; --jd-line: 7px; }
 
-/* Inline Architectural Header Lockup — 100% CSS-controllable across Hero & .stuck states */
+/* Inline Architectural Header Lockup — Unscrolled Hero state vs Scrolled Sticky state */
 .jb-brand-logo {
+  --jd-color: #FFFFFF;
+  --jd-acc: #F2B830;
+  --jd-line: 7.5px;
   --logo-title: #FFFFFF;
   --logo-sub: #F2B830;
   --logo-beam: #F2B830;
-  --logo-tagline: #F59436;
+  --logo-tagline: #F5A34E;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -135,8 +75,8 @@
   user-select: none;
 }
 .jb-logo-crest-wrap {
-  flex: 0 0 33%;
-  max-width: 82px;
+  flex: 0 0 31%;
+  max-width: 78px;
   display: block;
 }
 .jb-logo-wordmark-wrap {
@@ -193,11 +133,63 @@
 
 /* Smooth CSS state transformation when header scrolls into white sticky bar */
 .headerTwo.stuck .jb-brand-logo {
+  --jd-color: #099847;
+  --jd-acc: #E57217;
+  --jd-line: 8px;
   --logo-title: #061A10;
   --logo-sub: #099847;
   --logo-beam: #E57217;
   --logo-tagline: #E57217;
   gap: 6px;
+}
+
+/* Wide Architectural Footer Logo Lockup (matching Bishop Foley 198x99 mass) */
+.jb-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 224px;
+  max-width: 100%;
+  margin-bottom: 18px;
+}
+.jb-fl-crest {
+  flex: 0 0 64px;
+  width: 64px;
+}
+.jb-fl-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.jb-fl-monogram {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-weight: 700;
+  font-size: 29px;
+  line-height: 0.96;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+}
+.jb-fl-sub {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-weight: 700;
+  font-size: 9.8px;
+  letter-spacing: 0.18em;
+  color: #F2B830;
+  margin-top: 4px;
+}
+.jb-fl-rule {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: rgba(242, 184, 48, 0.72);
+  margin: 4px 0;
+}
+.jb-fl-tag {
+  font-family: "museo-sans", sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.78);
 }
 .headerTwo.stuck .jb-logo-title {
   font-size: clamp(15px, 1.35vw, 20px);
@@ -532,41 +524,34 @@
 .start_animation .bar-3 { background: var(--jb-emerald) !important; }
 .animated-bars > .bar-3::after { border-left-color: var(--jb-emerald) !important; }
 
-/* ---------- Welcome Floating Sculpted Student Composition (No Box Frame) ---------- */
-.jbWelcomeCutout {
-  position: relative;
-  max-width: 390px;
-  margin: 0 auto;
-}
-.jbWelcomeCutout img.jbWelcomeMain {
+/* ---------- Welcome Studio Cutout (Bishop Foley exact transparent layout — no box or arch frames) ---------- */
+.jbWelcomeCutoutPlain {
   display: block;
   width: 100%;
+  max-width: 390px;
   height: auto;
-  filter: drop-shadow(0 16px 32px rgba(6, 26, 16, 0.14));
-}
-.jbWelcomeCutout .jbWelcomeCrest {
-  position: absolute;
-  left: -10px;
-  bottom: 6px;
-  width: 78px;
-  height: auto;
-  filter: drop-shadow(0 6px 14px rgba(6, 26, 16, 0.22));
+  margin: 0 auto;
 }
 
 /* ---------- Welcome Section, StatsTabs 3-Color Harmony & Homepage Band Polish ---------- */
 #contentArea-TL3D8T h6 {
-  color: var(--jb-orange) !important;
-  letter-spacing: 0.14em;
-  font-weight: 800;
-  margin-bottom: 8px;
+  color: #4D5E55 !important;
+  letter-spacing: 0.1em;
+  font-size: 13px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0 !important;
 }
 #contentArea-TL3D8T h2 {
   color: var(--jb-obsidian) !important;
-  line-height: 1.18;
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: clamp(32px, 2.9vw, 44px) !important;
+  line-height: 1.12 !important;
   margin-bottom: 16px;
+  text-shadow: 1px 1px 0 rgba(200, 146, 20, 0.22);
 }
 #contentArea-TL3D8T .btnOutline.btnYellow > a {
-  border-width: 2px !important;
+  border-width: 1.5px !important;
   border-color: var(--jb-orange) !important;
   color: var(--jb-orange-dark) !important;
   font-weight: 700;
@@ -647,22 +632,45 @@
 .studentCarousel .slick-dots li.slick-active button {
   background: var(--jb-gold) !important;
 }
+#contentArea-WPW6UL h6 {
+  color: var(--jb-obsidian) !important;
+}
 #contentArea-WPW6UL h5 {
   max-width: 880px;
   margin: 0 auto;
   line-height: 1.48;
+  color: var(--jb-obsidian) !important;
 }
 
-/* Subfooter button contrast & interior general banner backdrop */
+/* Subfooter button contrast & full-width photographic gate fade (Bishop Foley parity) */
 .subfooter .btnOutline.btnYellow > a {
   color: var(--jb-orange-dark) !important;
-  border: 2px solid var(--jb-orange) !important;
-  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1.5px solid var(--jb-orange) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
 }
 .subfooter .btnOutline.btnYellow > a:hover {
   background: var(--jb-orange) !important;
   border-color: var(--jb-orange) !important;
   color: #ffffff !important;
+}
+.subfooter {
+  position: relative;
+  overflow: hidden;
+}
+.subfooter .jbSubfooterPhoto {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -12px;
+  position: relative;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000000 50%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000000 50%);
+}
+.subfooter .container {
+  position: relative;
+  z-index: 2;
 }
 .subfooterContent {
   background:
@@ -683,23 +691,31 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 6l6.5 15 15-6.5-6.5 15 15 6.5-15 6.5 6.5 15-15-6.5-6.5 15-6.5-15-15 6.5 6.5-15-15-6.5 15-6.5-6.5-15 15 6.5z' fill='none' stroke='%23F2B830' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
 }
 
-/* ---------- Newsletter, Subfooter & Accredited Footer (Bishop Foley Architectural Discipline) ---------- */
-.newsletterHolder h3, .newsletterHolder p { color: #ffffff !important; }
+/* ---------- Newsletter, Subfooter & Footer (Clean Matte Restraint Matching Bishop Foley) ---------- */
+.newsletterHolder h3 {
+  color: var(--jb-obsidian) !important;
+  letter-spacing: 0.04em;
+}
+.newsletterHolder p {
+  color: var(--jb-obsidian) !important;
+  font-weight: 500;
+}
 .newsletterHolder .snsLink a {
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.65) !important;
+  color: var(--jb-obsidian) !important;
+  border-color: rgba(6, 26, 16, 0.55) !important;
   transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 .newsletterHolder .snsLink a:hover {
   background: var(--jb-obsidian) !important;
   border-color: var(--jb-obsidian) !important;
-  color: var(--jb-gold) !important;
+  color: #ffffff !important;
 }
 .newsletterHolder .inputGroup .mwInput.button input {
   width: auto !important;
   min-width: 145px;
   padding: 0 28px !important;
   background: var(--jb-obsidian) !important;
+  color: #ffffff !important;
   transition: background-color 180ms ease, color 180ms ease;
 }
 .newsletterHolder .inputGroup .mwInput.button input:hover {
@@ -716,29 +732,53 @@
 .subfooter .btn > a.medium {
   min-width: 196px;
 }
-.footerThree .footerLogo .jbFooterCrest {
-  width: 92px;
-  max-width: 104px;
-  height: auto;
-  margin-bottom: 12px;
+
+/* Footer: clean matte dark slate-forest (#28322C), flat borders (#66736C), no loud tiles or bouncy hover shifts */
+.footerThree._bg-footergrey {
+  background-color: #28322C !important;
+  background-image: none !important;
+  border-top: none !important;
+}
+.footerThree .footerCol2,
+.footerThree .footerCol3,
+.footerThree .footerCol4 {
+  border-top-color: #67736C !important;
 }
 .footerThree h6 {
-  color: var(--jb-gold) !important;
-  letter-spacing: 0.08em;
+  color: #ffffff !important;
+  font-size: 13.5px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .footerThree hr {
-  border-color: rgba(255, 255, 255, 0.22) !important;
+  border-color: #67736C !important;
 }
 .footerThree a {
+  color: #ffffff;
   transition: color 180ms ease;
 }
 .footerThree a:hover {
   color: var(--jb-gold) !important;
 }
-.footerThree ul li { border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
+.footerThree ul li {
+  border-bottom-color: #67736C !important;
+}
+.footerThree .footerNewsletter .Dialog .mwInput.button {
+  background: transparent !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 30px !important;
+}
+.footerThree .footerNewsletter .Dialog .mwInput.button:hover {
+  background: var(--jb-obsidian) !important;
+  border-color: var(--jb-gold) !important;
+}
+.footerThree .footerNewsletter .Dialog .mwInput.button input {
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 6px 24px !important;
+}
 .footerThree .snsLink a {
-  border-color: rgba(255, 255, 255, 0.45) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
   color: #ffffff !important;
 }
 .footerThree .snsLink a:hover {
@@ -747,9 +787,9 @@
   color: var(--jb-obsidian) !important;
 }
 .footerThree .footerSecondary {
-  background: var(--jb-obsidian) !important;
-  border-top: 1px solid rgba(242, 184, 48, 0.25) !important;
-  color: rgba(255, 255, 255, 0.82);
+  background: #202924 !important;
+  border-top: 1px solid #67736C !important;
+  color: #ffffff;
 }
 
 /* ---------- Interior Tables, Stat Blocks, Callouts, Sidebar Menus & Orthodox Forms ---------- */
@@ -793,6 +833,47 @@
 .jbForm .row > div { margin-bottom: 18px; }
 .jbFormError { color: #8F1F14; background: #FBE7E4; border-left: 4px solid #C0352B; padding: 10px 14px; margin-bottom: 14px; }
 .jbFormOk { color: var(--jb-forest-900); background: var(--jb-emerald-tint); border-left: 4px solid var(--jb-emerald); padding: 12px 16px; margin-bottom: 14px; font-weight: 600; }
+
+.jbUniformCard {
+  background: #ffffff;
+  border: 1px solid #DCE5E0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(6, 26, 16, 0.06);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.jbUniformCard img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.jbUniformBody {
+  padding: 18px 20px;
+  flex: 1 1 auto;
+}
+.jbUniformBody h4 {
+  color: var(--jb-forest-900);
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+.jbUniformBody p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  margin: 0;
+  color: #36473D;
+}
+.jbHouseDot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
 
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--jb-gold);

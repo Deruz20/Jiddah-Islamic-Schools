@@ -52,16 +52,32 @@ import { SITE_INFO } from '../data/navigation';
 
           <div class="twoColRight col-lg-8 _mb-30">
             <div class="Container">
-              <iframe
-                src="https://www.google.com/maps?q=Nsaggu,+Nakawuka+Road,+Wakiso,+Uganda&output=embed"
-                title="Jiddah Islamic Schools Nsaggu Campus Map"
-                width="100%"
-                height="440"
-                style="border: 1px solid #DCE5E0; background: #EAF0EC; border-radius: 6px; box-shadow: 0 6px 20px rgba(6, 26, 16, 0.1);"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
+              <div style="position:relative;border:1px solid #DCE5E0;background:#F4F8F5;border-radius:6px;box-shadow:0 6px 20px rgba(6,26,16,0.1);overflow:hidden;">
+                <iframe
+                  src="https://www.google.com/maps?q=Nsaggu,+Nakawuka+Road,+Wakiso,+Uganda&output=embed"
+                  title="Jiddah Islamic Schools Nsaggu Campus Map"
+                  width="100%"
+                  height="380"
+                  style="border:0;display:block;background:#E5EFE8;"
+                  allowfullscreen
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#0A2819;color:#ffffff;border-top:3px solid #F2B830;">
+                  <div>
+                    <strong style="color:#F2B830;display:block;font-size:15px;">Nsaggu Campus · Nakawuka Road, Wakiso District</strong>
+                    <span style="font-size:13.5px;color:#E5EFE8;">Route: Kampala / Natete or Busega / Kyengera → Nsangi → Kisozi → Munkabira → Nsaggu</span>
+                  </div>
+                  <a
+                    href="https://maps.google.com/?q=Nsaggu,+Nakawuka+Road,+Wakiso,+Uganda"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style="display:inline-block;padding:8px 18px;border-radius:30px;background:#E57217;color:#ffffff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;"
+                  >
+                    Open Pin in Maps
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>

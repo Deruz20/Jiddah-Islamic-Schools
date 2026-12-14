@@ -1,12 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 130" width="228" height="120" role="img" aria-label="MoES, UNEB and UMEA Recognized Islamic Institution">
-  <rect x="2" y="2" width="242" height="126" rx="6" fill="rgba(255,255,255,0.06)" stroke="#F2B830" stroke-width="2"/>
-  <g transform="translate(16, 18)">
-    <polygon points="24,0 30,12 43,9 37,21 48,29 35,34 38,47 26,41 18,52 15,39 2,41 8,29 0,19 13,17" fill="none" stroke="#F2B830" stroke-width="2.2"/>
-    <path d="M22 18 A8 8 0 1 0 30 31 A6.5 6.5 0 1 1 22 18 Z" fill="#FFFFFF"/>
-  </g>
-  <text x="74" y="42" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="19.5" fill="#FFFFFF" letter-spacing="0.6">UNEB · MoES</text>
-  <text x="74" y="62" font-family="museo-sans, sans-serif" font-weight="700" font-size="11" fill="#F2B830" letter-spacing="1.4">UMEA &amp; IPLE CENTRE</text>
-  <line x1="16" y1="81" x2="230" y2="81" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-  <text x="123" y="99" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="600" font-size="9.5" fill="#E6EFE9" letter-spacing="0.6">DUAL NATIONAL &amp; ISLAMIC CURRICULUM</text>
-  <text x="123" y="115" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="500" font-size="9" fill="#F2B830" letter-spacing="0.8">NSAGGU · WAKISO DISTRICT · UGANDA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 112" width="216" height="112" role="img" aria-label="UNEB, MoES and UMEA Accredited Institution">
+  <rect x="2" y="2" width="212" height="108" rx="4" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+  <circle cx="34" cy="40" r="19" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M39 27 A13 13 0 1 0 39 53 A10 10 0 1 1 39 27 Z" fill="#FFFFFF"/>
+  <polygon points="38,34 39.4,37.8 43.4,38 40.2,40.4 41.3,44.2 38,42 34.7,44.2 35.8,40.4 32.6,38 36.6,37.8" fill="#F2B830"/>
+  <text x="64" y="37" fill="#FFFFFF" font-family="Georgia,serif" font-weight="700" font-size="21" letter-spacing="1.2">UNEB · MoES</text>
+  <text x="65" y="54" fill="rgba(255,255,255,0.85)" font-family="Arial,sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.8">UMEA &amp; IPLE CENTRE</text>
+  <line x1="16" y1="68" x2="200" y2="68" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+  <text x="108" y="85" text-anchor="middle" fill="#FFFFFF" font-family="Arial,sans-serif" font-weight="700" font-size="8.8" letter-spacing="1.1">DUAL NATIONAL &amp; ISLAMIC CURRICULUM</text>
+  <text x="108" y="99" text-anchor="middle" fill="rgba(255,255,255,0.72)" font-family="Arial,sans-serif" font-weight="600" font-size="7.8" letter-spacing="1.4">NSAGGU · WAKISO DISTRICT · UGANDA</text>
 </svg>

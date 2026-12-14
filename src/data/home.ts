@@ -80,9 +80,11 @@ export const VENTURE_DATA = {
 export const WELCOME_DATA = {
   image: '/images/home/welcome-students.webp',
   eyebrow: 'Welcome to',
+  titleLine1: 'Jiddah Islamic',
+  titleLine2: 'Nursery & Primary',
   title: 'Jiddah Islamic Nursery & Primary School',
   body:
-    'Assalamu Alaikum wa Rahmatullahi wa Barakatuh. We are honoured you are considering Jiddah Islamic Schools as your child’s second home. Located in serene Nsaggu along Nakawuka Road in Wakiso District, Jiddah unites Uganda’s national NCDC curriculum with deep Qur’anic mastery, prophetic character (Adab), and vibrant CAPE co-curricular life across Nursery, Day & Boarding Primary (P.1–P.7), and our Full-Time Residential Tahfeedh Centre.',
+    'Assalamu Alaikum wa Rahmatullahi wa Barakatuh. We are pleased you are considering Jiddah Islamic Schools as your child’s second home. Located in serene Nsaggu along Nakawuka Road in Wakiso District, Jiddah unites Uganda’s national NCDC curriculum with deep Qur’anic mastery, prophetic character (Adab), and vibrant CAPE co-curricular life across Nursery, Day & Boarding Primary (P.1–P.7), and Full-Time Residential Tahfeedh.',
   primaryCta: { label: 'About Jiddah', href: '/about-jiddah' },
   secondaryCta: { label: 'Apply Online', href: '/admissions-portal' },
 };

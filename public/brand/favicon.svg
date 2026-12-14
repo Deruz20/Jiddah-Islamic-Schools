@@ -1,27 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Jiddah Islamic Schools">
-<defs>
-  <linearGradient id="fbBg" x1="12%" y1="0%" x2="88%" y2="100%">
-    <stop offset="0%" stop-color="#14B85B"/>
-    <stop offset="52%" stop-color="#098840"/>
-    <stop offset="100%" stop-color="#054722"/>
-  </linearGradient>
-  <linearGradient id="fbGold" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#FFF0A8"/>
-    <stop offset="50%" stop-color="#F2B830"/>
-    <stop offset="100%" stop-color="#C28109"/>
-  </linearGradient>
-  <linearGradient id="fbOrange" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#FFA54C"/>
-    <stop offset="100%" stop-color="#E57217"/>
-  </linearGradient>
-</defs>
-<!-- Heraldic rounded badge with metallic gold border -->
-<rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="url(#fbBg)" stroke="url(#fbGold)" stroke-width="3.6"/>
-<rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="rgba(255,244,200,0.28)" stroke-width="1"/>
-<!-- Bold white Crescent -->
-<path d="M37.5 16.5 A13.5 13.5 0 1 0 37.5 41.5 A10.6 10.6 0 1 1 37.5 16.5 Z" fill="#FFFFFF"/>
-<!-- Radiant Gold 5-point Star -->
-<polygon points="36.5,21.5 38.4,26.6 43.8,26.8 39.5,30.1 41.0,35.3 36.5,32.2 32.0,35.3 33.5,30.1 29.2,26.8 34.6,26.6" fill="url(#fbGold)"/>
-<!-- Open Qur'an / Book chevron accent at base -->
-<path d="M16 46.5 Q24 43 32 47.5 Q40 43 48 46.5 L48 50.5 Q40 47.2 32 51.5 Q24 47.2 16 50.5 Z" fill="url(#fbOrange)"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#098A42" stroke="#F2B830" stroke-width="3.5"/>
+  <path d="M32,10 C38,14 44,15 50,14 L54,20 C51,26 52,33 53,41 C54,49 49,54 32,57 C15,54 10,49 11,41 C12,33 13,26 10,20 L14,14 C20,15 26,14 32,10 Z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M35.5,21 A10.5,10.5 0 1,0 35.5,40.5 A8.2,8.2 0 1,1 35.5,21 Z" fill="#FFFFFF"/>
+  <polygon points="34.5,25.2 36,29 40,29.2 36.8,31.6 38,35.4 34.5,33.1 31,35.4 32.2,31.6 29,29.2 33,29" fill="#F2B830"/>
+  <path d="M21,44.5 Q26.5,42 32,45.5 Q37.5,42 43,44.5 L43,47.8 Q37.5,45.2 32,48.6 Q26.5,45.2 21,47.8 Z" fill="#E57217"/>
 </svg>

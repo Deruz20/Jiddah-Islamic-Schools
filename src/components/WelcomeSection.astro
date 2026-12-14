@@ -1,6 +1,10 @@
 ---
-import { WELCOME_DATA } from '../data/home';
-import BrandCrest from './BrandCrest.astro';
+import { WELCOME_DATA, splitSmallCaps } from '../data/home';
+
+const line1Parts = splitSmallCaps(WELCOME_DATA.titleLine1);
+const line2Parts = splitSmallCaps(WELCOME_DATA.titleLine2);
+const primaryParts = splitSmallCaps(WELCOME_DATA.primaryCta.label);
+const secondaryParts = splitSmallCaps(WELCOME_DATA.secondaryCta.label);
 ---
 
 <div class="mwPageBlock Include">
@@ -14,12 +18,15 @@ import BrandCrest from './BrandCrest.astro';
                 <div class="twoCol row _align-items-center">
                   <div class="twoColLeft col-lg-4">
                     <div class="mwPageArea">
-                      <div class="animate aos-init" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="200">
+                      <div class="animate aos-init" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
                         <div class="hideonemobile">
-                          <div class="jbWelcomeCutout">
-                            <img src={WELCOME_DATA.image} alt="Smiling Jiddah Islamic Schools primary and graduation scholars" class="jbWelcomeMain" />
-                            <BrandCrest variant="full" decorative class="jbWelcomeCrest" />
-                          </div>
+                          <img
+                            src={WELCOME_DATA.image}
+                            alt="Smiling Ugandan boy and girl in authentic Jiddah Islamic Schools orange and forest-green uniforms"
+                            class="jbWelcomeCutoutPlain"
+                            width="740"
+                            height="980"
+                          />
                         </div>
                       </div>
                     </div>
@@ -27,44 +34,95 @@ import BrandCrest from './BrandCrest.astro';
 
                   <div class="twoColRight col-lg-8">
                     <div class="mwPageArea">
-                      <div class="animate aos-init" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                        <div class="mwPageBlock Content">
-                          <div class="blockContents">
-                            <h6>{WELCOME_DATA.eyebrow}</h6>
-                            <h2>{WELCOME_DATA.title}</h2>
-                            <p>{WELCOME_DATA.body}</p>
-                          </div>
-                        </div>
-
+                      <div class="animate aos-init" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
                         <div class="mwPageBlock Include">
                           <div class="blockContents">
-                            <div class="twoCol row">
-                              <div class="twoColLeft col-md-4 col-xs-6">
-                                <div class="mwBtnLeft">
-                                  <div class="btn btnYellow btnRounded">
-                                    <a href={WELCOME_DATA.primaryCta.href} class="medium">
-                                      {WELCOME_DATA.primaryCta.label}
-                                    </a>
+                            <div class="twoCol row _align-items-center">
+                              <div class="twoColLeft col-lg-2 col-md-3">
+                                <div class="mwPageBlock Content">
+                                  <div class="blockContents">
+                                    <h6>{WELCOME_DATA.eyebrow}</h6>
                                   </div>
                                 </div>
                               </div>
-                              <div class="twoColRight col-md-8 col-xs-6">
-                                <div class="mwBtnLeft">
-                                  <div class="btn btnYellow btnOutline btnRounded">
-                                    <a href={WELCOME_DATA.secondaryCta.href} class="medium">
-                                      {WELCOME_DATA.secondaryCta.label}
-                                    </a>
+                              <div class="twoColRight col-lg-10 col-md-9">
+                                <div class="mwPageBlock Include">
+                                  <div class="blockContents">
+                                    <div class="decoration">
+                                      <div class="decoLine _mx-auto _mb-30 lightgrey" style="width: 100%; height: 1px;"></div>
+                                    </div>
                                   </div>
                                 </div>
                               </div>
                             </div>
                           </div>
                         </div>
+
+                        <div class="mwPageBlock Spacer">
+                          <div class="blockContents">
+                            <div class="mwSpacer small hor"></div>
+                          </div>
+                        </div>
+
+                        <div class="mwPageBlock Include">
+                          <div class="blockContents">
+                            <div class="twoCol row">
+                              <div class="twoColLeft col-md-6">
+                                <div class="mwPageBlock Content">
+                                  <div class="blockContents">
+                                    <h2>
+                                      {line1Parts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
+                                      <br />
+                                      {line2Parts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
+                                    </h2>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="twoColRight col-md-6">
+                                <div class="mwPageBlock Content">
+                                  <div class="blockContents">
+                                    <p>{WELCOME_DATA.body}</p>
+                                  </div>
+                                </div>
+                                <div class="mwPageBlock Button Float rowHost" style="width: 44%; clear: both;">
+                                  <div class="blockContents rowStart">
+                                    <div class="mwBtnLeft">
+                                      <div class="btn btnYellow btnRounded">
+                                        <a href={WELCOME_DATA.primaryCta.href} class="medium">
+                                          {primaryParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
+                                        </a>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="mwPageBlock Button Float" style="width: 56%;">
+                                  <div class="blockContents rowEnd">
+                                    <div class="mwBtnLeft">
+                                      <div class="btn btnYellow btnOutline btnRounded">
+                                        <a href={WELCOME_DATA.secondaryCta.href} class="medium">
+                                          {secondaryParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
+                                        </a>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="Clear"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
                         <div class="Clear"></div>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+            <div class="mwPageBlock Spacer">
+              <div class="blockContents">
+                <div class="mwSpacer medium hor"></div>
               </div>
             </div>
             <div class="Clear"></div>

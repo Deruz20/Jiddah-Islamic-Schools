@@ -81,7 +81,16 @@ const { variant = 'home' } = Astro.props;
           <div class="Clear"></div>
         </div>
       </div>
-      {variant === 'home' && <img src="/images/subfooter-home.svg" alt="" aria-hidden="true" />}
+      {variant === 'home' && (
+        <img
+          src="/images/home/subfooter-jiddah.webp"
+          alt="Smiling Jiddah Islamic Schools pupil standing before the sunlit campus arch"
+          class="jbSubfooterPhoto"
+          width="1440"
+          height="740"
+          decoding="async"
+        />
+      )}
     </div>
   </div>
 </div>

@@ -1,0 +1,21 @@
+---
+import BrandCrest from './BrandCrest.astro';
+
+export interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<span class:list={['jb-footer-logo', className]} role="img" aria-label="Jiddah Islamic Schools">
+  <span class="jb-fl-crest" aria-hidden="true">
+    <BrandCrest variant="gold" decorative />
+  </span>
+  <span class="jb-fl-text" aria-hidden="true">
+    <span class="jb-fl-monogram">JIDDAH</span>
+    <span class="jb-fl-sub">ISLAMIC SCHOOLS</span>
+    <span class="jb-fl-rule"></span>
+    <span class="jb-fl-tag">NSAGGU &middot; WAKISO</span>
+  </span>
+</span>
