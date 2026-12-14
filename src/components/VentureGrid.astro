@@ -8,15 +8,21 @@ const headingParts = splitSmallCaps(VENTURE_DATA.heading);
     <div class="homeFourColumnWrap">
       <div class="homeFourColumn">
         <div class="homeFourCol">
-          {headingParts.map((seg) =>
-            seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text
-          )}
+          <span class="ventureLead">
+            {headingParts.map((seg) =>
+              seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text
+            )}
+          </span>
         </div>
         {VENTURE_DATA.cards.map((card) => (
           <div class="homeFourCol trans">
             <a href={card.href}>
               <img src={card.image} alt={card.title} />
-              <h4>{card.title}</h4>
+              <h4>
+                {splitSmallCaps(card.title).map((seg) =>
+                  seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text
+                )}
+              </h4>
               <div class="plus trans">+</div>
             </a>
           </div>

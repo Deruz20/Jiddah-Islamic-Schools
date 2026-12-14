@@ -73,7 +73,7 @@
 
 @media (min-width: 1024px) {
   .headerTwo .headerLogo {
-    width: clamp(180px, 15.2vw, 240px) !important;
+    width: clamp(192px, 16vw, 248px) !important;
     padding: 5px 0 0 0 !important;
   }
   .headerTwo.stuck .headerMainLeft {
@@ -84,7 +84,7 @@
     align-items: center !important;
   }
   .headerTwo.stuck .headerLogo {
-    width: clamp(138px, 11vw, 162px) !important;
+    width: clamp(144px, 11.4vw, 170px) !important;
     padding: 0 !important;
   }
 }
@@ -107,10 +107,10 @@
   }
 }
 
-/* ---------- Header Nav Positioning, Link Clarity & Utility Alignment ---------- */
+/* ---------- Header Nav Positioning, Link Clarity, Dividers & Utility Alignment ---------- */
 @media (min-width: 1024px) {
   .headerTwo .headerMain {
-    padding: 0 clamp(16px, 2vw, 34px) !important;
+    padding: 0 clamp(18px, 2.2vw, 36px) !important;
     align-items: center;
   }
   .headerTwo .headerMainRight {
@@ -118,11 +118,11 @@
     display: flex !important;
     align-items: center;
     justify-content: flex-end;
-    gap: clamp(10px, 1.15vw, 20px);
+    gap: clamp(12px, 1.35vw, 22px);
     min-width: 0;
   }
   .headerTwo .headerMenu {
-    margin-left: clamp(8px, 1.3vw, 24px) !important;
+    margin-left: clamp(10px, 1.65vw, 30px) !important;
     margin-right: auto !important;
     flex: 0 1 auto;
     min-width: 0;
@@ -134,14 +134,28 @@
   .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a {
     position: relative;
     border-right: none !important;
+    font-family: "museo-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
     font-weight: 500 !important;
-    font-size: clamp(12.2px, 0.94vw, 14.6px) !important;
-    letter-spacing: 0.01em;
-    padding: 0 clamp(6px, 0.72vw, 12px) !important;
-    height: 40px;
-    line-height: 40px;
+    font-size: clamp(12.8px, 1.04vw, 15.5px) !important;
+    letter-spacing: 0.015em;
+    padding: 0 clamp(7.5px, 0.98vw, 15.5px) !important;
+    height: 42px;
+    line-height: 42px;
     white-space: nowrap;
+    transition: color 180ms ease;
   }
+  /* Crisp hover/focus gold indicator strictly inside link bounds */
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a:hover,
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a:focus-visible,
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a[aria-expanded="true"] {
+    box-shadow: inset 0 -2px 0 var(--jb-gold);
+  }
+  .headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a:hover,
+  .headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a:focus-visible,
+  .headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a[aria-expanded="true"] {
+    box-shadow: inset 0 -2px 0 var(--jb-orange);
+  }
+  /* Tall gold vertical dividers matching Bishop Foley's nav rhythm (including trailing divider after Alumni) */
   .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a::after {
     content: "";
     position: absolute;
@@ -149,24 +163,42 @@
     top: 50%;
     transform: translateY(-50%);
     width: 1px;
-    height: 22px;
-    background: rgba(242, 184, 48, 0.72);
+    height: 28px;
+    background: linear-gradient(180deg, rgba(242, 184, 48, 0.25), rgba(242, 184, 48, 0.85), rgba(242, 184, 48, 0.25));
     transition: background-color 200ms ease;
   }
   .headerTwo.stuck .headerMenu > .Menu > .blockContents > ul > li > a::after {
-    background: rgba(200, 146, 20, 0.75);
-  }
-  .headerTwo .headerMenu > .Menu > .blockContents > ul > li:last-child > a::after {
-    display: none;
+    background: linear-gradient(180deg, rgba(200, 146, 20, 0.2), rgba(200, 146, 20, 0.78), rgba(200, 146, 20, 0.2));
   }
   .headerTwo .utilityBarSearch {
     margin-right: 0 !important;
     flex-shrink: 0;
   }
   .headerTwo .headerBtns .btn a.medium {
-    padding: 9.5px clamp(13px, 1.4vw, 24px) !important;
-    font-size: clamp(12px, 0.95vw, 14.5px) !important;
+    padding: 9.5px clamp(13px, 1.38vw, 24px) !important;
+    font-size: clamp(12px, 0.94vw, 14.2px) !important;
+    letter-spacing: 0.05em;
   }
+}
+
+/* Dimensional gradient polish for Utility Bar Current Families & Split Header CTA pills */
+.headerTwo .utilityBarDropDown li:first-child {
+  background: linear-gradient(180deg, #F08224 0%, #D9650D 100%) !important;
+}
+.headerTwo .headerBtns .btnHalfRoundYellow a {
+  background: linear-gradient(180deg, #F08224 0%, #DF6B10 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.headerTwo .headerBtns .btnHalfRoundYellow a:hover {
+  background: linear-gradient(180deg, #F69137 0%, #E57217 100%) !important;
+}
+.headerTwo .headerBtns .btnHalfRoundBlack a {
+  background: linear-gradient(180deg, #0E2F1E 0%, #05150D 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 184, 48, 0.18);
+}
+.headerTwo .headerBtns .btnHalfRoundBlack a:hover {
+  background: linear-gradient(180deg, #124029 0%, #092417 100%) !important;
+  color: var(--jb-gold) !important;
 }
 
 /* Search icon matches BFC: borderless white on hero -> clean elevated pill when scrolled */
@@ -283,14 +315,14 @@
   font-weight: 900 !important;
   font-variant: normal !important;
   text-transform: none !important;
-  font-size: clamp(54px, 7.2vw, 100px) !important;
-  max-width: min(780px, 94vw) !important;
-  color: #05160E !important;
-  -webkit-text-fill-color: #05160E !important;
-  -webkit-text-stroke: 1.45px var(--jb-gold) !important;
+  font-size: clamp(54px, 7.2vw, 102px) !important;
+  max-width: min(800px, 94vw) !important;
+  color: #04140C !important;
+  -webkit-text-fill-color: #04140C !important;
+  -webkit-text-stroke: 1.65px var(--jb-gold) !important;
   paint-order: stroke fill;
-  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.28), 0 6px 28px rgba(6, 26, 16, 0.56) !important;
-  letter-spacing: 0.02em;
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.34), 0 6px 28px rgba(6, 26, 16, 0.58) !important;
+  letter-spacing: 0.025em;
   line-height: 1 !important;
 }
 .videoBannerOne.videoBannerLarge .videoBannerParagraph .sc-sm {
@@ -299,6 +331,29 @@
 }
 .homeFourCol:first-child {
   font-variant: normal !important;
+  background: linear-gradient(150deg, #EE7E21 0%, #D45F09 100%) !important;
+  display: flex;
+  align-items: center;
+  font-size: clamp(26px, 2.2vw, 33px) !important;
+  line-height: 1.2 !important;
+  padding: 28px 32px !important;
+}
+.homeFourCol:first-child .ventureLead {
+  display: block;
+  width: 100%;
+}
+.homeFourCol:not(:first-child) {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
+}
+.homeFourCol:not(:first-child):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(6, 26, 16, 0.14) !important;
+  border-color: var(--jb-gold) !important;
+}
+.homeFourCol h4 {
+  font-variant: normal !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
 }
 .videoBannerOne .playbutton a {
   color: var(--jb-gold) !important;
@@ -345,22 +400,52 @@
   filter: drop-shadow(0 6px 14px rgba(6, 26, 16, 0.22));
 }
 
-/* ---------- StatsTabs 3-Color Harmony (Amber-Orange · Jewel Emerald · Bosphorus Teal) ---------- */
-.tabsLeft.Academics { background: var(--jb-orange) !important; }
-.tabBtnAcademics { color: var(--jb-orange) !important; }
-.tabAcademics .countUpNum, .tabAcademics .countUpSymbol { color: var(--jb-orange) !important; }
+/* ---------- Welcome Section, StatsTabs 3-Color Harmony & Homepage Band Polish ---------- */
+#contentArea-TL3D8T h6 {
+  color: var(--jb-orange) !important;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+#contentArea-TL3D8T h2 {
+  color: var(--jb-obsidian) !important;
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+#contentArea-TL3D8T .btnOutline.btnYellow > a {
+  border-width: 2px !important;
+  border-color: var(--jb-orange) !important;
+  color: var(--jb-orange-dark) !important;
+  font-weight: 700;
+}
+#contentArea-TL3D8T .btnOutline.btnYellow > a:hover {
+  background: var(--jb-orange) !important;
+  color: #ffffff !important;
+}
 
-.tabsLeft.Athletics { background: var(--jb-emerald) !important; }
+.tabsLeft.Academics { background: linear-gradient(155deg, #EE7E21 0%, #CC5A07 100%) !important; }
+.tabBtnAcademics { color: var(--jb-orange) !important; }
+.tabBtnAcademics.active { box-shadow: inset 0 -3px 0 var(--jb-orange); }
+.tabAcademics .countUpNum, .tabAcademics .countUpSymbol { color: var(--jb-orange) !important; font-variant-numeric: tabular-nums; }
+
+.tabsLeft.Athletics { background: linear-gradient(155deg, #10A852 0%, #076832 100%) !important; }
 .tabBtnAthletics { color: var(--jb-emerald) !important; }
 .tabAthletics { background: var(--jb-emerald-tint) !important; }
-.tabBtnAthletics.active { background: var(--jb-emerald-tint) !important; }
-.tabAthletics .countUpNum, .tabAthletics .countUpSymbol { color: var(--jb-emerald) !important; }
+.tabBtnAthletics.active { background: var(--jb-emerald-tint) !important; box-shadow: inset 0 -3px 0 var(--jb-emerald); }
+.tabAthletics .countUpNum, .tabAthletics .countUpSymbol { color: var(--jb-emerald) !important; font-variant-numeric: tabular-nums; }
 
-.tabsLeft.Extracurricular { background: var(--jb-teal) !important; }
+.tabsLeft.Extracurricular { background: linear-gradient(155deg, #0E7483 0%, #084852 100%) !important; }
 .tabBtnExtracurricular { color: var(--jb-teal) !important; }
 .tabExtracurricular { background: var(--jb-teal-tint) !important; }
-.tabBtnExtracurricular.active { background: var(--jb-teal-tint) !important; }
-.tabExtracurricular .countUpNum, .tabExtracurricular .countUpSymbol { color: var(--jb-teal) !important; }
+.tabBtnExtracurricular.active { background: var(--jb-teal-tint) !important; box-shadow: inset 0 -3px 0 var(--jb-teal); }
+.tabExtracurricular .countUpNum, .tabExtracurricular .countUpSymbol { color: var(--jb-teal) !important; font-variant-numeric: tabular-nums; }
+
+.countUpOne .countUpTop {
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid rgba(242, 184, 48, 0.55);
+}
 
 /* ---------- Experience CTA, Perspectives, Testimonials & Subfooter ---------- */
 .homeCTAWrap {
@@ -389,16 +474,73 @@
   background: linear-gradient(180deg, rgba(6, 26, 16, 0.04) 0%, rgba(6, 26, 16, 0.50) 100%) !important;
 }
 .studentCarousel .twoColRight {
-  background: var(--jb-forest-900);
-  border-color: rgba(242, 184, 48, 0.35) !important;
+  background: linear-gradient(155deg, #0C2F1E 0%, #061A10 100%) !important;
+  border-color: rgba(242, 184, 48, 0.42) !important;
 }
-.studentCarousel .twoColRight .studentInfo h1,
-.studentCarousel .twoColRight .studentInfo h2,
-.studentCarousel .twoColRight .studentInfo h3,
-.studentCarousel .twoColRight .studentInfo h4,
-.studentCarousel .twoColRight .studentInfo h5,
-.studentCarousel .twoColRight .studentInfo h6 {
+@media (min-width: 1201px) {
+  .studentCarousel .twoColRight .studentInfo {
+    padding: 64px 40px 44px 136px !important;
+  }
+  .studentCarousel .twoColRight .studentInfo .studentTitle {
+    left: 136px !important;
+    right: 40px !important;
+    bottom: 26px !important;
+    text-align: right !important;
+  }
+}
+.studentCarousel .twoColRight .studentInfo p {
+  color: #ffffff !important;
+  line-height: 1.65;
+}
+.studentCarousel .twoColRight .studentInfo .studentTitle {
+  color: var(--jb-gold) !important;
   font-family: "ITC Leawood W03 Bold Italic", Georgia, serif !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  margin-top: 14px;
+}
+.studentCarousel .slick-prev,
+.studentCarousel .slick-next {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 2px solid var(--jb-gold) !important;
+  box-shadow: 0 4px 14px rgba(4, 18, 11, 0.35);
+}
+.studentCarousel .slick-prev svg path,
+.studentCarousel .slick-next svg path {
+  stroke: var(--jb-obsidian) !important;
+  stroke-width: 2.5px;
+}
+.studentCarousel .slick-dots li.slick-active button {
+  background: var(--jb-gold) !important;
+}
+.PerspectivesWrap {
+  border: 1px solid rgba(242, 184, 48, 0.25);
+  box-shadow: 0 12px 28px rgba(6, 26, 16, 0.14);
+}
+#contentArea-WPW6UL {
+  background: linear-gradient(135deg, #EC7C1F 0%, #D45E08 100%) !important;
+}
+#contentArea-WPW6UL h6 span {
+  color: #FFF6DF !important;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+}
+#contentArea-WPW6UL h5 {
+  max-width: 880px;
+  margin: 0 auto;
+  line-height: 1.48;
+}
+#contentArea-WPW6UL h5 span {
+  color: #05150D !important;
+  font-weight: 700;
+}
+#contentArea-K4MB9L .calendarWidget,
+#contentArea-K4MB9L .mwCalendar {
+  border: 1px solid #DCE7E0;
+  border-top: 3px solid var(--jb-emerald);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(6, 26, 16, 0.06);
+  overflow: hidden;
 }
 
 /* Subfooter button contrast & interior general banner backdrop */
@@ -431,14 +573,32 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cpath d='M38 6l6.5 15 15-6.5-6.5 15 15 6.5-15 6.5 6.5 15-15-6.5-6.5 15-6.5-15-15 6.5 6.5-15-15-6.5 15-6.5-6.5-15 15 6.5z' fill='none' stroke='%23F2B830' stroke-opacity='.08' stroke-width='1'/%3E%3C/svg%3E");
 }
 
-/* ---------- Newsletter & Footer Polish ---------- */
+/* ---------- Newsletter, Subfooter & Accredited Footer Detail Polish ---------- */
+.newsletterHolderWrap {
+  background: linear-gradient(135deg, #EC7C1F 0%, #D45E08 100%) !important;
+}
 .newsletterHolder h3, .newsletterHolder p { color: #ffffff !important; }
-.newsletterHolder .snsLink a { color: #ffffff !important; border-color: rgba(255, 255, 255, 0.6) !important; }
+.newsletterHolder .snsLink a {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.newsletterHolder .snsLink a:hover {
+  background: var(--jb-obsidian) !important;
+  border-color: var(--jb-gold) !important;
+  color: var(--jb-gold) !important;
+}
 .newsletterHolder .inputGroup .mwInput.button input {
   width: auto !important;
   min-width: 145px;
   padding: 0 28px !important;
   background: var(--jb-obsidian) !important;
+  border: 1px solid rgba(242, 184, 48, 0.45) !important;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.newsletterHolder .inputGroup .mwInput.button input:hover {
+  background: #0F3722 !important;
+  color: var(--jb-gold) !important;
 }
 @media (max-width: 575px) {
   .newsletterHolderWrap { padding: 36px 20px 20px !important; }
@@ -447,9 +607,53 @@
   .newsletterHolder .inputGroup .mwInput.button,
   .newsletterHolder .inputGroup .mwInput.button input { width: 100% !important; margin-left: 0 !important; }
 }
-.footerThree ul li { border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
-.footerThree .footerSecondary { background: var(--jb-obsidian) !important; border-top-color: rgba(242, 184, 48, 0.25) !important; }
-.footerThree .footerLogo img { max-width: 138px; height: auto; }
+.subfooter .decoLine {
+  background: linear-gradient(180deg, rgba(242, 184, 48, 0.15), var(--jb-gold), var(--jb-orange)) !important;
+}
+.subfooter .btn > a.medium {
+  min-width: 196px;
+}
+.footerThree {
+  border-top: 3px solid var(--jb-gold);
+}
+.footerThree .footerLogo img {
+  width: 96px;
+  max-width: 112px;
+  height: auto;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 6px 14px rgba(3, 14, 8, 0.42));
+}
+.footerThree h6 {
+  color: var(--jb-gold) !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.footerThree hr {
+  border-color: rgba(242, 184, 48, 0.32) !important;
+}
+.footerThree a {
+  transition: color 180ms ease, padding-left 180ms ease;
+}
+.footerThree a:hover {
+  color: var(--jb-gold) !important;
+}
+.footerThree ul li { border-bottom-color: rgba(242, 184, 48, 0.2) !important; }
+.footerThree ul li a:hover { padding-left: 5px; }
+.footerThree .snsLink a {
+  border-color: rgba(242, 184, 48, 0.45) !important;
+  color: #ffffff !important;
+}
+.footerThree .snsLink a:hover {
+  background: var(--jb-gold) !important;
+  border-color: var(--jb-gold) !important;
+  color: var(--jb-obsidian) !important;
+}
+.footerThree .footerSecondary {
+  background: var(--jb-obsidian) !important;
+  border-top: 1px solid rgba(242, 184, 48, 0.28) !important;
+  color: rgba(255, 255, 255, 0.82);
+}
 
 /* ---------- Interior Tables, Stat Blocks, Callouts, Sidebar Menus & Orthodox Forms ---------- */
 .sidebarSide .quickMenuHolder { display: block; border-radius: 4px; overflow: hidden; border: 1px solid #DCE5E0; margin-top: 18px; }
