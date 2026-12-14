@@ -1,0 +1,148 @@
+---
+export interface Props {
+  variant?: 'full' | 'gold' | 'forest' | 'light';
+  class?: string;
+  decorative?: boolean;
+  label?: string;
+}
+
+const {
+  variant = 'full',
+  class: className = '',
+  decorative = false,
+  label = 'Jiddah Islamic Schools Crest',
+} = Astro.props;
+
+// Unique suffix so multiple crests on one page never collide on <path id> for <textPath>
+const uid = `bc-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 240 284"
+  class:list={['jb-brand-crest', `jb-crest--${variant}`, className]}
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : label}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  <defs>
+    <!-- Upper title arc inside the crest shield -->
+    <path id={`${uid}-top-arc`} d="M 46,96 A 92,78 0 0,1 194,96" fill="none" />
+    <!-- Lower curved motto path along the ribbon scroll -->
+    <path id={`${uid}-bot-arc`} d="M 38,240 Q 120,276 202,240" fill="none" />
+  </defs>
+
+  <!-- 1. Swallowtail Ribbon Ends (behind main scroll for crisp layered depth) -->
+  <path
+    class="bc-ribbon-fold"
+    d="M 10,204 L 46,216 L 34,244 L 18,234 L 24,221 Z"
+  />
+  <path
+    class="bc-ribbon-fold"
+    d="M 230,204 L 194,216 L 206,244 L 222,234 L 216,221 Z"
+  />
+
+  <!-- 2. Outer Heraldic Shield Silhouette (3-peak crown, curved waist, pointed base) -->
+  <path
+    class="bc-outer"
+    d="M 120,10
+       C 142,27 166,30 192,26
+       L 214,50
+       C 198,74 202,102 208,136
+       C 214,174 198,202 120,242
+       C 42,202 26,174 32,136
+       C 38,102 42,74 26,50
+       L 48,26
+       C 74,30 98,27 120,10 Z"
+  />
+
+  <!-- 3. Inner Double-Border Trim -->
+  <path
+    class="bc-trim"
+    d="M 120,23
+       C 140,38 162,40 185,37
+       L 200,53
+       C 188,75 191,102 197,135
+       C 202,167 187,192 120,228
+       C 53,192 38,167 43,135
+       C 49,102 52,75 40,53
+       L 55,37
+       C 78,40 100,38 120,23 Z"
+  />
+
+  <!-- 4. Inner Heraldic Shield Field -->
+  <path
+    class="bc-field"
+    d="M 120,32
+       C 138,46 159,48 180,45
+       L 191,57
+       C 181,77 184,102 189,134
+       C 194,162 180,185 120,218
+       C 60,185 46,162 51,134
+       C 56,102 59,77 49,57
+       L 60,45
+       C 81,48 102,46 120,32 Z"
+  />
+
+  <!-- 5. Arched School Name Inside Crest -->
+  <text class="bc-title">
+    <textPath href={`#${uid}-top-arc`} startOffset="50%" text-anchor="middle">
+      JIDDAH ISLAMIC
+    </textPath>
+  </text>
+  <text class="bc-subtitle" x="120" y="96" text-anchor="middle">NUR. &amp; PRI.</text>
+
+  <!-- 6. Center Inner Heraldic Mini-Shield -->
+  <path
+    class="bc-paper"
+    d="M 120,104
+       C 134,110 150,111 163,110
+       L 163,152
+       C 163,174 146,187 120,196
+       C 94,187 77,174 77,152
+       L 77,110
+       C 90,111 106,110 120,104 Z"
+  />
+
+  <!-- 7. Islamic Crescent Moon inside Mini-Shield -->
+  <path
+    class="bc-crescent"
+    d="M 134,124
+       A 22,22 0 1,0 134,160
+       A 17,17 0 1,1 134,124 Z"
+  />
+
+  <!-- 8. 5-Point Star inside Crescent -->
+  <polygon
+    class="bc-star"
+    points="126,129 128.8,136.5 136.8,136.8 130.4,141.6 132.6,149.2 126,144.8 119.4,149.2 121.6,141.6 115.2,136.8 123.2,136.5"
+  />
+
+  <!-- 9. Qalam (Fountain Pen) angled cleanly to the open book -->
+  <g class="bc-pen">
+    <path d="M 149,135 L 155,138 L 130,187 L 122,193 L 124,184 Z" />
+    <line x1="145" y1="143" x2="151" y2="146" class="bc-pen-detail" stroke-width="1.4" />
+  </g>
+
+  <!-- 10. Open Book / Qur'an Pages fanning beneath Mini-Shield -->
+  <g class="bc-book">
+    <path d="M 118,200 C 102,194 86,193 70,196 L 73,200 C 88,197 103,198 118,203 Z" />
+    <path d="M 118,205 C 101,199 84,199 67,203 L 69,207 C 85,203 102,204 118,209 Z" />
+    <path d="M 122,200 C 138,194 154,193 170,196 L 167,200 C 152,197 137,198 122,203 Z" />
+    <path d="M 122,205 C 139,199 156,199 173,203 L 171,207 C 155,203 138,204 122,209 Z" />
+  </g>
+
+  <!-- 11. Curved Bottom Motto Ribbon Scroll -->
+  <path
+    class="bc-ribbon"
+    d="M 32,226
+       Q 120,264 208,226
+       L 200,247
+       Q 120,283 40,247 Z"
+  />
+  <text class="bc-motto">
+    <textPath href={`#${uid}-bot-arc`} startOffset="50%" text-anchor="middle">
+      Strive For Life And Here After
+    </textPath>
+  </text>
+</svg>

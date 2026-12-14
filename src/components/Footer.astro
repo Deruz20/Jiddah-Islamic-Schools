@@ -1,5 +1,6 @@
 ---
 import { SITE_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIAL_LINKS } from '../data/navigation';
+import BrandCrest from './BrandCrest.astro';
 ---
 
 <footer id="footerArea">
@@ -13,8 +14,8 @@ import { SITE_INFO, FOOTER_QUICK_LINKS, FOOTER_SOCIAL_LINKS } from '../data/navi
                 <div class="footerCol footerCol1">
                   <div class="footerColInner">
                     <div class="footerLogo">
-                      <a href="/">
-                        <img src={SITE_INFO.footerLogo} title={SITE_INFO.schoolName} alt={SITE_INFO.schoolName} />
+                      <a href="/" aria-label={SITE_INFO.schoolName}>
+                        <BrandCrest variant="gold" label={SITE_INFO.schoolName} class="jbFooterCrest" />
                       </a>
                     </div>
                     <div class="footerDescription">

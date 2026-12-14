@@ -1,0 +1,27 @@
+---
+import BrandCrest from './BrandCrest.astro';
+
+export interface Props {
+  variant?: 'header' | 'light' | 'dark';
+  class?: string;
+}
+
+const { variant = 'header', class: className = '' } = Astro.props;
+---
+
+<span class:list={['jb-brand-logo', `jb-brand-logo--${variant}`, className]} role="img" aria-label="Jiddah Islamic Schools — Nursery, Primary & Tahfeedh">
+  <span class="jb-logo-crest-wrap" aria-hidden="true">
+    <BrandCrest variant="full" decorative />
+  </span>
+  <span class="jb-logo-wordmark-wrap" aria-hidden="true">
+    <svg class="jb-logo-beam jb-logo-beam--top" viewBox="0 0 220 9" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0,1 C 70,5.2 150,5.2 220,1 L 220,5.4 C 150,7.8 70,7.8 0,5.4 Z" />
+    </svg>
+    <span class="jb-logo-title">JIDDAH</span>
+    <span class="jb-logo-sub">ISLAMIC SCHOOLS</span>
+    <svg class="jb-logo-beam jb-logo-beam--bottom" viewBox="0 0 220 9" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 0,3.6 C 70,1.2 150,1.2 220,3.6 L 220,8 C 150,4.6 70,4.6 0,8 Z" />
+    </svg>
+    <span class="jb-logo-tagline">NURSERY &middot; PRIMARY &middot; TAHFEEDH</span>
+  </span>
+</span>

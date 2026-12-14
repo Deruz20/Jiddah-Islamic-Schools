@@ -1,5 +1,6 @@
 ---
 import { WELCOME_DATA } from '../data/home';
+import BrandCrest from './BrandCrest.astro';
 ---
 
 <div class="mwPageBlock Include">
@@ -17,7 +18,7 @@ import { WELCOME_DATA } from '../data/home';
                         <div class="hideonemobile">
                           <div class="jbWelcomeCutout">
                             <img src={WELCOME_DATA.image} alt="Smiling Jiddah Islamic Schools primary and graduation scholars" class="jbWelcomeMain" />
-                            <img src="/brand/jiddah-crest.svg" alt="" aria-hidden="true" class="jbWelcomeCrest" />
+                            <BrandCrest variant="full" decorative class="jbWelcomeCrest" />
                           </div>
                         </div>
                       </div>

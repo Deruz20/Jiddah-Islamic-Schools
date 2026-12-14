@@ -1,6 +1,7 @@
 ---
 import MegaMenu from './MegaMenu.astro';
 import MobileMenu from './MobileMenu.astro';
+import BrandLogo from './BrandLogo.astro';
 import {
   SITE_INFO,
   CURRENT_FAMILIES_LINKS,
@@ -124,9 +125,8 @@ import {
           <div class="headerMain">
             <div class="headerMainLeft">
               <div class="headerLogo trans">
-                <a href="/">
-                  <img src={SITE_INFO.logo} class="logoOnDark trans" title={SITE_INFO.schoolName} alt={SITE_INFO.schoolName} />
-                  <img src={SITE_INFO.logoStuck} class="logoOnLight trans" title={SITE_INFO.schoolName} alt="" aria-hidden="true" />
+                <a href="/" aria-label={SITE_INFO.schoolName}>
+                  <BrandLogo variant="header" />
                 </a>
               </div>
             </div>
