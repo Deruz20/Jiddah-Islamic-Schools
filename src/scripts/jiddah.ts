@@ -193,8 +193,8 @@ export function initJiddah(): void {
     render();
   });
 
-  // 5. GPU-Composited Subtle 3D Pointer-Tilt Micro-Interaction (desktop fine pointer, respects reduced-motion)
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 5. GPU-Composited Subtle 3D Pointer-Tilt Micro-Interaction (desktop fine pointer)
+  const reduceMotion = document.body.classList.contains('accessibility-reduce-motion');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!reduceMotion && finePointer) {
     document.querySelectorAll<HTMLElement>('.jbLookCard, .jbVideoCard').forEach((card) => {

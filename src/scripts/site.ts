@@ -297,11 +297,12 @@ export function initSiteInteractions(): void {
   const countRafs = new WeakMap<Element, number>();
   const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -9 * t));
 
+  const isMotionPaused = () => document.body.classList.contains('accessibility-reduce-motion');
+
   const animateNumericEl = (el: HTMLElement, target: number, prefix = '', suffix = '', duration = 1650) => {
     const prev = countRafs.get(el);
     if (prev) cancelAnimationFrame(prev);
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
+    if (isMotionPaused()) {
       el.textContent = `${prefix}${target.toLocaleString('en-US')}${suffix}`;
       return;
     }
@@ -323,7 +324,7 @@ export function initSiteInteractions(): void {
   };
 
   const resetCountUp = (container: Element) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isMotionPaused()) return;
     container.querySelectorAll<HTMLElement>('.countUpNum').forEach((el) => {
       const prev = countRafs.get(el);
       if (prev) cancelAnimationFrame(prev);
@@ -377,12 +378,11 @@ export function initSiteInteractions(): void {
   // Observe stats numbers row so counting starts RIGHT as numbers enter clear view (and replays on scroll-back!)
   const statsSection = document.querySelector('.homeTabsWrap .tabcontentWrap') || document.querySelector('.homeTabsWrap');
   if (statsSection) {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const getActivePanel = () =>
       document.querySelector(`.tabcontentWrap > div[data-tab="${activeStatsKey}"]`) ||
       document.querySelector('.tabcontentWrap > div[data-tab="Academics"]');
 
-    if (prefersReduced || !('IntersectionObserver' in window)) {
+    if (isMotionPaused() || !('IntersectionObserver' in window)) {
       const panel = getActivePanel();
       if (panel) runCountUp(panel);
     } else {
@@ -395,13 +395,13 @@ export function initSiteInteractions(): void {
             if (entry.isIntersecting && !inView) {
               inView = true;
               runCountUp(panel);
-            } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.92) {
+            } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.88) {
               inView = false;
               resetCountUp(panel);
             }
           });
         },
-        { threshold: 0.25, rootMargin: '0px 0px -8% 0px' }
+        { threshold: 0.25, rootMargin: '0px 0px -10% 0px' }
       );
       io.observe(statsSection);
     }
@@ -415,8 +415,7 @@ export function initSiteInteractions(): void {
     const [, prefix, numStr, suffix] = match;
     const target = parseInt(numStr.replace(/,/g, ''), 10);
     if (Number.isNaN(target) || target <= 0) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !('IntersectionObserver' in window)) return;
+    if (isMotionPaused() || !('IntersectionObserver' in window)) return;
     el.textContent = `${prefix}0${suffix}`;
     let counted = false;
     const statIo = new IntersectionObserver(
@@ -891,7 +890,7 @@ export function initSiteInteractions(): void {
   });
 
   // 12. Authentic AOS, ScrollMagic + GSAP Stacking Cards (.imgCardGallery), .two reveal & Smooth Anchor Scroll
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = document.body.classList.contains('accessibility-reduce-motion');
   const winAnim = window as unknown as {
     AOS?: { init: (opts?: Record<string, unknown>) => void };
     ScrollMagic?: {
@@ -926,7 +925,7 @@ export function initSiteInteractions(): void {
     if (!card.hasAttribute('data-aos')) {
       card.setAttribute('data-aos', 'fade-up');
       card.setAttribute('data-aos-duration', '850');
-      card.setAttribute('data-aos-delay', String((idx % 4) * 120));
+      card.setAttribute('data-aos-delay', String((idx % 4) * 150));
     }
   });
 
@@ -938,7 +937,7 @@ export function initSiteInteractions(): void {
     aosNodes.forEach((el) => {
       el.classList.add('aos-init');
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
         el.classList.add('aos-animate');
       } else {
         el.classList.remove('aos-animate');
@@ -950,15 +949,34 @@ export function initSiteInteractions(): void {
           const el = entry.target as HTMLElement;
           if (entry.isIntersecting) {
             el.classList.add('aos-animate');
-          } else if (entry.boundingClientRect.top > window.innerHeight * 0.86) {
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
             // Reset smoothly when scrolled back above so scrolling down replays the cinematic glide
             el.classList.remove('aos-animate');
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.14, rootMargin: '0px 0px -10% 0px' }
     );
     aosNodes.forEach((el) => aosObserver.observe(el));
+
+    // Also reset elements cleanly when the user scrolls fast back to top past multiple sections
+    let aosResetRaf = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (aosResetRaf) return;
+        aosResetRaf = requestAnimationFrame(() => {
+          aosResetRaf = 0;
+          const cutoff = window.innerHeight * 0.94;
+          for (const el of aosNodes) {
+            if (el.classList.contains('aos-animate') && el.getBoundingClientRect().top > cutoff) {
+              el.classList.remove('aos-animate');
+            }
+          }
+        });
+      },
+      { passive: true }
+    );
   }
 
   // Exact live ScrollMagic + GSAP stacking card gallery (e.g. /about-jiddah)

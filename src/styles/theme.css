@@ -7917,9 +7917,11 @@ home newsletter styles
   color: var(--color-yellow);
 }
 
-/* Ensure AOS never leaves sections stuck hidden on static/reduced motion or fast scroll */
-@media (prefers-reduced-motion: reduce) {
-  [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+/* Optional explicit reduced-motion toggle via site Accessibility toolbar */
+body.accessibility-reduce-motion [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 html, body, .defaultPage, #mainArea {
   overflow-x: clip;
