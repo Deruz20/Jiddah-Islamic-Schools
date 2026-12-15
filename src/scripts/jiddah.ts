@@ -282,4 +282,54 @@ export function initJiddah(): void {
       });
     });
   }
+
+  // 8. Interactive Staff Directory Filter & Search (/staff-directory)
+  const staffDir = document.querySelector<HTMLElement>('[data-jb-staff-dir]');
+  if (staffDir) {
+    const filterBtns = Array.from(staffDir.querySelectorAll<HTMLButtonElement>('[data-staff-filter]'));
+    const queryInput = staffDir.querySelector<HTMLInputElement>('[data-staff-query]');
+    const cards = Array.from(staffDir.querySelectorAll<HTMLElement>('.jbStaffCard'));
+    const groups = Array.from(staffDir.querySelectorAll<HTMLElement>('[data-staff-group]'));
+    let activeCat = 'all';
+
+    const applyStaffFilter = () => {
+      const q = (queryInput?.value || '').trim().toLowerCase();
+      cards.forEach((card) => {
+        const cat = card.dataset.staffCat || '';
+        const text = card.dataset.staffSearch || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchQ = !q || text.includes(q);
+        card.style.display = matchCat && matchQ ? '' : 'none';
+      });
+      groups.forEach((grp) => {
+        const visible = Array.from(grp.querySelectorAll<HTMLElement>('.jbStaffCard')).some((c) => c.style.display !== 'none');
+        grp.style.display = visible ? '' : 'none';
+      });
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.staffFilter || 'all';
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        applyStaffFilter();
+      });
+    });
+    queryInput?.addEventListener('input', applyStaffFilter);
+  }
+
+  // 9. Interactive News Category Filter (/news)
+  const newsRoot = document.querySelector<HTMLElement>('[data-jb-news]');
+  if (newsRoot) {
+    const nBtns = Array.from(newsRoot.querySelectorAll<HTMLButtonElement>('[data-news-filter]'));
+    const nRows = Array.from(newsRoot.querySelectorAll<HTMLElement>('.jbNewsRow'));
+    nBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.newsFilter || 'all';
+        nBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        nRows.forEach((row) => {
+          row.style.display = cat === 'all' || row.dataset.newsCat === cat ? '' : 'none';
+        });
+      });
+    });
+  }
 }
