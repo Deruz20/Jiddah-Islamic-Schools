@@ -84,7 +84,7 @@ const kits = [
 
 <section class="jbSection jbLookbookSection" aria-labelledby="lookbookHeading">
   <div class="container">
-    <div class="jbSectionHead" data-aos="fade-up" data-aos-duration="850">
+    <div class="jbSectionHead">
       <span class="jbEyebrow">Modesty &middot; Durability &middot; Identity</span>
       <h2 id="lookbookHeading">Official Jiddah Uniform &amp; House Lookbook</h2>
       <p>Explore our weekday class attire, morning knitwear, weekend boarding wear, and Four Houses CAPE sportswear.</p>
@@ -131,8 +131,8 @@ const kits = [
           </div>
 
           <div class="jbLookGrid">
-            {kit.cards.map((card, cIdx) => (
-              <article class="jbLookCard" data-aos="fade-up" data-aos-duration="850" data-aos-delay={String(cIdx * 150)}>
+            {kit.cards.map((card) => (
+              <article class="jbLookCard">
                 <div class="jbLookPhoto">
                   <img src={card.img} alt={card.title} width="720" height="840" />
                 </div>

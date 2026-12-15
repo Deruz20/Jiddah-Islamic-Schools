@@ -333,18 +333,24 @@ export function initSiteInteractions(): void {
   };
 
   const runCountUp = (container: Element) => {
-    container.querySelectorAll<HTMLElement>('.countUpNum').forEach((el, idx) => {
+    container.querySelectorAll<HTMLElement>('.countUpNum').forEach((el) => {
       const targetStr = el.getAttribute('data-target') || el.textContent || '0';
       const target = parseInt(targetStr.replace(/,/g, ''), 10);
       if (Number.isNaN(target)) return;
-      animateNumericEl(el, target, '', '', 1500 + idx * 180);
+      animateNumericEl(el, target, '', '', 2000);
     });
   };
 
   const tabBtns = document.querySelectorAll('.tabsRightMenu > div[data-tab]');
   const tabPanels = document.querySelectorAll('.tabcontentWrap > div[data-tab]');
   const tabsLeft = document.querySelector('.tabsLeft');
+  const statsSection = document.querySelector<HTMLElement>('.homeTabsWrap .tabcontentWrap') || document.querySelector<HTMLElement>('.homeTabsWrap');
   let activeStatsKey = 'Academics';
+  let statsInView = false;
+
+  const getActiveStatsPanel = () =>
+    document.querySelector(`.tabcontentWrap > div[data-tab="${activeStatsKey}"]`) ||
+    document.querySelector('.tabcontentWrap > div[data-tab="Academics"]');
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -362,7 +368,14 @@ export function initSiteInteractions(): void {
         if (el.getAttribute('data-tab') === key) {
           el.style.display = 'block';
           el.classList.add('active');
-          runCountUp(el);
+          const rect = statsSection?.getBoundingClientRect();
+          if (isMotionPaused() || !rect || rect.top <= window.innerHeight * 0.80) {
+            statsInView = true;
+            runCountUp(el);
+          } else {
+            statsInView = false;
+            resetCountUp(el);
+          }
         } else {
           el.style.display = 'none';
           el.classList.remove('active');
@@ -375,65 +388,43 @@ export function initSiteInteractions(): void {
     });
   });
 
-  // Observe stats numbers row so counting starts RIGHT as numbers enter clear view (and replays on scroll-back!)
-  const statsSection = document.querySelector('.homeTabsWrap .tabcontentWrap') || document.querySelector('.homeTabsWrap');
+  // Exact reference ScrollMagic triggerHook: 0.8 behavior — stays at 0 until scrolled past 80% viewport height, counts smoothly over 2s, and resets to 0 when scrolled back above
   if (statsSection) {
-    const getActivePanel = () =>
-      document.querySelector(`.tabcontentWrap > div[data-tab="${activeStatsKey}"]`) ||
-      document.querySelector('.tabcontentWrap > div[data-tab="Academics"]');
-
-    if (isMotionPaused() || !('IntersectionObserver' in window)) {
-      const panel = getActivePanel();
-      if (panel) runCountUp(panel);
-    } else {
-      let inView = false;
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const panel = getActivePanel();
-            if (!panel) return;
-            if (entry.isIntersecting && !inView) {
-              inView = true;
-              runCountUp(panel);
-            } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.88) {
-              inView = false;
-              resetCountUp(panel);
-            }
-          });
-        },
-        { threshold: 0.25, rootMargin: '0px 0px -10% 0px' }
-      );
-      io.observe(statsSection);
-    }
+    const updateStatsOnScroll = () => {
+      const panel = getActiveStatsPanel();
+      if (!panel) return;
+      if (isMotionPaused()) {
+        if (!statsInView) {
+          statsInView = true;
+          runCountUp(panel);
+        }
+        return;
+      }
+      const top = statsSection.getBoundingClientRect().top;
+      if (top <= window.innerHeight * 0.80) {
+        if (!statsInView) {
+          statsInView = true;
+          runCountUp(panel);
+        }
+      } else if (top > window.innerHeight * 0.86) {
+        if (statsInView) {
+          statsInView = false;
+          resetCountUp(panel);
+        }
+      }
+    };
+    let statsRaf = 0;
+    const scheduleStatsCheck = () => {
+      if (statsRaf) return;
+      statsRaf = requestAnimationFrame(() => {
+        statsRaf = 0;
+        updateStatsOnScroll();
+      });
+    };
+    updateStatsOnScroll();
+    window.addEventListener('scroll', scheduleStatsCheck, { passive: true });
+    window.addEventListener('resize', scheduleStatsCheck, { passive: true });
   }
-
-  // Interior Stat Blocks (.jbStatN — e.g. /about-jiddah, /masjid-endowment, /academics)
-  document.querySelectorAll<HTMLElement>('.jbStatN').forEach((el) => {
-    const raw = (el.textContent || '').trim();
-    const match = raw.match(/^([^0-9]*)(\d[\d,]*)(.*)$/);
-    if (!match) return;
-    const [, prefix, numStr, suffix] = match;
-    const target = parseInt(numStr.replace(/,/g, ''), 10);
-    if (Number.isNaN(target) || target <= 0) return;
-    if (isMotionPaused() || !('IntersectionObserver' in window)) return;
-    el.textContent = `${prefix}0${suffix}`;
-    let counted = false;
-    const statIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !counted) {
-            counted = true;
-            animateNumericEl(el, target, prefix, suffix, 1600);
-          } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.94) {
-            counted = false;
-            el.textContent = `${prefix}0${suffix}`;
-          }
-        });
-      },
-      { threshold: 0.3, rootMargin: '0px 0px -8% 0px' }
-    );
-    statIo.observe(el);
-  });
 
   // 8. Generic Morweb .tabs (both [data-tab-target] and standard index-based .tabsNav / .tabsContent)
   document.querySelectorAll('.tabs, .jb-tabs-root').forEach((tabsRoot) => {
@@ -903,80 +894,34 @@ export function initSiteInteractions(): void {
     jQuery?: unknown;
   };
 
-  // Auto-enhance interior .twoCol image/text pairs & card grids with cinematic directional slide-ins
-  document.querySelectorAll<HTMLElement>('.contentArea .twoCol').forEach((row) => {
-    if (
-      row.closest('.studentCarousel, .imgCardGallery, #contentArea-TL3D8T, .homeCTAWrap, #contentArea-K4MB9L') ||
-      row.querySelector('[data-aos]')
-    ) {
-      return;
-    }
-    const left = row.querySelector<HTMLElement>(':scope > .twoColLeft, :scope > .col-lg-6:first-child, :scope > .col-lg-5:first-child, :scope > .col-lg-4:first-child');
-    const right = row.querySelector<HTMLElement>(':scope > .twoColRight, :scope > .col-lg-6:last-child, :scope > .col-lg-7:last-child, :scope > .col-lg-8:last-child');
-    if (left && right && left !== right) {
-      left.setAttribute('data-aos', 'fade-right');
-      left.setAttribute('data-aos-duration', '950');
-      right.setAttribute('data-aos', 'fade-left');
-      right.setAttribute('data-aos-duration', '950');
-      right.setAttribute('data-aos-delay', '150');
-    }
-  });
-  document.querySelectorAll<HTMLElement>('.jbUniformCard, .jbVideoCard').forEach((card, idx) => {
-    if (!card.hasAttribute('data-aos')) {
-      card.setAttribute('data-aos', 'fade-up');
-      card.setAttribute('data-aos-duration', '850');
-      card.setAttribute('data-aos-delay', String((idx % 4) * 150));
-    }
-  });
-
-  // Bulletproof 60fps IntersectionObserver Scroll Choreography (drives [data-aos] & replays on re-scroll)
+  // Exact reference AOS.init() behavior (offset: 120, once: false) — ONLY on intentional [data-aos] blocks (Welcome & Perspectives)
   const aosNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-aos]'));
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  if (prefersReducedMotion) {
     aosNodes.forEach((el) => el.classList.add('aos-init', 'aos-animate'));
-  } else {
-    aosNodes.forEach((el) => {
-      el.classList.add('aos-init');
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.85 && rect.bottom > 0) {
-        el.classList.add('aos-animate');
-      } else {
-        el.classList.remove('aos-animate');
+  } else if (aosNodes.length > 0) {
+    aosNodes.forEach((el) => el.classList.add('aos-init'));
+    const updateAosOnScroll = () => {
+      const triggerLine = window.innerHeight - 120;
+      for (const el of aosNodes) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          el.classList.add('aos-animate');
+        } else {
+          el.classList.remove('aos-animate');
+        }
       }
-    });
-    const aosObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const el = entry.target as HTMLElement;
-          if (entry.isIntersecting) {
-            el.classList.add('aos-animate');
-          } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
-            // Reset smoothly when scrolled back above so scrolling down replays the cinematic glide
-            el.classList.remove('aos-animate');
-          }
-        });
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -10% 0px' }
-    );
-    aosNodes.forEach((el) => aosObserver.observe(el));
-
-    // Also reset elements cleanly when the user scrolls fast back to top past multiple sections
-    let aosResetRaf = 0;
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (aosResetRaf) return;
-        aosResetRaf = requestAnimationFrame(() => {
-          aosResetRaf = 0;
-          const cutoff = window.innerHeight * 0.94;
-          for (const el of aosNodes) {
-            if (el.classList.contains('aos-animate') && el.getBoundingClientRect().top > cutoff) {
-              el.classList.remove('aos-animate');
-            }
-          }
-        });
-      },
-      { passive: true }
-    );
+    };
+    let aosRaf = 0;
+    const scheduleAosCheck = () => {
+      if (aosRaf) return;
+      aosRaf = requestAnimationFrame(() => {
+        aosRaf = 0;
+        updateAosOnScroll();
+      });
+    };
+    updateAosOnScroll();
+    window.addEventListener('scroll', scheduleAosCheck, { passive: true });
+    window.addEventListener('resize', scheduleAosCheck, { passive: true });
   }
 
   // Exact live ScrollMagic + GSAP stacking card gallery (e.g. /about-jiddah)

@@ -8,14 +8,14 @@ const { compact = false } = Astro.props;
 
 <section class:list={['jbSection jbCalcSection', { 'jbCalcSection--compact': compact }]} aria-labelledby="calcHeading">
   <div class="container">
-    <div class="jbSectionHead" data-aos="fade-up" data-aos-duration="850">
+    <div class="jbSectionHead">
       <span class="jbEyebrow">Transparent 2027 Circular Rates</span>
       <h2 id="calcHeading">2027 Tuition &amp; Fees Estimator</h2>
       <p>Select your child’s section, residency option, and optional cash buy-out to budget clearly in Ugandan Shillings (UGX) before reporting.</p>
     </div>
 
     <div class="jbCalcGrid" data-jb-fees-calc>
-      <div class="jbCalcControls" data-aos="fade-right" data-aos-duration="950">
+      <div class="jbCalcControls">
         <div class="jbCalcGroup">
           <span class="jbCalcLabel">1. Select Programme / Section</span>
           <div class="jbCalcPills" role="radiogroup" aria-label="School section">
@@ -65,7 +65,7 @@ const { compact = false } = Astro.props;
         </div>
       </div>
 
-      <aside class="jbCalcReceipt" aria-live="polite" data-aos="fade-left" data-aos-duration="950" data-aos-delay="150">
+      <aside class="jbCalcReceipt" aria-live="polite">
         <div class="jbCalcReceiptTop">
           <span class="jbReceiptTag" data-out-tag>Nursery &middot; Day Scholar</span>
           <div class="jbReceiptTotal">

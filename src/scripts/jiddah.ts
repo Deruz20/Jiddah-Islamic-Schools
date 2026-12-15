@@ -45,9 +45,6 @@ export function initJiddah(): void {
         const active = i === idx;
         p.classList.toggle('active', active);
         p.hidden = !active;
-        if (active) {
-          p.querySelectorAll('[data-aos]').forEach((child) => child.classList.add('aos-animate'));
-        }
       });
     };
     tabs.forEach((tab, idx) => {
@@ -69,9 +66,6 @@ export function initJiddah(): void {
         const active = i === idx;
         p.classList.toggle('active', active);
         p.hidden = !active;
-        if (active) {
-          p.querySelectorAll('[data-aos]').forEach((child) => child.classList.add('aos-animate'));
-        }
       });
     };
     tabs.forEach((tab, idx) => {

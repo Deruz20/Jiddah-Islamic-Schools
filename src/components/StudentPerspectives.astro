@@ -27,7 +27,7 @@ import { PERSPECTIVES_DATA } from '../data/home';
                               class="animate aos-init"
                               data-aos="fade-up"
                               data-aos-duration="500"
-                              data-aos-delay={String(idx * 200)}
+                              data-aos-delay={String([0, 300, 500][idx] ?? 0)}
                             >
                               <div class="PerspectivesWrap" style={`background: url('${person.gif}') center center no-repeat; background-size: cover !important;`}>
                                 <div
