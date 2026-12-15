@@ -1,39 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" width="1100" height="260" role="img" aria-label="Jiddah Islamic Schools Institutional Journey">
-  <rect width="1100" height="260" rx="8" fill="rgba(255,255,255,0.06)" stroke="rgba(242,184,48,0.4)" stroke-width="1.5"/>
-  <line x1="70" y1="130" x2="1030" y2="130" stroke="#F2B830" stroke-width="4"/>
-  <g>
-    <line x1="110" y1="130" x2="110" y2="88" stroke="#E57217" stroke-width="2.5"/>
-    <circle cx="110" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
-    <text x="110" y="40" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">FOUNDATION</text>
-    <text x="110" y="60" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">Nsaggu Campus</text>
-    <text x="110" y="79" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Established along Nakawuka Rd</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 144" fill="none" role="img" aria-label="Faith and Qur’an, Academic Excellence, and Caring Community timeline">
+  <defs>
+    <linearGradient id="jbGoldLine" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5B122" stop-opacity="0.45" />
+      <stop offset="15%" stop-color="#F2B830" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#F5C342" stop-opacity="1" />
+      <stop offset="85%" stop-color="#F2B830" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#E5B122" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+
+  <!-- ICON 1 (Left, centered x=148): Cupped Hands Cradling Open Qur'an, Crescent & Rays -->
+  <g transform="translate(148 52)" stroke="#F2B830" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Radiant Rays -->
+    <line x1="0" y1="-44" x2="0" y2="-36" />
+    <line x1="-18" y1="-40" x2="-13" y2="-33" />
+    <line x1="18" y1="-40" x2="13" y2="-33" />
+    <line x1="-30" y1="-27" x2="-22" y2="-23" />
+    <line x1="30" y1="-27" x2="22" y2="-23" />
+    <!-- Crescent & Star above Open Qur'an -->
+    <path d="M4 -29 A9 9 0 1 0 4 -13 A6.8 6.8 0 1 1 4 -29 Z" fill="#F2B830" stroke="none" />
+    <circle cx="8" cy="-21" r="2" fill="#F2B830" stroke="none" />
+    <!-- Open Qur'an Pages -->
+    <path d="M0 -6 C-7 -10 -15 -10 -20 -7 L-20 12 C-15 9 -7 9 0 13 C7 9 15 9 20 12 L20 -7 C15 -10 7 -10 0 -6 Z" />
+    <line x1="0" y1="-6" x2="0" y2="13" />
+    <line x1="-14" y1="-1" x2="-5" y2="0" stroke-width="1.8" />
+    <line x1="-14" y1="5" x2="-5" y2="6" stroke-width="1.8" />
+    <line x1="5" y1="0" x2="14" y2="-1" stroke-width="1.8" />
+    <line x1="5" y1="6" x2="14" y2="5" stroke-width="1.8" />
+    <!-- Left Cupped Hand -->
+    <path d="M-36 0 L-36 22 C-36 30 -28 36 -18 36 L-10 36" />
+    <path d="M-36 4 C-36 -2 -30 -2 -30 4 L-30 18" />
+    <path d="M-30 10 C-30 5 -24 5 -24 10 L-24 23 C-24 27 -20 29 -14 29 L-8 29" />
+    <path d="M-18 36 L-18 42" />
+    <!-- Right Cupped Hand -->
+    <path d="M36 0 L36 22 C36 30 28 36 18 36 L10 36" />
+    <path d="M36 4 C36 -2 30 -2 30 4 L30 18" />
+    <path d="M30 10 C30 5 24 5 24 10 L24 23 C24 27 20 29 14 29 L8 29" />
+    <path d="M18 36 L18 42" />
   </g>
-  <g>
-    <line x1="330" y1="130" x2="330" y2="172" stroke="#E57217" stroke-width="2.5"/>
-    <circle cx="330" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
-    <text x="330" y="188" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">DUAL TRACK</text>
-    <text x="330" y="208" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">NCDC &amp; Theology</text>
-    <text x="330" y="227" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Nursery to P.7 Day &amp; Boarding</text>
+
+  <!-- ICON 2 (Center, centered x=480): Graduation Cap on Stacked Books -->
+  <g transform="translate(480 52)" stroke="#F2B830" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mortarboard Top -->
+    <polygon points="0,-40 34,-26 0,-12 -34,-26" />
+    <!-- Cap Base -->
+    <path d="M-18 -19 L-18 -6 C-18 -1 -10 3 0 3 C10 3 18 -1 18 -6 L18 -19" />
+    <!-- Tassel -->
+    <path d="M24 -22 L24 -4" />
+    <circle cx="24" cy="-2" r="2.6" fill="#F2B830" stroke="none" />
+    <path d="M22 0 L20 9 M26 0 L28 9" stroke-width="1.8" />
+    <!-- Top Book -->
+    <path d="M-24 9 L26 9 C29 9 31 11 31 14 L31 18 C31 21 29 23 26 23 L-24 23 C-30 23 -32 19 -32 16 C-32 13 -30 9 -24 9 Z" />
+    <line x1="-22" y1="16" x2="25" y2="16" stroke-width="1.8" />
+    <!-- Bottom Book -->
+    <path d="M-30 23 L32 23 C36 23 38 25 38 29 L38 35 C38 39 36 41 32 41 L-30 41 C-36 41 -38 37 -38 32 C-38 27 -36 23 -30 23 Z" />
+    <line x1="-26" y1="29" x2="31" y2="29" stroke-width="1.8" />
+    <line x1="-26" y1="35" x2="31" y2="35" stroke-width="1.8" />
   </g>
-  <g>
-    <line x1="550" y1="130" x2="550" y2="88" stroke="#E57217" stroke-width="2.5"/>
-    <circle cx="550" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
-    <text x="550" y="40" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">TAHFEEDH WING</text>
-    <text x="550" y="60" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">Hifdh &amp; 6 Mutuun</text>
-    <text x="550" y="79" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Full-time residential centre</text>
+
+  <!-- ICON 3 (Right, centered x=812): Four Interlocked Unity Hands -->
+  <g transform="translate(812 52)" stroke="#F2B830" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-Right Arm grasping Top-Left -->
+    <rect x="-4" y="-34" width="26" height="14" rx="4" />
+    <path d="M-12 -34 L-4 -34 L-4 -20 L-12 -20 C-16 -20 -18 -23 -18 -27 C-18 -31 -16 -34 -12 -34 Z" />
+    <line x1="22" y1="-27" x2="34" y2="-27" />
+    <!-- Right Arm going down -->
+    <rect x="14" y="-20" width="14" height="30" rx="4" />
+    <line x1="28" y1="-4" x2="34" y2="-4" />
+    <line x1="21" y1="10" x2="21" y2="20" />
+    <!-- Bottom Arm going left -->
+    <rect x="-22" y="10" width="36" height="14" rx="4" />
+    <path d="M14 10 L22 10 C26 10 28 13 28 17 C28 21 26 24 22 24 L14 24" />
+    <line x1="-22" y1="17" x2="-34" y2="17" />
+    <!-- Left Arm going up -->
+    <rect x="-28" y="-20" width="14" height="30" rx="4" />
+    <line x1="-21" y1="-34" x2="-21" y2="-20" />
+    <!-- Inner center diamond of unity -->
+    <rect x="-10" y="-12" width="20" height="18" rx="3" stroke-opacity="0.7" stroke-width="1.8" />
+    <!-- Cuff accents -->
+    <line x1="28" y1="-32" x2="28" y2="-22" stroke-width="2" />
+    <line x1="-28" y1="12" x2="-28" y2="22" stroke-width="2" />
+    <line x1="16" y1="30" x2="26" y2="30" stroke-width="2" />
+    <line x1="-26" y1="-38" x2="-16" y2="-38" stroke-width="2" />
   </g>
-  <g>
-    <line x1="770" y1="130" x2="770" y2="172" stroke="#E57217" stroke-width="2.5"/>
-    <circle cx="770" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
-    <text x="770" y="188" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">DUAL EXAMS</text>
-    <text x="770" y="208" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">P.6 IPLE &amp; P.7 PLE</text>
-    <text x="770" y="227" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">National &amp; Islamic distinction</text>
-  </g>
-  <g>
-    <line x1="990" y1="130" x2="990" y2="88" stroke="#E57217" stroke-width="2.5"/>
-    <circle cx="990" cy="130" r="11" fill="#071D12" stroke="#F2B830" stroke-width="4"/>
-    <text x="990" y="40" text-anchor="middle" font-family="museo-sans, sans-serif" font-weight="800" font-size="11" letter-spacing="2" fill="#E57217">2027 VISION</text>
-    <text x="990" y="60" text-anchor="middle" font-family="'ITC Leawood W03 Bold', Georgia, serif" font-weight="700" font-size="16" fill="#FFFFFF">CAPE &amp; Growth</text>
-    <text x="990" y="79" text-anchor="middle" font-family="museo-sans, sans-serif" font-size="12" fill="#D5E5DC">Swimming, ICT, Sports &amp; Bursary</text>
-  </g>
+
+  <!-- Continuous Golden Timeline Hairline broken cleanly around the 3 Chevrons -->
+  <line x1="0" y1="122" x2="132" y2="122" stroke="url(#jbGoldLine)" stroke-width="1.6" />
+  <line x1="166" y1="122" x2="464" y2="122" stroke="url(#jbGoldLine)" stroke-width="1.6" />
+  <line x1="498" y1="122" x2="796" y2="122" stroke="url(#jbGoldLine)" stroke-width="1.6" />
+  <line x1="830" y1="122" x2="960" y2="122" stroke="url(#jbGoldLine)" stroke-width="1.6" />
+
+  <!-- 3 Crisp Bold Golden Chevrons (matching Bishop Foley exact shape) -->
+  <polyline points="140,108 154,122 140,136" stroke="#F2B830" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="472,108 486,122 472,136" stroke="#F2B830" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="804,108 818,122 804,136" stroke="#F2B830" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>
