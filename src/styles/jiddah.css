@@ -875,6 +875,70 @@
   vertical-align: middle;
 }
 
+/* Video Highlight Cards on /photo-albums */
+.jbVideoCard {
+  display: block;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #DCE5E0;
+  background: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(6, 26, 16, 0.08);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  height: 100%;
+}
+.jbVideoCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(6, 26, 16, 0.16);
+}
+.jbVideoThumb {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #0A2819;
+}
+.jbVideoThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms ease;
+}
+.jbVideoCard:hover .jbVideoThumb img {
+  transform: scale(1.04);
+}
+.jbVideoPlayBadge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(229, 114, 23, 0.92);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.jbVideoMeta {
+  padding: 16px 18px;
+}
+.jbVideoMeta h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--jb-forest-900);
+}
+.jbVideoMeta p {
+  margin: 0;
+  font-size: 14px;
+  color: #36473D;
+  line-height: 1.5;
+}
+
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--jb-gold);
   outline-offset: 2px;
