@@ -666,28 +666,315 @@ export function initSiteInteractions(): void {
     });
   }
 
-  // Homepage Testimonial Carousel ([data-carousel])
-  document.querySelectorAll('[data-carousel]').forEach((root) => {
-    const slides = Array.from(root.querySelectorAll('[data-carousel-slide]')) as HTMLElement[];
-    const dots = Array.from(root.querySelectorAll('[data-carousel-dot]'));
-    const prevBtn = root.querySelector('[data-carousel-prev]');
-    const nextBtn = root.querySelector('[data-carousel-next]');
+  // Homepage Testimonial Carousel ([data-carousel]) — Smooth Slick-style horizontal slide + hover pause + swipe
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-carousel-dot]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
     if (!slides.length) return;
     let current = 0;
+    let paused = false;
+    let timer = 0;
+
     const show = (idx: number) => {
       current = (idx + slides.length) % slides.length;
+      if (track) {
+        track.style.transform = `translate3d(-${current * 100}%, 0, 0)`;
+      }
       slides.forEach((s, i) => {
         const isActive = i === current;
-        s.style.display = isActive ? 'block' : 'none';
+        if (!track) s.style.display = isActive ? 'block' : 'none';
         s.classList.toggle('is-active', isActive);
+        s.setAttribute('aria-hidden', isActive ? 'false' : 'true');
       });
       dots.forEach((d, i) => d.classList.toggle('slick-active', i === current));
     };
+
+    const restartAutoplay = () => {
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(() => {
+        if (!paused) show(current + 1);
+      }, 6000);
+    };
+
     show(0);
-    prevBtn?.addEventListener('click', () => show(current - 1));
-    nextBtn?.addEventListener('click', () => show(current + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
-    window.setInterval(() => show(current + 1), 6500);
+    restartAutoplay();
+
+    prevBtn?.addEventListener('click', () => {
+      show(current - 1);
+      restartAutoplay();
+    });
+    nextBtn?.addEventListener('click', () => {
+      show(current + 1);
+      restartAutoplay();
+    });
+    dots.forEach((d, i) =>
+      d.addEventListener('click', () => {
+        show(i);
+        restartAutoplay();
+      })
+    );
+    root.addEventListener('mouseenter', () => {
+      paused = true;
+    });
+    root.addEventListener('mouseleave', () => {
+      paused = false;
+    });
+    let touchStartX = 0;
+    root.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.touches[0]?.clientX || 0;
+      },
+      { passive: true }
+    );
+    root.addEventListener(
+      'touchend',
+      (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+        if (Math.abs(dx) > 45) {
+          show(dx < 0 ? current + 1 : current - 1);
+          restartAutoplay();
+        }
+      },
+      { passive: true }
+    );
+  });
+
+  // Interactive Styled Calendar Widgets ([data-jb-calendar]) — real List / Month / Week / Day switching, ‹ ›, Today, Detail & .ics Subscribe
+  interface CalRow {
+    dayHeading: string;
+    dateLabel: string;
+    isoDate?: string;
+    venue?: string;
+    items: { time: string; title: string }[];
+  }
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const DAY_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const escHtml = (s: string) =>
+    s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  document.querySelectorAll<HTMLElement>('[data-jb-calendar]').forEach((box) => {
+    const jsonEl = box.querySelector<HTMLScriptElement>('[data-cal-json]');
+    const bodyEl = box.querySelector<HTMLElement>('[data-cal-body]');
+    const headingEl = box.querySelector<HTMLElement>('[data-cal-heading]');
+    const detailEl = box.querySelector<HTMLElement>('[data-cal-detail]');
+    if (!jsonEl || !bodyEl || !headingEl) return;
+
+    let rows: CalRow[] = [];
+    try {
+      rows = JSON.parse(jsonEl.textContent || '[]');
+    } catch {
+      return;
+    }
+    const accent = box.getAttribute('data-cal-accent') || '#E57217';
+    const calTitle = box.getAttribute('data-cal-title') || 'Jiddah Calendar';
+    const calId = box.getAttribute('data-jb-calendar') || 'jiddah-calendar';
+    const termMonths = [
+      { year: 2027, month: 0 },
+      { year: 2027, month: 1 },
+      { year: 2027, month: 2 },
+      { year: 2027, month: 3 },
+    ];
+    let view: 'list' | 'month' | 'week' | 'day' = 'list';
+    let monthIdx = 0;
+    let dayIdx = 0;
+
+    const showDetail = (row: CalRow, item: { time: string; title: string }) => {
+      if (!detailEl) return;
+      detailEl.hidden = false;
+      detailEl.innerHTML = `
+        <div class="jb-cal-detail-inner">
+          <div class="jb-cal-detail-meta">
+            <span class="jb-cal-dot" style="background:${accent};"></span>
+            <strong>${escHtml(row.dayHeading)}, ${escHtml(row.dateLabel)}</strong>
+            <span>&middot; ${escHtml(item.time)}</span>
+          </div>
+          <p class="jb-cal-detail-title">${escHtml(item.title)}</p>
+          ${row.venue ? `<p class="jb-cal-detail-venue"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ${escHtml(row.venue)}</p>` : ''}
+          <button type="button" class="jb-cal-detail-close" aria-label="Close event details">&times;</button>
+        </div>
+      `;
+      detailEl.querySelector('.jb-cal-detail-close')?.addEventListener('click', () => {
+        detailEl.hidden = true;
+      });
+    };
+
+    const renderList = (subset: CalRow[], label: string) => {
+      headingEl.textContent = label;
+      if (!subset.length) {
+        bodyEl.innerHTML = `<div class="jb-cal-empty">No scheduled events in this period. Use ‹ or › to browse Term 1 2027 dates.</div>`;
+        return;
+      }
+      const html = subset
+        .map(
+          (row, rIdx) => `
+          <tr class="jb-cal-day-hdr">
+            <th scope="colgroup" colspan="3">
+              <div class="jb-cal-day-row"><span>${escHtml(row.dayHeading)}</span><span>${escHtml(row.dateLabel)}</span></div>
+            </th>
+          </tr>
+          ${row.items
+            .map(
+              (ev, eIdx) => `
+            <tr class="jb-cal-event" tabindex="0" data-r="${rIdx}" data-e="${eIdx}">
+              <td class="jb-cal-time">${escHtml(ev.time)}</td>
+              <td class="jb-cal-dot-cell" aria-hidden="true"><span class="jb-cal-dot" style="background:${accent};"></span></td>
+              <td>${escHtml(ev.title)}</td>
+            </tr>`
+            )
+            .join('')}
+        `
+        )
+        .join('');
+      bodyEl.innerHTML = `<table class="jb-cal-table"><caption class="_sr-only">${escHtml(calTitle)}</caption><tbody>${html}</tbody></table>`;
+      bodyEl.querySelectorAll<HTMLElement>('.jb-cal-event').forEach((tr) => {
+        const open = () => {
+          const r = subset[Number(tr.dataset.r)];
+          const e = r?.items[Number(tr.dataset.e)];
+          if (r && e) showDetail(r, e);
+        };
+        tr.addEventListener('click', open);
+        tr.addEventListener('keydown', (ke) => {
+          if (ke.key === 'Enter' || ke.key === ' ') {
+            ke.preventDefault();
+            open();
+          }
+        });
+      });
+    };
+
+    const renderMonth = () => {
+      const { year, month } = termMonths[monthIdx];
+      headingEl.textContent = `${MONTH_NAMES[month]} ${year}`;
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const byDay = new Map<number, { row: CalRow; item: { time: string; title: string } }[]>();
+      rows.forEach((row) => {
+        if (!row.isoDate) return;
+        const [y, m, d] = row.isoDate.split('-').map(Number);
+        if (y === year && m - 1 === month) {
+          const arr = byDay.get(d) || [];
+          row.items.forEach((item) => arr.push({ row, item }));
+          byDay.set(d, arr);
+        }
+      });
+
+      const cells: string[] = [];
+      for (let i = 0; i < firstDay; i++) cells.push('<div class="jb-cal-cell jb-cal-cell--pad"></div>');
+      for (let d = 1; d <= daysInMonth; d++) {
+        const list = byDay.get(d) || [];
+        const pills = list
+          .map(
+            (entry, idx) =>
+              `<button type="button" class="jb-cal-pill" style="background:${accent};" data-day="${d}" data-idx="${idx}" title="${escHtml(entry.item.title)}">${escHtml(entry.item.title)}</button>`
+          )
+          .join('');
+        cells.push(
+          `<div class="jb-cal-cell${list.length ? ' has-events' : ''}"><span class="jb-cal-num">${d}</span>${pills}</div>`
+        );
+      }
+      bodyEl.innerHTML = `
+        <div class="jb-cal-month-head">${DAY_NAMES.map((dn) => `<span>${dn}</span>`).join('')}</div>
+        <div class="jb-cal-month-grid">${cells.join('')}</div>
+      `;
+      bodyEl.querySelectorAll<HTMLButtonElement>('.jb-cal-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const entry = byDay.get(Number(btn.dataset.day))?.[Number(btn.dataset.idx)];
+          if (entry) showDetail(entry.row, entry.item);
+        });
+      });
+    };
+
+    const render = () => {
+      if (detailEl) detailEl.hidden = true;
+      box.querySelectorAll<HTMLButtonElement>('[data-cal-view]').forEach((b) => {
+        const active = b.dataset.calView === view;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      if (view === 'list') {
+        renderList(rows, 'Jan – Apr 2027');
+      } else if (view === 'month') {
+        renderMonth();
+      } else if (view === 'week') {
+        const activeRow = rows[dayIdx % rows.length];
+        renderList(activeRow ? [activeRow] : [], activeRow ? `Week of ${activeRow.dateLabel}` : 'Term 1 2027');
+      } else {
+        const activeRow = rows[dayIdx % rows.length];
+        renderList(activeRow ? [activeRow] : [], activeRow ? `${activeRow.dayHeading}, ${activeRow.dateLabel}` : 'Term 1 2027');
+      }
+    };
+
+    box.querySelectorAll<HTMLButtonElement>('[data-cal-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextView = btn.dataset.calView as 'list' | 'month' | 'week' | 'day';
+        if (nextView) {
+          view = nextView;
+          render();
+        }
+      });
+    });
+    box.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+      if (view === 'month') {
+        monthIdx = (monthIdx - 1 + termMonths.length) % termMonths.length;
+      } else if (view === 'week' || view === 'day') {
+        dayIdx = (dayIdx - 1 + rows.length) % rows.length;
+      } else {
+        view = 'month';
+        monthIdx = (monthIdx - 1 + termMonths.length) % termMonths.length;
+      }
+      render();
+    });
+    box.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+      if (view === 'month') {
+        monthIdx = (monthIdx + 1) % termMonths.length;
+      } else if (view === 'week' || view === 'day') {
+        dayIdx = (dayIdx + 1) % rows.length;
+      } else {
+        view = 'month';
+        monthIdx = (monthIdx + 1) % termMonths.length;
+      }
+      render();
+    });
+    box.querySelector('[data-cal-today]')?.addEventListener('click', () => {
+      view = 'list';
+      monthIdx = 0;
+      dayIdx = 0;
+      render();
+    });
+    box.querySelector('[data-cal-print]')?.addEventListener('click', () => window.print());
+    box.querySelector('[data-cal-subscribe]')?.addEventListener('click', () => {
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Jiddah Islamic Schools//Term 1 2027//EN'];
+      rows.forEach((r, idx) => {
+        const dt = (r.isoDate || '2027-02-01').replace(/-/g, '');
+        r.items.forEach((it, j) => {
+          lines.push(
+            'BEGIN:VEVENT',
+            `UID:${calId}-${idx}-${j}@jiddahislamicschools.ug`,
+            `DTSTART;VALUE=DATE:${dt}`,
+            `SUMMARY:${it.title.replace(/,/g, '\\,')}`,
+            `LOCATION:${(r.venue || 'Jiddah Islamic Schools, Nsaggu, Wakiso').replace(/,/g, '\\,')}`,
+            'END:VEVENT'
+          );
+        });
+      });
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${calId}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Wire click details on initial SSR rows right away
+    render();
   });
 
   // 10. Video & Student Perspective Modal

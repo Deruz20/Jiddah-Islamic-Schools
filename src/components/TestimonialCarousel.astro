@@ -14,21 +14,23 @@ import { STUDENT_TESTIMONIALS } from '../data/home';
                   <div class="carouselWrap slick-initialized slick-slider slick-dotted">
                     <button class="slick-prev slick-arrow" aria-label="Previous testimonial" type="button" data-carousel-prev>
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-                        <path d="M24 31L9 16 24 1" fill="none" stroke="#666"></path>
+                        <path d="M24 31L9 16 24 1" fill="none" stroke="#555" stroke-width="2"></path>
                       </svg>
                     </button>
 
-                    <div class="slick-list">
-                      <div class="slick-track jb-student-track">
+                    <div class="slick-list jb-student-viewport">
+                      <div class="slick-track jb-student-track" data-carousel-track>
                         {STUDENT_TESTIMONIALS.map((item, idx) => (
                           <div
                             class:list={['carouselItem slick-slide', { 'is-active': idx === 0 }]}
                             data-carousel-slide
-                            style={idx === 0 ? 'display: block;' : 'display: none;'}
+                            aria-hidden={idx === 0 ? 'false' : 'true'}
                           >
                             <div
                               class="twoColLeft"
-                              style={`background: url('${item.image}') center center no-repeat; background-size: cover;`}
+                              style={`background: url('${item.image}') center 20% no-repeat; background-size: cover;`}
+                              role="img"
+                              aria-label={`${item.author.replace(/^[—-]\s*/, '')} at Jiddah Islamic Schools`}
                             >
                               <div class="studentOverlay"></div>
                             </div>
@@ -45,11 +47,11 @@ import { STUDENT_TESTIMONIALS } from '../data/home';
 
                     <button class="slick-next slick-arrow" aria-label="Next testimonial" type="button" data-carousel-next>
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-                        <path d="M8 31l15-15L8 1" fill="none" stroke="#666"></path>
+                        <path d="M8 31l15-15L8 1" fill="none" stroke="#555" stroke-width="2"></path>
                       </svg>
                     </button>
 
-                    <ul class="slick-dots" role="tablist">
+                    <ul class="slick-dots" role="tablist" aria-label="Testimonial slides">
                       {STUDENT_TESTIMONIALS.map((_, idx) => (
                         <li class:list={[{ 'slick-active': idx === 0 }]} data-carousel-dot>
                           <button type="button" aria-label={`Go to testimonial ${idx + 1}`}>
@@ -71,19 +73,33 @@ import { STUDENT_TESTIMONIALS } from '../data/home';
 </div>
 
 <style>
+  .jb-student-viewport {
+    overflow: hidden !important;
+    width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
   .jb-student-track {
+    display: flex !important;
     width: 100% !important;
-    transform: none !important;
-    display: block !important;
+    transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
   }
   .jb-student-track .carouselItem.slick-slide {
+    flex: 0 0 100% !important;
     width: 100% !important;
+    min-width: 100% !important;
+    margin: 0 !important;
     float: none !important;
-    min-height: 460px;
+    min-height: 465px;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 0 1px;
   }
   @media (max-width: 1200px) {
     .jb-student-track .carouselItem.slick-slide {
-      min-height: 780px;
+      min-height: 750px;
     }
   }
   @media (max-width: 991px) {

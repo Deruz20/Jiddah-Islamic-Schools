@@ -43,6 +43,8 @@ export interface StudentTestimonial {
 export interface CalendarEventRow {
   dayHeading: string;
   dateLabel: string;
+  isoDate?: string;
+  venue?: string;
   items: { time: string; title: string }[];
 }
 
@@ -169,59 +171,59 @@ export const EXPERIENCE_CTA = {
   heading: 'Experience',
   subHeading: 'Jiddah Islamic Schools',
   primaryCta: { label: 'Plan a Visit', href: '/visit-jiddah' },
-  secondaryCta: { label: 'Explore Boarding Life', href: '/boarding-life', target: '_self' as const },
+  secondaryCta: { label: 'Virtual Tour', href: '/campus-and-facilities', target: '_self' as const },
 };
 
 export const PERSPECTIVES_DATA = {
-  heading: 'Scholar & Community Perspectives',
-  subHeading: 'Hear directly from our Jiddah scholars, graduates, and educators by selecting a topic below!',
+  heading: 'Student Perspectives',
+  subHeading: 'Hear directly from our Jiddah pupils, graduates, and mentors by selecting a topic below!',
   items: [
     {
-      id: 'scholar',
-      title: 'Ask Amina',
-      subtitle: 'Upper Primary Scholar',
-      gif: '/images/home/perspective-scholar.webp',
-      poster: '/images/home/perspective-scholar.webp',
+      id: 'bilal',
+      title: 'Ask Bilal',
+      subtitle: 'Primary 7 Scholar',
+      gif: '/images/home/perspective-bilal.webp',
+      poster: '/images/home/perspective-bilal.webp',
       mainVideo: '/videos/Perspective_Scholar.mp4',
       topics: [
-        { label: 'Why I Love Jiddah', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'Amina shares how Jiddah builds public-speaking confidence, academic discipline, and warm Islamic sisterhood.' },
-        { label: 'Jiddah Family Means…', videoUrl: '/videos/Perspective_Voices.mp4', summary: 'How teachers and matrons care for every boarding and day pupil like their own child.' },
-        { label: 'Preparing for PLE & IPLE', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Balancing NCDC Mathematics, English, Science, and Social Studies with Theology and Qur’an.' },
-        { label: 'Favourite CAPE Activities', videoUrl: '/videos/Perspective_CAPE.mp4', summary: 'Afternoon swimming lessons, netball house matches, debate club, and Careers Day.' },
-        { label: 'Ramadhan on Campus', videoUrl: '/videos/Perspective_Faith.mp4', summary: 'Shared Iftar platters, Tarawih prayers, and unforgettable Eid celebrations at Nsaggu.' },
-        { label: 'Advice to New Pupils', videoUrl: '/videos/Perspective_Voices.mp4', summary: 'Welcome message and encouragement for new learners joining Term 1 2027.' },
+        { label: 'Why Jiddah', videoUrl: '/videos/Perspective_Scholar.mp4', summary: 'Bilal explains why Jiddah’s small classes, supportive teachers, and disciplined Islamic atmosphere help pupils feel proud every day.' },
+        { label: 'Jiddah Family Means…', videoUrl: '/videos/Perspective_Voices.mp4', summary: 'How classmates, teachers, and matrons look out for one another from morning Subhi to evening prep.' },
+        { label: 'Jiddah Prepares Me For…', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Dual preparation for both Primary 6 IPLE and Primary 7 UNEB PLE alongside strong Arabic and ICT literacy.' },
+        { label: 'Favourite Jiddah Programmes', videoUrl: '/videos/Perspective_CAPE.mp4', summary: 'Afternoon CAPE football, swimming lessons, computer lab sessions, and inter-house competitions.' },
+        { label: 'Favourite Memory', videoUrl: '/videos/Perspective_Faith.mp4', summary: 'Sharing Ramadhan Iftar platters with friends and leading morning assembly Qur’an recitation.' },
+        { label: 'My Advice', videoUrl: '/videos/Perspective_Voices.mp4', summary: 'Bilal’s warm advice to new pupils joining Nursery, Primary, or Tahfeedh in Term 1 2027.' },
       ],
     },
     {
-      id: 'graduates',
-      title: 'Ask Our Graduates',
+      id: 'amina',
+      title: 'Ask Amina',
       subtitle: 'Class of 2026',
-      gif: '/images/home/perspective-graduates.webp',
-      poster: '/images/home/perspective-graduates.webp',
+      gif: '/images/home/perspective-amina.webp',
+      poster: '/images/home/perspective-amina.webp',
       mainVideo: '/videos/Perspective_Graduation.mp4',
       topics: [
-        { label: 'Transition Milestones', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Celebrating Top Class ECD and Primary 7 milestones with families and teachers at Nsaggu.' },
-        { label: 'Dual Curriculum Edge', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'How mastering Arabic, Qur’an, and national subjects gives Jiddah graduates a lifelong edge.' },
-        { label: 'Friendships & Houses', videoUrl: '/videos/Perspective_CAPE.mp4', summary: 'Memories from Blue, Green, Red, and Orange House sports days and study groups.' },
-        { label: 'Teachers Who Mentor', videoUrl: '/videos/Perspective_Voices.mp4', summary: 'Dedicated evening prep coaching and individual academic follow-up.' },
-        { label: 'Favourite Campus Memory', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Graduation day processions, Qur’an recitation awards, and family celebrations.' },
-        { label: 'Message to Parents', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Why investing in an integrated Islamic primary foundation pays off in secondary school and beyond.' },
+        { label: 'Why Jiddah', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Amina shares how Jiddah gave her confidence in public speaking, Qur’an Tajweed, and academic leadership.' },
+        { label: 'Jiddah Family Means…', videoUrl: '/videos/Perspective_Voices.mp4', summary: 'The sisterhood in boarding dormitories and compassionate parent-teachers who guide every learner.' },
+        { label: 'Jiddah Prepares Me For…', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Stepping into Uganda’s top secondary schools ready academically, morally, and spiritually.' },
+        { label: 'Favourite Jiddah Programmes', videoUrl: '/videos/Perspective_CAPE.mp4', summary: 'Jiddah House netball, debate club, Careers Day, and weekly library reading hours.' },
+        { label: 'Favourite Memory', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Walking the graduation procession with classmates while parents celebrated our PLE & Qur’an milestones.' },
+        { label: 'My Advice', videoUrl: '/videos/Perspective_Graduation.mp4', summary: 'Stay curious, join a CAPE activity, and never hesitate to ask your teachers for extra coaching.' },
       ],
     },
     {
-      id: 'educator',
+      id: 'ustadh',
       title: 'Ask Ustadh Luqman',
-      subtitle: 'Principal & Parent-Teachers',
-      gif: '/images/home/perspective-educator.webp',
-      poster: '/images/home/perspective-educator.webp',
+      subtitle: 'Principal & Mentor',
+      gif: '/images/home/perspective-ustadh.webp',
+      poster: '/images/home/perspective-ustadh.webp',
       mainVideo: '/videos/Perspective_Campus.mp4',
       topics: [
-        { label: 'Our “Parent-Teachers” Ethos', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Why every educator at Jiddah serves as both an academic teacher and a compassionate moral mentor.' },
-        { label: '04:00 AM – 10:00 PM Care', videoUrl: '/videos/JiddahCampusFilm.mp4', summary: 'Inside our supervised boarding timetable: Fajr, Yasarnah, NCDC classes, rest, and night security.' },
-        { label: 'Full-Time Tahfeedh Track', videoUrl: '/videos/Perspective_Faith.mp4', summary: 'How dedicated Huffadh memorize the Holy Qur’an alongside six classical Mutuun.' },
-        { label: 'Food Safety & Welfare', videoUrl: '/videos/Perspective_Faith.mp4', summary: 'Nutritious campus-cooked meals, clean water, and our strict zero-external-snacks safety policy.' },
-        { label: 'Transparent 2027 Fees', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Accessible Day, Boarding, Buy-Out, and Orphans Bursary options for Wakiso and Kampala families.' },
-        { label: 'Visiting Nsaggu Campus', videoUrl: '/videos/JiddahCampusFilm.mp4', summary: 'What families experience when touring our classrooms along Nakawuka Road.' },
+        { label: 'Why Jiddah', videoUrl: '/videos/Perspective_Campus.mp4', summary: 'Our “Parent-Teachers” ethos: uniting Uganda’s NCDC national curriculum with deep Qur’anic mastery and gentle Adab.' },
+        { label: 'Jiddah Family Means…', videoUrl: '/videos/JiddahCampusFilm.mp4', summary: 'Structured 04:00 AM – 10:00 PM boarding care with matrons, balanced halal meals, and zero-external-snacks safety.' },
+        { label: 'Jiddah Prepares Me For…', videoUrl: '/videos/Perspective_Faith.mp4', summary: 'Balancing 30-Juz Full-Time Tahfeedh, six classical Mutuun, and Division 1 academic excellence.' },
+        { label: 'Favourite Jiddah Programmes', videoUrl: '/videos/Perspective_CAPE.mp4', summary: 'Four Houses CAPE sports, swimming, fire-safety workshops, and practical life skills every term.' },
+        { label: 'Favourite Memory', videoUrl: '/videos/Perspective_Faith.mp4', summary: 'Watching shy Nursery beginners blossom into confident Primary 7 scholars and Huffadh.' },
+        { label: 'My Advice', videoUrl: '/videos/JiddahCampusFilm.mp4', summary: 'Come tour our Nsaggu campus along Nakawuka Road and meet our teachers in person.' },
       ],
     },
   ] as StudentPerspective[],
@@ -231,38 +233,38 @@ export const STUDENT_TESTIMONIALS: StudentTestimonial[] = [
   {
     image: '/images/home/test-1.webp',
     quote:
-      'From the very first week at Nsaggu, we saw a remarkable change in our daughter. She wakes up for Subhi on her own, recites her Juz with confidence, and excels in Mathematics and English. Jiddah truly nurtures both Deen and Dunya.',
-    author: '— Hajjat Amina Namukasa, P.6 Boarding Parent (Wakiso)',
+      'I love attending Jiddah Islamic Schools because of the family-like environment. Our class sizes are focused, so you can build a strong relationship with your teachers in the computer lab and every classroom lesson.',
+    author: '— Bilal Kasujja, Primary 7',
   },
   {
     image: '/images/home/test-2.webp',
     quote:
-      'What convinced our family was the discipline and warmth of the teachers. Class sizes allow real personal attention, and preparing for both P.6 IPLE and P.7 UNEB PLE gave our son an extraordinary academic foundation.',
-    author: '— Hajji Sulaiman Kiggundu, Class of 2026 Graduate Parent',
+      'Starting every morning with Subhi prayer and Qur’an revision in our sunlit masjid hall brings so much calm to my day. Memorizing Juz after Juz alongside my primary subjects has taught me patience and true discipline.',
+    author: '— Yusuf Mukasa, Tahfeedh Wing',
   },
   {
     image: '/images/home/test-3.webp',
     quote:
-      'Our children love the CAPE swimming, football, and fire-safety sessions just as much as their classroom lessons. Seeing an Islamic primary school invest so seriously in practical life skills and physical fitness is refreshing.',
-    author: '— Eng. Yusuf Ssemakula, P.4 & Nursery Parent (Kampala)',
+      'From my very first day at Nsaggu, the girls in my house welcomed me like a sister. Between our morning assemblies, balanced halal meals, and evening prep groups, Jiddah truly feels like a joyful second home.',
+    author: '— Amina Namuli, Primary 6',
   },
   {
     image: '/images/home/test-4.webp',
     quote:
-      'As boarding parents, food safety and night supervision were our biggest concerns. Jiddah’s zero-outside-snacks policy, fresh campus meals, and Ramadhan Iftar care gave our entire household complete peace of mind.',
-    author: '— Mariam Nabatanzi, Tahfeedh & P.5 Boarding Parent',
+      'Jiddah gives every pupil the chance to thrive inside and outside the classroom. Our teachers guide us step by step for both P.6 IPLE and P.7 PLE while nurturing our Islamic character and respect for elders.',
+    author: '— Ibrahim Ssemwogerere, Primary 7',
   },
   {
     image: '/images/home/test-5.webp',
     quote:
-      'Our little one started in Baby Class shy and quiet; within one term she was reading phonics, greeting elders with beautiful Islamic Adab, and excited to board the school van every morning.',
-    author: '— Abubakar & Sarah Nsubuga, ECD Nursery Family (Nateete)',
+      'Afternoons on the pitch are my favourite part of the week! Whether we are competing for our house in football and athletics, learning swimming, or practising fire safety, Jiddah helps us grow confident and strong.',
+    author: '— Musa Kato, Primary 5 · Jiddah House',
   },
   {
     image: '/images/home/test-6.webp',
     quote:
-      'Every circular is transparent down to the last shilling, and the optional requirements buy-out saved us days of back-to-school shopping. Jiddah treats parents as genuine partners.',
-    author: '— Sheikh Ibrahim Lule, P.7 Candidate Parent (Nsangi)',
+      'Whenever I need help with Mathematics, Science, or Arabic grammar, my teachers and librarians always take time to sit with me. Walking into Jiddah every morning makes me excited to learn something new.',
+    author: '— Hamza Nsubuga, Primary 6 · Blue House',
   },
 ];
 
@@ -270,6 +272,8 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
     dayHeading: 'Monday',
     dateLabel: 'January 11, 2027',
+    isoDate: '2027-01-11',
+    venue: 'Nsaggu Main Campus · Admissions Office',
     items: [
       { time: '8:00am - 5:00pm', title: 'Term 1 2027 Admissions Interviews Open — Nsaggu Campus' },
       { time: '9:00am - 4:00pm', title: 'Tahfeedh Placement & Qur’an Recitation Assessments' },
@@ -278,6 +282,8 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
     dayHeading: 'Saturday – Sunday',
     dateLabel: 'January 30 – 31, 2027',
+    isoDate: '2027-01-30',
+    venue: 'Boarding Wings & Bursar Desk',
     items: [
       { time: '8:00am - 5:00pm', title: 'Boarding Scholars Report — Dormitory Check-In & Bursar Clearance' },
     ],
@@ -285,6 +291,8 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
     dayHeading: 'Monday',
     dateLabel: 'February 1, 2027',
+    isoDate: '2027-02-01',
+    venue: 'All Nursery & Primary Blocks',
     items: [
       { time: '7:00am - 4:40pm', title: 'Day Scholars Report — Official Commencement of Term 1 Lessons' },
     ],
@@ -292,6 +300,8 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
     dayHeading: 'Saturday',
     dateLabel: 'March 27, 2027',
+    isoDate: '2027-03-27',
+    venue: 'Main Courtyard & Classrooms',
     items: [
       { time: '9:00am - 4:00pm', title: 'Annual Parent Visitation & Learner Careers Mentorship Day' },
     ],
@@ -299,6 +309,8 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
     dayHeading: 'Friday',
     dateLabel: 'April 30, 2027',
+    isoDate: '2027-04-30',
+    venue: 'Nsaggu Main Campus',
     items: [
       { time: 'All Day', title: 'Official Closing of Term 1 2027 & Issue of Termly Report Cards' },
     ],
@@ -309,29 +321,47 @@ export const ATHLETICS_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
     dayHeading: 'Monday',
     dateLabel: 'February 8, 2027',
+    isoDate: '2027-02-08',
+    venue: 'Campus Masjid & Dining Hall',
     items: [
-      { time: 'All Day', title: 'Blessed Month of Ramadhan Begins (Expected) — Campus Suhoor & Iftar Programme' },
+      { time: 'All Day', title: 'Blessed Month of Ramadhan Begins (Expected) — Suhoor & Iftar Programme' },
+    ],
+  },
+  {
+    dayHeading: 'Thursday',
+    dateLabel: 'February 18, 2027',
+    isoDate: '2027-02-18',
+    venue: 'Nsaggu Sports Pitch',
+    items: [
+      { time: '2:00pm - 4:40pm', title: 'CAPE Inter-House Football, Netball & Athletics Trials (4 Houses)' },
     ],
   },
   {
     dayHeading: 'Wednesday',
     dateLabel: 'March 10, 2027',
+    isoDate: '2027-03-10',
+    venue: 'Campus Masjid & Courtyard',
     items: [
-      { time: 'All Day', title: 'Eid al-Fitr Celebration & Campus Feast (Subject to Official Moon Sighting)' },
+      { time: 'All Day', title: 'Eid al-Fitr Celebration & Campus Feast (Subject to Moon Sighting)' },
     ],
   },
   {
-    dayHeading: 'Weekly · Tue & Thu',
-    dateLabel: '2:00pm – 4:40pm',
+    dayHeading: 'Friday',
+    dateLabel: 'March 19, 2027',
+    isoDate: '2027-03-19',
+    venue: 'Campus Masjid & Training Grounds',
     items: [
-      { time: '2:00pm - 4:40pm', title: 'CAPE Inter-House Football, Netball & Athletics Training (Blue · Green · Red · Orange)' },
+      { time: '12:45pm - 2:00pm', title: 'Congregational Jumu’ah Khutbah & Qur’an Recitation Circle' },
+      { time: '2:30pm - 4:30pm', title: 'CAPE Swimming & Fire-Safety Practical Drills' },
     ],
   },
   {
-    dayHeading: 'Fridays',
-    dateLabel: 'Every Week',
+    dayHeading: 'Thursday',
+    dateLabel: 'April 15, 2027',
+    isoDate: '2027-04-15',
+    venue: 'Nsaggu Main Sports Field',
     items: [
-      { time: '12:45pm - 2:00pm', title: 'Congregational Jumu’ah Khutbah & CAPE Swimming / Fire-Safety Rotations' },
+      { time: '1:30pm - 5:00pm', title: 'Term 1 Four-Houses Sports Finals & Awards Assembly' },
     ],
   },
 ];

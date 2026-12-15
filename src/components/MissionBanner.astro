@@ -1,4 +1,9 @@
 ---
+import { splitSmallCaps } from '../data/home';
+
+const missionText =
+  'To ensure that every child’s needs are met by keeping children’s interest, safety and happiness central to everything we do.';
+const missionParts = splitSmallCaps(missionText);
 ---
 
 <div class="mwPageBlock Spacer">
@@ -17,7 +22,7 @@
               <div class="blockContents">
                 <h6 style="text-align: center;">
                   <span style="font-size: 14pt;">
-                    — OUR MISSION —
+                    — OUR&nbsp;MISSION&nbsp;—
                     <br />
                     <br />
                   </span>
@@ -27,8 +32,8 @@
             <div class="mwPageBlock Content">
               <div class="blockContents">
                 <h5 style="text-align: center;">
-                  <span style="color: #0A2418; font-size: 18pt;">
-                    To ensure that every child’s needs are met by keeping children’s interest, safety and happiness central to everything we do.
+                  <span style="color: #091E13; font-size: 18pt;">
+                    {missionParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
                   </span>
                 </h5>
               </div>

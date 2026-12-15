@@ -1,5 +1,8 @@
 ---
-import { EXPERIENCE_CTA } from '../data/home';
+import { EXPERIENCE_CTA, splitSmallCaps } from '../data/home';
+
+const headingParts = splitSmallCaps(EXPERIENCE_CTA.heading);
+const subParts = splitSmallCaps(EXPERIENCE_CTA.subHeading);
 ---
 
 <div class="mwPageBlock Include">
@@ -10,7 +13,9 @@ import { EXPERIENCE_CTA } from '../data/home';
           <div class="mwPageBlock Content">
             <div class="blockContents">
               <h2>
-                {EXPERIENCE_CTA.heading} <br /> {EXPERIENCE_CTA.subHeading}
+                {headingParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
+                <br />
+                {subParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
               </h2>
             </div>
           </div>
@@ -33,9 +38,10 @@ import { EXPERIENCE_CTA } from '../data/home';
                       <div class="btn btnYellow btnOutline btnRounded">
                         <a
                           href={EXPERIENCE_CTA.secondaryCta.href}
-                          class="medium"
-                          target={EXPERIENCE_CTA.secondaryCta.target}
-                          rel="noopener noreferrer"
+                          class="medium video-popup"
+                          data-video-src="/videos/JiddahCampusFilm.mp4"
+                          data-video-title="Virtual Tour — Jiddah Islamic Schools, Nsaggu Campus"
+                          data-video-summary="Walk through our sunlit classrooms, Tahfeedh wing, campus masjid, boarding facilities, and CAPE sports grounds along Nakawuka Road in Nsaggu, Wakiso."
                         >
                           {EXPERIENCE_CTA.secondaryCta.label}
                         </a>

@@ -1,11 +1,12 @@
 ---
-import { SUBFOOTER_DATA } from '../data/home';
+import { SUBFOOTER_DATA, splitSmallCaps } from '../data/home';
 
 export interface Props {
   variant?: 'home' | 'general';
 }
-
 const { variant = 'home' } = Astro.props;
+const line1Parts = splitSmallCaps(SUBFOOTER_DATA.headingLine1);
+const line2Parts = splitSmallCaps(SUBFOOTER_DATA.headingLine2);
 ---
 
 <div class="mwPageBlock Include">
@@ -33,9 +34,9 @@ const { variant = 'home' } = Astro.props;
                     <div class="mwPageBlock Content">
                       <div class="blockContents">
                         <h2 style="text-align: center;">
-                          {SUBFOOTER_DATA.headingLine1}
+                          {line1Parts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
                           <br />
-                          {SUBFOOTER_DATA.headingLine2}
+                          {line2Parts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}
                         </h2>
                       </div>
                     </div>
@@ -81,6 +82,7 @@ const { variant = 'home' } = Astro.props;
           <div class="Clear"></div>
         </div>
       </div>
+
       {variant === 'home' && (
         <img
           src="/images/home/subfooter-jiddah.webp"

@@ -1,6 +1,10 @@
 ---
 import CalendarWidget from './CalendarWidget.astro';
-import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home';
+import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS, splitSmallCaps } from '../data/home';
+
+const calHeadingParts = splitSmallCaps('Calendar');
+const schoolParts = splitSmallCaps('School');
+const capeParts = splitSmallCaps('Faith & CAPE');
 ---
 
 <div class="mwPageBlock Include">
@@ -9,13 +13,13 @@ import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home'
       <div class="contentAreaWrap">
         <div class="container">
           <div class="mwPageArea">
-            <div class="mwPageBlock Content Float rowHost" style="width: 82.25%; clear: both;">
+            <div class="mwPageBlock Content Float rowHost" style="width: 78%; clear: both;">
               <div class="blockContents rowStart">
-                <h2>2027 Term Calendar</h2>
+                <h2>{calHeadingParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}</h2>
               </div>
             </div>
 
-            <div class="mwPageBlock Button Float" style="width: 17.75%;">
+            <div class="mwPageBlock Button Float" style="width: 22%;">
               <div class="blockContents rowEnd">
                 <div class="mwBtnLeft">
                   <div class="btn btnYellow btnRounded">
@@ -32,11 +36,17 @@ import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home'
                     <div class="mwPageArea">
                       <div class="titleButtonWrap">
                         <div class="titleButtonLeft">
-                          <h3>School &amp; Term 1</h3>
+                          <h3>{schoolParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}</h3>
                         </div>
                         <div class="titleButtonRight"></div>
                       </div>
-                      <CalendarWidget title="School Calendar" events={SCHOOL_CALENDAR_EVENTS} />
+                      <CalendarWidget
+                        calendarId="school-term1"
+                        title="School Calendar"
+                        rangeLabel="Jan – Apr 2027"
+                        accentColor="#E57217"
+                        events={SCHOOL_CALENDAR_EVENTS}
+                      />
                       <div class="Clear"></div>
                     </div>
                   </div>
@@ -45,11 +55,17 @@ import { SCHOOL_CALENDAR_EVENTS, ATHLETICS_CALENDAR_EVENTS } from '../data/home'
                     <div class="mwPageArea">
                       <div class="titleButtonWrap">
                         <div class="titleButtonLeft">
-                          <h3>Faith &amp; CAPE</h3>
+                          <h3>{capeParts.map((seg) => (seg.small ? <span class="sc-sm">{seg.text}</span> : seg.text))}</h3>
                         </div>
                         <div class="titleButtonRight"></div>
                       </div>
-                      <CalendarWidget title="Faith, Ramadhan & CAPE Schedule" events={ATHLETICS_CALENDAR_EVENTS} />
+                      <CalendarWidget
+                        calendarId="faith-cape-term1"
+                        title="Faith & CAPE Calendar"
+                        rangeLabel="Jan – Apr 2027"
+                        accentColor="#0B6E3B"
+                        events={ATHLETICS_CALENDAR_EVENTS}
+                      />
                       <div class="Clear"></div>
                     </div>
                   </div>
