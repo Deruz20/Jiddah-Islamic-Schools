@@ -1960,21 +1960,25 @@ body.accessibility-reduce-motion [data-aos] {
 
 /* ---------- 7. About Jiddah Page — Clean Reference Restraint, Stacking Cards & Matte Charcoal History ---------- */
 .jbAboutBanner .pageBannerWrap {
-  background: linear-gradient(180deg, rgba(6, 22, 14, 0.78) 0%, rgba(10, 34, 21, 0.70) 60%, rgba(6, 22, 14, 0.84) 100%) !important;
+  background:
+    radial-gradient(ellipse 70% 80% at 24% 85%, rgba(4, 16, 10, 0.72) 0%, rgba(4, 16, 10, 0.12) 70%),
+    linear-gradient(180deg, rgba(6, 22, 14, 0.72) 0%, rgba(10, 34, 21, 0.56) 52%, rgba(6, 22, 14, 0.86) 100%) !important;
 }
 .jbAboutBanner .pageBannerTitle {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-variant: normal !important;
   letter-spacing: 0.03em;
   color: #ffffff !important;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5);
 }
 .jbAboutBanner p {
-  max-width: 780px;
+  max-width: 760px;
   margin-left: 0;
   margin-right: auto;
-  color: rgba(255, 255, 255, 0.94) !important;
+  color: rgba(255, 255, 255, 0.95) !important;
   font-size: 17px !important;
-  line-height: 1.65 !important;
+  line-height: 1.66 !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
 }
 
 #contentArea-DS03B9 .sidebarSide h3,
@@ -1991,16 +1995,77 @@ body.accessibility-reduce-motion [data-aos] {
   line-height: 1.68;
   color: #36413C;
 }
+@media (min-width: 992px) {
+  .jbAboutStickySide {
+    position: sticky;
+    top: 155px;
+  }
+}
+.jbStackIndex {
+  list-style: none !important;
+  margin: 26px 0 0 !important;
+  padding: 18px 0 0 !important;
+  border-top: 1px solid #E4E8E5;
+}
+.jbStackIndex li {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+}
+.jbStackIndex li::before {
+  display: none !important;
+}
+.jbStackIndex button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #6B7771;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.jbStackIndex button span {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #A0ABA5;
+}
+.jbStackIndex button:hover {
+  color: #14221B;
+}
+.jbStackIndex li.active button {
+  color: #14221B;
+  border-left-color: var(--jb-orange);
+  padding-left: 12px;
+}
+.jbStackIndex li.active button span {
+  color: var(--jb-orange);
+}
+@media (max-width: 991px) {
+  .jbStackIndex {
+    display: none;
+  }
+}
 
+#imgCardGallery-JIDDAH .imgCardGalleryItem {
+  margin-bottom: 68px;
+}
 #imgCardGallery-JIDDAH .imgCardGalleryItemWrap {
   border-radius: 10px;
-  border: 1px solid #ECEEEB;
+  border: 1px solid #E8ECE9;
+  border-top: 3px solid var(--jb-gold);
   background: #ffffff !important;
-  box-shadow: 0 16px 44px rgba(6, 26, 16, 0.10) !important;
+  box-shadow: 0 18px 48px rgba(6, 26, 16, 0.11) !important;
 }
 #imgCardGallery-JIDDAH .imgCardGalleryContent {
   max-width: 520px;
-  padding: 44px 28px 20px !important;
+  padding: 40px 28px 20px !important;
 }
 #imgCardGallery-JIDDAH .imgCardGalleryTitle {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
@@ -2038,48 +2103,149 @@ body.accessibility-reduce-motion [data-aos] {
   margin: 18px auto 0 !important;
 }
 
-/* Matte Dark Slate-Charcoal Our History Band (Exact Bishop Foley Screenshot #2 restraint) */
+/* Matte Dark Slate-Charcoal Our History Band + Responsive Bespoke Golden 3-Pillar Timeline */
 #contentArea-840TVJ.jbAboutHistory._bg-gray-dark {
-  background-color: #4D5358 !important;
+  background-color: #464D52 !important;
   background-image: none !important;
-  padding: 88px 0 !important;
+  padding: 92px 0 !important;
+  border-top: 1px solid rgba(242, 184, 48, 0.22);
+  border-bottom: 1px solid rgba(242, 184, 48, 0.16);
 }
 #contentArea-840TVJ.jbAboutHistory .sidebarSide h3 {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-variant: normal !important;
   font-size: 28px !important;
   color: #ffffff !important;
-  margin-top: 2px;
+  margin: 2px 0 12px !important;
 }
-#contentArea-840TVJ.jbAboutHistory p {
-  color: rgba(255, 255, 255, 0.94) !important;
+.jbHistoryRule {
+  display: block;
+  width: 42px;
+  height: 2px;
+  background: var(--jb-gold);
+}
+.jbHistoryLead {
+  color: rgba(255, 255, 255, 0.95) !important;
   font-size: 16.5px !important;
-  line-height: 1.7 !important;
+  line-height: 1.72 !important;
+  margin-bottom: 36px !important;
 }
-#contentArea-840TVJ.jbAboutHistory .threeColItem p {
+.jbHistoryPillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+.jbHistoryPillar {
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jbHistoryPillar:first-child { padding-left: 0; }
+.jbHistoryPillar:last-child  { padding-right: 0; }
+.jbHistoryIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 82px;
+  margin-bottom: 14px;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), filter 280ms ease;
+}
+.jbHistoryPillar:hover .jbHistoryIcon {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 6px 14px rgba(242, 184, 48, 0.28));
+}
+.jbHistoryTrack {
+  display: flex;
+  align-items: center;
+  margin: 0 -18px 22px;
+}
+.jbHistoryPillar:first-child .jbHistoryTrack { margin-left: 0; }
+.jbHistoryPillar:last-child .jbHistoryTrack  { margin-right: 0; }
+.jbHistoryLine {
+  flex: 1;
+  height: 1.5px;
+  background: rgba(242, 184, 48, 0.62);
+}
+.jbHistoryChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  transition: transform 240ms ease;
+}
+.jbHistoryPillar:hover .jbHistoryChevron {
+  transform: translateX(3px);
+}
+.jbHistoryKicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jb-gold);
+  margin-bottom: 8px;
+}
+.jbHistoryPillar p {
   font-size: 15.5px !important;
   line-height: 1.68 !important;
   color: rgba(255, 255, 255, 0.92) !important;
+  margin: 0 !important;
+}
+@media (max-width: 991px) {
+  .jbHistoryPillars {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .jbHistoryPillar {
+    padding: 0;
+  }
+  .jbHistoryIcon {
+    justify-content: flex-start;
+    height: 68px;
+    margin-bottom: 10px;
+  }
+  .jbHistoryTrack {
+    margin: 0 0 14px;
+  }
+  .jbHistoryTrack .jbHistoryLine:first-child {
+    flex: 0 0 18px;
+  }
 }
 
-/* Section 4: Guiding Ethos Portrait + Horizontal Quick Menu */
+/* Section 4: Guiding Ethos Archival Framed Portrait + Core Values + Horizontal Quick Menu */
 .jbEthosRow {
   display: grid;
-  grid-template-columns: 270px 1fr;
-  gap: 36px;
+  grid-template-columns: 276px 1fr;
+  gap: 38px;
   align-items: start;
+}
+.jbEthosPortraitCol {
+  margin: 0;
+  padding: 8px;
+  background: #FAF8F2;
+  border: 1px solid #E6E0D3;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(6, 26, 16, 0.09);
 }
 .jbEthosPortraitCol img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(6, 26, 16, 0.14);
+  border-radius: 2px;
+}
+.jbEthosPortraitCol figcaption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #5C6761;
+  text-align: center;
+  font-style: italic;
 }
 .jbEthosTextCol h4 {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-variant: normal !important;
-  font-size: 24px !important;
+  font-size: 25px !important;
   color: #15211B !important;
   margin-bottom: 14px !important;
 }
@@ -2093,6 +2259,28 @@ body.accessibility-reduce-motion [data-aos] {
   color: var(--jb-orange-dark) !important;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.jbCoreValuesStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none !important;
+  margin: 18px 0 0 !important;
+  padding: 0 !important;
+}
+.jbCoreValuesStrip li {
+  margin: 0 !important;
+  padding: 5px 12px !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--jb-forest-900);
+  background: #F4F7F5;
+  border: 1px solid #DCE5DF;
+  border-radius: 999px;
+}
+.jbCoreValuesStrip li::before {
+  display: none !important;
 }
 .jbNextHeading {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
@@ -2112,7 +2300,7 @@ body.accessibility-reduce-motion [data-aos] {
 .jbQuickMenuBar h5 {
   background: var(--jb-orange) !important;
   color: #ffffff !important;
-  padding: 22px 28px !important;
+  padding: 20px 28px !important;
   margin: 0 !important;
   font-size: 16px !important;
   font-weight: 600 !important;

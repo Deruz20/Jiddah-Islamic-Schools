@@ -231,4 +231,55 @@ export function initJiddah(): void {
       update();
     }
   }
+
+  // 7. Quiet Sticky Sidebar Progress Sync for /about-jiddah Stacking Cards (.jbStackIndex)
+  const stackNavItems = Array.from(document.querySelectorAll<HTMLLIElement>('.jbStackIndex [data-stack-nav]'));
+  const stackCards = Array.from(document.querySelectorAll<HTMLElement>('#imgCardGallery-JIDDAH [data-stack-card]'));
+  if (stackNavItems.length && stackCards.length) {
+    const getCardAnchors = () => {
+      const galleryTop =
+        (document.getElementById('imgCardGallery-JIDDAH')?.getBoundingClientRect().top || 0) + window.scrollY;
+      let acc = galleryTop;
+      return stackCards.map((card) => {
+        const y = acc;
+        const cs = window.getComputedStyle(card);
+        acc += card.offsetHeight + (parseFloat(cs.marginBottom) || 0);
+        return y;
+      });
+    };
+
+    const setActive = (idx: number) => {
+      stackNavItems.forEach((li, i) => li.classList.toggle('active', i === idx));
+    };
+
+    let rafId = 0;
+    const syncStack = () => {
+      rafId = 0;
+      const anchors = getCardAnchors();
+      const probe = window.scrollY + 260;
+      let activeIdx = 0;
+      for (let i = 0; i < anchors.length; i++) {
+        if (probe >= anchors[i]) activeIdx = i;
+      }
+      setActive(activeIdx);
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!rafId) rafId = requestAnimationFrame(syncStack);
+      },
+      { passive: true }
+    );
+    syncStack();
+
+    stackNavItems.forEach((li, idx) => {
+      li.querySelector('button')?.addEventListener('click', () => {
+        const anchors = getCardAnchors();
+        const targetY = Math.max(0, (anchors[idx] ?? 0) - 155);
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+        setActive(idx);
+      });
+    });
+  }
 }
