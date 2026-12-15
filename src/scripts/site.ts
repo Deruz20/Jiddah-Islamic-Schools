@@ -293,39 +293,69 @@ export function initSiteInteractions(): void {
     accBox?.classList.remove('open');
   });
 
-  // 7. Stats Tabs & CountUp Animation
-  const runCountUp = (container: Element) => {
+  // 7. Stats Tabs & Smooth Ease-Out CountUp Animation (Homepage + Interior .jbStatN)
+  const countRafs = new WeakMap<Element, number>();
+  const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -9 * t));
+
+  const animateNumericEl = (el: HTMLElement, target: number, prefix = '', suffix = '', duration = 1650) => {
+    const prev = countRafs.get(el);
+    if (prev) cancelAnimationFrame(prev);
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    container.querySelectorAll('.countUpNum').forEach((el) => {
-      const targetStr = el.getAttribute('data-target') || el.textContent || '0';
-      const target = parseInt(targetStr, 10);
-      if (Number.isNaN(target)) return;
-      if (prefersReduced) {
-        el.textContent = String(target);
-        return;
+    if (prefersReduced) {
+      el.textContent = `${prefix}${target.toLocaleString('en-US')}${suffix}`;
+      return;
+    }
+    const startTime = performance.now();
+    el.textContent = `${prefix}0${suffix}`;
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      const val = Math.round(easeOutExpo(progress) * target);
+      el.textContent = `${prefix}${val.toLocaleString('en-US')}${suffix}`;
+      if (progress < 1) {
+        countRafs.set(el, requestAnimationFrame(step));
+      } else {
+        el.textContent = `${prefix}${target.toLocaleString('en-US')}${suffix}`;
+        countRafs.delete(el);
       }
-      const duration = 800;
-      const startTime = performance.now();
-      const step = (now: number) => {
-        const progress = Math.min(1, (now - startTime) / duration);
-        el.textContent = String(Math.floor(progress * target));
-        if (progress < 1) requestAnimationFrame(step);
-        else el.textContent = String(target);
-      };
-      requestAnimationFrame(step);
+    };
+    countRafs.set(el, requestAnimationFrame(step));
+  };
+
+  const resetCountUp = (container: Element) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    container.querySelectorAll<HTMLElement>('.countUpNum').forEach((el) => {
+      const prev = countRafs.get(el);
+      if (prev) cancelAnimationFrame(prev);
+      el.textContent = '0';
+    });
+  };
+
+  const runCountUp = (container: Element) => {
+    container.querySelectorAll<HTMLElement>('.countUpNum').forEach((el, idx) => {
+      const targetStr = el.getAttribute('data-target') || el.textContent || '0';
+      const target = parseInt(targetStr.replace(/,/g, ''), 10);
+      if (Number.isNaN(target)) return;
+      animateNumericEl(el, target, '', '', 1500 + idx * 180);
     });
   };
 
   const tabBtns = document.querySelectorAll('.tabsRightMenu > div[data-tab]');
   const tabPanels = document.querySelectorAll('.tabcontentWrap > div[data-tab]');
   const tabsLeft = document.querySelector('.tabsLeft');
+  let activeStatsKey = 'Academics';
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-tab');
       if (!key) return;
-      tabBtns.forEach((b) => b.classList.remove('active'));
+      activeStatsKey = key;
+      tabBtns.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
       tabPanels.forEach((p) => {
         const el = p as HTMLElement;
         if (el.getAttribute('data-tab') === key) {
@@ -344,27 +374,67 @@ export function initSiteInteractions(): void {
     });
   });
 
-  // Observe stats container for initial reveal
-  const statsSection = document.querySelector('.homeTabsWrap');
+  // Observe stats numbers row so counting starts RIGHT as numbers enter clear view (and replays on scroll-back!)
+  const statsSection = document.querySelector('.homeTabsWrap .tabcontentWrap') || document.querySelector('.homeTabsWrap');
   if (statsSection) {
-    const activePanel = statsSection.querySelector('.tabcontentWrap > div[data-tab="Academics"]');
-    if ('IntersectionObserver' in window) {
-      let triggered = false;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const getActivePanel = () =>
+      document.querySelector(`.tabcontentWrap > div[data-tab="${activeStatsKey}"]`) ||
+      document.querySelector('.tabcontentWrap > div[data-tab="Academics"]');
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      const panel = getActivePanel();
+      if (panel) runCountUp(panel);
+    } else {
+      let inView = false;
       const io = new IntersectionObserver(
         (entries) => {
-          if (!triggered && entries.some((e) => e.isIntersecting)) {
-            triggered = true;
-            if (activePanel) runCountUp(activePanel);
-            io.disconnect();
-          }
+          entries.forEach((entry) => {
+            const panel = getActivePanel();
+            if (!panel) return;
+            if (entry.isIntersecting && !inView) {
+              inView = true;
+              runCountUp(panel);
+            } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.92) {
+              inView = false;
+              resetCountUp(panel);
+            }
+          });
         },
-        { threshold: 0.15 }
+        { threshold: 0.25, rootMargin: '0px 0px -8% 0px' }
       );
       io.observe(statsSection);
-    } else if (activePanel) {
-      runCountUp(activePanel);
     }
   }
+
+  // Interior Stat Blocks (.jbStatN — e.g. /about-jiddah, /masjid-endowment, /academics)
+  document.querySelectorAll<HTMLElement>('.jbStatN').forEach((el) => {
+    const raw = (el.textContent || '').trim();
+    const match = raw.match(/^([^0-9]*)(\d[\d,]*)(.*)$/);
+    if (!match) return;
+    const [, prefix, numStr, suffix] = match;
+    const target = parseInt(numStr.replace(/,/g, ''), 10);
+    if (Number.isNaN(target) || target <= 0) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+    el.textContent = `${prefix}0${suffix}`;
+    let counted = false;
+    const statIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !counted) {
+            counted = true;
+            animateNumericEl(el, target, prefix, suffix, 1600);
+          } else if (!entry.isIntersecting && entry.boundingClientRect.top > window.innerHeight * 0.94) {
+            counted = false;
+            el.textContent = `${prefix}0${suffix}`;
+          }
+        });
+      },
+      { threshold: 0.3, rootMargin: '0px 0px -8% 0px' }
+    );
+    statIo.observe(el);
+  });
 
   // 8. Generic Morweb .tabs (both [data-tab-target] and standard index-based .tabsNav / .tabsContent)
   document.querySelectorAll('.tabs, .jb-tabs-root').forEach((tabsRoot) => {
@@ -834,10 +904,61 @@ export function initSiteInteractions(): void {
     jQuery?: unknown;
   };
 
-  if (winAnim.AOS && !prefersReducedMotion) {
-    winAnim.AOS.init({ duration: 650, once: true, offset: 40 });
+  // Auto-enhance interior .twoCol image/text pairs & card grids with cinematic directional slide-ins
+  document.querySelectorAll<HTMLElement>('.contentArea .twoCol').forEach((row) => {
+    if (
+      row.closest('.studentCarousel, .imgCardGallery, #contentArea-TL3D8T, .homeCTAWrap, #contentArea-K4MB9L') ||
+      row.querySelector('[data-aos]')
+    ) {
+      return;
+    }
+    const left = row.querySelector<HTMLElement>(':scope > .twoColLeft, :scope > .col-lg-6:first-child, :scope > .col-lg-5:first-child, :scope > .col-lg-4:first-child');
+    const right = row.querySelector<HTMLElement>(':scope > .twoColRight, :scope > .col-lg-6:last-child, :scope > .col-lg-7:last-child, :scope > .col-lg-8:last-child');
+    if (left && right && left !== right) {
+      left.setAttribute('data-aos', 'fade-right');
+      left.setAttribute('data-aos-duration', '950');
+      right.setAttribute('data-aos', 'fade-left');
+      right.setAttribute('data-aos-duration', '950');
+      right.setAttribute('data-aos-delay', '150');
+    }
+  });
+  document.querySelectorAll<HTMLElement>('.jbUniformCard, .jbVideoCard').forEach((card, idx) => {
+    if (!card.hasAttribute('data-aos')) {
+      card.setAttribute('data-aos', 'fade-up');
+      card.setAttribute('data-aos-duration', '850');
+      card.setAttribute('data-aos-delay', String((idx % 4) * 120));
+    }
+  });
+
+  // Bulletproof 60fps IntersectionObserver Scroll Choreography (drives [data-aos] & replays on re-scroll)
+  const aosNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-aos]'));
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    aosNodes.forEach((el) => el.classList.add('aos-init', 'aos-animate'));
   } else {
-    document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
+    aosNodes.forEach((el) => {
+      el.classList.add('aos-init');
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+        el.classList.add('aos-animate');
+      } else {
+        el.classList.remove('aos-animate');
+      }
+    });
+    const aosObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            el.classList.add('aos-animate');
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.86) {
+            // Reset smoothly when scrolled back above so scrolling down replays the cinematic glide
+            el.classList.remove('aos-animate');
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+    );
+    aosNodes.forEach((el) => aosObserver.observe(el));
   }
 
   // Exact live ScrollMagic + GSAP stacking card gallery (e.g. /about-jiddah)

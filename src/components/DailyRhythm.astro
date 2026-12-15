@@ -78,7 +78,7 @@ const chapters = [
 
 <section class="jbSection jbRhythmSection" aria-labelledby="rhythmHeading">
   <div class="container">
-    <div class="jbSectionHead">
+    <div class="jbSectionHead" data-aos="fade-up" data-aos-duration="850">
       <span class="jbEyebrow">23 Daily Care Blocks &middot; Nsaggu Campus</span>
       <h2 id="rhythmHeading">A Day in the Life at Jiddah</h2>
       <p>Tap any hour from 04:00 AM Subhi to 10:00 PM lights-out to see how faith, NCDC academics, halal nutrition, and CAPE sports stay in calm harmony.</p>
@@ -111,11 +111,11 @@ const chapters = [
             hidden={idx !== 0}
             data-rhythm-panel={idx}
           >
-            <div class="jbRhythmVisual">
+            <div class="jbRhythmVisual" data-aos="fade-right" data-aos-duration="950">
               <img src={ch.image} alt={ch.alt} width="960" height="600" />
               <span class="jbRhythmClockPill"><i class="far fa-clock" aria-hidden="true"></i> {ch.time}</span>
             </div>
-            <div class="jbRhythmBody">
+            <div class="jbRhythmBody" data-aos="fade-left" data-aos-duration="950" data-aos-delay="150">
               <span class="jbRhythmBadge">{ch.badge}</span>
               <h3>{ch.title}</h3>
               <p>{ch.desc}</p>

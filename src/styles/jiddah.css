@@ -1703,10 +1703,42 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* ---------- 6. Cinematic 60fps Scroll Choreography ([data-aos] GPU Ease + Zero Overflow Clip) ---------- */
+.contentArea,
+.jbSection,
+.homeTabsWrap,
+.newsletterHolderWrap {
+  overflow-x: clip;
+}
+[data-aos].aos-init {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+  will-change: transform, opacity;
+}
+[data-aos="fade-right"].aos-init {
+  transform: translate3d(-76px, 0, 0);
+}
+[data-aos="fade-left"].aos-init {
+  transform: translate3d(76px, 0, 0);
+}
+[data-aos="fade-up"].aos-init {
+  transform: translate3d(0, 48px, 0);
+}
+[data-aos].aos-init.aos-animate {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+@media (max-width: 767px) {
+  [data-aos="fade-right"].aos-init { transform: translate3d(-34px, 0, 0); }
+  [data-aos="fade-left"].aos-init  { transform: translate3d(34px, 0, 0); }
+  [data-aos="fade-up"].aos-init    { transform: translate3d(0, 32px, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .jbRhythmCard, .jbLookCard, .homeFourCol, .jbVideoCard {
+  .jbRhythmCard, .jbLookCard, .homeFourCol, .jbVideoCard, [data-aos] {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    opacity: 1 !important;
   }
 }

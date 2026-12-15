@@ -5,7 +5,7 @@ import { STATS_DATA } from '../data/home';
 <div class="mwPageBlock Include">
   <div class="blockContents">
     <div class="homeTabsWrap">
-      <div class="tabsLeft Academics">
+      <div class="tabsLeft Academics" data-aos="fade-right" data-aos-duration="900">
         <div class="tabsLeftTop">
           {STATS_DATA.prompt} <span class="fa fa-arrow-right" aria-hidden="true"></span>
         </div>
@@ -14,7 +14,7 @@ import { STATS_DATA } from '../data/home';
         </div>
       </div>
 
-      <div class="tabsRight">
+      <div class="tabsRight" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
         <div class="tabsRightMenu" role="tablist" aria-label="Statistics categories">
           {STATS_DATA.tabs.map((tab, idx) => (
             <div
@@ -50,9 +50,7 @@ import { STATS_DATA } from '../data/home';
                                   <div class="countUpWrap">
                                     <p>
                                       <span class="countUpTop">
-                                        <span class="countUpNum" data-target={String(stat.value)}>
-                                          {stat.value}
-                                        </span>
+                                        <span class="countUpNum" data-target={String(stat.value)}>0</span>
                                         {stat.symbol && <span class="countUpSymbol">{stat.symbol}</span>}
                                       </span>
                                       <span class="countUpBottom">
