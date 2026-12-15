@@ -1,0 +1,155 @@
+---
+// Interactive Official Jiddah Uniform & Four Houses CAPE Lookbook
+const kits = [
+  {
+    id: 'daily',
+    label: 'Daily Uniform',
+    eyebrow: 'Monday – Friday · Official Class Identity',
+    title: 'Signature Amber-Orange & Forest-Green',
+    desc: 'Engineered for Islamic modesty (Haya), tropical durability, and unmistakable pride across Nsaggu Campus.',
+    cards: [
+      {
+        img: '/images/uniforms/boy-regular.webp',
+        title: 'Boys Daily Class Kit',
+        details: 'Amber-orange short-sleeve collared button shirt with embroidered green Jiddah crest on the left pocket, tailored forest-green trousers, green socks with orange stripes, black leather shoes, and white or black kofia.',
+      },
+      {
+        img: '/images/uniforms/girl-regular-dress.webp',
+        title: 'Girls Daily Class Kit',
+        details: 'Long-sleeved orange top paired with a modest pleated forest-green dress, green socks with orange trim, polished black strap shoes, and Jiddah’s signature orange khimar with dark forest-green chest cape and ruffled orange trim.',
+      },
+      {
+        img: '/images/uniforms/boy-sweater.webp',
+        title: 'Morning Knit V-Neck Sweater',
+        details: 'Deep forest-green knit pullover finished with crisp dual orange-and-gold neckline bands and left-chest school shield for cool Wakiso mornings and rainy-season assemblies.',
+      },
+    ],
+  },
+  {
+    id: 'houses',
+    label: 'Four Houses CAPE',
+    eyebrow: 'Tuesday, Thursday & Inter-House Championships',
+    title: 'Four Spirited Sports Houses',
+    desc: 'Every pupil belongs to a campus sports house building teamwork, endurance, and healthy competition in modest athletic wear.',
+    houses: [
+      { name: 'Jiddah House', color: '#099847', note: 'Emerald Green' },
+      { name: 'Blue House', color: '#1D4ED8', note: 'Royal Blue' },
+      { name: 'Red House', color: '#DC2626', note: 'Crimson Red' },
+      { name: 'Orange House', color: '#E57217', note: 'Amber Orange' },
+    ],
+    cards: [
+      {
+        img: '/images/uniforms/girl-green-house.webp',
+        title: 'Jiddah House (Green) · Girls Kit',
+        details: 'Long-sleeved emerald house jersey with dual white sleeve stripes, tailored athletic skirt-trousers designed for active modesty, and our distinctive two-tone black-and-white split sport veil.',
+      },
+      {
+        img: '/images/uniforms/boy-blue-house.webp',
+        title: 'Blue House · Boys Athletic Kit',
+        details: 'Crested royal-blue athletic jersey with crisp white shoulder stripes matched with full-length side-striped track trousers and sports trainers.',
+      },
+      {
+        img: '/images/uniforms/boy-sport-orange.webp',
+        title: 'Orange & Red Houses · Pitch Ready',
+        details: 'Breathable house-coloured jerseys paired with striped track pants for football, netball, sprint relays, and physical education drills.',
+      },
+    ],
+  },
+  {
+    id: 'weekend',
+    label: 'Weekend Boarding',
+    eyebrow: 'Saturday & Sunday · Residential Campus Wear',
+    title: 'Serene All-Green Boarding & Tahfeedh Wear',
+    desc: 'Distinguishes calm weekend study, Qur’an revision, and campus fellowship from weekday formal uniforms.',
+    cards: [
+      {
+        img: '/images/uniforms/girl-weekend.webp',
+        title: 'Girls All-Green Weekend Dress',
+        details: 'Modest long-sleeved forest-green pleated dress with matching green hijab worn during weekend revision, Ramadhan campus gatherings, and visitation hours.',
+      },
+      {
+        img: '/images/real/jiddah-faith-prayer.webp',
+        title: 'Boys Weekend & Tahfeedh Attire',
+        details: 'Matching green collared shirt and green trousers with white or black kofia for residential weekends, plus dedicated orange kanzus and caps inside the Full-Time Tahfeedh wing.',
+      },
+      {
+        img: '/images/real/jiddah-faith-quran.webp',
+        title: 'Full-Time Tahfeedh Dress Code',
+        details: 'Calm, respectful study attire built into the UGX 1,476,600 New Comer Tahfeedh package (uniform allocation UGX 250,000), keeping focus purely on Hifdh and classical Mutuun.',
+      },
+    ],
+  },
+];
+---
+
+<section class="jbSection jbLookbookSection" aria-labelledby="lookbookHeading">
+  <div class="container">
+    <div class="jbSectionHead">
+      <span class="jbEyebrow">Modesty &middot; Durability &middot; Identity</span>
+      <h2 id="lookbookHeading">Official Jiddah Uniform &amp; House Lookbook</h2>
+      <p>Explore our weekday class attire, morning knitwear, weekend boarding wear, and Four Houses CAPE sportswear.</p>
+    </div>
+
+    <div class="jbLookbookShell" data-jb-lookbook>
+      <div class="jbLookbookTabs" role="tablist" aria-label="Uniform categories">
+        {kits.map((kit, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['jbLookTab', { active: i === 0 }]}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`lookbook-${kit.id}`}
+            data-look-tab={i}
+          >
+            {kit.label}
+          </button>
+        ))}
+      </div>
+
+      {kits.map((kit, i) => (
+        <div
+          id={`lookbook-${kit.id}`}
+          role="tabpanel"
+          class:list={['jbLookPanel', { active: i === 0 }]}
+          hidden={i !== 0}
+          data-look-panel={i}
+        >
+          <div class="jbLookIntro">
+            <span class="jbLookEyebrow">{kit.eyebrow}</span>
+            <h3>{kit.title}</h3>
+            <p>{kit.desc}</p>
+            {kit.houses && (
+              <div class="jbHouseLegend" aria-label="Four Sports Houses">
+                {kit.houses.map((h) => (
+                  <span class="jbHousePill">
+                    <span class="jbHouseSwatch" style={`background:${h.color};`}></span>
+                    <strong>{h.name}</strong> &middot; {h.note}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div class="jbLookGrid">
+            {kit.cards.map((card) => (
+              <article class="jbLookCard">
+                <div class="jbLookPhoto">
+                  <img src={card.img} alt={card.title} width="720" height="840" />
+                </div>
+                <div class="jbLookCardBody">
+                  <h4>{card.title}</h4>
+                  <p>{card.details}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div class="jbLookFooter">
+            <span><strong>Official 2027 Uniform Packages:</strong> Day UGX 190,000 &middot; Boarding UGX 240,000 &middot; Full-Time Tahfeedh UGX 250,000</span>
+            <a href="/uniforms" class="jbPillBtn jbPillBtn--solid">Full Uniform &amp; Sizing Guide</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

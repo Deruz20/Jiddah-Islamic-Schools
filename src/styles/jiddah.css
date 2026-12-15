@@ -58,26 +58,30 @@
 .jb-crest--gold    { --jd-color: #FFFFFF; --jd-acc: #F2B830; --jd-line: 7.5px; }
 .jb-crest--bicolor { --jd-color: #099847; --jd-acc: #E57217; --jd-line: 7px; }
 
-/* Inline Architectural Header Lockup — Unscrolled Hero state vs Scrolled Sticky state */
+/* Inline Architectural Header Lockup — Unmistakable High-Contrast Royal Crest on Dark Hero & Frosted Sticky Bar */
 .jb-brand-logo {
-  --jd-color: #FFFFFF;
-  --jd-acc: #F2B830;
-  --jd-line: 7.5px;
   --logo-title: #FFFFFF;
-  --logo-sub: #F2B830;
+  --logo-sub: #FFE07D;
   --logo-beam: #F2B830;
-  --logo-tagline: #F5A34E;
+  --logo-tagline: #FFC88A;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   text-decoration: none;
   user-select: none;
+  filter: drop-shadow(0 2px 10px rgba(2, 16, 8, 0.55));
+  transition: filter 260ms ease, gap 260ms ease;
 }
 .jb-logo-crest-wrap {
-  flex: 0 0 31%;
-  max-width: 78px;
+  flex: 0 0 34%;
+  max-width: 84px;
+  min-width: 52px;
   display: block;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jb-brand-logo:hover .jb-logo-crest-wrap {
+  transform: scale(1.04);
 }
 .jb-logo-wordmark-wrap {
   flex: 1 1 auto;
@@ -100,19 +104,20 @@
   display: block;
   font-family: "ITC Leawood W03 Bold", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(19px, 1.9vw, 29px);
-  line-height: 1.04;
+  font-size: clamp(21px, 2.05vw, 31px);
+  line-height: 1.02;
   letter-spacing: 0.08em;
   color: var(--logo-title);
   margin-top: 3px;
-  transition: color 260ms ease, font-size 260ms ease;
+  text-shadow: 0 2px 10px rgba(2, 16, 8, 0.45);
+  transition: color 260ms ease, font-size 260ms ease, text-shadow 260ms ease;
 }
 .jb-logo-sub {
   display: block;
   font-family: "ITC Leawood W03 Bold", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(7.5px, 0.72vw, 10.8px);
-  line-height: 1.25;
+  font-size: clamp(8.2px, 0.78vw, 11.4px);
+  line-height: 1.24;
   letter-spacing: 0.16em;
   color: var(--logo-sub);
   margin-bottom: 2px;
@@ -121,8 +126,8 @@
 .jb-logo-tagline {
   display: block;
   font-family: "museo-sans", sans-serif;
-  font-weight: 700;
-  font-size: clamp(5.8px, 0.52vw, 7.6px);
+  font-weight: 800;
+  font-size: clamp(6.4px, 0.56vw, 8.2px);
   line-height: 1.3;
   letter-spacing: 0.13em;
   color: var(--logo-tagline);
@@ -131,16 +136,34 @@
   transition: color 260ms ease, font-size 260ms ease;
 }
 
-/* Smooth CSS state transformation when header scrolls into white sticky bar */
+/* Frosted Liquid-Glass Scrolled Header + High-Contrast Emerald Wordmark */
+.headerTwo.stuck .headerWrap {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+  border-bottom: 1px solid rgba(6, 26, 16, 0.08) !important;
+  box-shadow: 0 8px 30px rgba(6, 26, 16, 0.09) !important;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .headerTwo.stuck .headerWrap {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+  }
+}
 .headerTwo.stuck .jb-brand-logo {
-  --jd-color: #099847;
-  --jd-acc: #E57217;
-  --jd-line: 8px;
-  --logo-title: #061A10;
-  --logo-sub: #099847;
+  --logo-title: #062413;
+  --logo-sub: #0B703B;
   --logo-beam: #E57217;
-  --logo-tagline: #E57217;
-  gap: 6px;
+  --logo-tagline: #B85008;
+  filter: none;
+  gap: 8px;
+}
+.headerTwo.stuck .jb-logo-title {
+  text-shadow: none;
+}
+.headerTwo.stuck .jb-logo-crest-wrap {
+  max-width: 60px;
+  min-width: 46px;
 }
 
 /* Wide Architectural Footer Logo Lockup (matching Bishop Foley 198x99 mass) */
@@ -444,52 +467,79 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 40% at 50% 48%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 54%, transparent 80%),
+    radial-gradient(ellipse 72% 48% at 50% 48%, rgba(6, 26, 16, 0.22) 0%, rgba(6, 26, 16, 0.52) 64%, rgba(4, 18, 11, 0.76) 100%),
     linear-gradient(
       180deg,
-      rgba(6, 26, 16, 0.80) 0%,
-      rgba(6, 26, 16, 0.22) 22%,
-      rgba(6, 26, 16, 0.06) 52%,
-      rgba(6, 26, 16, 0.78) 100%
+      rgba(4, 20, 12, 0.86) 0%,
+      rgba(6, 26, 16, 0.34) 24%,
+      rgba(6, 26, 16, 0.28) 54%,
+      rgba(4, 18, 11, 0.86) 100%
     ) !important;
   z-index: 1;
   pointer-events: none;
 }
+.videoBannerOne .videoBannerWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cpath d='M48 8l8 19 19-8-8 19 19 8-19 8 8 19-19-8-8 19-8-19-19 8 8-19-19-8 19-8-8-19 19 8z' fill='none' stroke='%23F2B830' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
 .videoBannerOne.videoBannerLarge .videoBannerTitle {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-variant: normal !important;
-  font-size: clamp(23px, 2.4vw, 34px) !important;
-  letter-spacing: 0.04em;
-  color: #ffffff !important;
-  text-shadow: 0 2px 16px rgba(6, 26, 16, 0.88) !important;
+  font-size: clamp(22px, 2.3vw, 34px) !important;
+  letter-spacing: 0.06em;
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 18px rgba(2, 16, 8, 0.92) !important;
 }
 .videoBannerOne.videoBannerLarge .videoBannerParagraph {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-weight: 900 !important;
   font-variant: normal !important;
   text-transform: none !important;
-  font-size: clamp(54px, 7.2vw, 102px) !important;
-  max-width: min(800px, 94vw) !important;
-  color: #04140C !important;
-  -webkit-text-fill-color: #04140C !important;
-  -webkit-text-stroke: 1.65px var(--jb-gold) !important;
-  paint-order: stroke fill;
-  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.34), 0 6px 28px rgba(6, 26, 16, 0.58) !important;
-  letter-spacing: 0.025em;
-  line-height: 1 !important;
+  font-size: clamp(50px, 7.2vw, 104px) !important;
+  max-width: min(860px, 94vw) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7D6 56%, #F2B830 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #FFF7D6 !important;
+  -webkit-text-fill-color: transparent !important;
+  -webkit-text-stroke: 0 transparent !important;
+  filter: drop-shadow(0 6px 24px rgba(2, 14, 8, 0.85)) drop-shadow(0 1px 0 rgba(180, 120, 10, 0.65));
+  letter-spacing: 0.03em;
+  line-height: 1.02 !important;
 }
 .videoBannerOne.videoBannerLarge .videoBannerParagraph .sc-sm {
-  font-size: 0.76em;
-  letter-spacing: 0.025em;
+  font-size: 0.78em;
+  letter-spacing: 0.03em;
+}
+.homeFourColumn {
+  perspective: 1200px;
 }
 .homeFourCol:first-child {
   font-variant: normal !important;
-  background: var(--jb-orange) !important;
+  background: linear-gradient(140deg, #F07A1C 0%, #D45808 100%) !important;
   display: flex;
   align-items: center;
-  font-size: clamp(26px, 2.2vw, 33px) !important;
+  font-size: clamp(24px, 2.15vw, 32px) !important;
   line-height: 1.2 !important;
   padding: 28px 32px !important;
+  box-shadow: 0 18px 40px rgba(6, 26, 16, 0.24) !important;
+}
+.homeFourCol:not(:first-child) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBF9F4 100%) !important;
+  border-top: 3px solid transparent;
+  box-shadow: 0 16px 38px rgba(6, 26, 16, 0.14) !important;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 260ms ease !important;
+  transform-style: preserve-3d;
+}
+.homeFourCol:not(:first-child):hover {
+  transform: translateY(-8px) rotateX(2.5deg) !important;
+  border-top-color: var(--jb-gold) !important;
+  box-shadow: 0 26px 52px rgba(6, 26, 16, 0.22) !important;
 }
 .homeFourCol:first-child .ventureLead {
   display: block;
@@ -501,10 +551,26 @@
   letter-spacing: 0.02em;
 }
 .videoBannerOne .playbutton a {
-  color: var(--jb-gold) !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 12px !important;
+  border-radius: 999px;
+  background: rgba(6, 26, 16, 0.56) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(242, 184, 48, 0.55);
+  color: #FFF4CC !important;
   font-weight: 800;
-  letter-spacing: 0.06em;
-  text-shadow: 0 2px 10px rgba(6, 26, 16, 0.9);
+  letter-spacing: 0.07em;
+  box-shadow: 0 10px 28px rgba(2, 14, 8, 0.45);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease, border-color 220ms ease;
+}
+.videoBannerOne .playbutton a:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: rgba(229, 114, 23, 0.92) !important;
+  border-color: #FFF4CC;
+  color: #FFFFFF !important;
 }
 
 /* ---------- Venture Floating Cards & 3-Color Animated Scroll Bars ---------- */
@@ -942,4 +1008,705 @@
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--jb-gold);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Signature Interactive Sections: Day-in-the-Life, 2027 Fees Estimator,
+   Uniform Lookbook, Live Directory Filter & Mobile Floating Frosted Dock
+   ========================================================================== */
+.jbSection {
+  padding: clamp(56px, 6.5vw, 92px) 0;
+  position: relative;
+}
+.jbSectionHead {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 38px;
+}
+.jbEyebrow {
+  display: inline-block;
+  font-family: "museo-sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--jb-orange-dark);
+  background: rgba(229, 114, 23, 0.11);
+  border: 1px solid rgba(229, 114, 23, 0.25);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.jbSectionHead h2 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: clamp(28px, 3.3vw, 44px);
+  color: var(--jb-obsidian);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+.jbSectionHead p {
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
+  line-height: 1.6;
+  color: #36473D;
+  margin: 0;
+}
+
+.jbPillBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  font-family: "museo-sans", sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.jbPillBtn:active { transform: scale(0.97); }
+.jbPillBtn--solid {
+  background: linear-gradient(135deg, #F07B1E 0%, #D45808 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(212, 88, 8, 0.28);
+}
+.jbPillBtn--solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(212, 88, 8, 0.38);
+}
+.jbPillBtn--ghost {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+.jbPillBtn--ghost:hover {
+  background: #FFFFFF;
+  color: var(--jb-obsidian) !important;
+}
+.jbPillBtn--light {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(242, 184, 48, 0.65);
+}
+.jbPillBtn--light:hover {
+  background: var(--jb-gold);
+  color: var(--jb-obsidian) !important;
+}
+
+/* ---------- 1. A Day in the Life at Jiddah ---------- */
+.jbRhythmSection {
+  background: linear-gradient(180deg, #F8FBF9 0%, #FFFFFF 100%);
+}
+.jbRhythmTabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  margin-bottom: 22px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.jbRhythmTabs::-webkit-scrollbar { display: none; }
+.jbRhythmTab {
+  flex: 1 0 auto;
+  min-width: 142px;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #D5E2DA;
+  background: #FFFFFF;
+  color: var(--jb-forest-900);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.jbRhythmTab:hover {
+  border-color: var(--jb-orange);
+  transform: translateY(-2px);
+}
+.jbRhythmTab.active {
+  background: linear-gradient(135deg, #094D28 0%, #062815 100%);
+  border-color: var(--jb-gold);
+  color: #FFFFFF;
+  box-shadow: 0 12px 26px rgba(6, 26, 16, 0.22);
+}
+.jbRhythmTabTime {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jb-orange-dark);
+}
+.jbRhythmTab.active .jbRhythmTabTime { color: var(--jb-gold); }
+.jbRhythmTabLabel {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.jbRhythmCard {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #093C21 0%, #062314 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(242, 184, 48, 0.28);
+  box-shadow: 0 24px 54px rgba(6, 26, 16, 0.18);
+  animation: jbFadeUp 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jbRhythmCard[hidden] { display: none !important; }
+.jbRhythmCard--morning, .jbRhythmCard--day {
+  background: linear-gradient(145deg, #0D4B2A 0%, #07301A 100%);
+}
+.jbRhythmCard--afternoon {
+  background: linear-gradient(145deg, #0B4F5A 0%, #072930 100%);
+}
+.jbRhythmCard--night {
+  background: linear-gradient(145deg, #061E13 0%, #03120B 100%);
+}
+.jbRhythmVisual {
+  position: relative;
+  min-height: 360px;
+}
+.jbRhythmVisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.jbRhythmClockPill {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(6, 26, 16, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 184, 48, 0.55);
+  color: #FFF4CC;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.jbRhythmBody {
+  padding: clamp(24px, 3.2vw, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.jbRhythmBadge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jb-obsidian);
+  background: var(--jb-gold);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.jbRhythmBody h3 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 30px);
+  color: #FFFFFF !important;
+  line-height: 1.22;
+  margin: 0 0 12px;
+}
+.jbRhythmBody p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 18px;
+}
+.jbRhythmChecks {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 9px;
+}
+.jbRhythmChecks li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #ECF7F0;
+}
+.jbRhythmChecks li::before { display: none !important; }
+.jbRhythmChecks i { color: var(--jb-gold); flex-shrink: 0; }
+.jbRhythmActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- 2. Interactive 2027 Tuition & Buy-Out Estimator ---------- */
+.jbCalcSection {
+  background: linear-gradient(180deg, #FCF9F2 0%, #F4F9F6 100%);
+}
+.jbCalcGrid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: start;
+}
+.jbCalcControls {
+  background: #FFFFFF;
+  border: 1px solid #DCE6DF;
+  border-radius: 20px;
+  padding: clamp(22px, 3vw, 34px);
+  box-shadow: 0 16px 38px rgba(6, 26, 16, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.jbCalcLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jb-forest-900);
+  margin-bottom: 12px;
+}
+.jbCalcPills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.jbCalcPill {
+  min-height: 68px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #D5E2DA;
+  background: #FAFDFB;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+.jbCalcPill strong {
+  font-size: 15.5px;
+  color: var(--jb-obsidian);
+}
+.jbCalcPill span {
+  font-size: 13px;
+  color: #4D5E55;
+}
+.jbCalcPill.active {
+  background: linear-gradient(135deg, #EAF6EF 0%, #FFF7EA 100%);
+  border-color: var(--jb-orange);
+  box-shadow: 0 8px 20px rgba(229, 114, 23, 0.14);
+}
+.jbCalcRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.jbCalcSeg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #EEF4F0;
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+}
+.jbSegBtn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--jb-forest-900);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.jbSegBtn.active {
+  background: #084926;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(6, 26, 16, 0.18);
+}
+.jbSegBtn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.jbCalcHint {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  color: #45594E;
+}
+.jbToggleCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1.5px solid #D5E2DA;
+  background: #FAFDFB;
+  cursor: pointer;
+}
+.jbToggleCard input {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  accent-color: var(--jb-orange);
+  flex-shrink: 0;
+}
+.jbToggleCopy strong {
+  display: block;
+  font-size: 15px;
+  color: var(--jb-obsidian);
+  margin-bottom: 3px;
+}
+.jbToggleCopy span {
+  display: block;
+  font-size: 13.5px;
+  color: #4A5E53;
+  line-height: 1.48;
+}
+
+.jbCalcReceipt {
+  background: linear-gradient(155deg, #093E22 0%, #051F11 100%);
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 34px);
+  border: 1px solid rgba(242, 184, 48, 0.42);
+  box-shadow: 0 24px 52px rgba(6, 26, 16, 0.22);
+}
+.jbReceiptTag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--jb-obsidian);
+  background: var(--jb-gold);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.jbReceiptTotal {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.jbCurrency {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--jb-gold);
+}
+.jbReceiptTotal strong {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1;
+  color: #FFFFFF;
+}
+.jbReceiptSub {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 6px 0 20px;
+}
+.jbReceiptLines {
+  margin: 0 0 18px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  display: grid;
+  gap: 10px;
+}
+.jbReceiptLines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14.5px;
+}
+.jbReceiptLines dt { color: rgba(255, 255, 255, 0.88); font-weight: 500; }
+.jbReceiptLines dd { margin: 0; font-weight: 800; color: #FFF4CC; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jbReceiptFootnote {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 22px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.jbReceiptFootnote i { color: var(--jb-gold); margin-top: 3px; }
+.jbReceiptCtas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- 3. Official Jiddah Uniform & Four Houses Lookbook ---------- */
+.jbLookbookSection {
+  background: #FFFFFF;
+}
+.jbLookbookTabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.jbLookTab {
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1.5px solid #D0DFD6;
+  background: #F6FAF7;
+  color: var(--jb-forest-900);
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+.jbLookTab.active {
+  background: var(--jb-orange);
+  border-color: var(--jb-orange);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(229, 114, 23, 0.26);
+}
+.jbLookPanel[hidden] { display: none !important; }
+.jbLookIntro {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 28px;
+}
+.jbLookEyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jb-emerald);
+}
+.jbLookIntro h3 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  color: var(--jb-obsidian);
+  margin: 6px 0 8px;
+}
+.jbLookIntro p {
+  font-size: 15.5px;
+  color: #3E5146;
+  margin: 0;
+}
+.jbHouseLegend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.jbHousePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #F7FAF8;
+  border: 1px solid #D6E3DB;
+  font-size: 13.5px;
+  color: var(--jb-obsidian);
+}
+.jbHouseSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.jbLookGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.jbLookCard {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #DCE5E0;
+  box-shadow: 0 14px 34px rgba(6, 26, 16, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms ease;
+  will-change: transform;
+}
+.jbLookPhoto {
+  height: 330px;
+  overflow: hidden;
+  background: #0A2819;
+}
+.jbLookPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.jbLookCardBody {
+  padding: 20px 22px 24px;
+  flex: 1 1 auto;
+}
+.jbLookCardBody h4 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: 19px;
+  color: var(--jb-forest-900);
+  margin: 0 0 8px;
+}
+.jbLookCardBody p {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: #36473D;
+  margin: 0;
+}
+.jbLookFooter {
+  margin-top: 28px;
+  padding: 18px 24px;
+  border-radius: 16px;
+  background: #F4F9F6;
+  border: 1px solid #D5E4DB;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14.5px;
+  color: var(--jb-obsidian);
+}
+
+/* ---------- 4. Live Client-Side Search Filter for Staff & Circulars ---------- */
+.jbLiveFilterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #F4F9F6;
+  border: 1px solid #D4E3DA;
+}
+.jbLiveFilterLabel {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--jb-forest-900);
+  margin: 0;
+}
+.jbLiveFilterInput {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #B9CBC0;
+  background: #FFFFFF;
+  font-size: 15px;
+  color: var(--jb-obsidian);
+}
+.jbLiveFilterCount {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--jb-emerald);
+}
+
+/* ---------- 5. Mobile-First Floating Frosted Quick-Action Dock (<= 991px) ---------- */
+.jbMobileDock {
+  display: none;
+}
+@media (max-width: 991px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  .jbMobileDock {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 990;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 18px;
+    background: rgba(6, 28, 17, 0.90);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgba(242, 184, 48, 0.42);
+    box-shadow: 0 14px 36px rgba(2, 14, 8, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+  .jbDockItem {
+    min-height: 50px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    text-decoration: none !important;
+    color: #ECF7F0 !important;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: transform 150ms ease, background-color 180ms ease;
+  }
+  .jbDockItem:active { transform: scale(0.95); }
+  .jbDockItem i { font-size: 16px; color: var(--jb-gold); }
+  .jbDockItem--primary {
+    background: linear-gradient(135deg, #F07B1E 0%, #D45808 100%);
+    color: #FFFFFF !important;
+  }
+  .jbDockItem--primary i { color: #FFFFFF; }
+
+  /* Mobile Header Logo Generous Presence & Crisp Readability */
+  .headerTwo .headerMainLeft {
+    max-width: 230px !important;
+    min-height: 64px !important;
+  }
+  .jb-logo-crest-wrap {
+    flex: 0 0 50px !important;
+    max-width: 50px !important;
+    min-width: 46px !important;
+  }
+  .jb-logo-title { font-size: 20px !important; }
+  .jb-logo-sub { font-size: 8px !important; }
+  .jb-logo-tagline { font-size: 6px !important; }
+
+  .jbRhythmCard,
+  .jbCalcGrid,
+  .jbLookGrid {
+    grid-template-columns: 1fr;
+  }
+  .jbRhythmVisual { min-height: 240px; }
+  .jbCalcPills,
+  .jbCalcRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes jbFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jbRhythmCard, .jbLookCard, .homeFourCol, .jbVideoCard {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }

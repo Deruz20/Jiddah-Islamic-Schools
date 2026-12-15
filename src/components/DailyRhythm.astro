@@ -1,0 +1,137 @@
+---
+// Interactive 04:00 AM – 10:00 PM "Day in the Life at Nsaggu" timeline — mobile-first pill tabs & ambient mood shift
+const chapters = [
+  {
+    id: 'fajr',
+    time: '04:00 AM – 06:15 AM',
+    short: 'Fajr & Dawn',
+    title: 'Tahajjud, Subhi Prayer & Morning Adhkar',
+    mood: 'dawn',
+    badge: 'Spiritual Anchor',
+    image: '/images/real/jiddah-faith-quran.webp',
+    alt: 'Scholars gathered peacefully inside the sunlit Masjid and Tahfeedh hall for morning Qur’an study',
+    desc: 'Boarding scholars awaken gently at 04:00 AM for Wudhu, congregational Subhi (Fajr) prayer, morning Qur’an Muraja’ah, and quiet dormitory tidiness before breakfast.',
+    highlights: ['Supervised matron & warden wake-up', 'Congregational Subhi in campus Masjid', 'Warm nutritious breakfast at 06:00 AM'],
+  },
+  {
+    id: 'yasarnah',
+    time: '06:30 AM – 08:00 AM',
+    short: 'Yasarnah',
+    title: 'Qur’an Fluency, Tajweed & Morning Assembly',
+    mood: 'morning',
+    badge: 'Deen Foundation',
+    image: '/images/real/jiddah-arabic-study.webp',
+    alt: 'Jiddah Islamic Schools primary girls reciting enthusiastically during morning assembly',
+    desc: 'Day vans arrive from Wakiso and Kampala corridors as all learners join Yasarnah phonetics, Tajweed recitation, and our spirited assembly anchored in Du’a and Islamic Adab.',
+    highlights: ['Structured Yasarnah & Hifdh circles', 'Daily uniform & neatness inspection', 'Public speaking & nasheed confidence'],
+  },
+  {
+    id: 'ncdc',
+    time: '08:00 AM – 01:00 PM',
+    short: 'Academics',
+    title: 'Core NCDC Academics & Islamic Theology',
+    mood: 'day',
+    badge: 'PLE & IPLE Mastery',
+    image: '/images/real/jiddah-study-hall.webp',
+    alt: 'Primary learners focused on Mathematics, English, and Science at classroom desks',
+    desc: 'Uninterrupted national NCDC Mathematics, English, Integrated Science, and Social Studies woven seamlessly with Fiqh, Aqeedah, Seerah, and Arabic language.',
+    highlights: ['18:1 focused learner-to-teacher ratio', 'Mid-morning hot porridge break (10:30 AM)', 'Dedicated P.6 IPLE & P.7 UNEB PLE coaching'],
+  },
+  {
+    id: 'dhuhr',
+    time: '01:00 PM – 03:30 PM',
+    short: 'Dhuhr & Lunch',
+    title: 'Congregational Dhuhr, Halal Lunch & Afternoon Labs',
+    mood: 'midday',
+    badge: 'Welfare & Balance',
+    image: '/images/real/jiddah-books.webp',
+    alt: 'Official crested Jiddah Islamic Nursery and Primary School exercise books and lesson files',
+    desc: 'Scholars pause for Dhuhr prayer, enjoy freshly cooked campus halal meals protected by our zero-outside-snacks safety rule, then engage in practical assessments and reading.',
+    highlights: ['Fresh campus-prepared halal meals', 'Strict zero-external-snacks safety rule', 'Guided book review & remedial support'],
+  },
+  {
+    id: 'cape',
+    time: '03:30 PM – 05:30 PM',
+    short: 'CAPE & Sports',
+    title: 'Four Houses Athletics, Swimming & Life Skills',
+    mood: 'afternoon',
+    badge: '2027 CAPE Expansion',
+    image: '/images/real/swim-pool-wide.webp',
+    alt: 'Learners participating in supervised CAPE swimming and aquatic water-safety sessions',
+    desc: 'Asr prayer transitions into Jiddah’s vibrant CAPE programme — inter-house football, netball, athletics, supervised swimming water-safety, debate club, and fire-safety drills.',
+    highlights: ['Four Houses: Jiddah Green, Blue, Red & Orange', 'Modest girls’ long-sleeve sportswear & split veil', 'Day scholar van departures at 04:40 PM'],
+  },
+  {
+    id: 'evening',
+    time: '06:30 PM – 10:00 PM',
+    short: 'Evening Prep',
+    title: 'Maghrib, Hadith Circles, Prep & Night Rest',
+    mood: 'night',
+    badge: 'Boarding Care',
+    image: '/images/real/jiddah-faith-prayer.webp',
+    alt: 'Boarding boys in green weekend attire seated peacefully in evening hall gathering',
+    desc: 'Evening Maghrib and Isha prayers frame warm dinner, short Hadith reflections, quiet teacher-supervised evening preps, and peaceful lights-out under overnight security.',
+    highlights: ['Supervised evening preps (07:30 – 09:15 PM)', 'Full-time resident matrons & night wardens', 'Perimeter security & clean boarding rest'],
+  },
+];
+---
+
+<section class="jbSection jbRhythmSection" aria-labelledby="rhythmHeading">
+  <div class="container">
+    <div class="jbSectionHead">
+      <span class="jbEyebrow">23 Daily Care Blocks &middot; Nsaggu Campus</span>
+      <h2 id="rhythmHeading">A Day in the Life at Jiddah</h2>
+      <p>Tap any hour from 04:00 AM Subhi to 10:00 PM lights-out to see how faith, NCDC academics, halal nutrition, and CAPE sports stay in calm harmony.</p>
+    </div>
+
+    <div class="jbRhythmShell" data-jb-rhythm>
+      <div class="jbRhythmTabs" role="tablist" aria-label="Daily campus timetable chapters">
+        {chapters.map((ch, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['jbRhythmTab', { active: idx === 0 }]}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`rhythm-panel-${ch.id}`}
+            data-rhythm-tab={idx}
+            data-mood={ch.mood}
+          >
+            <span class="jbRhythmTabTime">{ch.time.split(' – ')[0]}</span>
+            <span class="jbRhythmTabLabel">{ch.short}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="jbRhythmStage">
+        {chapters.map((ch, idx) => (
+          <article
+            id={`rhythm-panel-${ch.id}`}
+            role="tabpanel"
+            class:list={['jbRhythmCard', `jbRhythmCard--${ch.mood}`, { active: idx === 0 }]}
+            hidden={idx !== 0}
+            data-rhythm-panel={idx}
+          >
+            <div class="jbRhythmVisual">
+              <img src={ch.image} alt={ch.alt} width="960" height="600" />
+              <span class="jbRhythmClockPill"><i class="far fa-clock" aria-hidden="true"></i> {ch.time}</span>
+            </div>
+            <div class="jbRhythmBody">
+              <span class="jbRhythmBadge">{ch.badge}</span>
+              <h3>{ch.title}</h3>
+              <p>{ch.desc}</p>
+              <ul class="jbRhythmChecks">
+                {ch.highlights.map((item) => (
+                  <li><i class="fas fa-check-circle" aria-hidden="true"></i> {item}</li>
+                ))}
+              </ul>
+              <div class="jbRhythmActions">
+                <a href="/daily-programme" class="jbPillBtn jbPillBtn--solid">View Full 23-Block Timetable</a>
+                <a href="/boarding-life" class="jbPillBtn jbPillBtn--ghost">Explore Boarding Care</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

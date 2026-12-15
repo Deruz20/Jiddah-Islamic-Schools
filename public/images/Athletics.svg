@@ -1,6 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" width="96" height="88">
-  <circle cx="50" cy="46" r="38" fill="none" stroke="#162A1F" stroke-width="7"/>
-  <path d="M22 20 C38 34 38 58 22 72 M78 20 C62 34 62 58 78 72" fill="none" stroke="#162A1F" stroke-width="6.5" stroke-linecap="round"/>
-  <line x1="12" y1="46" x2="88" y2="46" stroke="#162A1F" stroke-width="6.5"/>
-  <line x1="50" y1="8" x2="50" y2="84" stroke="#E57217" stroke-width="6.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-label="Athletics &amp; CAPE">
+  <defs>
+    <radialGradient id="at-bg" cx="32%" cy="24%" r="76%">
+      <stop offset="0%" stop-color="#179B52"/>
+      <stop offset="55%" stop-color="#0A552C"/>
+      <stop offset="100%" stop-color="#042413"/>
+    </radialGradient>
+    <linearGradient id="at-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="48%" stop-color="#F2B830"/>
+      <stop offset="100%" stop-color="#B97B0B"/>
+    </linearGradient>
+    <radialGradient id="at-ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFB366"/>
+      <stop offset="50%" stop-color="#E57217"/>
+      <stop offset="100%" stop-color="#9A3B04"/>
+    </radialGradient>
+    <filter id="at-sh" x="-16%" y="-12%" width="132%" height="136%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#042112" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#at-sh)">
+    <rect x="10" y="10" width="92" height="92" rx="26" fill="url(#at-bg)" stroke="url(#at-gold)" stroke-width="3.2"/>
+    <path d="M18 32 C34 14 78 14 94 32 L94 26 C94 18 88 12 80 12 L32 12 C24 12 18 18 18 26 Z" fill="#FFFFFF" opacity="0.16"/>
+    <!-- 3D Gold Trophy Cup / CAPE Athletic Medallion -->
+    <circle cx="56" cy="54" r="26" fill="url(#at-ball)" stroke="#FFF4CC" stroke-width="2.6"/>
+    <path d="M30,54 L82,54 M56,28 L56,80" stroke="#FFF4CC" stroke-width="2.4" fill="none"/>
+    <path d="M38,34 C46,44 46,64 38,74 M74,34 C66,44 66,64 74,74" stroke="#FFF4CC" stroke-width="2.4" fill="none"/>
+    <!-- Four House Colour Accent Dots Along Base -->
+    <circle cx="38" cy="88" r="3.6" fill="#099847"/>
+    <circle cx="50" cy="88" r="3.6" fill="#2563EB"/>
+    <circle cx="62" cy="88" r="3.6" fill="#DC2626"/>
+    <circle cx="74" cy="88" r="3.6" fill="#F2B830"/>
+  </g>
 </svg>

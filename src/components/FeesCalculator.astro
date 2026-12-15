@@ -1,0 +1,94 @@
+---
+// Interactive 2027 Tuition, Uniform & Requirements Buy-Out Estimator (100% verified 2027 circular rates)
+export interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<section class:list={['jbSection jbCalcSection', { 'jbCalcSection--compact': compact }]} aria-labelledby="calcHeading">
+  <div class="container">
+    <div class="jbSectionHead">
+      <span class="jbEyebrow">Transparent 2027 Circular Rates</span>
+      <h2 id="calcHeading">2027 Tuition &amp; Fees Estimator</h2>
+      <p>Select your child’s section, residency option, and optional cash buy-out to budget clearly in Ugandan Shillings (UGX) before reporting.</p>
+    </div>
+
+    <div class="jbCalcGrid" data-jb-fees-calc>
+      <div class="jbCalcControls">
+        <div class="jbCalcGroup">
+          <span class="jbCalcLabel">1. Select Programme / Section</span>
+          <div class="jbCalcPills" role="radiogroup" aria-label="School section">
+            <button type="button" class="jbCalcPill active" data-fee-section="nursery" aria-pressed="true">
+              <strong>Nursery (ECD)</strong>
+              <span>Baby, Middle &amp; Top</span>
+            </button>
+            <button type="button" class="jbCalcPill" data-fee-section="lower" aria-pressed="false">
+              <strong>Lower Primary</strong>
+              <span>P.1 – P.4</span>
+            </button>
+            <button type="button" class="jbCalcPill" data-fee-section="upper" aria-pressed="false">
+              <strong>Upper Primary</strong>
+              <span>P.5 – P.7 Candidates</span>
+            </button>
+            <button type="button" class="jbCalcPill" data-fee-section="tahfeedh" aria-pressed="false">
+              <strong>Full-Time Tahfeedh</strong>
+              <span>30-Juz Residential</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="jbCalcGroup">
+          <span class="jbCalcLabel">2. Residency &amp; Scholar Status</span>
+          <div class="jbCalcRow">
+            <div class="jbCalcSeg" role="group" aria-label="Residency mode">
+              <button type="button" class="jbSegBtn active" data-fee-res="day" aria-pressed="true">Day Scholar</button>
+              <button type="button" class="jbSegBtn" data-fee-res="boarding" aria-pressed="false">Boarding Scholar</button>
+            </div>
+            <div class="jbCalcSeg" role="group" aria-label="Entry status">
+              <button type="button" class="jbSegBtn active" data-fee-status="continuing" aria-pressed="true">Continuing</button>
+              <button type="button" class="jbSegBtn" data-fee-status="new" aria-pressed="false">New Entry (+ Uniform)</button>
+            </div>
+          </div>
+          <p class="jbCalcHint" data-fee-note>Day &amp; Boarding options available across Nursery and P.1–P.5. P.6, P.7 &amp; Tahfeedh are strictly Boarding.</p>
+        </div>
+
+        <div class="jbCalcGroup">
+          <span class="jbCalcLabel">3. Optional Cash Buy-Out (Requirements)</span>
+          <label class="jbToggleCard">
+            <input type="checkbox" data-fee-buyout />
+            <span class="jbToggleCopy">
+              <strong>Include Official Requirements Cash Buy-Out</strong>
+              <span>Replaces physical brooms, tissue, soap, and ream items with Bursar-receipted supply (UGX 85,000 Day &middot; UGX 130,000 Boarding).</span>
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <aside class="jbCalcReceipt" aria-live="polite">
+        <div class="jbCalcReceiptTop">
+          <span class="jbReceiptTag" data-out-tag>Nursery &middot; Day Scholar</span>
+          <div class="jbReceiptTotal">
+            <span class="jbCurrency">UGX</span>
+            <strong data-out-total>250,000</strong>
+          </div>
+          <p class="jbReceiptSub">Estimated Term 1 2027 Payable Total</p>
+        </div>
+
+        <dl class="jbReceiptLines" data-out-lines>
+          <div><dt>Base Termly Tuition</dt><dd>UGX 250,000</dd></div>
+        </dl>
+
+        <p class="jbReceiptFootnote">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          All payments are receipted officially through the School Bursar’s Office. Confidential Orphans Bursary support is also available.
+        </p>
+
+        <div class="jbReceiptCtas">
+          <a href="/admissions-portal#apply" class="jbPillBtn jbPillBtn--solid">Apply Online (SIS Portal)</a>
+          <a href="/school-fees" class="jbPillBtn jbPillBtn--light">Full Fee &amp; Exam Schedule</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

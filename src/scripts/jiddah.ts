@@ -1,11 +1,15 @@
 export function initJiddah(): void {
   const tyPopup = document.getElementById('request_thankyou');
+
+  // 1. Orthodox Form Validation & Confirmation Reference
   document.querySelectorAll<HTMLFormElement>('form[data-orthodox-form]').forEach((form) => {
     form.noValidate = true;
     const status = form.querySelector<HTMLElement>('.mwFormStatus');
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea'));
+      const fields = Array.from(
+        form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea')
+      );
       fields.forEach((f) => f.removeAttribute('aria-invalid'));
       const bad = fields.find((f) => f.type !== 'submit' && !f.checkValidity());
       if (bad) {
@@ -26,4 +30,205 @@ export function initJiddah(): void {
       if (tyPopup) tyPopup.style.display = 'flex';
     });
   });
+
+  // 2. Interactive "A Day in the Life at Jiddah" Timeline Tabs
+  document.querySelectorAll<HTMLElement>('[data-jb-rhythm]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-rhythm-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-rhythm-panel]'));
+    const select = (idx: number) => {
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p, i) => {
+        const active = i === idx;
+        p.classList.toggle('active', active);
+        p.hidden = !active;
+      });
+    };
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => select(idx));
+    });
+  });
+
+  // 3. Interactive Official Jiddah Uniform & Four Houses Lookbook Tabs
+  document.querySelectorAll<HTMLElement>('[data-jb-lookbook]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-look-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-look-panel]'));
+    const select = (idx: number) => {
+      tabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p, i) => {
+        const active = i === idx;
+        p.classList.toggle('active', active);
+        p.hidden = !active;
+      });
+    };
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => select(idx));
+    });
+  });
+
+  // 4. Interactive 2027 Tuition, Uniform & Requirements Buy-Out Estimator (verified circular rates)
+  const fmt = (n: number) => n.toLocaleString('en-US');
+  const FEE_MAP: Record<
+    string,
+    { label: string; day: number | null; boarding: number; newPack?: number; note: string }
+  > = {
+    nursery: {
+      label: 'Nursery (ECD)',
+      day: 250000,
+      boarding: 550000,
+      note: 'Early Childhood (Baby, Middle, Top). Class stationery coordinated on campus (UGX 50,000).',
+    },
+    lower: {
+      label: 'Lower Primary (P.1–P.4)',
+      day: 300000,
+      boarding: 650000,
+      note: 'NCDC Thematic (P.1–P.3) & P.4 English transition integrated with daily Theology and Yasarnah.',
+    },
+    upper: {
+      label: 'Upper Primary (P.5–P.7)',
+      day: 350000,
+      boarding: 750000,
+      note: 'P.5 offers Day or Boarding. Primary 6 (IPLE) & Primary 7 (UNEB PLE) are strictly Boarding.',
+    },
+    tahfeedh: {
+      label: 'Full-Time Tahfeedh',
+      day: null,
+      boarding: 750000,
+      newPack: 1476600,
+      note: 'Strictly Residential Boarding (Girls <18, Boys <15). Complete New Comer entry package is UGX 1,476,600 including uniforms & books.',
+    },
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-jb-fees-calc]').forEach((root) => {
+    let section = 'nursery';
+    let residency: 'day' | 'boarding' = 'day';
+    let status: 'continuing' | 'new' = 'continuing';
+    let buyout = false;
+
+    const secBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fee-section]'));
+    const resBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fee-res]'));
+    const statBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-fee-status]'));
+    const buyoutInput = root.querySelector<HTMLInputElement>('[data-fee-buyout]');
+    const noteEl = root.querySelector<HTMLElement>('[data-fee-note]');
+    const tagEl = root.querySelector<HTMLElement>('[data-out-tag]');
+    const totalEl = root.querySelector<HTMLElement>('[data-out-total]');
+    const linesEl = root.querySelector<HTMLElement>('[data-out-lines]');
+
+    const render = () => {
+      const cfg = FEE_MAP[section] || FEE_MAP.nursery;
+      if (cfg.day === null) residency = 'boarding';
+
+      secBtns.forEach((b) => {
+        const active = b.dataset.feeSection === section;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      resBtns.forEach((b) => {
+        const isDayBtn = b.dataset.feeRes === 'day';
+        b.disabled = isDayBtn && cfg.day === null;
+        const active = b.dataset.feeRes === residency;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      statBtns.forEach((b) => {
+        const active = b.dataset.feeStatus === status;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      const lines: Array<[string, number]> = [];
+      if (section === 'tahfeedh' && status === 'new' && cfg.newPack) {
+        lines.push(['Complete New Comer Tahfeedh Package (Tuition + Uniforms + Books)', cfg.newPack]);
+      } else {
+        const base = residency === 'day' ? (cfg.day ?? cfg.boarding) : cfg.boarding;
+        lines.push([`${cfg.label} · ${residency === 'day' ? 'Day' : 'Boarding'} Tuition`, base]);
+        if (status === 'new') {
+          const uni = section === 'tahfeedh' ? 250000 : residency === 'day' ? 190000 : 240000;
+          lines.push(['Official School Uniform Package (New Entry)', uni]);
+        }
+      }
+      if (buyout) {
+        const boAmt = residency === 'day' ? 85000 : 130000;
+        lines.push([`Optional Requirements Cash Buy-Out (${residency === 'day' ? 'Day' : 'Boarding'})`, boAmt]);
+      }
+
+      const total = lines.reduce((sum, [, val]) => sum + val, 0);
+      if (noteEl) noteEl.textContent = cfg.note;
+      if (tagEl) tagEl.textContent = `${cfg.label} · ${residency === 'day' ? 'Day Scholar' : 'Boarding Scholar'}`;
+      if (totalEl) totalEl.textContent = fmt(total);
+      if (linesEl) {
+        linesEl.innerHTML = lines
+          .map(([label, val]) => `<div><dt>${label}</dt><dd>UGX ${fmt(val)}</dd></div>`)
+          .join('');
+      }
+    };
+
+    secBtns.forEach((b) => b.addEventListener('click', () => { section = b.dataset.feeSection || 'nursery'; render(); }));
+    resBtns.forEach((b) => b.addEventListener('click', () => {
+      if (b.disabled) return;
+      residency = (b.dataset.feeRes as 'day' | 'boarding') || 'day';
+      render();
+    }));
+    statBtns.forEach((b) => b.addEventListener('click', () => {
+      status = (b.dataset.feeStatus as 'continuing' | 'new') || 'continuing';
+      render();
+    }));
+    buyoutInput?.addEventListener('change', () => {
+      buyout = Boolean(buyoutInput.checked);
+      render();
+    });
+    render();
+  });
+
+  // 5. GPU-Composited Subtle 3D Pointer-Tilt Micro-Interaction (desktop fine pointer, respects reduced-motion)
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!reduceMotion && finePointer) {
+    document.querySelectorAll<HTMLElement>('.jbLookCard, .jbVideoCard').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 4.5).toFixed(2)}deg) rotateY(${(x * 4.5).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // 6. Live Client-Side Search Filter for Staff Directory & Circulars Tables (surpasses Bishop Foley static lists)
+  const pathname = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  if (pathname === '/staff-directory' || pathname === '/circulars') {
+    const tableWrap = document.querySelector<HTMLElement>('.jbTableWrap');
+    const tbody = tableWrap?.querySelector('tbody');
+    if (tableWrap && tbody && !tableWrap.previousElementSibling?.classList.contains('jbLiveFilterBar')) {
+      const bar = document.createElement('div');
+      bar.className = 'jbLiveFilterBar';
+      bar.innerHTML = `<label for="jbTableSearch" class="jbLiveFilterLabel"><i class="fas fa-search" aria-hidden="true"></i> Quick Filter</label><input id="jbTableSearch" type="search" class="jbLiveFilterInput" placeholder="${pathname === '/staff-directory' ? 'Filter by name, department, or office (e.g. Tahfeedh, Bursar, Nursery)…' : 'Filter circulars by term, fee, uniform, or topic…'}" /><span class="jbLiveFilterCount" aria-live="polite"></span>`;
+      tableWrap.parentElement?.insertBefore(bar, tableWrap);
+      const input = bar.querySelector<HTMLInputElement>('#jbTableSearch');
+      const countEl = bar.querySelector<HTMLElement>('.jbLiveFilterCount');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const update = () => {
+        const q = (input?.value || '').trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((tr) => {
+          const match = !q || (tr.textContent || '').toLowerCase().includes(q);
+          tr.style.display = match ? '' : 'none';
+          if (match) shown++;
+        });
+        if (countEl) countEl.textContent = `${shown} of ${rows.length} shown`;
+      };
+      input?.addEventListener('input', update);
+      update();
+    }
+  }
 }
