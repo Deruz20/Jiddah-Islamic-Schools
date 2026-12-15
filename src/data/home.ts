@@ -280,12 +280,21 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
     ],
   },
   {
-    dayHeading: 'Saturday – Sunday',
-    dateLabel: 'January 30 – 31, 2027',
+    dayHeading: 'Friday',
+    dateLabel: 'January 22, 2027',
+    isoDate: '2027-01-22',
+    venue: 'Bursar Office & Uniform Store',
+    items: [
+      { time: '9:00am - 4:00pm', title: 'New Families Uniform Fitting & Requirements Buy-Out Clearance' },
+    ],
+  },
+  {
+    dayHeading: 'Saturday',
+    dateLabel: 'January 30, 2027',
     isoDate: '2027-01-30',
     venue: 'Boarding Wings & Bursar Desk',
     items: [
-      { time: '8:00am - 5:00pm', title: 'Boarding Scholars Report — Dormitory Check-In & Bursar Clearance' },
+      { time: '8:00am - 5:00pm', title: 'Boarding Scholars Report — Dormitory Check-In & Orientation' },
     ],
   },
   {
@@ -294,7 +303,16 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
     isoDate: '2027-02-01',
     venue: 'All Nursery & Primary Blocks',
     items: [
-      { time: '7:00am - 4:40pm', title: 'Day Scholars Report — Official Commencement of Term 1 Lessons' },
+      { time: '7:00am - 4:40pm', title: 'Day Scholars Report — Official Start of Term 1 Lessons' },
+    ],
+  },
+  {
+    dayHeading: 'Friday',
+    dateLabel: 'February 19, 2027',
+    isoDate: '2027-02-19',
+    venue: 'Upper Primary Candidate Hall',
+    items: [
+      { time: '10:00am - 1:00pm', title: 'Primary 6 IPLE & Primary 7 UNEB PLE Registration Briefing' },
     ],
   },
   {
@@ -319,12 +337,30 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEventRow[] = [
 
 export const ATHLETICS_CALENDAR_EVENTS: CalendarEventRow[] = [
   {
+    dayHeading: 'Friday',
+    dateLabel: 'January 15, 2027',
+    isoDate: '2027-01-15',
+    venue: 'Campus Masjid · Nsaggu',
+    items: [
+      { time: '12:45pm - 2:00pm', title: 'Pre-Term Congregational Jumu’ah & Staff Dua for 2027' },
+    ],
+  },
+  {
+    dayHeading: 'Thursday',
+    dateLabel: 'January 28, 2027',
+    isoDate: '2027-01-28',
+    venue: 'Nsaggu Sports Pitch',
+    items: [
+      { time: '2:00pm - 4:30pm', title: 'Four Houses Kit Allocation & Sports Captain Orientation' },
+    ],
+  },
+  {
     dayHeading: 'Monday',
     dateLabel: 'February 8, 2027',
     isoDate: '2027-02-08',
     venue: 'Campus Masjid & Dining Hall',
     items: [
-      { time: 'All Day', title: 'Blessed Month of Ramadhan Begins (Expected) — Suhoor & Iftar Programme' },
+      { time: 'All Day', title: 'Blessed Month of Ramadhan Begins — Campus Suhoor & Iftar' },
     ],
   },
   {
@@ -333,7 +369,7 @@ export const ATHLETICS_CALENDAR_EVENTS: CalendarEventRow[] = [
     isoDate: '2027-02-18',
     venue: 'Nsaggu Sports Pitch',
     items: [
-      { time: '2:00pm - 4:40pm', title: 'CAPE Inter-House Football, Netball & Athletics Trials (4 Houses)' },
+      { time: '2:00pm - 4:40pm', title: 'CAPE Inter-House Football, Netball & Athletics Trials' },
     ],
   },
   {
@@ -342,7 +378,7 @@ export const ATHLETICS_CALENDAR_EVENTS: CalendarEventRow[] = [
     isoDate: '2027-03-10',
     venue: 'Campus Masjid & Courtyard',
     items: [
-      { time: 'All Day', title: 'Eid al-Fitr Celebration & Campus Feast (Subject to Moon Sighting)' },
+      { time: 'All Day', title: 'Eid al-Fitr Celebration & Campus Feast (Moon Sighting)' },
     ],
   },
   {
@@ -351,7 +387,7 @@ export const ATHLETICS_CALENDAR_EVENTS: CalendarEventRow[] = [
     isoDate: '2027-03-19',
     venue: 'Campus Masjid & Training Grounds',
     items: [
-      { time: '12:45pm - 2:00pm', title: 'Congregational Jumu’ah Khutbah & Qur’an Recitation Circle' },
+      { time: '12:45pm - 2:00pm', title: 'Jumu’ah Khutbah & Qur’an Recitation Circle' },
       { time: '2:30pm - 4:30pm', title: 'CAPE Swimming & Fire-Safety Practical Drills' },
     ],
   },

@@ -6,51 +6,61 @@ export interface Props {
   title?: string;
   rangeLabel?: string;
   accentColor?: string;
+  compact?: boolean;
   events: CalendarEventRow[];
 }
 
 const {
   calendarId = 'jiddah-cal',
   title = 'Calendar',
-  rangeLabel = 'Term 1 · Jan – Apr 2027',
-  accentColor = '#E57217',
+  rangeLabel = 'January 2027',
+  accentColor = '#D98E10',
+  compact = false,
   events,
 } = Astro.props;
 ---
 
-<div class="jb-calendar-box" data-jb-calendar={calendarId} data-cal-accent={accentColor} data-cal-title={title}>
+<div
+  class:list={['jb-calendar-box', { 'jb-calendar-box--compact': compact }]}
+  data-jb-calendar={calendarId}
+  data-cal-compact={compact ? '1' : '0'}
+  data-cal-accent={accentColor}
+  data-cal-title={title}
+>
   <script type="application/json" data-cal-json set:html={JSON.stringify(events)}></script>
   <div class="jb-cal-card" role="region" aria-label={title}>
     <div class="jb-cal-toolbar">
       <div style="display: flex; gap: 6px; align-items: center;">
         <div class="jb-cal-btn-group">
-          <button type="button" class="jb-cal-btn" data-cal-prev aria-label="Previous period">‹</button>
-          <button type="button" class="jb-cal-btn" data-cal-next aria-label="Next period">›</button>
+          <button type="button" class="jb-cal-btn" data-cal-prev aria-label="Previous month">‹</button>
+          <button type="button" class="jb-cal-btn" data-cal-next aria-label="Next month">›</button>
         </div>
-        <button type="button" class="jb-cal-btn" data-cal-today>Today</button>
+        {!compact && <button type="button" class="jb-cal-btn" data-cal-today>Today</button>}
       </div>
 
       <h4 class="jb-cal-title" data-cal-heading>{rangeLabel}</h4>
 
-      <div class="jb-cal-btn-group" role="tablist" aria-label={`${title} views`}>
-        <button type="button" class="jb-cal-btn active" data-cal-view="list" aria-selected="true">List</button>
-        <button type="button" class="jb-cal-btn" data-cal-view="month" aria-selected="false">Month</button>
-        <button type="button" class="jb-cal-btn" data-cal-view="week" aria-selected="false">Week</button>
-        <button type="button" class="jb-cal-btn" data-cal-view="day" aria-selected="false">Day</button>
-      </div>
+      {!compact && (
+        <div class="jb-cal-btn-group" role="tablist" aria-label={`${title} views`}>
+          <button type="button" class="jb-cal-btn active" data-cal-view="list" aria-selected="true">List</button>
+          <button type="button" class="jb-cal-btn" data-cal-view="month" aria-selected="false">Month</button>
+          <button type="button" class="jb-cal-btn" data-cal-view="week" aria-selected="false">Week</button>
+          <button type="button" class="jb-cal-btn" data-cal-view="day" aria-selected="false">Day</button>
+        </div>
+      )}
     </div>
 
     <div class="jb-cal-body" data-cal-body>
       <table class="jb-cal-table">
         <caption class="_sr-only">{title} upcoming events</caption>
         <tbody>
-          {events.map((day, dIdx) => (
+          {events.slice(0, 3).map((day, dIdx) => (
             <>
               <tr class="jb-cal-day-hdr">
                 <th scope="colgroup" colspan="3">
                   <div class="jb-cal-day-row">
-                    <span>{day.dayHeading}</span>
                     <span>{day.dateLabel}</span>
+                    <span>{day.dayHeading}</span>
                   </div>
                 </th>
               </tr>
@@ -71,9 +81,11 @@ const {
 
     <div class="jb-cal-detail" data-cal-detail hidden aria-live="polite"></div>
 
-    <div class="jb-cal-footer">
-      <button type="button" class="jb-cal-btn" data-cal-print>Print</button>
-      <button type="button" class="jb-cal-btn" data-cal-subscribe>Subscribe (.ics)</button>
-    </div>
+    {!compact && (
+      <div class="jb-cal-footer">
+        <button type="button" class="jb-cal-btn" data-cal-print>Print</button>
+        <button type="button" class="jb-cal-btn" data-cal-subscribe>Subscribe (.ics)</button>
+      </div>
+    )}
   </div>
 </div>

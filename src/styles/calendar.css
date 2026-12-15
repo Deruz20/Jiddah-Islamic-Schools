@@ -86,6 +86,67 @@
   background: #007bff;
 }
 .jb-cal-footer { display: flex; justify-content: flex-end; gap: 6px; margin-top: 14px; }
+/* Compact Homepage Preview Mode (Exact airy borderless Bishop Foley layout) */
+.jb-calendar-box--compact .jb-cal-card {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.jb-calendar-box--compact .jb-cal-toolbar {
+  margin-bottom: 18px;
+}
+.jb-calendar-box--compact .jb-cal-btn {
+  background: #D98E10;
+  border: 1px solid #fff;
+  padding: 7px 14px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+.jb-calendar-box--compact .jb-cal-btn:hover {
+  background: #B87209;
+}
+.jb-calendar-box--compact .jb-cal-title {
+  font-family: "museo-sans", Roboto, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #1A231E;
+  letter-spacing: -0.01em;
+}
+.jb-calendar-box--compact .jb-cal-table {
+  border: 1px solid #E2E4E6;
+}
+.jb-calendar-box--compact .jb-cal-day-hdr th {
+  background: #F1F2F4;
+  padding: 9px 14px;
+  font-size: 14.5px;
+  color: #1F2924;
+  border-color: #E2E4E6;
+}
+.jb-calendar-box--compact .jb-cal-event td {
+  background: #ffffff !important;
+  padding: 10px 14px;
+  font-size: 14.5px;
+  color: #2B3530;
+  border-bottom: 1px solid #EFEFEF;
+}
+.jb-calendar-box--compact .jb-cal-event:hover td {
+  background: #F7F8F9 !important;
+}
+.jb-calendar-box--compact .jb-cal-time {
+  width: 132px;
+  font-size: 13.5px;
+  color: #3D4742;
+}
+.jb-calendar-box--compact .jb-cal-dot-cell {
+  width: 20px;
+  padding-left: 4px;
+  padding-right: 6px;
+}
+.jb-calendar-box--compact .jb-cal-dot {
+  width: 8px;
+  height: 8px;
+}
 .jb-cal-empty {
   padding: 28px 16px;
   text-align: center;

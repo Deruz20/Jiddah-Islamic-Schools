@@ -769,9 +769,10 @@ export function initSiteInteractions(): void {
     } catch {
       return;
     }
-    const accent = box.getAttribute('data-cal-accent') || '#E57217';
+    const accent = box.getAttribute('data-cal-accent') || '#D98E10';
     const calTitle = box.getAttribute('data-cal-title') || 'Jiddah Calendar';
     const calId = box.getAttribute('data-jb-calendar') || 'jiddah-calendar';
+    const isCompact = box.getAttribute('data-cal-compact') === '1';
     const termMonths = [
       { year: 2027, month: 0 },
       { year: 2027, month: 1 },
@@ -782,6 +783,15 @@ export function initSiteInteractions(): void {
     let monthIdx = 0;
     let dayIdx = 0;
 
+    const rowsForMonth = (mIdx: number) => {
+      const { year, month } = termMonths[mIdx];
+      return rows.filter((row) => {
+        if (!row.isoDate) return false;
+        const [y, m] = row.isoDate.split('-').map(Number);
+        return y === year && m - 1 === month;
+      });
+    };
+
     const showDetail = (row: CalRow, item: { time: string; title: string }) => {
       if (!detailEl) return;
       detailEl.hidden = false;
@@ -789,7 +799,7 @@ export function initSiteInteractions(): void {
         <div class="jb-cal-detail-inner">
           <div class="jb-cal-detail-meta">
             <span class="jb-cal-dot" style="background:${accent};"></span>
-            <strong>${escHtml(row.dayHeading)}, ${escHtml(row.dateLabel)}</strong>
+            <strong>${escHtml(row.dateLabel)} (${escHtml(row.dayHeading)})</strong>
             <span>&middot; ${escHtml(item.time)}</span>
           </div>
           <p class="jb-cal-detail-title">${escHtml(item.title)}</p>
@@ -813,7 +823,7 @@ export function initSiteInteractions(): void {
           (row, rIdx) => `
           <tr class="jb-cal-day-hdr">
             <th scope="colgroup" colspan="3">
-              <div class="jb-cal-day-row"><span>${escHtml(row.dayHeading)}</span><span>${escHtml(row.dateLabel)}</span></div>
+              <div class="jb-cal-day-row"><span>${escHtml(row.dateLabel)}</span><span>${escHtml(row.dayHeading)}</span></div>
             </th>
           </tr>
           ${row.items
@@ -895,6 +905,11 @@ export function initSiteInteractions(): void {
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
       });
+      if (isCompact) {
+        const { year, month } = termMonths[monthIdx];
+        renderList(rowsForMonth(monthIdx), `${MONTH_NAMES[month]} ${year}`);
+        return;
+      }
       if (view === 'list') {
         renderList(rows, 'Jan – Apr 2027');
       } else if (view === 'month') {
@@ -904,7 +919,7 @@ export function initSiteInteractions(): void {
         renderList(activeRow ? [activeRow] : [], activeRow ? `Week of ${activeRow.dateLabel}` : 'Term 1 2027');
       } else {
         const activeRow = rows[dayIdx % rows.length];
-        renderList(activeRow ? [activeRow] : [], activeRow ? `${activeRow.dayHeading}, ${activeRow.dateLabel}` : 'Term 1 2027');
+        renderList(activeRow ? [activeRow] : [], activeRow ? `${activeRow.dateLabel} (${activeRow.dayHeading})` : 'Term 1 2027');
       }
     };
 
@@ -918,7 +933,9 @@ export function initSiteInteractions(): void {
       });
     });
     box.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
-      if (view === 'month') {
+      if (isCompact) {
+        monthIdx = (monthIdx - 1 + termMonths.length) % termMonths.length;
+      } else if (view === 'month') {
         monthIdx = (monthIdx - 1 + termMonths.length) % termMonths.length;
       } else if (view === 'week' || view === 'day') {
         dayIdx = (dayIdx - 1 + rows.length) % rows.length;
@@ -929,7 +946,9 @@ export function initSiteInteractions(): void {
       render();
     });
     box.querySelector('[data-cal-next]')?.addEventListener('click', () => {
-      if (view === 'month') {
+      if (isCompact) {
+        monthIdx = (monthIdx + 1) % termMonths.length;
+      } else if (view === 'month') {
         monthIdx = (monthIdx + 1) % termMonths.length;
       } else if (view === 'week' || view === 'day') {
         dayIdx = (dayIdx + 1) % rows.length;

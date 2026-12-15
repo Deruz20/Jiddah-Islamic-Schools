@@ -766,37 +766,55 @@
   opacity: 1 !important;
 }
 
-/* Testimonial Carousel — clean matte charcoal stage (exact reference screenshot #3 parity) */
+/* Testimonial Carousel — clean matte charcoal stage (exact reference screenshot #1 parity) */
 #contentArea-TE6G72._bg-gray-darkest {
   background-color: #4D524F !important;
   background-image: none !important;
+  padding: 108px 0 88px !important;
+}
+.studentCarousel {
+  position: relative;
+}
+.studentCarousel:before {
+  top: -34px !important;
+  left: -30px !important;
+  z-index: 12 !important;
+}
+.studentCarousel:after {
+  bottom: 72px !important;
+  right: -28px !important;
+  z-index: 12 !important;
 }
 .studentCarousel .studentOverlay {
-  background: linear-gradient(180deg, rgba(6, 26, 16, 0) 65%, rgba(6, 26, 16, 0.24) 100%) !important;
+  background: linear-gradient(180deg, rgba(6, 26, 16, 0) 68%, rgba(6, 26, 16, 0.22) 100%) !important;
 }
 .studentCarousel .twoColLeft {
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
 }
 .studentCarousel .twoColRight {
   background: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
 }
 @media (min-width: 1201px) {
   .studentCarousel .twoColRight .studentInfo {
-    padding: 76px 46px 46px 136px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 46px 52px 72px 136px !important;
   }
   .studentCarousel .twoColRight .studentInfo .studentTitle {
     left: 136px !important;
-    right: 46px !important;
-    bottom: 28px !important;
+    right: 52px !important;
+    bottom: 26px !important;
     text-align: right !important;
   }
 }
 .studentCarousel .twoColRight .studentInfo p {
   color: #ffffff !important;
   font-size: 17.5px !important;
-  line-height: 1.72 !important;
-  letter-spacing: 0.9px !important;
+  line-height: 1.76 !important;
+  letter-spacing: 1px !important;
   font-weight: 400;
 }
 .studentCarousel .twoColRight .studentInfo .studentTitle {
@@ -805,34 +823,37 @@
   font-style: italic !important;
   font-weight: 600 !important;
   font-size: 17px !important;
-  letter-spacing: 0.8px !important;
+  letter-spacing: 0.9px !important;
   line-height: 1.35 !important;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .studentCarousel .slick-prev,
 .studentCarousel .slick-next {
-  width: 44px !important;
-  height: 44px !important;
+  width: 42px !important;
+  height: 42px !important;
   border-radius: 50% !important;
-  background: rgba(255, 255, 255, 0.94) !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+  top: 44% !important;
   transition: background-color 200ms ease, transform 200ms ease !important;
 }
+.studentCarousel .slick-prev { left: -62px !important; }
+.studentCarousel .slick-next { right: -62px !important; }
 .studentCarousel .slick-prev:hover,
 .studentCarousel .slick-next:hover {
   background: var(--jb-gold) !important;
   transform: translateY(-50%) scale(1.06);
 }
-@media (max-width: 1380px) and (min-width: 992px) {
-  .studentCarousel .slick-prev { left: -18px !important; }
-  .studentCarousel .slick-next { right: -18px !important; }
+@media (max-width: 1320px) and (min-width: 992px) {
+  .studentCarousel .slick-prev { left: -46px !important; }
+  .studentCarousel .slick-next { right: -46px !important; }
 }
 .studentCarousel .slick-dots {
-  bottom: 24px !important;
+  bottom: 22px !important;
 }
 .studentCarousel .slick-dots li button {
-  width: 10px !important;
-  height: 10px !important;
+  width: 9px !important;
+  height: 9px !important;
   border-radius: 50% !important;
   background: rgba(255, 255, 255, 0.35) !important;
 }
@@ -882,18 +903,22 @@
   }
 }
 
-/* Subfooter button contrast & full-width photographic gate fade (Bishop Foley parity) */
+/* Subfooter button contrast & seamless pure-white-sky photographic blend (Bishop Foley parity) */
 .subfooter h2 {
   font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
   font-variant: normal !important;
+  color: #091E13 !important;
+  font-size: clamp(32px, 3.8vw, 48px) !important;
+  line-height: 1.24 !important;
+  margin-bottom: 34px !important;
 }
 .subfooter .decoration .decoLine {
   background: var(--jb-gold) !important;
 }
 .subfooter .btnOutline.btnYellow > a {
   color: var(--jb-orange-dark) !important;
-  border: 1.5px solid var(--jb-orange) !important;
-  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid var(--jb-orange) !important;
+  background: rgba(255, 255, 255, 0.96) !important;
 }
 .subfooter .btnOutline.btnYellow > a:hover {
   background: var(--jb-orange) !important;
@@ -903,17 +928,22 @@
 .subfooter {
   position: relative;
   overflow: hidden;
+  background: #ffffff !important;
+  padding-bottom: 0 !important;
 }
 .subfooter .jbSubfooterPhoto {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: -12px;
+  margin-top: -108px;
   position: relative;
   z-index: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000000 50%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 26%, #000000 50%);
+}
+@media (max-width: 991px) {
+  .subfooter .jbSubfooterPhoto {
+    margin-top: -32px;
+  }
 }
 .subfooter .container {
   position: relative;
