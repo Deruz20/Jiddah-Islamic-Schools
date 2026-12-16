@@ -46,8 +46,8 @@ export function getStaticPaths() {
 
 const { pageData, routeSlug } = Astro.props;
 const slugLower = routeSlug.toLowerCase();
-const showDailyRhythm = slugLower === 'daily-programme' || slugLower === 'boarding-life';
-const showUniformLookbook = slugLower === 'uniforms' || slugLower === 'cape-and-sports' || slugLower === 'spirit-shop';
+const showDailyRhythm = false;
+const showUniformLookbook = slugLower === 'uniforms';
 const pageTitle = pageData.title.includes('Jiddah')
   ? pageData.title
   : `${pageData.title} | Jiddah Islamic Schools`;

@@ -5061,3 +5061,210 @@ body.accessibility-reduce-motion [data-aos] {
   .jbAyahBand { padding: 42px 0; }
   .jbHadithCard { padding: 22px 20px; }
 }
+
+/* ---------- 13. Student Life Pillar Architecture (Gold Clubs Grid, Four Houses, Apparel Store, Photo Albums) ---------- */
+.jbGoldClubsBand {
+  background: linear-gradient(135deg, #D99215 0%, #C67C0A 100%);
+  padding: 68px 0 74px;
+}
+.jbClubsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.jbClubCard {
+  position: relative;
+  min-height: 290px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center 25%;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: 0 16px 34px rgba(15, 36, 22, 0.22);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jbClubCard:hover { transform: translateY(-4px); }
+.jbClubCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 22, 14, 0.12) 15%, rgba(6, 22, 14, 0.92) 100%);
+}
+.jbClubCardInner {
+  position: relative;
+  z-index: 2;
+  padding: 24px 26px;
+}
+.jbClubTag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--jb-gold);
+  margin-bottom: 6px;
+}
+.jbClubCardInner h5 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 20px !important;
+  color: #ffffff !important;
+  margin: 0 0 8px !important;
+}
+.jbClubCardInner p {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin: 0 !important;
+}
+
+/* Official Four Houses Cards (House colors isolated strictly to Sports/CAPE!) */
+.jbHousesGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.jbHouseCard {
+  background: #FAFBF9;
+  border: 1px solid #DDE5E0;
+  border-top: 5px solid #0B6E3B;
+  border-radius: 7px;
+  padding: 26px 22px;
+  box-shadow: 0 10px 26px rgba(10, 34, 21, 0.06);
+}
+.jbHouseDot {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+.jbHouseCard--green { border-top-color: #0B6E3B; }
+.jbHouseCard--green .jbHouseDot { background: #0B6E3B; }
+.jbHouseCard--blue { border-top-color: #1D5EA8; }
+.jbHouseCard--blue .jbHouseDot { background: #1D5EA8; }
+.jbHouseCard--red { border-top-color: #C2302B; }
+.jbHouseCard--red .jbHouseDot { background: #C2302B; }
+.jbHouseCard--orange { border-top-color: #E57217; }
+.jbHouseCard--orange .jbHouseDot { background: #E57217; }
+.jbHouseCard h5 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 18px !important;
+  color: #14221B !important;
+  margin: 0 0 8px !important;
+}
+.jbHouseCard p {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+  color: #3D4A44 !important;
+  margin: 0 !important;
+}
+
+/* Uniform & Scholastic Store 2-Col Apparel Showcase */
+.jbApparelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.jbApparelCard {
+  background: #ffffff;
+  border: 1px solid #DDE5E0;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(10, 34, 21, 0.07);
+  display: flex;
+  flex-direction: column;
+}
+.jbApparelCard img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.jbApparelBody {
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+.jbApparelHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.jbApparelHead h5 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 19px !important;
+  color: #14221B !important;
+  margin: 0 !important;
+}
+.jbApparelBody p {
+  font-size: 14.5px !important;
+  line-height: 1.66 !important;
+  color: #3A4640 !important;
+  margin: 0 !important;
+}
+
+/* Photo Albums 4-Col Square Lightbox Grid (Exact bfc-sl-photo-albums.png!) */
+.jbPhotoAlbumGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 22px;
+}
+.jbAlbumTile {
+  display: block;
+  text-align: center;
+  text-decoration: none !important;
+}
+.jbAlbumThumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #EDF1EE;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 24px rgba(10, 34, 21, 0.10);
+}
+.jbAlbumThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jbAlbumZoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 46, 32, 0.45);
+  color: #ffffff;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.jbAlbumTile:hover .jbAlbumThumb img { transform: scale(1.06); }
+.jbAlbumTile:hover .jbAlbumZoom { opacity: 1; }
+.jbAlbumTile h5 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 15px !important;
+  line-height: 1.35 !important;
+  color: #14221B !important;
+  margin: 0 !important;
+}
+.jbAlbumTile:hover h5 { color: var(--jb-orange-dark) !important; }
+
+@media (max-width: 991px) {
+  .jbClubsGrid, .jbHousesGrid4, .jbApparelGrid {
+    grid-template-columns: 1fr;
+  }
+  .jbPhotoAlbumGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+  }
+}
