@@ -6,9 +6,9 @@ const sc = (txt) => txt.replace(/(&[a-zA-Z0-9#]+;)|([a-z]+)/g, (m, ent, low) => 
 const admQuickLinks = [
   ['/admissions', 'Why Choose Jiddah'],
   ['/visit-jiddah', 'Visit Campus'],
-  ['/school-fees', '2027 Fees'],
+  ['/school-fees', 'Affording Jiddah'],
   ['/requirements-and-buy-out', 'Requirements &amp; Buy-Out'],
-  ['/orphans-bursary', 'Orphans Bursary'],
+  ['/orphans-bursary', 'Scholarships &amp; Aid'],
   ['/diaspora-and-transfers', 'Diaspora &amp; Transfers'],
   ['/transport-zones', 'Transport Zones'],
   ['/admissions-faq', 'Assessment &amp; Documents'],
@@ -474,15 +474,15 @@ data['admissions'] = {
 };
 
 // =========================================================================
-// 2. /school-fees  (Affording Jiddah — Executive Tables + Custom Dropdown Estimator!)
+// 2. /school-fees  (Affording Jiddah — Full Enterprise Tuition, Discounts, Payment Plans, Financial Aid & Merit Scholarships!)
 // =========================================================================
 data['school-fees'] = {
   mode: 'rich-html',
-  title: 'Tuition & 2027 Fee Structure — Affording Jiddah',
+  title: 'Affording Jiddah — 2027 Tuition, Discounts, Financial Aid & Scholarships',
   banner: null,
   hasSubfooter: false,
   sections: [
-    banner('/images/about/card-academics.webp', 'Affording Jiddah', 'The value of a Jiddah Islamic education is clear and transparent. Every termly fee, uniform, exam charge, and optional buy-out is published upfront so families budget with confidence.'),
+    banner('/images/about/card-academics.webp', 'Affording Jiddah', 'The value of a Jiddah Islamic education is clear and an enduring investment in both Dunya and Akhirah. Every year, our learners build national UNEB PLE & IPLE distinction, Qur’anic mastery, and noble character — backed by transparent fees, family discounts, need-based aid, and merit scholarships.'),
 
     `<div class="contentArea contentAreaLarge _bg-white content-style jbAffordPage">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1120px;">
@@ -490,13 +490,13 @@ data['school-fees'] = {
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Investing in Your Child’s Future')}</h3></div>
           <div class="col-lg-9">
-            <p>We deeply appreciate every family considering Jiddah Islamic Nursery &amp; Primary School for their child. Guided by our Core Value of <strong>Transparency</strong>, our Board of Governors keeps termly fees accessible while maintaining high Ugandan NCDC academic standards, clean halal campus meals, five daily prayers, and dedicated boarding care.</p>
-            <p>Families experiencing bereavement or temporary hardship are warmly encouraged to speak confidentially with our Headteacher regarding our <strong>Orphans Bursary</strong> and structured termly payment plans — never let uncertainty keep you from visiting Nsaggu.</p>
+            <p>We deeply appreciate every family selecting <strong>Jiddah Islamic Nursery &amp; Primary School</strong> for their child. Guided by our core value of <strong>Transparency</strong>, our Board of Governors is committed to delivering high-performing Ugandan NCDC primary academics, Full-Time Tahfeedh, safe boarding, and balanced halal nutrition at an accessible, honest fee structure.</p>
+            <p>As an independent, non-subsidized Islamic school, tuition sustains qualified teachers, Tahfeedh Sheikhs, clean facilities, and campus safety — yet <strong>we never want cost uncertainty to stop a promising child from exploring Jiddah</strong>. Families are warmly encouraged to speak confidentially with our Bursar and Admissions Committee about <strong>Multi-Child Discounts, Flexible Payment Plans, Need-Based Financial Aid, Orphans Kafalah, and Competitive Merit Scholarships</strong>.</p>
           </div>
         </div>
 
         <div class="row jbAffordRow">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('2027 Tuition & Fees')}</h3></div>
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('2027 Tuition, Fees & Family Discounts')}</h3></div>
           <div class="col-lg-9">
             <p style="margin-bottom:14px;"><strong>Official Term 1 2027 Published Circular Schedule</strong> <em>(Final termly invoice confirmed at the Bursar Office upon placement)</em>:</p>
             <div class="jbTableWrap">
@@ -540,13 +540,22 @@ data['school-fees'] = {
 
             <h5 class="jbAffordSubHead">Entry, Uniform, National Exam &amp; Ramadhan Items</h5>
             <ul class="jbGoldChevList">
-              <li><strong>Placement Assessment / Interview Fee:</strong> UGX 20,000 <em>(one-off; interviews start 11 January 2027)</em></li>
-              <li><strong>Official Admission Form &amp; Registration File:</strong> UGX 30,000 <em>(one-off upon formal offer)</em></li>
+              <li><strong>Placement Assessment / Interview Fee:</strong> UGX 20,000 <em>(one-off; interviews open Monday, 11 January 2027)</em></li>
+              <li><strong>Official Admission Form &amp; Registration File:</strong> UGX 30,000 <em>(one-off upon formal offer of placement)</em></li>
               <li><strong>Complete School Uniform Set (New Entrants):</strong> UGX 190,000 (Day) &middot; UGX 240,000 (Boarding including weekend wear)</li>
               <li><strong>National Candidate Fees:</strong> Primary 6 UMEA IPLE (UGX 100,000 + UGX 25,000) &middot; Primary 7 UNEB PLE &amp; Mock (UGX 150,000)</li>
               <li><strong>Blessed Ramadhan Campus Contribution (Term 1 2027):</strong> UGX 50,000 <em>(warm Suhoor, campus Iftar &amp; Eid celebration)</em></li>
               <li><strong>Optional Requirements Cash Buy-Out:</strong> UGX 210,000 – UGX 568,000 by class &amp; residency (see <a href="/requirements-and-buy-out">Requirements &amp; Buy-Out</a>)</li>
             </ul>
+
+            <h5 class="jbAffordSubHead">Strategic Family Tuition Discounts &amp; Loyalty Incentives</h5>
+            <ul class="jbGoldChevList">
+              <li><strong>Multi-Child / Sibling Family Discount:</strong> Households enrolling <strong>two, three, or more siblings simultaneously</strong> across Nursery, Primary, or Tahfeedh qualify for tiered sibling tuition relief on the 2nd, 3rd, and subsequent children — rewarding loyal families who educate their whole household at Nsaggu.</li>
+              <li><strong>Early Single-Payment Termly / Annual Courtesy:</strong> Families clearing 100% of full-term or full-year tuition prior to the official opening-week reporting date qualify for priority Bursar single-payment tuition courtesy and instant full-term clearance.</li>
+              <li><strong>Alumni &amp; Staff Household Courtesy:</strong> Children of Jiddah Islamic Schools alumni (Est. 2014) and serving school personnel receive a dedicated legacy household tuition courtesy upon verification.</li>
+              <li><strong>Early-Window Assessment Priority:</strong> Applicants completing placement interviews between <strong>11 January and 25 January 2027</strong> receive first priority on Boarding dormitory wings and School Van transport seat allocation.</li>
+            </ul>
+            <p style="font-size:13.5px;color:#54655C;"><em>Note: Exact UGX discount tiers are applied directly on your official Bursar statement upon household verification (+256 788 057 499). Discounts apply to base tuition and do not stack beyond Board-approved caps.</em></p>
           </div>
         </div>
 
@@ -598,7 +607,7 @@ data['school-fees'] = {
                   <span class="jbCalcBadge">Estimated Term 1 2027 Budget</span>
                   <div class="jbCalcTotal" data-calc-total>UGX 990,000</div>
                   <ul class="jbCalcLines" data-calc-lines></ul>
-                  <p class="jbCalcFine"><em>Indicative estimate based on published 2027 circulars. Final student invoice is issued by the School Bursar (+256 788 057 499).</em></p>
+                  <p class="jbCalcFine"><em>Indicative standard schedule before Multi-Child Discounts, Merit Scholarships, or Financial Aid adjustments. Final student invoice is issued by the School Bursar (+256 788 057 499).</em></p>
                   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
                     <a href="/admissions-portal" class="jbBoardPill jbBoardPill--solid" style="padding:10px 20px;">PROCEED TO APPLY</a>
                     <a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--outline" style="padding:10px 18px;">PDF SCHEDULE</a>
@@ -610,46 +619,80 @@ data['school-fees'] = {
         </div>
 
         <div class="row jbAffordRow">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Payment Plans & SchoolPay')}</h3></div>
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('SchoolPay & Flexible Payment Plans')}</h3></div>
           <div class="col-lg-9">
-            <p>Jiddah Islamic Schools accepts full termly payments prior to reporting as well as structured installment plans agreed directly with the School Bursar. Parents receive an official stamped receipt or verified SchoolPay/Bank deposit confirmation for every transaction — ensuring complete accountability for both local and diaspora guardians.</p>
-            <p><em>Note: Confirmed 2027 bank account numbers and SchoolPay merchant codes are issued on your official Admission Offer Letter and at the Nsaggu Bursar Office (+256 788 057 499) to protect parents against third-party fraud.</em></p>
+            <p>Jiddah Islamic Schools offers multiple structured payment plans designed for salaried Ugandan parents, business owners, and overseas diaspora guardians — tracked transparently through our <strong>Jiddah Family Portal (JIS-UG)</strong> and verified <strong>SchoolPay / Bank / Mobile Money</strong> channels:</p>
+            <ul class="jbGoldChevList">
+              <li><strong>Plan A — Single Full-Term / Annual Payment:</strong> Pay 100% before Opening Day to receive Early Single-Payment Courtesy and zero mid-term billing reminders.</li>
+              <li><strong>Plan B — Standard Two-Installment Plan (50% / 50%):</strong> Clear the mandatory <strong>50% Reporting Minimum</strong> on or before Boarding/Day Opening (30–31 Jan / 1 Feb 2027), with the remaining 50% cleared prior to Mid-Term Examinations (22–25 Mar 2027).</li>
+              <li><strong>Plan C — Approved 3-Month Salaried / Standing Installment Plan:</strong> Available to verified civil servants, teachers, corporate parents, and multi-child households via a signed Bursar Payment Undertaking before reporting day.</li>
+            </ul>
+            <p><em>Anti-Fraud Notice: Confirmed 2027 bank account numbers and student SchoolPay codes are issued exclusively on your official Admission Offer Letter, inside the Jiddah Family Portal, and at the Nsaggu Bursar Office (+256 788 057 499).</em></p>
             <div class="jbAffordBtnRow">
-              <a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--solid">2027 FEE &amp; BUY-OUT SCHEDULE (PDF)</a>
-              <a href="/admissions-portal" class="jbBoardPill jbBoardPill--solid">ACCESS ADMISSIONS PORTAL</a>
+              <a href="/family-portal" class="jbBoardPill jbBoardPill--solid">OPEN JIDDAH FAMILY PORTAL</a>
+              <a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--outline">MONEY MATTERS &amp; FEE GUIDE (PDF)</a>
             </div>
           </div>
         </div>
 
         <div class="row jbAffordRow">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Orphans Bursary & Aid')}</h3></div>
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Financial Aid, Hardship Grants & Kafalah')}</h3></div>
           <div class="col-lg-9">
-            <h5 class="jbAffordSubHead">Jiddah Orphans &amp; Needy Scholars Bursary</h5>
-            <p>Rooted in our Islamic duty of <em>Kafalah</em> (caring for orphans), Jiddah maintains a confidential bursary programme supporting deserving learners who have lost one or both parents. Families submit NIRA verification documents directly to the Headteacher’s Office during the admissions window (starting 11 January 2027).</p>
-            <h5 class="jbAffordSubHead">Sibling &amp; Hardship Payment Support</h5>
-            <p>Families enrolling three or more children simultaneously at Jiddah may meet with the Bursar Office to arrange structured multi-installment termly payment plans tailored to household cash flow.</p>
+            <p>Jiddah’s compassionate financial assistance framework serves <strong>both financially challenged parents and orphaned scholars</strong> — ensuring economic strain never bars a disciplined, eager Muslim child from an elite Nsaggu education. All awards require official admission to Jiddah and confidential household screening by our <strong>Headteacher, Bursar &amp; Board Finance Subcommittee</strong>:</p>
+            <h5 class="jbAffordSubHead">1. Jiddah Need-Based Family Tuition Grants (Financially Challenged Parents)</h5>
+            <p>Partial termly tuition grants are available to hardworking, financially constrained families — including low-income Muslim households, single-parent families, rural Wakiso families, and parents experiencing unexpected job loss or medical hardship. Families submit a confidential Financial Need Form plus community verification for termly/annual review.</p>
+            <h5 class="jbAffordSubHead">2. Orphans Kafalah &amp; Bereaved Scholars Bursary</h5>
+            <p>Upholding our sacred Islamic duty of <em>Kafalah</em>, Jiddah provides dedicated partial and full tuition, boarding, and uniform sponsorship for deserving learners who have lost one or both parents, verified confidentially via official NIRA documentation.</p>
+            <h5 class="jbAffordSubHead">3. Mosque, Zakah &amp; Community Partner Assistance (Imam Verification)</h5>
+            <p>Jiddah partners with local Friday Masajid, Wakiso/Kampala Zakah committees, Islamic welfare foundations, and Ugandan diaspora well-wishers. Eligible families receive an official <strong>Imam / Community Verification Form</strong> and itemized Bursar invoice so community Zakah and Sadaqah funds can pay directly toward a scholar’s tuition with 100% receipt accountability.</p>
             <div class="jbAffordBtnRow">
-              <a href="/orphans-bursary" class="jbBoardPill jbBoardPill--solid">ORPHANS BURSARY PROGRAM</a>
-              <a href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--outline">BURSARY GUIDE (PDF)</a>
+              <a href="/orphans-bursary" class="jbBoardPill jbBoardPill--solid">EXPLORE FINANCIAL AID &amp; SCHOLARSHIPS</a>
+              <a href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--outline">2027 AID &amp; SCHOLARSHIP PACKET (PDF)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row jbAffordRow">
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Merit, Academic & Talent Scholarships')}</h3></div>
+          <div class="col-lg-9">
+            <p>Jiddah Islamic Schools proudly invests in <strong>exceptional, intelligent, and gifted learners</strong> — awarding competitive, merit-based scholarships to incoming and continuing scholars who distinguish themselves through rigorous written screening, oral recitation, or live talent auditions. Every scholar must pass Jiddah’s <strong>Competitive Screening Exam &amp; Selection Panel Interview</strong> and uphold exemplary Adab and academic standing each term to retain their award:</p>
+            <ul class="jbGoldChevList">
+              <li><strong>Academic Distinction &amp; PLE/IPLE Candidate Scholarship (P.5 – P.7):</strong> Competitive <strong>25% to 100% tuition remission</strong> for exceptionally bright incoming or continuing learners achieving top scores in Jiddah’s written Scholarship Screening Exam (Mathematics, English, Science, SST &amp; Islamic Theology) and Panel Interview — elevating our national UNEB PLE &amp; UMEA IPLE excellence.</li>
+              <li><strong>Young Hafidh &amp; Qur’an Recitation Excellence Scholarship:</strong> Awarded to gifted Qur’an memorizers and Tajweed reciters demonstrating verified Juz milestones, accuracy, and serene vocal mastery during a live <strong>Oral Recitation Audition</strong> before our Senior Tahfeedh Sheikhs.</li>
+              <li><strong>CAPE Leadership, Sports &amp; Creative Arts Talent Award:</strong> Partial tuition scholarships for standout scholars demonstrating rare promise in <strong>Sports (Swimming, Football, Netball, Athletics)</strong>, <strong>Arabic &amp; English Debate / Public Speaking</strong>, or <strong>Islamic Calligraphy &amp; Visual Arts</strong>, vetted via live campus trial or 6–10 piece portfolio review.</li>
+            </ul>
+            <p style="font-size:13.8px;color:#44554C;"><em>While applications may be submitted ahead of placement, scholars must be formally admitted to Jiddah Islamic Schools and pass the Selection Committee’s screening interview to activate any scholarship. Annual renewal requires maintaining Division 1 / top-quartile academic performance, ≥95% attendance, and exemplary Islamic Adab.</em></p>
+            <div class="jbAffordBtnRow">
+              <a href="/orphans-bursary#merit-scholarships" class="jbBoardPill jbBoardPill--solid">VIEW MERIT SCHOLARSHIP CRITERIA</a>
+              <a href="/admissions-portal#apply" class="jbBoardPill jbBoardPill--outline">BOOK SCREENING EXAM</a>
             </div>
           </div>
         </div>
 
         <div class="row jbAffordRow" style="border-bottom:0;padding-bottom:0;">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Official 2027 Fee Circulars')}</h3></div>
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('External Sponsorships & Official 2027 Packets')}</h3></div>
           <div class="col-lg-9">
             <div class="accordion accordionTwo accordionGroup" style="margin-bottom:26px;">
               <div class="accordionWrap">
-                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>EXTERNAL &amp; COMMUNITY SPONSORSHIP OPPORTUNITIES</h6></div>
-                <div class="accordionContent _bg-white"><p>Well-wishers, Mosques, Zakat funds, and Ugandan diaspora sponsors may sponsor a scholar’s tuition, boarding care, or Full-Time Tahfeedh seat directly through the Bursar &amp; Governance Office with official itemized accountability receipts. Contact <strong>+256 705 399 893</strong> or visit <a href="/masjid-endowment">Masjid &amp; Waqf Endowment</a>.</p></div>
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>EXTERNAL, MOSQUE ZAKAH &amp; COMMUNITY SPONSORSHIP OPPORTUNITIES</h6></div>
+                <div class="accordionContent _bg-white">
+                  <p>Beyond internal school awards, Jiddah actively assists qualified families in connecting with external education sponsors — including <strong>Local Friday Mosque Zakah Funds</strong>, <strong>Ugandan Diaspora Kafalah Circles</strong>, <strong>Islamic Humanitarian NGOs</strong>, and <strong>Corporate / Employer Education Support Schemes</strong>.</p>
+                  <p style="margin-bottom:0;">Sponsors receive official Bursar pro-forma invoices, stamped SchoolPay/Bank receipts, and termly scholar progress updates (with parental consent). Contact our Main Office on <strong>+256 705 399 893</strong> or contribute directly via our <a href="/donate">Sadaqah Jariyah &amp; Scholars Fund</a>.</p>
+                </div>
+              </div>
+              <div class="accordionWrap">
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>SCHOLARSHIP SCREENING, INTERVIEW &amp; RENEWAL STANDARDS</h6></div>
+                <div class="accordionContent _bg-white">
+                  <p>To protect integrity and ensure every shilling reaches truly deserving learners, every Merit Scholarship and Financial Aid applicant undergoes a <strong>three-stage verification</strong>: (1) Written Academic / Hifdh / Talent Evaluation or Household Means Verification, (2) Private Parent &amp; Scholar Panel Interview at Nsaggu Campus, and (3) Formal Board Finance &amp; Admissions Subcommittee Approval Letter. All awards are reviewed at the close of each academic year.</p>
+                </div>
               </div>
             </div>
 
             <div class="jbDownloadRows">
-              <div class="jbDownloadRow"><span>Jiddah 2027 Fee Structure &amp; Cash Buy-Out Schedule (PDF)</span><a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" download>Download File</a></div>
+              <div class="jbDownloadRow"><span>Jiddah 2027 Fee Structure, Discounts &amp; Payment Plans (PDF)</span><a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" download>Download File</a></div>
+              <div class="jbDownloadRow"><span>2027 Scholarships, Bursaries &amp; Financial Aid Packet (PDF)</span><a href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" download>Download File</a></div>
               <div class="jbDownloadRow"><span>Official Term 1 2027 Parent &amp; Fees Circular (PDF)</span><a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" download>Download File</a></div>
               <div class="jbDownloadRow"><span>2027 Full-Time Tahfeedh 22-Item Fee Breakdown (PDF)</span><a href="/files/Jiddah_Tahfeedh_Circular_2027.pdf" download>Download File</a></div>
-              <div class="jbDownloadRow"><span>Orphans &amp; Needy Scholars Bursary Application Guide (PDF)</span><a href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" download>Download File</a></div>
             </div>
           </div>
         </div>
@@ -776,76 +819,100 @@ data['requirements-and-buy-out'] = {
 };
 
 // =========================================================================
-// 4. /orphans-bursary  (Compassionate Aid + Bulletproof Accordion Steps)
+// 4. /orphans-bursary  (Scholarships, Bursaries & Financial Aid — Merit + Need-Based + Sibling Discounts + Orphans Kafalah!)
 // =========================================================================
 data['orphans-bursary'] = {
   mode: 'rich-html',
-  title: 'Orphans Bursary & Financial Aid | Jiddah Islamic Schools',
+  title: 'Scholarships, Bursaries & Financial Aid | Jiddah Islamic Schools',
   banner: null,
   hasSubfooter: false,
   sections: [
-    banner('/images/about/card-faith.webp', 'Orphans Bursary & Aid', 'Upholding the Islamic duty of Kafalah — opening Jiddah’s classrooms, safe dormitories, and Qur’an halls to orphaned and vulnerable scholars with complete dignity and privacy.'),
+    banner('/images/about/card-faith.webp', 'Scholarships, Bursaries & Aid', 'Rewarding academic brilliance and Qur’anic mastery while uplifting financially challenged families and orphaned scholars — every award vetted through transparent screening, interviews, and dignity.'),
 
     `<div class="jbMissionClimax" style="padding-bottom:44px;">
-      <div class="jbMissionClimaxStrip">— DIGNIFIED ACCESS · CONFIDENTIAL REVIEW · ZERO STIGMA —</div>
+      <div class="jbMissionClimaxStrip">— MERIT EXCELLENCE · COMPASSIONATE ACCESS · TRANSPARENT SCREENING —</div>
       <div class="container jbMissionClimaxBody">
-        <p class="jbMissionClimaxQuote" style="font-size:clamp(19px,2.1vw,25px) !important;">${sc('Every bursary scholar wears the exact same uniform, shares the same meals and classrooms, and enjoys complete confidentiality.')}</p>
+        <p class="jbMissionClimaxQuote" style="font-size:clamp(19px,2.1vw,25px) !important;">${sc('Every scholarship and bursary scholar wears the exact same uniform, thrives in the same classrooms, and earns their place through verified merit or confidential need review.')}</p>
       </div>
     </div>`,
 
     `<div class="contentArea contentAreaLarge _bg-white content-style jbAffordPage">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1120px;">
 
-        <div class="row jbAffordRow">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Bursary Support Tiers')}</h3></div>
+        <div class="row jbAffordRow" id="merit-scholarships">
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Merit & Talent Scholarships')}</h3></div>
           <div class="col-lg-9">
-            <p>Jiddah Islamic Schools’ Board of Governors and school leadership dedicate annual bursary allocations and community Waqf partnerships to support bright Muslim learners who have lost one or both parents. Depending on verified family circumstances and available termly slots, awards cover:</p>
+            <p>True to our motto <em>Strive For Life And Here After</em>, Jiddah Islamic Schools actively attracts and rewards <strong>exceptionally bright, disciplined, and talented young learners</strong> across Uganda. Merit scholarships are strictly competitive — awarded only after a learner passes Jiddah’s written Scholarship Screening Exam, oral recitation, or live talent trial plus a Selection Panel Interview:</p>
             <div class="jbCorridorGrid" style="margin-top:20px;">
               <div class="jbCorridorCard">
-                <span class="jbCorridorBadge">Tier 01</span>
-                <h5>${sc('Partial Tuition Relief')}</h5>
-                <p>Meaningful termly reductions on Day or Boarding tuition for single-orphan households demonstrating active guardian commitment.</p>
+                <span class="jbCorridorBadge">Merit 01</span>
+                <h5>${sc('Academic Excellence & PLE/IPLE Award')}</h5>
+                <p><strong>25%–100% tuition remission</strong> for outstanding P.5–P.7 scholars who achieve top distinction in Jiddah’s written Mathematics, English, Science, SST &amp; Theology Screening Exam and Headteacher Panel Interview.</p>
               </div>
               <div class="jbCorridorCard">
-                <span class="jbCorridorBadge">Tier 02</span>
-                <h5>${sc('Full Scholar Sponsorship')}</h5>
-                <p>Comprehensive tuition, boarding care, uniform, and scholastic support for total orphans paired with school Waqf or verified community sponsors.</p>
+                <span class="jbCorridorBadge">Merit 02</span>
+                <h5>${sc('Young Hafidh & Qur’an Mastery Award')}</h5>
+                <p>Dedicated merit tuition support for gifted Qur’an memorizers and Tajweed reciters passing an <strong>Oral Recitation Audition</strong> before our Senior Tahfeedh Sheikhs with verified Juz milestones.</p>
               </div>
               <div class="jbCorridorCard">
-                <span class="jbCorridorBadge">Tier 03</span>
-                <h5>${sc('Structured Payment Plans')}</h5>
-                <p>Flexible multi-installment termly schedules agreed confidentially with the Bursar Office for families navigating sudden bereavement or hardship.</p>
+                <span class="jbCorridorBadge">Merit 03</span>
+                <h5>${sc('CAPE Sports, Debate & Arts Talent Award')}</h5>
+                <p>Partial tuition scholarships for standout talent in <strong>Swimming, Football, Netball, Athletics, Arabic/English Eloquence, or Islamic Calligraphy</strong> vetted via live campus trial or portfolio review.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row jbAffordRow">
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Need-Based Aid, Hardship & Kafalah')}</h3></div>
+          <div class="col-lg-9">
+            <p>Alongside merit excellence, Jiddah’s Board of Governors and community Waqf partners extend compassionate, confidential tuition assistance to <strong>both financially challenged parents and orphaned scholars</strong>:</p>
+            <div class="jbCorridorGrid" style="margin-top:20px;">
+              <div class="jbCorridorCard">
+                <span class="jbCorridorBadge">Aid 01</span>
+                <h5>${sc('Financially Challenged Families Grant')}</h5>
+                <p>Confidential partial tuition relief for hardworking low-income parents, single-parent households, or families navigating sudden economic/medical hardship — vetted via household screening and Imam/LC1 confirmation.</p>
+              </div>
+              <div class="jbCorridorCard">
+                <span class="jbCorridorBadge">Aid 02</span>
+                <h5>${sc('Orphans Kafalah Sponsorship')}</h5>
+                <p>Partial or comprehensive tuition, boarding, and uniform sponsorship for single and total orphans verified through official NIRA death certificates and paired with school Waqf or diaspora sponsors.</p>
+              </div>
+              <div class="jbCorridorCard">
+                <span class="jbCorridorBadge">Aid 03</span>
+                <h5>${sc('Multi-Child & Flexible Family Plans')}</h5>
+                <p>Tiered sibling tuition discounts for households enrolling <strong>2nd, 3rd, and 4th+ children</strong> simultaneously, plus Bursar-approved 3-month standing payment schedules.</p>
               </div>
             </div>
           </div>
         </div>
 
         <div class="row jbAffordRow" style="border-bottom:0;padding-bottom:0;">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Confidential Application Process')}</h3></div>
+          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Screening, Verification & Interview Process')}</h3></div>
           <div class="col-lg-9">
-            <p style="margin-bottom:22px;">Guardians applying for Term 1 2027 Orphans Bursary consideration complete three private, respectful steps starting <strong>11 January 2027</strong>:</p>
+            <p style="margin-bottom:22px;">Every Merit Scholarship, Need-Based Grant, and Orphans Kafalah application undergoes a structured, fair, and confidential <strong>three-step vetting process</strong> opening <strong>11 January 2027</strong>:</p>
             <div class="accordion accordionTwo accordionGroup">
               <div class="accordionWrap active">
-                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>1. GATHER OFFICIAL NIRA &amp; GUARDIAN DOCUMENTS</h6></div>
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>1. SUBMIT SCREENING DOSSIER &amp; OFFICIAL VERIFICATION DOCUMENTS</h6></div>
                 <div class="accordionContent _bg-white" style="display:block;">
                   <div class="jbAccSplit">
                     <ul class="jbGoldChevList" style="margin:0 !important;">
-                      <li><strong>NIRA Death Certificate(s):</strong> Official death certificate(s) of the deceased parent(s).</li>
-                      <li><strong>Learner NIRA Birth Certificate:</strong> Confirms the child’s legal identity, parentage, and age.</li>
-                      <li><strong>Passport Photographs:</strong> Two recent passport photos of the learner and one of the sponsoring guardian.</li>
-                      <li><strong>Academic &amp; Community Verification:</strong> Latest school report card (for Primary entrants) plus a brief LC1 Chairperson or Mosque Imam verification note.</li>
+                      <li><strong>All Applicants:</strong> Learner NIRA Birth Certificate, two recent passport photos, latest 2 termly school report cards, and formal Admission Application.</li>
+                      <li><strong>Merit Academic / Hifdh / CAPE Applicants:</strong> Teacher recommendation letter, previous examination results or Hifdh Juz logbook, and creative/sports portfolio (if applicable).</li>
+                      <li><strong>Financially Challenged Parents (Need-Based Aid):</strong> Confidential Household Means Statement plus a signed <strong>Mosque Imam or LC1 Chairperson Verification Letter</strong>.</li>
+                      <li><strong>Orphans Kafalah Applicants:</strong> Official NIRA Death Certificate(s) of deceased parent(s) alongside guardian ID and LC1/Imam verification.</li>
                     </ul>
-                    <div><a href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--solid">DOWNLOAD BURSARY GUIDE (PDF)</a></div>
+                    <div><a href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--solid">DOWNLOAD 2027 PACKET (PDF)</a></div>
                   </div>
                 </div>
               </div>
               <div class="accordionWrap">
-                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>2. PRIVATE MEETING WITH THE HEADTEACHER AT NSAGGU</h6></div>
-                <div class="accordionContent _bg-white"><p>Bring your sealed document folder directly to the Headteacher’s Office at Nsaggu Campus (Monday – Friday, 8:00 AM – 5:00 PM) or call <strong>+256 745 527 821</strong> to arrange a private, discreet appointment. Your child simultaneously completes our warm, encouraging placement assessment.</p></div>
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>2. COMPETITIVE EXAM / AUDITION &amp; CONFIDENTIAL PANEL INTERVIEW</h6></div>
+                <div class="accordionContent _bg-white"><p>Merit candidates sit Jiddah’s timed <strong>Scholarship Screening Exam</strong> (or Qur’an Oral Audition / CAPE Trial) at Nsaggu Campus, while Need-Based and Kafalah guardians meet privately with the Headteacher and Bursar (Monday – Friday, 8:00 AM – 5:00 PM; call <strong>+256 745 527 821</strong> for a discreet appointment). This ensures every shilling goes strictly to genuinely deserving and committed scholars.</p></div>
               </div>
               <div class="accordionWrap">
-                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>3. 5-DAY CONFIDENTIAL COMMITTEE REVIEW &amp; AWARD LETTER</h6></div>
-                <div class="accordionContent _bg-white"><p>The Headteacher, Bursar, and Governance Bursary Subcommittee review every dossier within 5 working days and issue a confidential written fee-adjustment letter directly to the guardian. Awards are reviewed annually alongside the scholar’s attendance, Adab, and academic progress.</p></div>
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>3. 5-DAY COMMITTEE DECISION, AWARD LETTER &amp; ANNUAL RENEWAL</h6></div>
+                <div class="accordionContent _bg-white"><p>The Headteacher, Bursar, Director of Studies, and Governance Finance Subcommittee review every verified file within 5 working days and issue a signed, confidential <strong>Scholarship or Financial Aid Award Letter</strong>. Renewal each year requires sustained academic diligence (Division 1 / top-quartile progress for Merit awards), ≥95% attendance, and exemplary Islamic Adab.</p></div>
               </div>
             </div>
           </div>
@@ -855,12 +922,12 @@ data['orphans-bursary'] = {
     </div>`,
 
     `<div class="jbBoardAlignBand">
-      <div class="container" style="max-width: 840px; text-align: center;">
-        <h3 style="font-family:'ITC Leawood W03 Bold',serif;color:#F2B830;font-size:26px;margin-bottom:12px;">${sc('Sponsor an Orphan Scholar — Sadaqah Jariyah')}</h3>
-        <p>Parents, alumni, mosques, and Ugandan diaspora well-wishers can transparently sponsor an orphan’s termly tuition, boarding care, or 30-Juz Tahfeedh seat with official Bursar receipts and anonymized termly progress updates.</p>
+      <div class="container" style="max-width: 860px; text-align: center;">
+        <h3 style="font-family:'ITC Leawood W03 Bold',serif;color:#F2B830;font-size:26px;margin-bottom:12px;">${sc('Sponsor a Deserving Scholar — Sadaqah Jariyah')}</h3>
+        <p>Parents, alumni, mosques, and Ugandan diaspora well-wishers can transparently fund an <strong>Orphan Scholar, Financially Challenged Family, or Gifted Young Hafidh / Merit Scholar</strong> with official Bursar receipts and anonymized termly progress reports.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
-          <a href="/masjid-endowment" class="jbBoardPill jbBoardPill--solid">SPONSOR VIA WAQF &amp; ENDOWMENT</a>
-          <a href="/contact-us" class="jbBoardPill jbBoardPill--outline" style="background:transparent;color:#fff !important;border-color:#F2B830;">SPEAK WITH HEADTEACHER</a>
+          <a href="/donate" class="jbBoardPill jbBoardPill--solid">DONATE TO SCHOLARS &amp; AID FUND</a>
+          <a href="/school-fees" class="jbBoardPill jbBoardPill--outline" style="background:transparent;color:#fff !important;border-color:#F2B830;">VIEW AFFORDING JIDDAH &amp; FEES</a>
         </div>
       </div>
     </div>`,

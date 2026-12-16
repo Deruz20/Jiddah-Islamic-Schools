@@ -11,28 +11,28 @@ const crestSvg = fs.readFileSync(path.resolve('public/brand/favicon.svg'), 'utf8
 const crestDataUri = 'data:image/svg+xml;base64,' + Buffer.from(crestSvg).toString('base64');
 
 const baseCss = `
-  @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+  @page { size: A4; margin: 12mm 13mm 12mm 13mm; }
   * { box-sizing: border-box; }
-  body { font-family: Georgia, "Times New Roman", serif; color: #15211B; margin: 0; font-size: 10.5pt; line-height: 1.5; }
-  .hdr { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #0F2E20; padding-bottom: 12px; margin-bottom: 18px; }
-  .hdr img { width: 58px; height: 58px; }
-  .hdr h1 { margin: 0; font-size: 16pt; color: #0F2E20; letter-spacing: 0.04em; text-transform: uppercase; }
-  .hdr .sub { font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #0B6E3B; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
-  .hdr .meta { font-family: Arial, Helvetica, sans-serif; font-size: 8pt; color: #4A5650; margin-top: 3px; }
-  .badge { display: inline-block; background: #E57217; color: #fff; font-family: Arial, sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; margin-bottom: 10px; }
-  h2 { font-size: 13pt; color: #0F2E20; border-left: 4px solid #E57217; padding-left: 9px; margin: 18px 0 8px; }
-  h3 { font-family: Arial, sans-serif; font-size: 10pt; color: #0B6E3B; text-transform: uppercase; letter-spacing: 0.05em; margin: 14px 0 6px; }
-  p { margin: 0 0 8px; font-family: Arial, Helvetica, sans-serif; font-size: 9.5pt; color: #27342D; }
-  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-family: Arial, Helvetica, sans-serif; font-size: 9pt; }
-  th { background: #0F2E20; color: #fff; text-align: left; padding: 7px 9px; font-weight: 700; }
-  td { border: 1px solid #D5DFD8; padding: 6.5px 9px; vertical-align: top; }
+  body { font-family: Georgia, "Times New Roman", serif; color: #15211B; margin: 0; font-size: 9.2pt; line-height: 1.42; }
+  .hdr { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #0F2E20; padding-bottom: 8px; margin-bottom: 11px; }
+  .hdr img { width: 48px; height: 48px; }
+  .hdr h1 { margin: 0; font-size: 14.5pt; color: #0F2E20; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hdr .sub { font-family: Arial, Helvetica, sans-serif; font-size: 8pt; color: #0B6E3B; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+  .hdr .meta { font-family: Arial, Helvetica, sans-serif; font-size: 7.6pt; color: #4A5650; margin-top: 2px; }
+  .badge { display: inline-block; background: #E57217; color: #fff; font-family: Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; margin-bottom: 7px; }
+  h2 { font-size: 11.2pt; color: #0F2E20; border-left: 4px solid #E57217; padding-left: 8px; margin: 11px 0 6px; break-after: avoid; page-break-after: avoid; }
+  h3 { font-family: Arial, sans-serif; font-size: 9pt; color: #0B6E3B; text-transform: uppercase; letter-spacing: 0.05em; margin: 8px 0 4px; break-after: avoid; page-break-after: avoid; }
+  p { margin: 0 0 6px; font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; color: #27342D; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 9px; font-family: Arial, Helvetica, sans-serif; font-size: 8.1pt; }
+  th { background: #0F2E20; color: #fff; text-align: left; padding: 5px 7px; font-weight: 700; }
+  td { border: 1px solid #D5DFD8; padding: 4.5px 7px; vertical-align: top; line-height: 1.35; }
   tr:nth-child(even) td { background: #F7FAF8; }
-  .box { background: #FAF7F0; border: 1px solid #E7D8B6; border-left: 4px solid #E57217; padding: 10px 13px; margin: 12px 0; font-family: Arial, sans-serif; font-size: 9pt; }
-  ul, ol { margin: 6px 0 12px; padding-left: 18px; font-family: Arial, sans-serif; font-size: 9.3pt; }
-  li { margin-bottom: 4px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .field { border-bottom: 1px dotted #6B7771; height: 22px; margin-bottom: 10px; font-family: Arial, sans-serif; font-size: 8.5pt; color: #5C6862; }
-  .ftr { margin-top: 22px; padding-top: 8px; border-top: 1px solid #C8D4CC; font-family: Arial, sans-serif; font-size: 8pt; color: #5B6761; display: flex; justify-content: space-between; }
+  .box { background: #FAF7F0; border: 1px solid #E7D8B6; border-left: 4px solid #E57217; padding: 8px 11px; margin: 8px 0; font-family: Arial, sans-serif; font-size: 8.2pt; break-inside: avoid; }
+  ul, ol { margin: 4px 0 8px; padding-left: 16px; font-family: Arial, sans-serif; font-size: 8.3pt; }
+  li { margin-bottom: 3px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; break-inside: avoid; }
+  .field { border-bottom: 1px dotted #6B7771; height: 20px; margin-bottom: 8px; font-family: Arial, sans-serif; font-size: 8pt; color: #5C6862; }
+  .ftr { margin-top: 12px; padding-top: 6px; border-top: 1px solid #C8D4CC; font-family: Arial, sans-serif; font-size: 7.5pt; color: #5B6761; display: flex; justify-content: space-between; }
 `;
 
 const wrapDoc = (badge, title, body) => `<!doctype html><html><head><meta charset="utf-8"><style>${baseCss}</style></head><body>
@@ -82,14 +82,25 @@ const docs = [
         </tbody>
       </table>
 
-      <h2>3. Optional Requirements Cash Buy-Out &amp; Day Transport Zones</h2>
+      <h2>3. Family Tuition Discounts, Payment Plans &amp; Buy-Out</h2>
       <div class="grid2">
         <div>
+          <h3>Strategic Family Discounts</h3>
+          <ul>
+            <li><strong>Multi-Child Sibling Discount:</strong> Tiered tuition relief for 2nd, 3rd &amp; 4th+ siblings enrolled together at Nsaggu.</li>
+            <li><strong>Early Single-Payment Courtesy:</strong> Priority tuition rebate for 100% full-term or annual payment before Opening Day.</li>
+            <li><strong>Alumni &amp; Staff Courtesy:</strong> Legacy household discount for children of Jiddah alumni (Est. 2014) &amp; staff.</li>
+          </ul>
           <h3>Optional Cash Buy-Out</h3>
-          <p>Busy families may either bring physical scholastic/hygiene items or pay the Optional Cash Buy-Out (<strong>UGX 210,000 &ndash; UGX 568,000</strong> by class &amp; residency) directly at the Bursar desk for an itemized receipt.</p>
-          <p><strong>Nursery Stationery Package:</strong> UGX 50,000/term.</p>
+          <p>Bring physical requirements OR pay the Optional Cash Buy-Out (<strong>UGX 210,000 &ndash; UGX 568,000</strong> by class) at the Bursar desk. Nursery Stationery: UGX 50,000/term.</p>
         </div>
         <div>
+          <h3>Flexible Termly Payment Plans</h3>
+          <ul>
+            <li><strong>Plan A:</strong> Single Full-Term / Annual Payment (early courtesy).</li>
+            <li><strong>Plan B:</strong> Standard 50% Reporting Minimum + 50% before Mid-Term Exams.</li>
+            <li><strong>Plan C:</strong> Approved 3-Month Standing Plan for salaried &amp; multi-child households.</li>
+          </ul>
           <h3>Day-Scholar School Van Zones</h3>
           <ul>
             <li><strong>Zone 1 (Butega / Nankonge / Nkungulutale):</strong> UGX 150,000</li>
@@ -101,7 +112,7 @@ const docs = [
       </div>
 
       <div class="box">
-        <strong>Payment Transparency &amp; Bursar Verification:</strong> Always collect an official stamped Jiddah Islamic Schools receipt or verified SchoolPay/Bank deposit slip from the Bursar Office (+256 788 057 499 / +256 705 399 893). Families seeking confidential Orphans Bursary assistance should speak with the Headteacher during the admissions window.
+        <strong>Payment Transparency, Merit Scholarships &amp; Financial Aid:</strong> Always collect an official stamped Jiddah receipt or verified SchoolPay/Bank confirmation (+256 788 057 499). Families seeking <strong>Academic/Hifdh/CAPE Merit Scholarships</strong>, <strong>Need-Based Family Aid</strong>, or <strong>Orphans Kafalah</strong> should consult our <em>2027 Scholarships, Bursaries &amp; Financial Aid Packet</em>.
       </div>
     `)
   },
@@ -199,34 +210,36 @@ const docs = [
   },
   {
     file: 'Jiddah_Orphans_Bursary_Application_Guide_2027.pdf',
-    html: wrapDoc('Confidential Financial Assistance', 'Orphans Bursary Guide', `
-      <h2>1. Purpose &amp; Islamic Stewardship (Kafalah)</h2>
-      <p>Jiddah Islamic Schools upholds a dignified, confidential <strong>Orphans &amp; Needy Scholars Bursary</strong> to ensure talented Muslim children who have lost one or both parents still access quality Ugandan NCDC primary education, safe boarding care, and Qur&rsquo;anic memorization without stigma.</p>
-      <p>Every bursary scholar wears the exact same uniform, shares the exact same meals and classrooms, and enjoys full privacy &mdash; awards are known solely to the Headteacher, Bursar, and Governance Bursary Subcommittee.</p>
-
-      <h2>2. Support Tiers Considered</h2>
-      <ul>
-        <li><strong>Partial Tuition Bursary:</strong> Reduction on termly Day or Boarding tuition based on verified household need.</li>
-        <li><strong>Comprehensive Orphan Sponsorship:</strong> Tuition, Boarding, Uniform, and Requirements coverage funded through school Waqf and verified community sponsors.</li>
-        <li><strong>Sibling &amp; Hardship Payment Flexibility:</strong> Structured termly installment plans arranged confidentially with the Bursar Office.</li>
-      </ul>
-
-      <h2>3. Required Verification Documents</h2>
+    html: wrapDoc('2027 Scholarships, Bursaries & Financial Aid Packet', 'Scholarships & Financial Aid Guide', `
+      <h2>1. Four Pillars of Access &amp; Excellence (Dunya &amp; Akhirah)</h2>
+      <p>Guided by our motto <em>Strive For Life And Here After</em>, Jiddah Islamic Schools invests in both <strong>exceptional academic/Qur&rsquo;anic talent</strong> and <strong>compassionate financial access</strong>. Every award is strictly vetted through competitive exams, auditions, or confidential household screening &mdash; and every recipient wears the exact same uniform with zero stigma.</p>
       <table>
-        <thead><tr><th>#</th><th>Document</th><th>Purpose</th></tr></thead>
+        <thead><tr><th style="width:28%">Award Track</th><th style="width:44%">Eligibility &amp; Screening Criteria</th><th style="width:28%">Typical Relief Scope</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td>Official NIRA Death Certificate(s)</td><td>Verifies bereavement of deceased parent(s)</td></tr>
-          <tr><td>2</td><td>Learner NIRA Birth Certificate</td><td>Confirms child&rsquo;s legal identity, parentage &amp; age</td></tr>
-          <tr><td>3</td><td>Passport Photographs (Learner &amp; Guardian)</td><td>Student file &amp; authorized guardian verification</td></tr>
-          <tr><td>4</td><td>Latest School Report Card &amp; LC1 / Imam Letter</td><td>Class placement &amp; community need confirmation</td></tr>
+          <tr><td><strong>1. Academic Distinction Scholarship (P.5&ndash;P.7)</strong></td><td>Exceptionally bright learners passing Jiddah&rsquo;s written Scholarship Screening Exam (Math, Eng, Sci, SST &amp; Theology) + Headteacher Panel Interview.</td><td>25% &ndash; 100% Tuition Remission (Renewable on Div. 1)</td></tr>
+          <tr><td><strong>2. Young Hafidh &amp; Qur&rsquo;an Mastery Award</strong></td><td>Gifted Qur&rsquo;an memorizers &amp; Tajweed reciters passing an Oral Recitation Audition before Senior Tahfeedh Sheikhs.</td><td>Partial to Full Tahfeedh / Tuition Award</td></tr>
+          <tr><td><strong>3. CAPE Sports, Debate &amp; Arts Talent Award</strong></td><td>Standout promise in Swimming, Football, Netball, Athletics, Arabic/English Debate, or Islamic Calligraphy via live trial/portfolio.</td><td>Partial Tuition Scholarship (Annual Review)</td></tr>
+          <tr><td><strong>4. Need-Based Aid (Financially Challenged Parents)</strong></td><td>Hardworking low-income, single-parent, or hardship households passing confidential Bursar means screening + Imam/LC1 letter.</td><td>Confidential Partial Tuition Grant + Payment Plan</td></tr>
+          <tr><td><strong>5. Orphans Kafalah &amp; Multi-Child Discounts</strong></td><td>Bereaved learners verified by NIRA Death Certificate(s), plus automatic tiered Sibling Discounts for 2nd, 3rd &amp; 4th+ children.</td><td>Partial to Full Waqf Sponsorship / Sibling Rebate</td></tr>
         </tbody>
       </table>
 
-      <h2>4. How to Apply or Sponsor an Orphan Scholar</h2>
+      <h2>2. Mandatory Screening &amp; Verification Dossier</h2>
+      <table>
+        <thead><tr><th>Track</th><th>Required Documents (Bring in Sealed Folder from 11 January 2027)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>All Applicants</strong></td><td>Learner NIRA Birth Certificate, 2 passport photos, latest 2 termly report cards &amp; formal Jiddah Admission Application.</td></tr>
+          <tr><td><strong>Merit &amp; Talent Candidates</strong></td><td>Previous exam records / Hifdh Juz logbook, Head Teacher recommendation &amp; sports/arts portfolio (where applicable).</td></tr>
+          <tr><td><strong>Financially Challenged Parents</strong></td><td>Confidential Household Means Statement + signed <strong>Mosque Imam or LC1 Chairperson Verification Letter</strong>.</td></tr>
+          <tr><td><strong>Orphans Kafalah</strong></td><td>Official NIRA Death Certificate(s) of deceased parent(s) + Guardian National ID &amp; Imam/LC1 attestation.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. Three-Stage Screening, Interview &amp; Renewal Standard</h2>
       <ol>
-        <li>Bring the verification documents in a sealed folder to the <strong>Headteacher&rsquo;s Office at Nsaggu Campus</strong> during admissions (from 11 January 2027, 8:00 AM &ndash; 5:00 PM) or call <strong>+256 745 527 821</strong> for a private appointment.</li>
-        <li>The confidential Bursary Subcommittee reviews every file within 5 working days and issues a written fee adjustment letter directly to the guardian.</li>
-        <li><strong>For Well-Wishers &amp; Diaspora Sponsors:</strong> Email <em>info@jiddahislamicschools.ac.ug</em> or call +256 705 399 893 to sponsor a learner&rsquo;s termly tuition, boarding, or Tahfeedh care with full Bursar receipt accountability.</li>
+        <li><strong>Submit Dossier &amp; Sit Screening:</strong> Deliver sealed documents to the Headteacher&rsquo;s Office at Nsaggu Campus (Mon&ndash;Fri, 8:00 AM &ndash; 5:00 PM; Tel: <strong>+256 745 527 821</strong>). Merit candidates sit our timed Screening Exam / Oral Audition / CAPE Trial; Need-Based &amp; Kafalah parents attend a private interview.</li>
+        <li><strong>5-Day Committee Review:</strong> The Headteacher, Bursar, Director of Studies, and Governance Finance Subcommittee review every dossier within 5 working days and issue a signed, confidential Award Letter.</li>
+        <li><strong>Annual Renewal &amp; Accountability:</strong> Awards renew annually based on sustained diligence (Division 1 / top-quartile results for Merit scholars), &ge;95% attendance, and exemplary Islamic Adab. Well-wishers &amp; Mosque Zakah committees wishing to sponsor a scholar may contact <strong>+256 705 399 893</strong> or <em>info@jiddahislamicschools.ac.ug</em>.</li>
       </ol>
     `)
   }
