@@ -74,7 +74,8 @@ node scripts/audit-enterprise.mjs
 │   └── styles/                # fonts.css, styles.css, jiddah.css, support.css
 └── docs/
     ├── INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md   # Complete 58-route & client handoff guide
-    ├── SIS_FAMILY_PORTAL_ARCHITECTURE_BLUEPRINT.md # Backend ERD, APIs & unified SchoolPay/MoMo spec
+    ├── JIDDAH_UNIFIED_SIS_BACKEND_SPEC.md        # Complete FACTS reverse-engineering, 18-table DB & Uganda payment APIs
+    ├── SIS_FAMILY_PORTAL_ARCHITECTURE_BLUEPRINT.md # High-level SIS Family Portal summary
     ├── OPEN_QUESTIONS.md                         # Items pending Principal/Bursar sign-off
     ├── PREVIEW_ACCESS.md                         # Protected preview deployment instructions
     └── research/                                 # Ugandan & Islamic school research teardowns
