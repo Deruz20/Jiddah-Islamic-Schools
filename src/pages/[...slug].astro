@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Subfooter from '../components/Subfooter.astro';
-import FeesCalculator from '../components/FeesCalculator.astro';
 import DailyRhythm from '../components/DailyRhythm.astro';
 import UniformLookbook from '../components/UniformLookbook.astro';
 import InteriorStructuredSection, { type StructuredSection } from '../components/InteriorStructuredSection.astro';
@@ -47,7 +46,6 @@ export function getStaticPaths() {
 
 const { pageData, routeSlug } = Astro.props;
 const slugLower = routeSlug.toLowerCase();
-const showFeesCalc = slugLower === 'school-fees' || slugLower === 'admissions';
 const showDailyRhythm = slugLower === 'daily-programme' || slugLower === 'boarding-life';
 const showUniformLookbook = slugLower === 'uniforms' || slugLower === 'cape-and-sports' || slugLower === 'spirit-shop';
 const pageTitle = pageData.title.includes('Jiddah')
@@ -81,7 +79,6 @@ const pageTitle = pageData.title.includes('Jiddah')
     </>
   )}
 
-  {showFeesCalc && <FeesCalculator />}
   {showDailyRhythm && <DailyRhythm />}
   {showUniformLookbook && <UniformLookbook />}
 

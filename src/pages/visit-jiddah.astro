@@ -1,90 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
-import Subfooter from '../components/Subfooter.astro';
 import { SITE_INFO } from '../data/navigation';
+
+const sc = (txt: string) =>
+  txt.replace(/(&[a-zA-Z0-9#]+;)|([a-z]+)/g, (_m, ent, low) => (ent ? ent : `<span class="sc-sm">${low}</span>`));
+
+const admQuickLinks = [
+  ['/admissions', 'Why Choose Jiddah'],
+  ['/visit-jiddah', 'Visit Campus'],
+  ['/school-fees', '2027 Fees'],
+  ['/requirements-and-buy-out', 'Requirements & Buy-Out'],
+  ['/orphans-bursary', 'Orphans Bursary'],
+  ['/diaspora-and-transfers', 'Diaspora & Transfers'],
+  ['/transport-zones', 'Transport Zones'],
+  ['/admissions-faq', 'Assessment & Documents'],
+];
 ---
 
-<BaseLayout title="Book a Campus Visit | Jiddah Islamic Schools">
+<BaseLayout title="Visit Nsaggu Campus | Jiddah Islamic Schools">
   <PageBanner
-    title="Visit Nsaggu Campus"
-    description="Experience our classrooms, campus Masjid, Tahfeedh wing, and serene green compound in person along Nakawuka Road."
-    background="/images/real/campus-sky.webp"
+    title="Visit Jiddah"
+    description="Walk our sunlit classrooms, campus Masjid, Tahfeedh wing, and green compound along Nakawuka Road — and experience our Parent-Teachers community firsthand."
+    background="/images/admissions/tour-family.webp"
   />
 
-  <div class="contentArea contentAreaLarge _bg-white content-style">
+  <!-- Signature Framed Graphic Lockup (Exact Visit-BFC Centerpiece!) -->
+  <div class="contentArea contentAreaSmall _bg-white content-style jbVisitIntroBand">
     <div class="contentAreaWrap">
-      <div class="container">
-        <div class="twoCol row _align-items-center">
-          <div class="twoColLeft col-lg-6 _mb-30">
-            <img
-              src="/images/real/assembly-uniforms.webp"
-              alt="Jiddah Islamic Schools scholars assembled in forest-green and amber-orange uniforms at Nsaggu Campus"
-              style="width:100%;height:auto;border-radius:6px;box-shadow:0 16px 36px rgba(6,26,16,.16);"
-            />
+      <div class="container" style="max-width: 960px; text-align: center;">
+        <div class="jbExpGraphic" aria-label="Experience life at Jiddah">
+          <div class="jbExpBox">
+            <span class="jbExpCaps">EXPERIENCE</span>
+            <span class="jbExpScript">life at Jiddah</span>
           </div>
-          <div class="twoColRight col-lg-6 _mb-30">
-            <h2>Walk Our Nsaggu Campus in Person</h2>
+          <span class="jbExpChevs" aria-hidden="true">&raquo;&raquo;&raquo;</span>
+        </div>
+
+        <h2 class="jbVisitMainHeading" set:html={sc('Visit Jiddah Islamic Schools')} />
+        <p class="jbVisitLead">
+          Choosing a nursery, primary, or full-time residential Tahfeedh school is one of the most meaningful decisions a family makes. At Jiddah, we view ourselves as one extended household of <strong>Parent-Teachers</strong> — and we warmly encourage every prospective parent and child to walk our Nsaggu campus before enrolling.
+        </p>
+        <p class="jbVisitLead" style="margin-bottom: 24px;">
+          Explore the ways your family can visit Nsaggu along Nakawuka Road:
+        </p>
+
+        <div class="jbVisitJumpLinks">
+          <a href="#placement-morning">Placement &amp; Shadow Morning</a>
+          <a href="#touring-jiddah">Individual Family Tour</a>
+          <a href="#touring-jiddah">Open Days &amp; Visitation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Placement & Shadow Morning + Interactive Booking Accordion (Exact Visit-BFC Structure!) -->
+  <div id="placement-morning" class="contentArea contentAreaMedium _bg-gray-light content-style">
+    <div class="contentAreaWrap">
+      <div class="container" style="max-width: 1020px;">
+        <div style="text-align: center; margin-bottom: 34px;">
+          <h2 class="jbVisitSubHeading" set:html={sc('Placement & Shadow Morning')} />
+          <p style="max-width: 740px; margin: 0 auto; color: #36413C; font-size: 16px; line-height: 1.7;">
+            The best way to feel Jiddah’s calm academic and spiritual rhythm is to visit during a live school morning — observe classrooms, meet section heads, tour dormitories, and complete your child’s friendly placement assessment in one peaceful trip.
+          </p>
+        </div>
+
+        <div class="row" style="margin-bottom: 36px;">
+          <div class="col-lg-3">
+            <h3 class="jbSideTitle" set:html={sc('Important Information')} />
+          </div>
+          <div class="col-lg-9">
             <p>
-              Choosing a nursery, primary, or full-time residential Tahfeedh school is a family decision best made after walking the compound, meeting our educators, observing the calm prayer rhythm, and inspecting our classrooms and dormitories firsthand.
+              Guided family tours run <strong>Monday – Sunday, 8:00 AM – 5:00 PM</strong>, while formal Term 1 2027 placement assessments run <strong>Monday – Friday starting 11 January 2027</strong> (assessment fee: UGX 20,000, receipted immediately at the Bursar Office).
             </p>
-            <ul>
-              <li><strong>Campus Tours &amp; Assessments:</strong> Open Monday – Sunday, 8:00 AM – 5:00 PM (formal Term 1 2027 placement interviews run Monday – Friday starting <strong>11 January 2027</strong>).</li>
-              <li><strong>Guided Walk-Through:</strong> Tour the Early Childhood Development wing, P.1–P.7 classrooms, campus Masjid, full-time Tahfeedh study halls, dining hall, and supervised boarding residences.</li>
-              <li><strong>Complete Admissions Briefing:</strong> Receive printed copies of our 2027 Tuition &amp; Requirements Circular, Cash Buy-Out Schedule, and School Van Transport Zone map.</li>
-            </ul>
-            <div class="jbCallout" style="margin-top: 16px;">
-              <p>
-                <strong>Campus Food-Safety Policy:</strong> To protect the health and wellbeing of all boarding and day scholars, external snacks and beverages are not brought into the learner compound during tours or visitation days.
-              </p>
+            <p>
+              Families receive printed copies of our 2027 Tuition &amp; Requirements Circular, Cash Buy-Out Schedule, and School Van Zone map. For urgent same-day visits, call our Admissions Desk directly on <a href="tel:+256705399893">+256 705 399 893</a> or <a href="tel:+256745527821">+256 745 527 821</a>.
+            </p>
+            <div class="jbSafetyBox" style="margin-top: 14px;">
+              <h5><i class="fas fa-shield-alt" aria-hidden="true"></i> Campus Food-Safety Notice</h5>
+              <p>To safeguard every boarding and day scholar, external snacks and beverages are not brought into learner classrooms or dormitories during tours or visitation days.</p>
             </div>
           </div>
         </div>
 
-        <div class="mwSpacer medium hor"></div>
-
-        <div class="twoCol row">
-          <div class="twoColLeft col-lg-5 _mb-30">
-            <div style="background:#F7FAF8;border:1px solid #D8E4DC;border-top:4px solid var(--color-yellow);border-radius:6px;padding:26px;height:100%;">
-              <h3>Directions &amp; Official Road Map</h3>
-              <p>
-                <strong>{SITE_INFO.formalName}</strong><br />
-                {SITE_INFO.addressLine1}<br />
-                {SITE_INFO.addressLine2}
-              </p>
-              <p>
-                <strong>Corridor Landmarks:</strong> Travel from <strong>Kampala / Natete</strong> or <strong>Busega / Nabbingo / Kyengera</strong> via <strong>Nsangi → Kitemu → Kisozi → Munkabira → Nsaggu</strong> along Nakawuka Road.
-              </p>
-              <p>
-                <strong>Admissions Phones:</strong> {SITE_INFO.phone}<br />
-                <strong>Additional Lines:</strong> {SITE_INFO.altPhone}
-              </p>
-              <div style="margin:16px 0;">
-                <img
-                  src="/images/real/brochure-roadmap.webp"
-                  alt="Official Jiddah Islamic Schools directional road map from Kampala, Natete, Busega, Kyengera, Nsangi, Kisozi, and Munkabira to Nsaggu"
-                  style="width:100%;height:auto;border-radius:4px;border:1px solid #CFDCD3;"
-                />
-              </div>
-              <div style="border-radius:6px;overflow:hidden;border:1px solid #CFDCD3;">
-                <iframe
-                  title="Jiddah Islamic Schools Nsaggu Nakawuka Road Map"
-                  src="https://www.google.com/maps?q=Nsaggu,+Nakawuka+Road,+Wakiso,+Uganda&output=embed"
-                  width="100%"
-                  height="230"
-                  style="border:0;display:block;"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
+        <!-- Gold Collapsible Registration Bar (Exact Visit-BFC Accordion Housing Live Booking Form!) -->
+        <div class="accordion accordionTwo accordionGroup jbGoldRegAcc">
+          <div class="accordionWrap active">
+            <div class="accordionBtn jbGoldAccBtn">
+              <div class="accordionIcon"><i class="fas fa-minus"></i></div>
+              <h6>CLICK HERE TO SCHEDULE YOUR CAMPUS TOUR &amp; PLACEMENT INTERVIEW</h6>
             </div>
-          </div>
-
-          <div class="twoColRight col-lg-7 _mb-30">
-            <div class="lightGreyContent" style="padding: 34px 38px; border-radius: 6px;">
-              <h3 style="margin:0 0 10px;">Schedule Your Guided Campus Tour</h3>
-              <p>
-                Reserve a private family tour and one-on-one session with our Admissions Director and section heads at Nsaggu Campus.
+            <div class="accordionContent _bg-white" style="display: block; padding: 34px 36px;">
+              <p style="margin-bottom: 20px; color: #36413C;">
+                Reserve your preferred date and time slot below. Our Admissions Office will confirm your private tour itinerary and guide assignment at Nsaggu Main Campus.
               </p>
 
               <form id="visitBookingForm" class="jbForm" data-orthodox-form="visit" method="post" novalidate>
@@ -130,8 +138,8 @@ import { SITE_INFO } from '../data/navigation';
                     <textarea id="vis_notes" name="notes" rows="3" placeholder="Let us know how many children will accompany you or if you wish to meet the Tahfeedh Dean, Matron, or Transport Coordinator."></textarea>
                   </div>
                 </div>
-                <div class="btn btnYellow btnRounded">
-                  <button type="submit" class="medium" style="background:var(--color-yellow);color:#fff;padding:13px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;border:none;cursor:pointer;">
+                <div style="margin-top: 10px;">
+                  <button type="submit" class="jbBoardPill jbBoardPill--solid" style="cursor: pointer;">
                     Confirm Campus Tour
                   </button>
                 </div>
@@ -143,5 +151,94 @@ import { SITE_INFO } from '../data/navigation';
     </div>
   </div>
 
-  <Subfooter variant="general" />
+  <!-- Matte Charcoal "Touring Jiddah" Band (Exact Visit-BFC Dark Split!) -->
+  <div id="touring-jiddah" class="jbTouringDarkBand">
+    <div class="container" style="max-width: 1040px;">
+      <h2 class="jbTouringDarkTitle" set:html={sc('Touring Jiddah')} />
+      <div class="jbTouringDarkGrid">
+        <div>
+          <h4 set:html={sc('Individual Family Tour')} />
+          <p>
+            One-on-one private family tours let parents walk through our Nursery wing, P.1–P.7 classrooms, Computer Lab, sunlit Campus Masjid, dining hall, and supervised boys’ and girls’ dormitories at their own pace — with direct Q&amp;A time alongside the Headteacher and Bursar.
+          </p>
+          <p>
+            Call <strong>{SITE_INFO.phone}</strong> or use the scheduling form above to reserve your preferred morning or afternoon slot.
+          </p>
+        </div>
+        <div>
+          <h4 set:html={sc('Open Days & Visitation')} />
+          <p>
+            Every term, Jiddah hosts welcoming Campus Open Days and our signature <strong>Annual Visitation &amp; Careers Day (Saturday, 27 March 2027)</strong> where prospective and enrolled families connect with teachers, mentors, and learners across our green Nsaggu grounds.
+          </p>
+          <div style="margin-top: 18px;">
+            <a href="/calendar" class="jbWhitePillBtn">VIEW 2027 TERM CALENDAR</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Vector Road Map + Live Interactive Google Map (ZERO Raw Brochure Crops!) -->
+  <div class="contentArea contentAreaMedium _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <div class="jbRoadmapLayout">
+          <div class="jbRoadmapVectorCard">
+            <img
+              src="/images/admissions/nsaggu-roadmap.svg"
+              alt="Official vector road map to Jiddah Islamic Schools along Nakawuka Road via Kinaawa, Kasenge, Nkungulutale, Nsaggu, and Munkabira"
+              width="920"
+              height="520"
+            />
+            <div class="jbRoadmapFooter">
+              <span><strong>Corridor:</strong> Nateete / Kyengera &rarr; Kinaawa &rarr; Kasenge &rarr; Nkungulutale &rarr; Nsaggu &rarr; Munkabira</span>
+              <a href="/transport-zones" class="jbRoadmapLink">View Van Zones</a>
+            </div>
+          </div>
+          <div class="jbRoadmapLiveCard">
+            <div class="jbRoadmapMeta">
+              <h4 set:html={sc('Nsaggu Main Campus Directions')} />
+              <p>
+                <strong>{SITE_INFO.formalName}</strong><br />
+                {SITE_INFO.addressLine1} &middot; {SITE_INFO.addressLine2}<br />
+                <strong>Admissions Desk:</strong> {SITE_INFO.phone} / {SITE_INFO.altPhone}
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 16px;">
+                <a href="https://maps.google.com/?q=Nsaggu,Nakawuka+Road,Wakiso,Uganda" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--solid" style="padding:9px 18px;">OPEN IN GOOGLE MAPS</a>
+                <a href="/admissions-portal" class="jbBoardPill jbBoardPill--outline" style="padding:9px 18px;">APPLY ONLINE</a>
+              </div>
+            </div>
+            <iframe
+              title="Jiddah Islamic Schools Nsaggu Nakawuka Road Map"
+              src="https://www.google.com/maps?q=Nsaggu,Nakawuka+Road,Wakiso,Uganda&output=embed"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+              class="jbRoadmapIframe"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Horizontal Admissions Quick Menu -->
+  <div class="contentArea contentAreaSmall _bg-white content-style jbQuickMenuBand">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <h2 class="jbNextHeading" style="text-align: center;" set:html={sc('Where will you explore next?')} />
+        <div class="quickMenuHolder jbQuickMenuBar">
+          <h5>Quick Menu</h5>
+          <div class="qmHolder">
+            <div class="mwPageBlock Menu"><div class="blockContents">
+              <ul>
+                {admQuickLinks.map(([href, label]) => (
+                  <li class="no-children"><a href={href}><span class="Title">{label}</span></a></li>
+                ))}
+              </ul>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </BaseLayout>

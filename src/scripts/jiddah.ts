@@ -332,4 +332,91 @@ export function initJiddah(): void {
       });
     });
   }
+
+  /* ---------- 10. Interactive 2027 UGX Budget Estimator (/school-fees) ---------- */
+  const feeCalc = document.querySelector<HTMLElement>('[data-jb-fee-calc]');
+  if (feeCalc) {
+    const levelSel = feeCalc.querySelector<HTMLSelectElement>('[data-calc-level]');
+    const resSel = feeCalc.querySelector<HTMLSelectElement>('[data-calc-res]');
+    const vanSel = feeCalc.querySelector<HTMLSelectElement>('[data-calc-van]');
+    const newChk = feeCalc.querySelector<HTMLInputElement>('[data-calc-new]');
+    const buyoutChk = feeCalc.querySelector<HTMLInputElement>('[data-calc-buyout]');
+    const ramChk = feeCalc.querySelector<HTMLInputElement>('[data-calc-ramadhan]');
+    const totalEl = feeCalc.querySelector<HTMLElement>('[data-calc-total]');
+    const linesEl = feeCalc.querySelector<HTMLElement>('[data-calc-lines]');
+
+    const fmt = (n: number) => 'UGX ' + n.toLocaleString('en-US');
+
+    const recalc = () => {
+      if (!levelSel || !resSel || !vanSel || !totalEl || !linesEl) return;
+      const lvl = levelSel.value;
+      const boardingOnly = lvl === 'p6' || lvl === 'p7' || lvl === 'tahfeedh';
+      const dayOpt = resSel.querySelector<HTMLOptionElement>('option[value="day"]');
+      if (dayOpt) dayOpt.disabled = boardingOnly;
+      if (boardingOnly) resSel.value = 'boarding';
+
+      const isBoarding = resSel.value === 'boarding';
+      vanSel.disabled = isBoarding;
+      if (isBoarding) vanSel.value = '0';
+
+      const items: [string, number][] = [];
+
+      if (lvl === 'tahfeedh' && newChk?.checked) {
+        items.push(['Tahfeedh New Comer Complete Package (22 items)', 1476600]);
+      } else {
+        const tuitionMap: Record<string, { day: number; boarding: number }> = {
+          nursery: { day: 250000, boarding: 550000 },
+          lower: { day: 300000, boarding: 650000 },
+          p5: { day: 350000, boarding: 750000 },
+          p6: { day: 750000, boarding: 750000 },
+          p7: { day: 750000, boarding: 750000 },
+          tahfeedh: { day: 750000, boarding: 750000 },
+        };
+        const tFee = isBoarding ? tuitionMap[lvl].boarding : tuitionMap[lvl].day;
+        items.push([isBoarding ? 'Termly Boarding Tuition' : 'Termly Day Tuition', tFee]);
+
+        if (lvl === 'nursery') items.push(['Nursery Campus Stationery Package', 50000]);
+        if (lvl === 'p6') items.push(['Primary 6 UMEA IPLE Exam Fees', 125000]);
+        if (lvl === 'p7') items.push(['Primary 7 UNEB PLE & Mock Fees', 150000]);
+
+        if (newChk?.checked) {
+          items.push(['Interview (20k) + Admission Form (30k)', 50000]);
+          items.push([isBoarding ? 'Complete Boarding Uniform & Weekend Set' : 'Complete Day Scholar Uniform Set', isBoarding ? 240000 : 190000]);
+        }
+      }
+
+      if (buyoutChk?.checked) {
+        const buyoutAmt = isBoarding ? 450000 : 210000;
+        items.push(['Optional Requirements Cash Buy-Out (Indicative)', buyoutAmt]);
+      }
+
+      const vanFee = !isBoarding ? Number(vanSel.value || 0) : 0;
+      if (vanFee > 0) items.push(['Day School Van Transport Zone', vanFee]);
+
+      if (ramChk?.checked) items.push(['Term 1 2027 Ramadhan Campus Care', 50000]);
+
+      const sum = items.reduce((acc, [, v]) => acc + v, 0);
+      totalEl.textContent = fmt(sum);
+      linesEl.innerHTML = items.map(([k, v]) => `<li><span>${k}</span><strong>${fmt(v)}</strong></li>`).join('');
+    };
+
+    [levelSel, resSel, vanSel, newChk, buyoutChk, ramChk].forEach((el) => {
+      el?.addEventListener('change', recalc);
+    });
+    recalc();
+  }
+
+  /* ---------- 11. Interactive Requirements Checklist Tabs (/requirements-and-buy-out) ---------- */
+  const reqTabsWrap = document.querySelector<HTMLElement>('[data-jb-req-tabs]');
+  if (reqTabsWrap) {
+    const btns = Array.from(reqTabsWrap.querySelectorAll<HTMLButtonElement>('[data-req-tab]'));
+    const panels = Array.from(reqTabsWrap.querySelectorAll<HTMLElement>('[data-req-panel]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.reqTab || 'boarding';
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.dataset.reqPanel === target));
+      });
+    });
+  }
 }
