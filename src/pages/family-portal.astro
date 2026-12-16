@@ -1,5 +1,6 @@
 ---
 import '../styles/fonts.css';
+import '../styles/custom-forms.css';
 import BrandCrest from '../components/BrandCrest.astro';
 ---
 
@@ -338,6 +339,9 @@ import BrandCrest from '../components/BrandCrest.astro';
     </nav>
 
     <script>
+      import { enhanceCustomSelects } from '../scripts/customSelect';
+      enhanceCustomSelects(document);
+
       interface ScholarData {
         id: string;
         name: string;
@@ -917,13 +921,17 @@ import BrandCrest from '../components/BrandCrest.astro';
       .fp-ar { font-family: "Amiri", Georgia, serif; font-size: 20px; color: #0F2E20; line-height: 1.45; }
 
       /* Finance Forms & Receipt */
-      .fp-toggle-row { display: flex; align-items: center; gap: 10px; background: #FAF8F2; border: 1px solid #E5DEC8; padding: 11px 14px; border-radius: 7px; font-size: 13.2px; margin-bottom: 14px; cursor: pointer; }
+      .fp-toggle-row { display: flex; align-items: center; gap: 10px; background: #FAF8F2; border: 1.5px solid #E5DEC8; padding: 11px 14px; border-radius: 8px; font-size: 13.2px; margin-bottom: 14px; cursor: pointer; transition: border-color 160ms ease; }
+      .fp-toggle-row:hover { border-color: #E57217; }
+      .fp-toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #E57217; flex-shrink: 0; cursor: pointer; }
       .fp-progress-wrap { margin-top: 16px; }
       .fp-progress-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; color: #3D4B44; }
       .fp-progress-bar { height: 11px; background: #E5ECE7; border-radius: 999px; overflow: hidden; }
       .fp-progress-fill { height: 100%; border-radius: 999px; transition: width 320ms ease; }
-      .fp-form label { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #24342C; margin: 10px 0 4px; }
-      .fp-form input, .fp-form select { width: 100%; padding: 10px 12px; border: 1.5px solid #CAD7CF; border-radius: 6px; font-size: 14px; font-family: inherit; background: #fff; color: #14221B; }
+      .fp-form label { display: block; font-size: 11.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #24342C; margin: 12px 0 6px; }
+      .fp-form input, .fp-form select { width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid #CFDAD3; border-radius: 7px; font-size: 14.5px; font-family: inherit; background: #fff; color: #14221B; box-shadow: 0 1px 2px rgba(15, 46, 32, 0.04); transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
+      .fp-form input:hover { border-color: #9FB5A8; background: #FCFDFC; }
+      .fp-form input:focus, .fp-form select:focus { outline: none; border-color: #E57217; box-shadow: 0 0 0 3.5px rgba(229, 114, 23, 0.16); }
       .fp-quick-amts { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
       .fp-quick-amts button { flex: 1; min-width: 90px; border: 1px solid #C6D6CC; background: #F4F8F5; color: #0F2E20; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 5px; cursor: pointer; }
       .fp-quick-amts button:hover { border-color: #E57217; color: #C25305; }

@@ -1,5 +1,6 @@
 ---
 import '../styles/fonts.css';
+import '../styles/custom-forms.css';
 import BrandLogo from '../components/BrandLogo.astro';
 ---
 
@@ -309,6 +310,9 @@ import BrandLogo from '../components/BrandLogo.astro';
     </footer>
 
     <script>
+      import { enhanceCustomSelects } from '../scripts/customSelect';
+      enhanceCustomSelects(document);
+
       const views: Record<string, HTMLElement | null> = {
         home: document.getElementById('sisViewHome'),
         apply: document.getElementById('sisViewApply'),
@@ -613,25 +617,42 @@ import BrandLogo from '../components/BrandLogo.astro';
         display: block;
         font-size: 12px;
         font-weight: 800;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.045em;
         text-transform: uppercase;
         color: #1A2C23;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
       }
       .ap-form input, .ap-form select, .ap-form textarea {
         width: 100%;
-        padding: 10px 13px;
-        border: 1.5px solid #CAD7CF;
-        border-radius: 5px;
-        font-size: 14px;
+        min-height: 46px;
+        padding: 10px 14px;
+        border: 1.5px solid #CFDAD3;
+        border-radius: 7px;
+        font-size: 14.5px;
         font-family: inherit;
         color: #14221B;
         background: #ffffff;
+        box-shadow: 0 1px 2px rgba(15, 46, 32, 0.04);
+        transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      }
+      .ap-form textarea {
+        min-height: 98px;
+        resize: vertical;
+      }
+      .ap-form input:hover, .ap-form textarea:hover {
+        border-color: #9FB5A8;
+        background: #FCFDFC;
       }
       .ap-form input:focus, .ap-form select:focus, .ap-form textarea:focus {
         outline: none;
         border-color: #E57217;
-        box-shadow: 0 0 0 3px rgba(229, 114, 23, 0.14);
+        box-shadow: 0 0 0 3.5px rgba(229, 114, 23, 0.16);
+      }
+      .ap-form input[type="date"] {
+        accent-color: #0F2E20;
+      }
+      .ap-form input::placeholder, .ap-form textarea::placeholder {
+        color: #798A81;
       }
       .ap-submit {
         margin-top: 6px;
