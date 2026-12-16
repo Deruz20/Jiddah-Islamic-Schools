@@ -95,11 +95,16 @@ try {
   });
   assert(brokenDeskImgs.length === 0, `Broken images on desktop: ${brokenDeskImgs.join(', ')}`);
 
-  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-showroom.png') });
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-storefront.png') });
 
-  // Switch to Four Houses Sports -> MADIINAH -> Back Print
+  // Switch to Four Houses Sports -> scroll to 3D Spotlight -> MADIINAH -> Back Print
   await page.click('[data-cat="sports"]');
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(350);
+  await page.evaluate(() => {
+    const el = document.getElementById('showroom');
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 122);
+  });
+  await page.waitForTimeout(350);
   await page.click('[data-variant-idx="1"]'); // MADIINAH Red
   await page.waitForTimeout(450);
   await page.click('#ssViewBack');
@@ -107,12 +112,27 @@ try {
 
   const sloganText = await page.locator('#ssSloganBar').textContent();
   assert(sloganText?.includes('MADIINAH') && sloganText?.includes('loose'), `Unexpected slogan text: ${sloganText}`);
-  const backImgOk = await page.evaluate(() => {
+  const backImgState = await page.evaluate(() => {
     const img = document.getElementById('ssGarmentImg');
-    return img && img.src.includes('sports-madiinah-girls-back.webp') && img.naturalWidth > 0;
+    return { src: img?.src || '', w: img?.naturalWidth || 0, activeView: document.getElementById('ssViewBack')?.className || '' };
   });
-  assert(backImgOk, 'MADIINAH back print cutout failed to load');
+  assert(
+    backImgState.src.includes('sports-madiinah-girls-back.webp') && backImgState.w > 0,
+    `MADIINAH back print cutout failed to load: ${JSON.stringify(backImgState)}`
+  );
   await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-showroom-back.png') });
+
+  // Also capture clean Front Spotlight view of Daily Dress
+  await page.click('[data-cat="all"]');
+  await page.waitForTimeout(300);
+  await page.click('[data-inspect-card="daily-girls-dress"]');
+  await page.waitForTimeout(550);
+  await page.evaluate(() => {
+    const el = document.getElementById('showroom');
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 122);
+  });
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-showroom.png') });
 
   // Add MADIINAH shirt to Reserve List
   await page.click('#ssAddReserveBtn');
@@ -189,7 +209,10 @@ try {
   await mobPage.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
   await mobPage.route('https://fonts.gstatic.com/**', (route) => route.fulfill({ status: 200, contentType: 'font/woff2', body: '' }));
   const mobErrors = [];
-  mobPage.on('console', (m) => { if (m.type() === 'error') mobErrors.push(m.text()); });
+  // Ignore external CDN/tether blips outside localhost while strictly catching every local or JS error
+  mobPage.on('console', (m) => {
+    if (m.type() === 'error' && !m.text().includes('ERR_NETWORK_CHANGED')) mobErrors.push(m.text());
+  });
   mobPage.on('pageerror', (e) => mobErrors.push(String(e)));
 
   const cdp = await mobCtx.newCDPSession(mobPage);

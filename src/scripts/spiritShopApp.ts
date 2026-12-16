@@ -29,7 +29,7 @@ export function initSpiritShop(): void {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // ── Mount Three.js Lit Stage (Code-Split Async After First Paint) ───────
+  // ── Mount Bright Luxury 3D Studio Stage (Code-Split Async) ───────────────
   const stageEl = document.getElementById('ssStage');
   let stage3d: SpiritStageController | null = null;
   let pendingAccentHex = UNIFORM_PRODUCTS[0].stageAccent;
@@ -39,12 +39,12 @@ export function initSpiritShop(): void {
         stage3d = mountSpiritStage3D(stageEl);
         stage3d?.setAccentColor(pendingAccentHex);
       })
-      .catch(() => {
-        // Graceful fallback: CSS radial studio lighting & shadows already active
-      });
+      .catch(() => {});
   }
 
-  // ── Showroom State ───────────────────────────────────────────────────────
+  // ── Store & Showroom State ───────────────────────────────────────────────
+  let activeCategory: ShopCategory = 'all';
+  let activeAudience: 'all' | 'Girls' | 'Boys' = 'all';
   let filteredProducts: UniformProduct[] = [...UNIFORM_PRODUCTS];
   let activeProductId = UNIFORM_PRODUCTS[0].id;
   let activeVariantIdx = 0;
@@ -52,6 +52,7 @@ export function initSpiritShop(): void {
   let activeSize = UNIFORM_PRODUCTS[0].sizesPlaceholder[1] || UNIFORM_PRODUCTS[0].sizesPlaceholder[0];
   let activeQty = 1;
   let activeSwapTl: gsap.core.Timeline | null = null;
+  const cardVariantSelection = new Map<string, number>();
 
   // ── Dressing Room State ──────────────────────────────────────────────────
   let drGender: 'girl' | 'boy' = 'girl';
@@ -61,10 +62,12 @@ export function initSpiritShop(): void {
   let drReserveSize = PLACEHOLDER_SIZES[1];
   let drSwapTl: gsap.core.Timeline | null = null;
 
-  // ── Reserve List State ───────────────────────────────────────────────────
+  // ── Reserve Bag State ────────────────────────────────────────────────────
   let reserveItems: ReserveEntry[] = loadReserveItems();
 
   // ── DOM References ───────────────────────────────────────────────────────
+  const productGridEl = document.getElementById('ssProductGrid');
+  const catalogCountEl = document.getElementById('ssCatalogCount');
   const garmentWrap = document.getElementById('ssGarmentWrap');
   const garmentImg = document.getElementById('ssGarmentImg') as HTMLImageElement | null;
   const stageShadow = document.getElementById('ssStageShadow');
@@ -91,7 +94,6 @@ export function initSpiritShop(): void {
   const conceptNotice = document.getElementById('ssConceptNotice');
   const addReserveBtn = document.getElementById('ssAddReserveBtn') as HTMLButtonElement | null;
   const tryOnBtn = document.getElementById('ssTryOnBtn');
-  const railEl = document.getElementById('ssRail');
 
   const drModelImg = document.getElementById('ssDrModelImg') as HTMLImageElement | null;
   const drConceptPill = document.getElementById('ssDrConceptPill');
@@ -117,7 +119,7 @@ export function initSpiritShop(): void {
 
   let toastTimer = 0;
 
-  // ── Pointer 3D Depth Parallax (Desktop Fine Pointer Only) ────────────────
+  // ── 3D Pointer Depth Parallax (Desktop Fine Pointer Only) ────────────────
   if (stageEl && garmentWrap && finePointer && !reducedMotion) {
     const qRotY = gsap.quickTo(garmentWrap, 'rotationY', { duration: 0.45, ease: 'power3.out' });
     const qRotX = gsap.quickTo(garmentWrap, 'rotationX', { duration: 0.45, ease: 'power3.out' });
@@ -144,12 +146,11 @@ export function initSpiritShop(): void {
     });
   }
 
-  // Subtle idle float on garment cutout (desktop fine-pointer only; zero continuous composite cost on mobile)
   let idleFloatTween: gsap.core.Tween | null = null;
   if (garmentImg && finePointer && !reducedMotion) {
     idleFloatTween = gsap.to(garmentImg, {
-      y: -8,
-      duration: 2.6,
+      y: -7,
+      duration: 2.8,
       ease: 'sine.inOut',
       yoyo: true,
       repeat: -1,
@@ -185,9 +186,92 @@ export function initSpiritShop(): void {
   function saveReserveItems(): void {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(reserveItems));
-    } catch {
-      // Ignore storage quota errors in restricted browsing modes
+    } catch {}
+  }
+
+  function applyFilters(): void {
+    filteredProducts = UNIFORM_PRODUCTS.filter((p) => {
+      const catOk = activeCategory === 'all' || p.category === activeCategory;
+      const audOk =
+        activeAudience === 'all' ||
+        p.audience === activeAudience ||
+        p.audience === 'Girls & Boys';
+      return catOk && audOk;
+    });
+    if (filteredProducts.length > 0 && !filteredProducts.some((p) => p.id === activeProductId)) {
+      activeProductId = filteredProducts[0].id;
+      activeVariantIdx = cardVariantSelection.get(activeProductId) || 0;
+      activeView = 'front';
     }
+    renderCatalogGrid();
+    renderShowroom(true);
+  }
+
+  function renderCatalogGrid(): void {
+    if (!productGridEl) return;
+    if (catalogCountEl) {
+      catalogCountEl.textContent = `${filteredProducts.length} ${filteredProducts.length === 1 ? 'Piece' : 'Pieces'}`;
+    }
+
+    productGridEl.innerHTML = filteredProducts
+      .map((p) => {
+        const vIdx = cardVariantSelection.get(p.id) || 0;
+        const v = p.variants[vIdx] || p.variants[0];
+        const isSelected = p.id === activeProductId;
+        const badgeText = p.isConcept
+          ? 'Concept preview'
+          : p.category === 'sports'
+          ? 'Four Houses'
+          : p.audience;
+
+        const swatchesHtml =
+          p.variants.length > 1
+            ? `<div class="ss-card-swatches" aria-label="Variants for ${escapeHtml(p.name)}">
+                ${p.variants
+                  .map(
+                    (variant, idx) => `
+                      <button
+                        type="button"
+                        class="ss-mini-swatch ${idx === vIdx ? 'is-active' : ''}"
+                        style="background:${variant.swatch || '#0d2618'}"
+                        title="${escapeHtml(variant.label)}"
+                        aria-label="${escapeHtml(variant.label)}"
+                        data-card-swatch-product="${p.id}"
+                        data-card-swatch-idx="${idx}"
+                      ></button>
+                    `
+                  )
+                  .join('')}
+              </div>`
+            : '';
+
+        return `
+          <article class="ss-card ${isSelected ? 'is-selected' : ''}" data-card-id="${p.id}">
+            <div class="ss-card-media" data-select-product="${p.id}">
+              <span class="ss-card-badge ${p.isConcept ? 'ss-card-badge--concept' : ''}">${escapeHtml(badgeText)}</span>
+              <img class="ss-card-img" src="${v.frontImage}" alt="${escapeHtml(p.name)}" decoding="async" />
+              <div class="ss-card-quickbar">
+                <button type="button" class="ss-card-qbtn" data-inspect-card="${p.id}">Inspect 3D</button>
+                <button
+                  type="button"
+                  class="ss-card-qbtn ss-card-qbtn--primary"
+                  data-quick-reserve="${p.id}"
+                  ${!p.reservable || p.isConcept ? 'disabled' : ''}
+                >${p.isConcept ? 'Not Reservable' : 'Reserve'}</button>
+              </div>
+            </div>
+            <div class="ss-card-body">
+              <div class="ss-card-topmeta">
+                <span class="ss-card-aud">${escapeHtml(p.audience)} · ${escapeHtml(p.tag.split('·')[0].trim())}</span>
+                ${swatchesHtml}
+              </div>
+              <h2 class="ss-card-title" data-select-product="${p.id}">${escapeHtml(p.name)}</h2>
+              <div class="ss-card-price">${escapeHtml(p.pricePlaceholder)}</div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
   }
 
   function swapStageImage(nextSrc: string, nextAlt: string, accentHex: string, animate = true): void {
@@ -195,9 +279,13 @@ export function initSpiritShop(): void {
     pendingAccentHex = accentHex;
     stage3d?.setAccentColor(accentHex);
 
-    if (!animate || reducedMotion) {
-      garmentImg.src = nextSrc;
-      garmentImg.alt = nextAlt;
+    // Always commit src & alt synchronously so rapid clicks or throttled devices never show a stale garment
+    const changed = !garmentImg.src.endsWith(nextSrc);
+    garmentImg.src = nextSrc;
+    garmentImg.alt = nextAlt;
+
+    if (!animate || reducedMotion || !changed) {
+      gsap.set(garmentImg, { opacity: 1, y: 0, scale: 1 });
       return;
     }
 
@@ -212,31 +300,18 @@ export function initSpiritShop(): void {
     });
     activeSwapTl = tl;
 
-    tl.to(garmentImg, {
-      opacity: 0,
-      y: -14,
-      scale: 0.95,
-      duration: 0.14,
-      ease: 'power2.in',
-    });
-
-    if (stageShadow) {
-      tl.to(stageShadow, { scaleX: 0.74, opacity: 0.35, duration: 0.14, ease: 'power2.in' }, '<');
-    }
-
-    tl.add(() => {
-      garmentImg.src = nextSrc;
-      garmentImg.alt = nextAlt;
-    });
-
     tl.fromTo(
       garmentImg,
-      { opacity: 0, y: 18, scale: 0.96 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: 'power3.out' }
+      { opacity: 0.2, y: 16, scale: 0.955 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: 'power3.out', overwrite: 'auto' }
     );
-
     if (stageShadow) {
-      tl.to(stageShadow, { scaleX: 1, opacity: 1, duration: 0.26, ease: 'power3.out' }, '<');
+      tl.fromTo(
+        stageShadow,
+        { scaleX: 0.76, opacity: 0.45 },
+        { scaleX: 1, opacity: 1, duration: 0.32, ease: 'power3.out', overwrite: 'auto' },
+        '<'
+      );
     }
   }
 
@@ -252,26 +327,22 @@ export function initSpiritShop(): void {
 
     swapStageImage(imgSrc, imgAlt, accent, animateStage);
 
-    // Preload back image silently when available so flip is instantaneous
     if (variant.backImage) {
       const preload = new Image();
       preload.src = variant.backImage;
     }
 
-    // Stage HUD chips & Front/Back toggle
     if (stageChip) {
       if (product.isConcept) {
         stageChip.textContent = 'Concept preview · Not reservable';
         stageChip.classList.add('ss-stage-chip--concept');
       } else {
-        stageChip.textContent = `Real Garment Cutout · ${product.audience}`;
+        stageChip.textContent = `Studio Packshot · ${product.audience}`;
         stageChip.classList.remove('ss-stage-chip--concept');
       }
     }
 
-    if (viewToggle) {
-      viewToggle.hidden = !hasBack;
-    }
+    if (viewToggle) viewToggle.hidden = !hasBack;
     viewFrontBtn?.classList.toggle('is-active', activeView === 'front');
     viewBackBtn?.classList.toggle('is-active', activeView === 'back');
     viewFrontBtn?.setAttribute('aria-pressed', String(activeView === 'front'));
@@ -291,7 +362,6 @@ export function initSpiritShop(): void {
       stageCounter.textContent = `${String(Math.max(0, posIdx) + 1).padStart(2, '0')} / ${String(filteredProducts.length).padStart(2, '0')}`;
     }
 
-    // Spec card metadata
     if (specAudience) specAudience.textContent = product.audience;
     if (specTag) {
       specTag.textContent = product.tag;
@@ -310,7 +380,6 @@ export function initSpiritShop(): void {
       specFabric.innerHTML = product.fabricNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join('');
     }
 
-    // Variants / House swatches
     if (variantsWrap && swatchRow) {
       if (product.variants.length > 1) {
         variantsWrap.hidden = false;
@@ -335,9 +404,10 @@ export function initSpiritShop(): void {
       }
     }
 
-    // Placeholder size chips
     if (!product.sizesPlaceholder.includes(activeSize)) {
-      activeSize = product.sizesPlaceholder[Math.min(1, product.sizesPlaceholder.length - 1)] || product.sizesPlaceholder[0];
+      activeSize =
+        product.sizesPlaceholder[Math.min(1, product.sizesPlaceholder.length - 1)] ||
+        product.sizesPlaceholder[0];
     }
     if (sizeGrid) {
       sizeGrid.innerHTML = product.sizesPlaceholder
@@ -359,62 +429,45 @@ export function initSpiritShop(): void {
     if (qtyMinus) qtyMinus.disabled = !product.reservable;
     if (qtyPlus) qtyPlus.disabled = !product.reservable;
 
-    // Concept preview vs Reservable action state
-    if (conceptNotice) {
-      conceptNotice.hidden = !product.isConcept;
-    }
+    if (conceptNotice) conceptNotice.hidden = !product.isConcept;
     if (addReserveBtn) {
       if (!product.reservable || product.isConcept) {
         addReserveBtn.disabled = true;
         addReserveBtn.textContent = 'Concept Preview — Not Reservable';
       } else {
         addReserveBtn.disabled = false;
-        addReserveBtn.textContent = 'Add to Campus Reserve List';
+        addReserveBtn.textContent = 'Add to Fitting Bag';
       }
     }
 
-    renderRail();
+    // Highlight active card in grid
+    productGridEl?.querySelectorAll<HTMLElement>('[data-card-id]').forEach((card) => {
+      card.classList.toggle('is-selected', card.dataset.cardId === product.id);
+    });
   }
 
-  function renderRail(): void {
-    if (!railEl) return;
-    railEl.innerHTML = filteredProducts
-      .map((p) => {
-        const isCurrent = p.id === activeProductId;
-        const thumb = p.variants[0].frontImage;
-        return `
-          <button
-            type="button"
-            class="ss-rail-card ${isCurrent ? 'is-active' : ''}"
-            data-product-id="${p.id}"
-            aria-current="${isCurrent ? 'true' : 'false'}"
-          >
-            <div class="ss-rail-thumb">
-              <img src="${thumb}" alt="${escapeHtml(p.name)}" decoding="async" />
-            </div>
-            <div class="ss-rail-name">${escapeHtml(p.name)}</div>
-            <div class="ss-rail-aud">${escapeHtml(p.isConcept ? 'Concept Preview' : p.audience)}</div>
-          </button>
-        `;
-      })
-      .join('');
-  }
-
-  function selectProduct(id: string, variantIdx = 0, view: 'front' | 'back' = 'front'): void {
+  function selectProduct(id: string, variantIdx = 0, view: 'front' | 'back' = 'front', scrollToStage = false): void {
     const exists = UNIFORM_PRODUCTS.find((p) => p.id === id);
     if (!exists) return;
     activeProductId = id;
     activeVariantIdx = Math.min(variantIdx, exists.variants.length - 1);
+    cardVariantSelection.set(id, activeVariantIdx);
     activeView = view;
     activeQty = 1;
     renderShowroom(true);
+    if (scrollToStage) {
+      document.getElementById('showroom')?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    }
   }
 
   function stepProduct(delta: number): void {
     if (filteredProducts.length === 0) return;
     const idx = filteredProducts.findIndex((p) => p.id === activeProductId);
     const nextIdx = (idx + delta + filteredProducts.length) % filteredProducts.length;
-    selectProduct(filteredProducts[nextIdx].id, 0, 'front');
+    const nextProd = filteredProducts[nextIdx];
+    selectProduct(nextProd.id, cardVariantSelection.get(nextProd.id) || 0, 'front');
   }
 
   // ── Virtual Dressing Room Render ─────────────────────────────────────────
@@ -427,9 +480,8 @@ export function initSpiritShop(): void {
     const genderLabel = drGender === 'girl' ? 'Girl' : 'Boy';
     const ageLabel = drAge === 'young' ? 'Nursery & Lower (Ages 4–8)' : 'Upper Primary (Ages 9–13)';
     const houseObj = HOUSE_OPTIONS.find((h) => h.key === drHouse) || HOUSE_OPTIONS[0];
-    const imgAlt = `AI-generated illustration of a fictional ${genderLabel} scholar (${ageLabel}) wearing ${setMeta.label}${isSports ? ` — ${houseObj.label} House` : ''}`;
+    const imgAlt = `AI-generated illustration of ${genderLabel}'s ${setMeta.label}${isSports ? ` — ${houseObj.label} House` : ''} (${ageLabel})`;
 
-    // Update active buttons
     root.querySelectorAll<HTMLButtonElement>('[data-dr-gender]').forEach((btn) => {
       const on = btn.dataset.drGender === drGender;
       btn.classList.toggle('is-active', on);
@@ -455,19 +507,20 @@ export function initSpiritShop(): void {
     if (drConceptPill) drConceptPill.hidden = !isConcept;
 
     if (drModelImg) {
-      if (!animate || reducedMotion) {
-        drModelImg.src = imgSrc;
-        drModelImg.alt = imgAlt;
+      const changed = !drModelImg.src.endsWith(imgSrc);
+      drModelImg.src = imgSrc;
+      drModelImg.alt = imgAlt;
+      if (!animate || reducedMotion || !changed) {
+        gsap.set(drModelImg, { opacity: 1, scale: 1 });
       } else {
         drSwapTl?.kill();
         const tl = gsap.timeline();
         drSwapTl = tl;
-        tl.to(drModelImg, { opacity: 0.15, scale: 0.985, duration: 0.14, ease: 'power2.in' });
-        tl.add(() => {
-          drModelImg.src = imgSrc;
-          drModelImg.alt = imgAlt;
-        });
-        tl.to(drModelImg, { opacity: 1, scale: 1, duration: 0.28, ease: 'power2.out' });
+        tl.fromTo(
+          drModelImg,
+          { opacity: 0.3, scale: 0.98 },
+          { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out', overwrite: 'auto' }
+        );
       }
     }
 
@@ -515,7 +568,6 @@ export function initSpiritShop(): void {
         .join('');
     }
 
-    // Reserve Full Look button vs Tahfeedh Concept Preview lock
     if (drConceptNotice) drConceptNotice.hidden = !isConcept;
     if (drReserveAllBtn) {
       if (isConcept) {
@@ -528,7 +580,7 @@ export function initSpiritShop(): void {
     }
   }
 
-  // ── Reserve List Drawer Logic ────────────────────────────────────────────
+  // ── Reserve Bag Drawer Logic ─────────────────────────────────────────────
   function addToReserve(product: UniformProduct, variantIdx: number, size: string, qty: number): boolean {
     if (!product.reservable || product.isConcept) {
       showToast('Concept preview items cannot be reserved.');
@@ -537,9 +589,8 @@ export function initSpiritShop(): void {
     const variant = product.variants[variantIdx] || product.variants[0];
     const key = `${product.id}__${variant.id}__${size}`;
     const existing = reserveItems.find((item) => item.key === key);
-    if (existing) {
-      existing.qty += qty;
-    } else {
+    if (existing) existing.qty += qty;
+    else {
       reserveItems.push({
         key,
         productId: product.id,
@@ -560,7 +611,6 @@ export function initSpiritShop(): void {
     if (reserveBadge) reserveBadge.textContent = String(totalCount);
 
     if (!reserveListEl || !reserveEmptyEl) return;
-
     if (reserveItems.length === 0) {
       reserveEmptyEl.hidden = false;
       reserveListEl.innerHTML = '';
@@ -605,21 +655,67 @@ export function initSpiritShop(): void {
   // ── Event Bindings ───────────────────────────────────────────────────────
   root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = (btn.dataset.cat || 'all') as ShopCategory;
+      activeCategory = (btn.dataset.cat || 'all') as ShopCategory;
       root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => {
-        const on = b.dataset.cat === cat;
+        const on = b.dataset.cat === activeCategory;
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', String(on));
       });
-      filteredProducts =
-        cat === 'all' ? [...UNIFORM_PRODUCTS] : UNIFORM_PRODUCTS.filter((p) => p.category === cat);
-      if (filteredProducts.length > 0 && !filteredProducts.some((p) => p.id === activeProductId)) {
-        activeProductId = filteredProducts[0].id;
-        activeVariantIdx = 0;
-        activeView = 'front';
-      }
-      renderShowroom(true);
+      applyFilters();
     });
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-aud]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeAudience = (btn.dataset.aud || 'all') as 'all' | 'Girls' | 'Boys';
+      root.querySelectorAll<HTMLButtonElement>('[data-aud]').forEach((b) => {
+        const on = b.dataset.aud === activeAudience;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      applyFilters();
+    });
+  });
+
+  // Luxury Product Grid delegation (Swatch Switch / Inspect 3D / Quick Reserve / Card Click)
+  productGridEl?.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+
+    const swatchBtn = target.closest<HTMLButtonElement>('[data-card-swatch-product]');
+    if (swatchBtn) {
+      e.stopPropagation();
+      const pid = swatchBtn.dataset.cardSwatchProduct || '';
+      const vIdx = Number(swatchBtn.dataset.cardSwatchIdx || 0);
+      cardVariantSelection.set(pid, vIdx);
+      renderCatalogGrid();
+      if (pid === activeProductId) {
+        activeVariantIdx = vIdx;
+        renderShowroom(true);
+      }
+      return;
+    }
+
+    const reserveBtn = target.closest<HTMLButtonElement>('[data-quick-reserve]');
+    if (reserveBtn) {
+      e.stopPropagation();
+      const pid = reserveBtn.dataset.quickReserve || '';
+      const prod = UNIFORM_PRODUCTS.find((p) => p.id === pid);
+      if (!prod) return;
+      const vIdx = cardVariantSelection.get(pid) || 0;
+      const defaultSize = prod.sizesPlaceholder[Math.min(1, prod.sizesPlaceholder.length - 1)] || prod.sizesPlaceholder[0];
+      if (addToReserve(prod, vIdx, defaultSize, 1)) {
+        showToast(`Added ${prod.name} to Nsaggu Fitting Bag`);
+      }
+      return;
+    }
+
+    const inspectBtn = target.closest<HTMLElement>('[data-inspect-card], [data-select-product]');
+    if (inspectBtn) {
+      const pid = inspectBtn.dataset.inspectCard || inspectBtn.dataset.selectProduct || '';
+      if (pid) {
+        selectProduct(pid, cardVariantSelection.get(pid) || 0, 'front', true);
+      }
+    }
   });
 
   document.getElementById('ssPrevBtn')?.addEventListener('click', () => stepProduct(-1));
@@ -643,6 +739,8 @@ export function initSpiritShop(): void {
     const idx = Number(btn.dataset.variantIdx || 0);
     if (idx === activeVariantIdx) return;
     activeVariantIdx = idx;
+    cardVariantSelection.set(activeProductId, idx);
+    renderCatalogGrid();
     renderShowroom(true);
   });
 
@@ -670,7 +768,7 @@ export function initSpiritShop(): void {
   addReserveBtn?.addEventListener('click', () => {
     const product = getActiveProduct();
     if (addToReserve(product, activeVariantIdx, activeSize, activeQty)) {
-      showToast(`Added ${product.name} to Nsaggu Fitting Reserve List`);
+      showToast(`Added ${product.name} to Nsaggu Fitting Bag`);
     }
   });
 
@@ -684,9 +782,7 @@ export function initSpiritShop(): void {
     else if (product.category === 'sports') {
       drSet = 'sports';
       const activeVar = product.variants[activeVariantIdx];
-      if (activeVar && HOUSE_OPTIONS.some((h) => h.key === activeVar.id)) {
-        drHouse = activeVar.id;
-      }
+      if (activeVar && HOUSE_OPTIONS.some((h) => h.key === activeVar.id)) drHouse = activeVar.id;
     } else if (product.category === 'weekend') drSet = 'weekend';
     else if (product.category === 'tahfeedh') drSet = 'tahfeedh';
     else if (product.id === 'sports-girls-veil') drSet = 'sports';
@@ -697,15 +793,6 @@ export function initSpiritShop(): void {
     document.getElementById('dressing-room')?.scrollIntoView({
       behavior: reducedMotion ? 'auto' : 'smooth',
     });
-  });
-
-  railEl?.addEventListener('click', (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-product-id]');
-    if (!btn) return;
-    const id = btn.dataset.productId;
-    if (id && id !== activeProductId) {
-      selectProduct(id, 0, 'front');
-    }
   });
 
   // Dressing Room controls
@@ -743,17 +830,21 @@ export function initSpiritShop(): void {
     if (!btn) return;
     const prodId = btn.dataset.inspectProduct || '';
     const vIdx = Number(btn.dataset.inspectVariant || 0);
-    // Reset category filter to 'all' so the piece is always visible on the rail
-    filteredProducts = [...UNIFORM_PRODUCTS];
+    activeCategory = 'all';
+    activeAudience = 'all';
     root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => {
       const on = b.dataset.cat === 'all';
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    selectProduct(prodId, vIdx, 'front');
-    document.getElementById('showroom')?.scrollIntoView({
-      behavior: reducedMotion ? 'auto' : 'smooth',
+    root.querySelectorAll<HTMLButtonElement>('[data-aud]').forEach((b) => {
+      const on = b.dataset.aud === 'all';
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', String(on));
     });
+    filteredProducts = [...UNIFORM_PRODUCTS];
+    renderCatalogGrid();
+    selectProduct(prodId, vIdx, 'front', true);
   });
 
   drReserveAllBtn?.addEventListener('click', () => {
@@ -775,7 +866,7 @@ export function initSpiritShop(): void {
       if (addToReserve(prod, vIdx, size, 1)) added++;
     }
     if (added > 0) {
-      showToast(`Reserved ${added} pieces for Nsaggu Campus fitting`);
+      showToast(`Added ${added} pieces to Nsaggu Fitting Bag`);
       openDrawer();
     }
   });
@@ -785,9 +876,7 @@ export function initSpiritShop(): void {
   drawerClose?.addEventListener('click', closeDrawer);
   drawerBackdrop?.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawerEl?.classList.contains('is-open')) {
-      closeDrawer();
-    }
+    if (e.key === 'Escape' && drawerEl?.classList.contains('is-open')) closeDrawer();
   });
 
   reserveListEl?.addEventListener('click', (e) => {
@@ -807,9 +896,8 @@ export function initSpiritShop(): void {
       if (item) item.qty = Math.min(10, item.qty + 1);
     } else if (del) {
       reserveItems = reserveItems.filter((i) => i.key !== del);
-    } else {
-      return;
-    }
+    } else return;
+
     saveReserveItems();
     renderReserveDrawer();
   });
@@ -837,7 +925,7 @@ export function initSpiritShop(): void {
     showToast(`Fitting Slip ${code} ready for Nsaggu Campus Store`);
   });
 
-  // Initial Hydrate
+  renderCatalogGrid();
   renderShowroom(false);
   renderDressingRoom(false);
   renderReserveDrawer();
