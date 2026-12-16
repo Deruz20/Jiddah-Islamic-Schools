@@ -4857,6 +4857,11 @@ body.accessibility-reduce-motion [data-aos] {
   border-bottom: 2px solid rgba(242, 184, 48, 0.35);
   overflow: hidden;
 }
+.mwPageBlock:has(.pageBanner) + .mwPageBlock .jbAyahBand,
+.contentArea > .jbAyahBand:first-child {
+  padding-top: 94px;
+  padding-bottom: 62px;
+}
 .jbAyahBand::before {
   content: "";
   position: absolute;
@@ -5267,4 +5272,297 @@ body.accessibility-reduce-motion [data-aos] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px 14px;
   }
+}
+
+/* ---------- 14. Faith & Tarbiyah Sacred Editorial Architecture (Kicker Blocks, Masjid Sanctuary Sheet, Tarbiyah Corner, Underline Tab Cards) ---------- */
+.jbFaithIntroGrid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 44px;
+  align-items: center;
+  margin-bottom: 68px;
+}
+.jbFaithIntroCopy { text-align: center; }
+.jbFaithIntroCopy h3 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: clamp(24px, 2.5vw, 31px) !important;
+  color: #14221B !important;
+  margin-bottom: 18px !important;
+}
+.jbFaithIntroCopy p {
+  font-size: 15.5px !important;
+  line-height: 1.74 !important;
+  color: #36433D !important;
+  margin-bottom: 14px !important;
+}
+.jbFaithIntroImg img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 18px 42px rgba(10, 34, 21, 0.14);
+}
+
+/* Hairline-Framed Kicker Editorial Blocks (Sacred Editorial Signature) */
+.jbKickerStack { display: flex; flex-direction: column; gap: 58px; }
+.jbKickerBlock {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  align-items: center;
+}
+.jbKickerImg { position: relative; z-index: 2; }
+.jbKickerImg img {
+  display: block;
+  width: 100%;
+  height: 335px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 16px 38px rgba(10, 34, 21, 0.15);
+}
+.jbKickerBox {
+  position: relative;
+  z-index: 1;
+  background: #ffffff;
+  border: 1px solid #E5EAE7;
+  padding: 40px 38px 40px 64px;
+  margin-left: -34px;
+}
+.jbKickerBlock--reverse .jbKickerImg { order: 2; }
+.jbKickerBlock--reverse .jbKickerBox {
+  order: 1;
+  margin-left: 0;
+  margin-right: -34px;
+  padding: 40px 64px 40px 38px;
+}
+.jbKickerLabel {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #14221B;
+  margin-bottom: 12px;
+}
+.jbKickerGold {
+  font-weight: 700 !important;
+  font-size: 16px !important;
+  line-height: 1.58 !important;
+  color: #C47A0B !important;
+  margin-bottom: 12px !important;
+}
+.jbKickerBox p {
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #36433D !important;
+  margin-bottom: 12px !important;
+}
+
+/* 4-Col Faith Reflection Quote Strip */
+.jbFaithQuotesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.jbFaithQuotesGrid blockquote {
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  color: #2E3B35 !important;
+  text-align: center !important;
+  position: relative;
+}
+.jbFaithQuotesGrid blockquote::before,
+.jbFaithQuotesGrid blockquote::after {
+  display: none !important;
+  content: none !important;
+}
+.jbFaithQuotesGrid blockquote p {
+  font-style: italic !important;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  color: #2E3B35 !important;
+  margin: 0 !important;
+}
+.jbFaithQuotesGrid blockquote strong {
+  color: #B87209 !important;
+  font-weight: 700 !important;
+}
+.jbFaithQuotesGrid cite {
+  display: block;
+  margin-top: 12px;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 13px;
+  color: #4E5B55;
+}
+
+/* Elevated White Sanctuary Card on Gray Backdrop ("The Campus Masjid of Nsaggu") */
+.jbSanctuarySheet {
+  background: #ffffff;
+  border: 1px solid #E4E9E6;
+  border-radius: 6px;
+  padding: 56px 52px;
+  box-shadow: 0 22px 54px rgba(10, 34, 21, 0.08);
+}
+.jbSanctuaryHead { text-align: center; margin-bottom: 44px; }
+.jbSanctuaryHead h3 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: clamp(25px, 2.8vw, 34px) !important;
+  color: #14221B !important;
+  margin-bottom: 6px !important;
+}
+.jbSanctuaryHead p {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: 18px !important;
+  color: #B87209 !important;
+  margin: 0 !important;
+}
+.jbSanctuaryRow {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 38px;
+  align-items: center;
+  margin-bottom: 48px;
+}
+.jbSanctuaryRow--rev { grid-template-columns: 1.08fr 0.92fr; }
+.jbSanctuaryText {
+  border: 1px solid #ECEFED;
+  padding: 30px 28px;
+  text-align: center;
+}
+.jbSanctuaryText p { font-size: 15px !important; line-height: 1.72 !important; color: #36433D !important; margin-bottom: 12px !important; }
+.jbSanctuaryText p:last-child { margin-bottom: 0 !important; }
+.jbSanctuaryPhoto img {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 14px 32px rgba(10, 34, 21, 0.14);
+}
+.jbSanctuaryHeritage {
+  border-top: 1px solid #E7ECE9;
+  padding-top: 40px;
+  text-align: center;
+}
+.jbSanctuaryHeritage h4 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 23px !important;
+  color: #14221B !important;
+  margin-bottom: 26px !important;
+}
+.jbSanctuaryGrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.jbSanctuaryGrid3 img {
+  display: block;
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.jbSanctuaryGrid3 span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #C47A0B;
+  margin-bottom: 6px;
+}
+.jbSanctuaryGrid3 p { font-size: 14px !important; line-height: 1.6 !important; color: #3D4A44 !important; margin: 0 !important; }
+
+/* Tarbiyah Corner 3-Col Cards & Archive */
+.jbCornerGrid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.jbCornerCard {
+  background: #ffffff;
+  border: 1px solid #DDE5E0;
+  border-top: 3px solid var(--jb-gold);
+  border-radius: 6px;
+  padding: 28px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 26px rgba(10, 34, 21, 0.05);
+}
+.jbCornerDate { font-size: 12px; font-style: italic; font-weight: 700; color: #6B7771; margin-bottom: 10px; }
+.jbCornerCard h5 { font-family: "ITC Leawood W03 Bold", serif !important; font-size: 18px !important; color: #14221B !important; margin: 0 0 10px !important; }
+.jbCornerCard p { font-size: 14.5px !important; line-height: 1.65 !important; color: #3A4640 !important; margin: 0 0 20px !important; flex: 1; }
+.jbCornerArchive { display: flex; flex-direction: column; gap: 18px; text-align: center; }
+.jbCornerArchive strong { display: block; color: #B87209; font-size: 14px; margin-bottom: 4px; }
+.jbCornerArchive p { margin: 0 !important; font-size: 14.5px !important; color: #36433D !important; }
+
+/* Exact Christian-Service Underline Tabbed Card */
+.jbUnderlineTabsCard {
+  background: #ffffff;
+  border: 1px solid #E2E8E4;
+  border-radius: 6px;
+  box-shadow: 0 16px 40px rgba(10, 34, 21, 0.08);
+  overflow: hidden;
+}
+.jbUTabBar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 34px;
+  padding: 22px 24px 0;
+  border-bottom: 1px solid #E5EAE7;
+  background: #FCFDFC;
+}
+.jbUTab {
+  border: 0;
+  background: transparent;
+  padding: 10px 4px 16px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #5C6862;
+  cursor: pointer;
+  position: relative;
+  transition: color 180ms ease;
+}
+.jbUTab:hover { color: #14221B; }
+.jbUTab.active { color: #0F2E20; }
+.jbUTab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--jb-orange);
+}
+.jbUPanel {
+  display: none;
+  padding: 36px 42px 40px;
+}
+.jbUPanel.active { display: block; }
+.jbUPanel h4 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 21px !important;
+  color: #14221B !important;
+  margin-bottom: 16px !important;
+}
+
+@media (max-width: 991px) {
+  .jbFaithIntroGrid, .jbKickerBlock, .jbFaithQuotesGrid, .jbSanctuaryRow, .jbSanctuaryRow--rev, .jbSanctuaryGrid3, .jbCornerGrid3 {
+    grid-template-columns: 1fr;
+  }
+  .jbKickerBlock--reverse .jbKickerImg { order: 0; }
+  .jbKickerBox, .jbKickerBlock--reverse .jbKickerBox {
+    margin: -18px 12px 0;
+    padding: 28px 22px;
+  }
+  .jbSanctuarySheet { padding: 32px 20px; }
+  .jbUPanel { padding: 24px 18px; }
 }

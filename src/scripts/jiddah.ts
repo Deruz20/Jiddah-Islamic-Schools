@@ -551,4 +551,17 @@ export function initJiddah(): void {
       });
     });
   }
+
+  /* ---------- 14. Underline Tabbed Cards (/ramadhan-and-eid, /masjid-endowment, /alumni) ---------- */
+  document.querySelectorAll<HTMLElement>('[data-jb-underline-tabs]').forEach((wrap) => {
+    const btns = Array.from(wrap.querySelectorAll<HTMLButtonElement>('[data-utab]'));
+    const panels = Array.from(wrap.querySelectorAll<HTMLElement>('[data-upanel]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.utab || '';
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.dataset.upanel === target));
+      });
+    });
+  });
 }
