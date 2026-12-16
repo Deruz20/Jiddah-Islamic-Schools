@@ -1084,7 +1084,7 @@ export function initSiteInteractions(): void {
     if (e.target === tyPopup) closeThankYouModal();
   });
 
-  document.querySelectorAll('form[data-jb-form]:not([data-wa-form]):not([data-orthodox-form]), main form:not([action="/search"]):not(#pageSearchForm):not([data-wa-form]):not([data-orthodox-form])').forEach((form) => {
+  document.querySelectorAll('form[data-jb-form]:not([data-wa-form]):not([data-orthodox-form]):not([data-custom-form]), main form:not([action="/search"]):not(#pageSearchForm):not([data-wa-form]):not([data-orthodox-form]):not([data-custom-form])').forEach((form) => {
     form.removeAttribute('onsubmit');
     form.addEventListener('submit', (e) => {
       e.preventDefault();

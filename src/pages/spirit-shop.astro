@@ -1,0 +1,472 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Subfooter from '../components/Subfooter.astro';
+import '../styles/spirit-shop.css';
+import {
+  DRESSING_SETS,
+  HOUSE_OPTIONS,
+  SHOP_CATEGORIES,
+  UNIFORM_PRODUCTS,
+} from '../data/spiritShop';
+
+const initialProduct = UNIFORM_PRODUCTS[0];
+const initialVariant = initialProduct.variants[0];
+const initialSet = DRESSING_SETS[0];
+---
+
+<BaseLayout
+  title="Uniform Showroom & Virtual Dressing Room | Jiddah Islamic Schools"
+  description="Explore Jiddah Islamic Schools’ official uniforms in our interactive 3D lit-stage showroom and Virtual Dressing Room. Reserve sizes for fitting and collection at Nsaggu Campus Store."
+>
+  <div id="spiritShopRoot" class="ss-page">
+    <!-- ── SECTION 1: CINEMATIC 3D LIT-STAGE UNIFORM SHOWROOM ─────────── -->
+    <section id="showroom" class="ss-hero-showroom" aria-labelledby="ssHeroTitle">
+      <div class="ss-container">
+        <div class="ss-topbar">
+          <div>
+            <div class="ss-eyebrow">
+              <span class="ss-eyebrow-dot" aria-hidden="true"></span>
+              Nsaggu Campus Uniform Store · Official 2027 Collection
+            </div>
+            <h1 id="ssHeroTitle" class="ss-hero-title">Uniform Showroom &amp; Atelier</h1>
+            <p class="ss-hero-sub">
+              Inspect authentic Jiddah Islamic Schools garments on our lit 3D stage, compare all four sports houses, and build your Nsaggu Campus fitting reserve list. No online payment required.
+            </p>
+          </div>
+
+          <div class="ss-topbar-actions">
+            <a href="#dressing-room" class="ss-jump-btn">
+              <i class="fas fa-user-check" aria-hidden="true"></i>
+              Virtual Dressing Room
+            </a>
+            <button
+              type="button"
+              id="ssReserveTrigger"
+              class="ss-reserve-trigger"
+              aria-haspopup="dialog"
+              aria-controls="ssDrawer"
+            >
+              <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+              <span>Reserve List</span>
+              <span id="ssReserveBadge" class="ss-reserve-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="ss-cat-bar" role="toolbar" aria-label="Filter uniform pieces by category">
+          {SHOP_CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              class={`ss-cat-pill ${idx === 0 ? 'is-active' : ''}`}
+              data-cat={cat.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- 3D Lit Stage + Specification Card -->
+        <div class="ss-showroom-grid">
+          <div id="ssStage" class="ss-stage">
+            <div class="ss-stage-top-left">
+              <span id="ssStageChip" class="ss-stage-chip">
+                Real Garment Cutout · {initialProduct.audience}
+              </span>
+            </div>
+
+            <div class="ss-stage-top-right">
+              <div id="ssViewToggle" class="ss-view-toggle" hidden>
+                <button type="button" id="ssViewFront" class="ss-view-btn is-active" aria-pressed="true">
+                  Front
+                </button>
+                <button type="button" id="ssViewBack" class="ss-view-btn" aria-pressed="false">
+                  Back Print
+                </button>
+              </div>
+            </div>
+
+            <div class="ss-stage-arrows">
+              <button type="button" id="ssPrevBtn" class="ss-arrow-btn" aria-label="Previous uniform piece">
+                ‹
+              </button>
+              <button type="button" id="ssNextBtn" class="ss-arrow-btn" aria-label="Next uniform piece">
+                ›
+              </button>
+            </div>
+
+            <div id="ssStageShadow" class="ss-stage-shadow" aria-hidden="true"></div>
+
+            <div id="ssGarmentWrap" class="ss-stage-garment-wrap">
+              <img
+                id="ssGarmentImg"
+                class="ss-garment-img"
+                src={initialVariant.frontImage}
+                alt={`${initialProduct.name} — ${initialVariant.label}`}
+                width="680"
+                height="680"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+
+            <div class="ss-stage-bottom">
+              <div id="ssSloganBar" class="ss-slogan-bar" hidden></div>
+              <div id="ssStageCounter" class="ss-stage-counter">
+                01 / {String(UNIFORM_PRODUCTS.length).padStart(2, '0')}
+              </div>
+            </div>
+          </div>
+
+          <aside class="ss-spec" aria-label="Selected garment details and reserve options">
+            <div>
+              <div class="ss-spec-meta">
+                <span id="ssSpecAudience" class="ss-pill-audience">{initialProduct.audience}</span>
+                <span id="ssSpecTag" class="ss-pill-tag">{initialProduct.tag}</span>
+              </div>
+
+              <h2 id="ssSpecTitle" class="ss-spec-title">{initialProduct.name}</h2>
+
+              <div class="ss-price-row">
+                <span id="ssSpecPrice" class="ss-price-val">{initialProduct.pricePlaceholder}</span>
+                <span id="ssSpecPriceNote" class="ss-price-note">
+                  Placeholder — confirmed at Nsaggu Campus Store fitting
+                </span>
+              </div>
+
+              <p id="ssSpecDesc" class="ss-spec-desc">{initialProduct.description}</p>
+
+              <ul id="ssSpecFabric" class="ss-fabric-list">
+                {initialProduct.fabricNotes.map((note) => (
+                  <li>{note}</li>
+                ))}
+              </ul>
+
+              <div id="ssVariantsWrap" class="ss-variants-wrap" hidden>
+                <span class="ss-field-label">House / Garment Variant</span>
+                <div id="ssSwatchRow" class="ss-swatch-row"></div>
+              </div>
+
+              <div>
+                <span class="ss-field-label">Select Size Band (Placeholder)</span>
+                <div id="ssSizeGrid" class="ss-size-grid">
+                  {initialProduct.sizesPlaceholder.map((sz, i) => (
+                    <button
+                      type="button"
+                      class={`ss-size-chip ${i === 1 ? 'is-active' : ''}`}
+                      data-size={sz}
+                      aria-pressed={i === 1 ? 'true' : 'false'}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div id="ssConceptNotice" class="ss-concept-notice" hidden>
+                <strong>Concept preview only:</strong> No official Full-Time Tahfeedh uniform exists yet. This modest design direction is shown for review and cannot be reserved.
+              </div>
+
+              <div class="ss-action-row">
+                <div class="ss-qty-box" aria-label="Quantity">
+                  <button type="button" id="ssQtyMinus" class="ss-qty-btn" aria-label="Decrease quantity">−</button>
+                  <span id="ssQtyVal" class="ss-qty-val">1</span>
+                  <button type="button" id="ssQtyPlus" class="ss-qty-btn" aria-label="Increase quantity">+</button>
+                </div>
+
+                <button type="button" id="ssAddReserveBtn" class="ss-primary-cta">
+                  Add to Campus Reserve List
+                </button>
+              </div>
+
+              <button type="button" id="ssTryOnBtn" class="ss-secondary-link">
+                Preview in Virtual Dressing Room ↓
+              </button>
+
+              <p class="ss-store-note">
+                No online checkout · Fitting, exact sizing &amp; collection at <strong>Nsaggu Campus Store</strong>.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Scrollable Garment Thumbnail Rail -->
+        <div class="ss-rail-head">
+          <h3 class="ss-rail-title">Browse Collection on Stage</h3>
+          <span class="ss-rail-hint">Select any piece to transition on the 3D stage</span>
+        </div>
+        <div id="ssRail" class="ss-rail" role="region" aria-label="Uniform collection thumbnails">
+          {UNIFORM_PRODUCTS.map((p, idx) => (
+            <button
+              type="button"
+              class={`ss-rail-card ${idx === 0 ? 'is-active' : ''}`}
+              data-product-id={p.id}
+              aria-current={idx === 0 ? 'true' : 'false'}
+            >
+              <div class="ss-rail-thumb">
+                <img
+                  src={p.variants[0].frontImage}
+                  alt={p.name}
+                  decoding="async"
+                />
+              </div>
+              <div class="ss-rail-name">{p.name}</div>
+              <div class="ss-rail-aud">{p.isConcept ? 'Concept Preview' : p.audience}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 2: VIRTUAL DRESSING ROOM ───────────────────────────── -->
+    <section id="dressing-room" class="ss-dressing" aria-labelledby="ssDrTitle">
+      <div class="ss-container">
+        <div class="ss-section-header">
+          <div>
+            <span class="ss-section-kicker">Interactive Outfit Studio · Zero Photo Uploads</span>
+            <h2 id="ssDrTitle" class="ss-section-title">Virtual Dressing Room</h2>
+          </div>
+          <p class="ss-section-sub">
+            Choose Girl or Boy, Age Group, and Uniform Set to preview how authentic Jiddah pieces pair together — including Girls’ skirt-trousers &amp; long-sleeve house shirts, Boys’ short-sleeve house kits, and all four sports houses.
+          </p>
+        </div>
+
+        <div class="ss-dressing-grid">
+          <!-- Column 1: Configurator Controls -->
+          <div class="ss-dr-panel">
+            <div class="ss-dr-group">
+              <span class="ss-field-label">1. Scholar</span>
+              <div class="ss-seg-grid">
+                <button type="button" class="ss-seg-btn is-active" data-dr-gender="girl" aria-pressed="true">
+                  Girl
+                  <span>Dress · Skirt-Trouser · Veil</span>
+                </button>
+                <button type="button" class="ss-seg-btn" data-dr-gender="boy" aria-pressed="false">
+                  Boy
+                  <span>Shirt · Trousers · Short Sleeve</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ss-dr-group">
+              <span class="ss-field-label">2. Age Group</span>
+              <div class="ss-seg-grid">
+                <button type="button" class="ss-seg-btn is-active" data-dr-age="young" aria-pressed="true">
+                  Nursery &amp; Lower
+                  <span>Ages 4–8 (ECD – P.3)</span>
+                </button>
+                <button type="button" class="ss-seg-btn" data-dr-age="senior" aria-pressed="false">
+                  Upper Primary
+                  <span>Ages 9–13 (P.4 – P.7)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="ss-dr-group">
+              <span class="ss-field-label">3. Uniform Set</span>
+              <div class="ss-set-list">
+                {DRESSING_SETS.map((s, idx) => (
+                  <button
+                    type="button"
+                    class={`ss-set-btn ${idx === 0 ? 'is-active' : ''}`}
+                    data-dr-set={s.key}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span>{s.label}</span>
+                    {s.isConcept && <span class="ss-set-badge">Concept preview</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div id="ssDrHousePicker" class="ss-dr-group ss-house-picker" hidden>
+              <span class="ss-field-label">4. Sports House (Authentic Prints)</span>
+              <div class="ss-house-grid">
+                {HOUSE_OPTIONS.map((h, idx) => (
+                  <button
+                    type="button"
+                    class={`ss-house-btn ${idx === 0 ? 'is-active' : ''}`}
+                    data-dr-house={h.key}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ss-swatch-dot" style={`background:${h.color}`}></span>
+                    <span>{h.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Pre-Generated Digital Model Frame -->
+          <div class="ss-model-stage">
+            <div class="ss-model-frame">
+              <span class="ss-ai-pill">AI-generated illustration</span>
+              <span id="ssDrConceptPill" class="ss-dr-concept-pill" hidden>
+                Concept preview
+              </span>
+              <img
+                id="ssDrModelImg"
+                class="ss-model-img"
+                src="/images/spirit-shop/models/girl-young-daily.webp"
+                alt="AI-generated illustration of a fictional Girl scholar (Nursery & Lower, Ages 4–8) wearing Daily Class Uniform"
+                width="540"
+                height="800"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="ss-model-caption">
+              <span>
+                <strong>AI-generated illustration:</strong> Fictional, modestly dressed digital model — never based on real pupils’ faces or bodies. Garment colours, cuts, and house prints reflect Jiddah’s actual uniform garments.
+              </span>
+            </div>
+          </div>
+
+          <!-- Column 3: Pieces in This Look -->
+          <div class="ss-dr-panel ss-dr-breakdown">
+            <h3 id="ssDrLookTitle" class="ss-look-title">Girl’s {initialSet.label}</h3>
+            <p id="ssDrLookSub" class="ss-look-sub">
+              Nursery &amp; Lower (Ages 4–8) · {initialSet.shortDesc}
+            </p>
+
+            <span class="ss-field-label">Pieces Worn in This Outfit</span>
+            <ul id="ssDrPiecesList" class="ss-look-pieces"></ul>
+
+            <div class="ss-dr-reserve-box">
+              <div id="ssDrConceptNotice" class="ss-concept-notice" hidden>
+                <strong>Concept preview only:</strong> No official Tahfeedh uniform exists yet. This outfit is displayed as an early modest concept and cannot be reserved.
+              </div>
+              <button type="button" id="ssDrReserveAllBtn" class="ss-primary-cta" style="width:100%;">
+                Reserve Complete Look (3 Pieces)
+              </button>
+              <p class="ss-store-note">
+                Adds pieces with placeholder sizing to your Nsaggu Campus Reserve List.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3: NSAGGU CAMPUS FITTING & STORE GUIDE ─────────────── -->
+    <section class="ss-store-info" aria-label="Nsaggu Campus Store fitting and dress code guide">
+      <div class="ss-container">
+        <div class="ss-info-grid">
+          <article class="ss-info-card">
+            <div class="ss-info-num">01 · LIVE CAMPUS FITTING</div>
+            <h3>Fitting &amp; Collection at Nsaggu</h3>
+            <p>
+              Every reserved garment is tried on in person at the <strong>Nsaggu Campus Store</strong> (Nakawuka Road, Wakiso · Mon–Sun, 8:00 AM–5:00 PM) so sleeves, hems, trousers, and veils fit modestly and comfortably before issue.
+            </p>
+          </article>
+
+          <article class="ss-info-card">
+            <div class="ss-info-num">02 · NO ONLINE PAYMENT YET</div>
+            <h3>Placeholder Prices &amp; Sizes</h3>
+            <p>
+              Individual piece prices and size labels shown here are temporary placeholders while the Bursar finalises the 2027 itemised store schedule. Reserve your pieces online now and settle directly at campus upon fitting.
+            </p>
+          </article>
+
+          <article class="ss-info-card">
+            <div class="ss-info-num">03 · FOUR HOUSES &amp; MODESTY</div>
+            <h3>Authentic Cuts &amp; House Prints</h3>
+            <p>
+              Girls wear long-sleeved house shirts, black skirt-trousers with white hem piping, and split B&amp;W sports veils. Boys wear short-sleeved house shirts and triple-striped track trousers across <strong>JIDAH</strong>, <strong>MADIINAH</strong>, <strong>MAKKAH</strong>, and <strong>RIYADH</strong> houses.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SLIDE-OVER CAMPUS RESERVE LIST DRAWER ──────────────────────── -->
+    <div id="ssDrawerBackdrop" class="ss-drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      id="ssDrawer"
+      class="ss-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ssDrawerTitle"
+      aria-hidden="true"
+    >
+      <div class="ss-drawer-head">
+        <div>
+          <h2 id="ssDrawerTitle">Nsaggu Campus Reserve List</h2>
+          <div style="font-size:12px;color:rgba(242,184,48,0.92);margin-top:2px;">
+            Fitting &amp; Collection · No Online Payment
+          </div>
+        </div>
+        <button type="button" id="ssDrawerClose" class="ss-drawer-close" aria-label="Close Reserve List">
+          ×
+        </button>
+      </div>
+
+      <div class="ss-drawer-body">
+        <div class="ss-nopay-banner">
+          <strong>No payment is collected online.</strong> Generate your Fitting Slip below and present it at the <strong>Nsaggu Campus Uniform Desk</strong> for exact measurement, Bursar price confirmation, and collection.
+        </div>
+
+        <div id="ssReserveEmpty" class="ss-reserve-empty">
+          Your reserve list is currently empty. Add individual pieces from the 3D Showroom or reserve a full outfit from the Virtual Dressing Room.
+        </div>
+
+        <ul id="ssReserveList" class="ss-reserve-list"></ul>
+
+        <form id="ssDrawerForm" class="ss-drawer-form" data-custom-form="true">
+          <span class="ss-field-label" style="margin-bottom:2px;">Parent / Guardian Fitting Details</span>
+          <input
+            id="ssParentName"
+            type="text"
+            class="ss-input"
+            placeholder="Parent / Guardian Full Name"
+            required
+          />
+          <input
+            id="ssParentPhone"
+            type="tel"
+            class="ss-input"
+            placeholder="Telephone Number (e.g. +256 7XX XXX XXX)"
+            required
+          />
+          <input
+            id="ssVisitDay"
+            type="text"
+            class="ss-input"
+            placeholder="Preferred Fitting Day (e.g. Reporting Weekend / Saturday)"
+          />
+          <button type="submit" class="ss-primary-cta" style="width:100%;">
+            Generate Nsaggu Fitting Slip
+          </button>
+        </form>
+
+        <div id="ssSlipBox" class="ss-slip-box" hidden>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#f2b830;">
+            Nsaggu Store Fitting Slip Confirmed
+          </div>
+          <div id="ssSlipCode" class="ss-slip-code">JIS-FIT-2027-0000</div>
+          <p id="ssSlipSummary" style="font-size:13px;line-height:1.55;margin:0 0 8px;color:#e8f2ec;"></p>
+          <div style="font-size:12px;color:rgba(242,184,48,0.88);">
+            Nsaggu Main Office: +256 705 399 893 · Bursar: +256 788 057 499
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="ssToast" class="ss-toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <Subfooter variant="general" />
+
+  <script>
+    import { initSpiritShop } from '../scripts/spiritShopApp';
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => initSpiritShop());
+    } else {
+      initSpiritShop();
+    }
+  </script>
+</BaseLayout>

@@ -11,10 +11,14 @@
     "check": "node ./node_modules/astro/bin/astro.mjs check"
   },
   "dependencies": {
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "gsap": "^3.15.1",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.187.0",
     "typescript": "^5.9.3"
   },
   "allowScripts": {
