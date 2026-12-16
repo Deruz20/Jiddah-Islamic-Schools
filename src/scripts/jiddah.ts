@@ -536,7 +536,7 @@ export function initJiddah(): void {
     syncUI();
   });
 
-  /* ---------- 13. Interactive Academic Department Explorer (/academics) ---------- */
+  /* ---------- 13. Interactive Academic Department & Classical Mutuun Filter ---------- */
   const deptWrap = document.querySelector<HTMLElement>('[data-jb-dept-explorer]');
   if (deptWrap) {
     const tabs = Array.from(deptWrap.querySelectorAll<HTMLButtonElement>('[data-dept-filter]'));
