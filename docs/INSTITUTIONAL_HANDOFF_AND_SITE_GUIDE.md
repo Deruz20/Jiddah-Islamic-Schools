@@ -2,8 +2,8 @@
 
 **School:** Jiddah Islamic Nursery and Primary School (*مدرسة جدة الإسلامية للروضة والإبتدائية*)  
 **Location:** Nsaggu, Nakawuka Road, Wakiso District · P.O. Box 34008, Kampala (U)  
-**Motto:** *Strive For Life And Here After*  
-**Platform:** Astro v7 Static Site (`56` content routes + `404` page, `17` official 2027 PDFs)
+**Motto:** *Strive For Life And Here After* · **Founded:** `2014`  
+**Platform:** Astro v7 Static Site (`58` content routes + `404` page, `18` official 2027 PDFs)
 
 ---
 
@@ -13,7 +13,9 @@
 | Route | Page Title | Source File | Key Interactive Features |
 | :--- | :--- | :--- | :--- |
 | `/` | Homepage | `src/pages/index.astro` | Looping hero video + modal, expandable Venture cards, 3-tab Stats counter, Student Perspectives, 6-scholar testimonial slider, dual Calendar widget |
-| `/support` | Events & Support Launchpad | `src/pages/support.astro` | Full-viewport 3-panel cinematic Giving & Events launchpad (`Donate to Jiddah`, `Attend an Event`, `Masjid & Waqf Fund`) |
+| `/support` | Events & Support Launchpad | `src/pages/support.astro` | Full-viewport 3-panel cinematic Giving & Events launchpad (`Donate to Jiddah`, `Attend an Event`, `Est. 2014 Renewal Fund`) |
+| `/renewal-fund` | Est. 2014 Renewal Fund & Anniversary | `src/pages/renewal-fund.astro` | Surah Al-Baqarah `2:261`, 2014→2027 timeline, `Circle of 2014` monthly fellowship (`UGX 20,140/mo`), Founders’ Anniversary RSVP |
+| `/donate` | Donate & Sadaqah Jariyah | `src/pages/donate.astro` | Interactive one-time / monthly `Circle of 2014` UGX pledge calculator, fund designations, optional dedication & receipt desk |
 | `/admissions-portal` | Online Admissions Portal | `src/pages/admissions-portal.astro` | Multi-view SIS portal (`JIS-UG`): Admissions Home, Direct Application, Account Registration, Login, Request Info |
 | `/parent-portal` | SIS Family & Staff Portal | `src/pages/parent-portal.astro` | Current Families Quick Bar, `JIS-UG` login form, essential 2027 PDFs, 5-step First-Time Activation guide |
 | `/apply` | Apply to Jiddah | `src/pages/apply.astro` | 4-step Admissions timeline, SIS Portal launch callout, full 2027 Pre-Registration & Assessment Booking form |
@@ -127,6 +129,7 @@
 15. `Jiddah_Parent_Teacher_Partnership_Charter_2027.pdf` (`scripts/generate-alumni-family-pdfs.mjs`)
 16. `Jiddah_Board_of_Governors_Charter_2027.pdf` (`scripts/generate-about-pdfs.mjs`)
 17. `Jiddah_Visual_Brand_Guidelines_2027.pdf` (`scripts/generate-about-pdfs.mjs`)
+18. `Jiddah_Est_2014_Renewal_Fund_and_Anniversary_Case_2027.pdf` (`scripts/generate-renewal-pdf.mjs`)
 
 ---
 

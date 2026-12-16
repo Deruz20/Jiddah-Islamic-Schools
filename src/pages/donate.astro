@@ -1,0 +1,170 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+---
+
+<BaseLayout title="The Gift of a Jiddah Education — Donate & Sadaqah Jariyah | Jiddah Islamic Schools">
+  <PageBanner
+    title="The Gift of a Jiddah Education"
+    description="Every Sadaqah Jariyah gift — whether one-time or through our monthly Circle of 2014 — sustains orphaned scholars, young Huffadh, and our sunlit Nsaggu campus."
+    background="/images/alumni/graduation-scholars.webp"
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style" style="padding: 64px 0 42px;">
+    <div class="container">
+      <div class="twoCol row">
+        <!-- Left 7 Cols: Interactive Pledge Builder -->
+        <div class="twoColLeft col-lg-7 _mb-30">
+          <div class="jbDonateCard" data-jb-donate-form>
+            <span class="jbKickerLabel" style="color:#B87209;">| SADAQAH JARIYAH &amp; WAQF PLEDGE |</span>
+            <h2 style="font-size: clamp(23px, 2.5vw, 30px); margin-bottom: 18px;">Support Jiddah Islamic Schools</h2>
+
+            <form class="jbForm" data-orthodox-form="donate-pledge" method="post">
+              <div class="mwFormStatus" aria-live="polite"></div>
+              <input type="hidden" name="pledgeAmount" value="250000" />
+              <input type="hidden" name="pledgeFrequency" value="once" />
+
+              <!-- Step 1: Frequency Toggle -->
+              <label style="display:block;margin-bottom:8px;">1. Select Giving Frequency</label>
+              <div class="jbFreqRow" role="group" aria-label="Giving frequency">
+                <button type="button" class="jbFreqBtn active" data-donate-freq="once" aria-pressed="true">One-Time Sadaqah Gift</button>
+                <button type="button" class="jbFreqBtn" data-donate-freq="monthly" aria-pressed="false">Monthly · Circle of 2014</button>
+              </div>
+
+              <!-- Step 2: Preset UGX Tiers -->
+              <label style="display:block;margin-bottom:8px;">2. Choose a Gift Level (UGX)</label>
+              <div class="jbAmountGrid" role="group" aria-label="Gift amount presets">
+                <button type="button" class="jbAmtBtn" data-donate-amt="20140" aria-pressed="false">
+                  <strong>UGX 20,140</strong>
+                  <span>Circle of 2014</span>
+                </button>
+                <button type="button" class="jbAmtBtn" data-donate-amt="50000" aria-pressed="false">
+                  <strong>UGX 50,000</strong>
+                  <span>Ramadhan Iftar</span>
+                </button>
+                <button type="button" class="jbAmtBtn" data-donate-amt="100000" aria-pressed="false">
+                  <strong>UGX 100,000</strong>
+                  <span>Mushafs &amp; Mutuun</span>
+                </button>
+                <button type="button" class="jbAmtBtn active" data-donate-amt="250000" aria-pressed="true">
+                  <strong>UGX 250,000</strong>
+                  <span>Day Orphan Grant</span>
+                </button>
+                <button type="button" class="jbAmtBtn" data-donate-amt="750000" aria-pressed="false">
+                  <strong>UGX 750,000</strong>
+                  <span>Full Term Sponsor</span>
+                </button>
+                <button type="button" class="jbAmtBtn" data-donate-amt="custom" aria-pressed="false">
+                  <strong>Other</strong>
+                  <span>Custom UGX</span>
+                </button>
+              </div>
+
+              <div data-donate-custom-wrap hidden style="margin-bottom:16px;">
+                <label for="don_custom">Enter Custom Pledge Amount (UGX)</label>
+                <input id="don_custom" type="number" min="5000" step="5000" value="150000" data-donate-custom placeholder="e.g. 150000" />
+              </div>
+
+              <!-- Step 3: Designation -->
+              <div style="margin-bottom:18px;">
+                <label for="don_fund">3. Designate Your Gift <span class="req">*</span></label>
+                <select id="don_fund" name="fundDesignation" data-donate-fund required>
+                  <option value="Est. 2014 Renewal Fund (Where Most Needed)">Est. 2014 Renewal Fund (Where Most Needed)</option>
+                  <option value="Orphans Bursary & Kafalah Fund">Orphans Bursary &amp; Kafalah Fund</option>
+                  <option value="Young Hafidh Tahfeedh Sponsorship">Young Hafidh Tahfeedh Sponsorship</option>
+                  <option value="Campus Masjid & Mushaf Library Waqf">Campus Masjid &amp; Mushaf Library Waqf</option>
+                  <option value="Ramadhan 2027 Campus Iftar Nights">Ramadhan 2027 Campus Iftar Nights</option>
+                  <option value="Science Lab & ICT Classroom Expansion">Science Lab &amp; ICT Classroom Expansion</option>
+                </select>
+              </div>
+
+              <!-- Live Pledge Summary -->
+              <div class="jbDonateSummary" data-donate-summary aria-live="polite">
+                You are pledging a one-time Sadaqah Jariyah gift of <strong>UGX 250,000</strong> toward <strong>Est. 2014 Renewal Fund (Where Most Needed)</strong>.
+              </div>
+
+              <!-- Step 4: Donor Information -->
+              <h4 style="font-size:18px;margin:0 0 14px;color:#14221B;">Donor Information</h4>
+              <div class="row">
+                <div class="col-md-6" style="margin-bottom:14px;">
+                  <label for="don_fname">First Name <span class="req">*</span></label>
+                  <input id="don_fname" name="firstName" type="text" placeholder="First Name" required />
+                </div>
+                <div class="col-md-6" style="margin-bottom:14px;">
+                  <label for="don_lname">Last Name <span class="req">*</span></label>
+                  <input id="don_lname" name="lastName" type="text" placeholder="Last Name" required />
+                </div>
+                <div class="col-md-6" style="margin-bottom:14px;">
+                  <label for="don_email">Email Address <span class="req">*</span></label>
+                  <input id="don_email" name="email" type="email" placeholder="donor@example.com" required />
+                </div>
+                <div class="col-md-6" style="margin-bottom:14px;">
+                  <label for="don_phone">Telephone / Mobile Money Line <span class="req">*</span></label>
+                  <input id="don_phone" name="phone" type="tel" placeholder="+256 7XX XXX XXX" required />
+                </div>
+                <div class="col-12" style="margin-bottom:16px;">
+                  <label for="don_dedication">Optional Sadaqah Jariyah Dedication</label>
+                  <input id="don_dedication" name="dedication" type="text" placeholder="e.g. In loving memory of my late father / In gratitude for my family" />
+                </div>
+              </div>
+
+              <button type="submit" class="jbBoardPill jbBoardPill--solid" style="padding:13px 32px;border:0;cursor:pointer;width:100%;">
+                Submit Pledge &amp; Request Official Bursar Receipt Details
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Accountability, Direct Desks & Case PDF -->
+        <div class="twoColRight col-lg-5 _mb-30">
+          <div style="background:#FAF8F2;border:1px solid #E5DEC8;border-radius:8px;padding:30px 28px;margin-bottom:24px;">
+            <span class="jbKickerLabel" style="color:#B87209;">| TRANSPARENT STEWARDSHIP |</span>
+            <h3 style="font-size:22px;margin-bottom:12px;">Every Shilling Accounted For</h3>
+            <p style="font-size:14.5px;color:#3A4741;margin-bottom:14px;">
+              Submitting your pledge connects you directly with our <strong>School Bursar &amp; Board Finance Subcommittee</strong> so you can complete your contribution via bank transfer, SchoolPay, campus delivery, or verified mobile money — always backed by an official stamped Jiddah Islamic Schools receipt.
+            </p>
+            <ul class="jbChevronList" style="margin-bottom:18px;">
+              <li><strong>Headteacher Direct:</strong> +256 745 527 821 (Ustadh Luqman Swaleh Ngobi)</li>
+              <li><strong>School Bursar &amp; Receipts:</strong> +256 788 057 499</li>
+              <li><strong>Main Office &amp; Waqf Desk:</strong> +256 705 399 893</li>
+              <li><strong>Email:</strong> info@jiddahislamicschools.ac.ug</li>
+            </ul>
+            <a href="/docs/Jiddah_Est_2014_Renewal_Fund_and_Anniversary_Case_2027.pdf" target="_blank" class="jbBoardPill jbBoardPill--outline" style="padding:10px 22px;width:100%;text-align:center;">Download 2027 Renewal Case (PDF)</a>
+          </div>
+
+          <div style="background:#0F2E20;color:#ffffff;border-radius:8px;padding:28px;border-top:4px solid var(--jb-gold);">
+            <span style="display:block;font-size:11px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#F2B830;margin-bottom:6px;">Est. 2014 Campaign</span>
+            <h4 style="color:#ffffff !important;font-family:'ITC Leawood W03 Bold',serif !important;font-size:20px !important;margin:0 0 10px !important;">Explore the Renewal Fund &amp; Anniversary</h4>
+            <p style="color:#DFECE4 !important;font-size:14.5px !important;line-height:1.65 !important;margin-bottom:18px !important;">
+              Learn how Jiddah has grown since 2014, read about the Circle of 2014 monthly fellowship, and RSVP for our 2027 Founders’ Anniversary &amp; Heritage Day.
+            </p>
+            <a href="/renewal-fund" class="jbBoardPill jbBoardPill--solid" style="padding:10px 22px;">Explore Est. 2014 Renewal Fund →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Menu -->
+  <div class="contentArea contentAreaSmall _bg-white content-style jbQuickMenuBand">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <h2 class="jbNextHeading" style="text-align: center;">Where will you explore next?</h2>
+        <div class="quickMenuHolder jbQuickMenuBar">
+          <h5>Quick Menu</h5>
+          <div class="qmHolder">
+            <div class="mwPageBlock Menu"><div class="blockContents">
+              <ul>
+                <li class="no-children"><a href="/renewal-fund"><span class="Title">Est. 2014 Renewal Fund</span></a></li>
+                <li class="no-children"><a href="/community-events"><span class="Title">Community Events</span></a></li>
+                <li class="no-children"><a href="/orphans-bursary"><span class="Title">Orphans Bursary</span></a></li>
+                <li class="no-children"><a href="/masjid-endowment"><span class="Title">Masjid &amp; Waqf</span></a></li>
+                <li class="no-children"><a href="/support"><span class="Title">Support Launchpad</span></a></li>
+              </ul>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -604,4 +604,75 @@ export function initJiddah(): void {
     searchInput?.addEventListener('input', applyFilter);
     applyFilter();
   });
+
+  /* ---------- 16. Interactive Sadaqah Jariyah & Circle of 2014 Pledge Calculator (/donate) ---------- */
+  document.querySelectorAll<HTMLElement>('[data-jb-donate-form]').forEach((root) => {
+    const freqBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-donate-freq]'));
+    const amtBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-donate-amt]'));
+    const customWrap = root.querySelector<HTMLElement>('[data-donate-custom-wrap]');
+    const customInput = root.querySelector<HTMLInputElement>('[data-donate-custom]');
+    const fundSelect = root.querySelector<HTMLSelectElement>('[data-donate-fund]');
+    const summaryEl = root.querySelector<HTMLElement>('[data-donate-summary]');
+    const hiddenAmt = root.querySelector<HTMLInputElement>('input[name="pledgeAmount"]');
+    const hiddenFreq = root.querySelector<HTMLInputElement>('input[name="pledgeFrequency"]');
+
+    let freq: 'once' | 'monthly' = 'once';
+    let amount = 250000;
+    let isCustom = false;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('freq') === 'monthly') freq = 'monthly';
+    const qAmt = Number(params.get('amount') || 0);
+    if (qAmt >= 5000) amount = qAmt;
+
+    const fmtUGX = (n: number) => `UGX ${Math.round(n).toLocaleString('en-US')}`;
+
+    const sync = () => {
+      freqBtns.forEach((b) => {
+        const act = b.dataset.donateFreq === freq;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      amtBtns.forEach((b) => {
+        const val = b.dataset.donateAmt || '';
+        const act = isCustom ? val === 'custom' : Number(val) === amount;
+        b.classList.toggle('active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      if (customWrap) customWrap.hidden = !isCustom;
+      const finalAmt = isCustom ? Math.max(0, Number(customInput?.value || 0)) : amount;
+      const fundLabel = fundSelect?.value || 'Est. 2014 Renewal Fund';
+
+      if (hiddenAmt) hiddenAmt.value = String(finalAmt);
+      if (hiddenFreq) hiddenFreq.value = freq;
+      if (summaryEl) {
+        if (freq === 'monthly') {
+          const badge = finalAmt === 20140 ? ' · Circle of 2014 Founding Fellowship' : '';
+          summaryEl.innerHTML = `You are pledging <strong>${fmtUGX(finalAmt)} monthly</strong> (${fmtUGX(finalAmt * 12)}/year${badge}) toward <strong>${fundLabel}</strong>.`;
+        } else {
+          summaryEl.innerHTML = `You are pledging a one-time Sadaqah Jariyah gift of <strong>${fmtUGX(finalAmt)}</strong> toward <strong>${fundLabel}</strong>.`;
+        }
+      }
+    };
+
+    freqBtns.forEach((b) => b.addEventListener('click', () => {
+      freq = (b.dataset.donateFreq as 'once' | 'monthly') || 'once';
+      if (freq === 'monthly' && !isCustom && amount === 250000) amount = 20140;
+      sync();
+    }));
+    amtBtns.forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.donateAmt || '';
+      if (v === 'custom') {
+        isCustom = true;
+        customInput?.focus();
+      } else {
+        isCustom = false;
+        amount = Number(v) || 50000;
+      }
+      sync();
+    }));
+    customInput?.addEventListener('input', sync);
+    fundSelect?.addEventListener('change', sync);
+    sync();
+  });
 }

@@ -79,7 +79,7 @@ subpages.parents = {
           <a href="/circulars" class="jbServiceCard">
             ${ICON_DOC}
             <h4>Official Circulars &amp; PDFs</h4>
-            <p>Search and download all 17 official 2027 parent circulars, fee schedules, packing lists, Adhkar booklets, and academic roadmaps.</p>
+            <p>Search and download all 18 official 2027 parent circulars, fee schedules, packing lists, Adhkar booklets, and renewal guides.</p>
             <span class="jbServiceArrow">Open Document Vault &rarr;</span>
           </a>
           <a href="/parent-portal" class="jbServiceCard">
@@ -363,6 +363,7 @@ const ALL_DOCS = [
   ['student-life', 'Uniform Guide', '2027 Official Uniform & Modesty Standards', 'Boys & Girls weekday orange-and-green kit, Four Houses CAPE sportswear, weekend boarding wear, and store pricing.', '/docs/Jiddah_Uniform_and_Dress_Code_Standards_2027.pdf'],
   ['faith', 'Bilingual Booklet', 'Daily Adhkar & Du’as Pocket Booklet (Vocalized Arabic)', 'Six authentic morning, class, Masjid, dining, and bedtime supplications with Amiri Arabic, transliteration & Hadith.', '/docs/Jiddah_Daily_Adhkar_and_Duas_Booklet_2027.pdf'],
   ['faith', 'Waqf Prospectus', '2027 Masjid, Tahfeedh & Orphans Waqf Endowment Prospectus', 'Sadaqah Jariyah sponsorship channels, transparent receipt accountability, and Ramadhan Iftar hosting.', '/docs/Jiddah_Masjid_and_Waqf_Endowment_2027.pdf'],
+  ['faith', 'Est. 2014 Campaign', 'Est. 2014 Campus Renewal Fund & Founders’ Anniversary Case Statement', 'Honouring our 2014 founding year: Circle of 2014 monthly giving (UGX 20,140/mo), renewal pillars, and 2027 Anniversary blueprint.', '/docs/Jiddah_Est_2014_Renewal_Fund_and_Anniversary_Case_2027.pdf'],
   ['governance', 'Family Charter', '2027 Parent–Teacher Partnership Charter (PTA)', 'Termly parent touchpoints, direct school desks, boarding call rules, and our mutual Home–School Covenant.', '/docs/Jiddah_Parent_Teacher_Partnership_Charter_2027.pdf'],
   ['governance', 'Governance', 'Board of Governors Charter & Accountability Framework (2027)', 'Institutional governance subcommittees overseeing Islamic identity, academic standards, finance, and child welfare.', '/docs/Jiddah_Board_of_Governors_Charter_2027.pdf'],
   ['governance', 'Brand Identity', 'Jiddah Visual Brand & Crest Guidelines (2027)', 'Official school crest geometry, forest-green & burnt-orange palette tokens, and institutional typography.', '/docs/Jiddah_Visual_Brand_Guidelines_2027.pdf'],
@@ -374,7 +375,7 @@ subpages.circulars = {
   hasSubfooter: false,
   banner: {
     title: 'Circulars & Downloads',
-    description: 'Stay informed with Term 1 2027 campus announcements and instant access to all 17 official circulars, fee schedules, handbooks, and Islamic booklets.',
+    description: 'Stay informed with Term 1 2027 campus announcements and instant access to all 18 official circulars, fee schedules, handbooks, and Islamic booklets.',
     background: '/images/academics/library-reading.webp',
   },
   sections: [
