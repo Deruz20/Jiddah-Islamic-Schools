@@ -8,7 +8,7 @@
 
 ## Overview
 
-This repository contains the complete, 56-route public website for **Jiddah Islamic Nursery and Primary School**, uniting Uganda's NCDC primary curriculum, Early Childhood Development (Nursery), P.6 IPLE & P.7 UNEB PLE candidate preparation, Residential Boarding, CAPE & Four Houses co-curricular life, and Full-Time Residential Tahfeedh (30-Juz Hifdh + Six Classical Mutuun).
+This repository contains the complete, 59-route public website and interactive **Jiddah Family Portal (`JIS-UG`)** & **Admissions Online** prototypes for **Jiddah Islamic Nursery and Primary School**, uniting Uganda's NCDC primary curriculum, Early Childhood Development (Nursery), P.6 IPLE & P.7 UNEB PLE candidate preparation, Residential Boarding, CAPE & Four Houses co-curricular life, and Full-Time Residential Tahfeedh (30-Juz Hifdh + Six Classical Mutuun).
 
 ### Brand Palette & Typography
 - **Primary Deep Forest:** `#0F2E20` / `#061A10` (institutional anchor — never pure `#000`)
@@ -34,7 +34,7 @@ npm run check
 # 3. Production static build (outputs to ./dist/)
 PREVIEW=1 npm run build
 
-# 4. Run full 56-route Playwright + static hygiene enterprise audit
+# 4. Run full 59-route Playwright + static hygiene enterprise audit
 node scripts/audit-enterprise.mjs
 ```
 
@@ -45,7 +45,7 @@ node scripts/audit-enterprise.mjs
 ```text
 ├── public/
 │   ├── brand/                 # Vector school crest, light/dark logos & favicons
-│   ├── docs/                  # 14 generated print-ready 2027 institutional PDFs
+│   ├── docs/                  # 16 generated print-ready 2027 institutional & executive PDFs
 │   ├── files/                 # 3 signed original 2027 school circulars (PDF)
 │   └── images/
 │       ├── about/             # About Jiddah editorial photography
@@ -68,12 +68,13 @@ node scripts/audit-enterprise.mjs
 │   │   └── subpages.json      # Structured & rich-HTML content across 47 interior routes
 │   ├── layouts/BaseLayout.astro
 │   ├── pages/                 # Standalone pages (index, support, contact-us, calendar,
-│   │                          # search, apply, visit-jiddah, admissions-portal, parent-portal)
-│   │                          # + dynamic [...slug].astro
+│   │                          # search, apply, visit-jiddah, admissions-portal, parent-portal,
+│   │                          # family-portal, renewal-fund, donate) + dynamic [...slug].astro
 │   ├── scripts/               # site.ts (nav, mega-menu, accordions) & jiddah.ts (interactive widgets)
 │   └── styles/                # fonts.css, styles.css, jiddah.css, support.css
 └── docs/
-    ├── INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md   # Complete 58-route & client handoff guide
+    ├── INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md   # Complete 59-route & client handoff guide
+    ├── STAKEHOLDER_PROPOSAL_AND_BUDGET_2027.md   # Uganda-verified budget, .sc.ug/PDPO/KYC & launch brief
     ├── JIDDAH_UNIFIED_SIS_BACKEND_SPEC.md        # Complete FACTS reverse-engineering, 18-table DB & Uganda payment APIs
     ├── SIS_FAMILY_PORTAL_ARCHITECTURE_BLUEPRINT.md # High-level SIS Family Portal summary
     ├── OPEN_QUESTIONS.md                         # Items pending Principal/Bursar sign-off
@@ -85,4 +86,4 @@ node scripts/audit-enterprise.mjs
 
 ## Full Documentation
 
-For the complete 56-route sitemap, verified Term 1 2027 institutional facts ledger, 17-PDF document manifest, interactive widget reference, and school sign-off checklist, read **[docs/INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md](docs/INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md)**.
+For the complete 59-route sitemap, verified Term 1 2027 institutional facts ledger, 19-PDF document manifest, interactive widget reference, and school sign-off checklist, read **[docs/INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md](docs/INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md)** and **[docs/STAKEHOLDER_PROPOSAL_AND_BUDGET_2027.md](docs/STAKEHOLDER_PROPOSAL_AND_BUDGET_2027.md)**.

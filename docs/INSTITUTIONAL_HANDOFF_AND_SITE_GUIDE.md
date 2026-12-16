@@ -3,13 +3,13 @@
 **School:** Jiddah Islamic Nursery and Primary School (*مدرسة جدة الإسلامية للروضة والإبتدائية*)  
 **Location:** Nsaggu, Nakawuka Road, Wakiso District · P.O. Box 34008, Kampala (U)  
 **Motto:** *Strive For Life And Here After* · **Founded:** `2014`  
-**Platform:** Astro v7 Static Site (`58` content routes + `404` page, `18` official 2027 PDFs)
+**Platform:** Astro v7 Static Site (`59` content routes + `404` page, `19` official 2027 PDFs + Clickable Family Portal Prototype)
 
 ---
 
-## 1. Complete 56-Route Master Sitemap
+## 1. Complete 59-Route Master Sitemap
 
-### Core & Standalone Utility Pages (9 Routes)
+### Core & Standalone Utility Pages (12 Routes)
 | Route | Page Title | Source File | Key Interactive Features |
 | :--- | :--- | :--- | :--- |
 | `/` | Homepage | `src/pages/index.astro` | Looping hero video + modal, expandable Venture cards, 3-tab Stats counter, Student Perspectives, 6-scholar testimonial slider, dual Calendar widget |
@@ -17,7 +17,8 @@
 | `/renewal-fund` | Est. 2014 Renewal Fund & Anniversary | `src/pages/renewal-fund.astro` | Surah Al-Baqarah `2:261`, 2014→2027 timeline, `Circle of 2014` monthly fellowship (`UGX 20,140/mo`), Founders’ Anniversary RSVP |
 | `/donate` | Donate & Sadaqah Jariyah | `src/pages/donate.astro` | Interactive one-time / monthly `Circle of 2014` UGX pledge calculator, fund designations, optional dedication & receipt desk |
 | `/admissions-portal` | Online Admissions Portal | `src/pages/admissions-portal.astro` | Multi-view SIS portal (`JIS-UG`): Admissions Home, Direct Application, Account Registration, Login, Request Info |
-| `/parent-portal` | SIS Family & Staff Portal | `src/pages/parent-portal.astro` | Current Families Quick Bar, `JIS-UG` login form, essential 2027 PDFs, 5-step First-Time Activation guide |
+| `/parent-portal` | SIS Family & Staff Portal | `src/pages/parent-portal.astro` | Current Families Quick Bar, `JIS-UG` login form, essential 2027 PDFs, 5-step First-Time Activation guide (launches `/family-portal`) |
+| `/family-portal` | Interactive Family Portal Prototype | `src/pages/family-portal.astro` | Clickable stakeholder prototype: 3-child household switcher, Dual NCDC + Islamic Report Cards, 30-Juz Tahfeedh & 6 Mutuun tracker, Live SchoolPay/MoMo/Airtel/Pesapal 50% rule payment simulator with printable stamped receipts, and Visitation Day QR Gate Pass generator |
 | `/apply` | Apply to Jiddah | `src/pages/apply.astro` | 4-step Admissions timeline, SIS Portal launch callout, full 2027 Pre-Registration & Assessment Booking form |
 | `/visit-jiddah` | Visit Nsaggu Campus | `src/pages/visit-jiddah.astro` | Placement & Shadow Morning overview, interactive Campus Tour booking accordion, custom Nsaggu vector road map |
 | `/calendar` | 2027 Academic Calendar | `src/pages/calendar.astro` | Interactive 2-tab School vs. Faith/CAPE calendar widget + 2027 Three-Term MoES overview table |

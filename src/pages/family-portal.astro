@@ -1,0 +1,985 @@
+---
+import '../styles/fonts.css';
+import BrandCrest from '../components/BrandCrest.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" />
+    <title>Jiddah Family Portal — Interactive SIS Prototype (JIS-UG)</title>
+  </head>
+  <body>
+    <!-- Top Enterprise Portal App Bar -->
+    <header class="fp-topbar">
+      <div class="fp-topbar-left">
+        <a href="/" class="fp-brand" aria-label="Back to Jiddah Islamic Schools Website">
+          <span class="fp-crest"><BrandCrest variant="royal" decorative /></span>
+          <span class="fp-brand-txt">
+            <strong>JIDDAH FAMILY PORTAL</strong>
+            <span>SCHOOL CODE: JIS-UG &middot; TERM 1 2027</span>
+          </span>
+        </a>
+        <span class="fp-proto-badge">Interactive Prototype</span>
+      </div>
+      <div class="fp-topbar-right">
+        <div class="fp-user-chip">
+          <span class="fp-avatar">IS</span>
+          <div class="fp-user-meta">
+            <strong>Hajji Ibrahim Ssemakula</strong>
+            <span>Household: JIS-FAM-0412</span>
+          </div>
+        </div>
+        <a href="/parent-portal" class="fp-exit-btn">← Portal Guide</a>
+      </div>
+    </header>
+
+    <!-- Multi-Child Household Switcher Strip -->
+    <div class="fp-child-strip" role="region" aria-label="Select enrolled child">
+      <div class="fp-child-strip-inner">
+        <span class="fp-strip-label">My Scholars (3):</span>
+        <div class="fp-child-pills" id="childSwitcher">
+          <button type="button" class="fp-child-pill is-active" data-child="bilal">
+            <span class="fp-house-dot" style="background:#099847"></span>
+            <strong>Bilal Ssemakula</strong>
+            <span>P.7 Candidate · Boarding</span>
+          </button>
+          <button type="button" class="fp-child-pill" data-child="amina">
+            <span class="fp-house-dot" style="background:#1D4ED8"></span>
+            <strong>Amina Nakato</strong>
+            <span>P.3 · Day + Van</span>
+          </button>
+          <button type="button" class="fp-child-pill" data-child="yusuf">
+            <span class="fp-house-dot" style="background:#E57217"></span>
+            <strong>Yusuf Kigozi</strong>
+            <span>Full-Time Tahfeedh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Split Portal Shell -->
+    <div class="fp-shell">
+      <!-- Desktop Left Sidebar Navigation -->
+      <aside class="fp-sidebar" aria-label="Portal modules">
+        <nav class="fp-nav" id="portalNav">
+          <button type="button" class="fp-nav-item is-active" data-tab="overview">
+            <span class="fp-nav-ico">⌂</span> Overview Dashboard
+          </button>
+          <button type="button" class="fp-nav-item" data-tab="academics">
+            <span class="fp-nav-ico">▤</span> Dual Report Card
+          </button>
+          <button type="button" class="fp-nav-item" data-tab="tahfeedh">
+            <span class="fp-nav-ico">☽</span> Tahfeedh &amp; Hifdh
+          </button>
+          <button type="button" class="fp-nav-item" data-tab="finance">
+            <span class="fp-nav-ico">◈</span> Tuition &amp; Payments
+          </button>
+          <button type="button" class="fp-nav-item" data-tab="boarding">
+            <span class="fp-nav-ico">✓</span> Attendance &amp; QR Pass
+          </button>
+          <button type="button" class="fp-nav-item" data-tab="circulars">
+            <span class="fp-nav-ico">☰</span> Circulars &amp; Forms
+          </button>
+        </nav>
+
+        <div class="fp-side-help">
+          <strong>Nsaggu Direct Desks</strong>
+          <p>Main Office: +256 705 399 893</p>
+          <p>Bursar: +256 788 057 499</p>
+          <p>Headteacher: +256 745 527 821</p>
+          <a href="/docs/Jiddah_Stakeholder_Executive_Brief_and_Budget_2027.pdf" target="_blank" class="fp-side-link">Stakeholder Budget PDF →</a>
+        </div>
+      </aside>
+
+      <!-- Active Workspace Panel -->
+      <main class="fp-main" id="portalMain">
+        <!-- Dynamic Scholar Header Banner -->
+        <div class="fp-scholar-banner" id="scholarBanner"></div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <section class="fp-panel is-active" data-panel="overview">
+          <div class="fp-kpi-grid" id="overviewKpis"></div>
+
+          <div class="fp-grid-2">
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Term 1 2027 Key School Dates</h3>
+                <span class="fp-chip">Signed Circular</span>
+              </div>
+              <ul class="fp-timeline">
+                <li><strong>30–31 Jan 2027</strong><span>Boarding &amp; Tahfeedh Reporting (50% Fee Clearance Required)</span></li>
+                <li><strong>1 Feb 2027</strong><span>Day Scholars Term 1 Opening (07:00 AM)</span></li>
+                <li><strong>8 Feb – 10 Mar 2027</strong><span>Blessed Ramadhan Campus Care (UGX 50,000) &amp; Eid al-Fitr</span></li>
+                <li><strong>27 Mar 2027</strong><span>Official Visitation Day &amp; Careers Mentorship Day</span></li>
+                <li><strong>30 Apr 2027</strong><span>End of Term 1 Breaking Off &amp; Report Pickup</span></li>
+              </ul>
+            </div>
+
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Quick Parent Actions</h3>
+                <span class="fp-chip fp-chip--gold">Unified SIS</span>
+              </div>
+              <div class="fp-quick-actions">
+                <button type="button" class="fp-action-tile" data-jump-tab="finance">
+                  <strong>Pay Tuition / SchoolPay</strong>
+                  <span>MTN MoMo, Airtel Money, SchoolPay &amp; Diaspora Card</span>
+                </button>
+                <button type="button" class="fp-action-tile" data-jump-tab="academics">
+                  <strong>View Dual Report Card</strong>
+                  <span>NCDC Secular + Islamic Theology Term Results</span>
+                </button>
+                <button type="button" class="fp-action-tile" data-jump-tab="boarding">
+                  <strong>Generate Visitation QR Pass</strong>
+                  <span>Fast Nsaggu Gate Check-In for 27 Mar 2027</span>
+                </button>
+                <button type="button" class="fp-action-tile" data-jump-tab="tahfeedh">
+                  <strong>Inspect Hifdh &amp; Mutuun</strong>
+                  <span>30-Juz Progress Ring &amp; Weekly Ustadh Notes</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: DUAL NCDC + THEOLOGY REPORT CARD -->
+        <section class="fp-panel" data-panel="academics" hidden>
+          <div class="fp-card">
+            <div class="fp-card-head">
+              <div>
+                <h3>Dual NCDC Secular &amp; Islamic Theology Report Card</h3>
+                <p class="fp-muted" id="reportSubtitle"></p>
+              </div>
+              <button type="button" class="fp-btn fp-btn--outline" onclick="window.print()">Print Report Card</button>
+            </div>
+            <div class="fp-grid-2" id="reportTables"></div>
+            <div class="fp-remarks-box" id="reportRemarks"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: TAHFEEDH & HIFDH TRACKER -->
+        <section class="fp-panel" data-panel="tahfeedh" hidden>
+          <div class="fp-grid-2">
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>30-Juz Holy Qur’an Memorization Map</h3>
+                <span class="fp-chip fp-chip--green" id="hifdhBadge"></span>
+              </div>
+              <p class="fp-muted" id="hifdhSummary"></p>
+              <div class="fp-juz-grid" id="juzGrid"></div>
+              <div class="fp-legend">
+                <span><i style="background:#0B6E3B"></i> Memorized &amp; Verified</span>
+                <span><i style="background:#E57217"></i> Active Sabak / Revision</span>
+                <span><i style="background:#E5ECE7"></i> Upcoming</span>
+              </div>
+            </div>
+
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Six Classical Islamic Mutuun</h3>
+                <span class="fp-chip fp-chip--gold">Ustadh Sign-Off</span>
+              </div>
+              <div class="fp-mutuun-list" id="mutuunList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: UNIFIED TUITION, BUY-OUT & LIVE PAYMENT SIMULATOR -->
+        <section class="fp-panel" data-panel="finance" hidden>
+          <div class="fp-grid-finance">
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <div>
+                  <h3>Term 1 2027 Fee Statement &amp; Buy-Out</h3>
+                  <p class="fp-muted">SchoolPay Code: <strong id="finSchoolPayCode"></strong> &middot; Dial <code>*165*80#</code> (MTN) or <code>*185*6*2#</code> (Airtel)</p>
+                </div>
+                <span id="finClearancePill" class="fp-chip"></span>
+              </div>
+
+              <!-- Live Optional Cash Buy-Out Toggle -->
+              <label class="fp-toggle-row">
+                <input type="checkbox" id="buyoutToggle" checked />
+                <span>Include <strong>Optional Requirements Cash Buy-Out</strong> (Instead of bringing tangible items on reporting day)</span>
+              </label>
+
+              <div class="fp-table-wrap">
+                <table class="fp-table" id="invoiceTable"></table>
+              </div>
+
+              <div class="fp-progress-wrap">
+                <div class="fp-progress-meta">
+                  <span>Reporting Clearance Progress (50% Minimum per Term 1 Circular)</span>
+                  <strong id="finPctLabel">0%</strong>
+                </div>
+                <div class="fp-progress-bar"><div class="fp-progress-fill" id="finPctBar"></div></div>
+              </div>
+            </div>
+
+            <!-- Interactive Multi-Rail Payment Simulator -->
+            <div class="fp-card fp-card--accent">
+              <div class="fp-card-head">
+                <h3>Unified Payment Simulator</h3>
+                <span class="fp-chip fp-chip--gold">Live Test</span>
+              </div>
+              <p class="fp-muted" style="margin-bottom:14px;">Test how a parent pays via SchoolPay, MTN MoMo, Airtel Money, or Diaspora Card and immediately receives a stamped receipt.</p>
+
+              <form id="simPayForm" class="fp-form">
+                <label for="payRail">Payment Channel</label>
+                <select id="payRail">
+                  <option value="SchoolPay (MTN *165*80#)">SchoolPay USSD (MTN *165*80#)</option>
+                  <option value="MTN MoMo Instant Push">MTN MoMo Collections Push</option>
+                  <option value="Airtel Money Push">Airtel Money Open API Push</option>
+                  <option value="Diaspora Visa / Mastercard (Pesapal)">Diaspora Visa / Mastercard (Pesapal)</option>
+                </select>
+
+                <label for="payPhone">Payer Phone / Reference</label>
+                <input id="payPhone" type="text" value="+256 772 418 902" required />
+
+                <label for="payAmount">Amount to Pay (UGX)</label>
+                <input id="payAmount" type="number" min="10000" step="1" value="150000" required />
+
+                <div class="fp-quick-amts">
+                  <button type="button" data-quick-amt="half">Clear 50% Rule</button>
+                  <button type="button" data-quick-amt="full">Pay Full Balance</button>
+                  <button type="button" data-quick-amt="100000">+ UGX 100k</button>
+                </div>
+
+                <button type="submit" class="fp-btn fp-btn--primary" style="width:100%;">Simulate Instant Payment &amp; Issue Receipt</button>
+              </form>
+
+              <div id="liveReceiptBox" class="fp-receipt" hidden></div>
+            </div>
+          </div>
+
+          <div class="fp-card" style="margin-top:20px;">
+            <div class="fp-card-head">
+              <h3>Verified Transaction Ledger &amp; Digital Receipts</h3>
+              <span class="fp-chip">Double-Entry Audit</span>
+            </div>
+            <div class="fp-table-wrap">
+              <table class="fp-table" id="txTable"></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: ATTENDANCE, BOARDING WELFARE & VISITATION QR PASS -->
+        <section class="fp-panel" data-panel="boarding" hidden>
+          <div class="fp-grid-2">
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Attendance &amp; Boarding Welfare Log</h3>
+                <span class="fp-chip fp-chip--green" id="attRateChip">98% Present</span>
+              </div>
+              <ul class="fp-timeline" id="welfareList"></ul>
+            </div>
+
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Visitation Day QR Gate Pass (27 Mar 2027)</h3>
+                <span class="fp-chip fp-chip--gold">Nsaggu Security</span>
+              </div>
+              <p class="fp-muted" style="margin-bottom:14px;">Pre-register authorized visitors for rapid Main Gate verification on Visitation &amp; Careers Day.</p>
+              <form id="qrPassForm" class="fp-form">
+                <label for="visName">Authorized Visitor Full Name</label>
+                <input id="visName" type="text" value="Hajji Ibrahim Ssemakula" required />
+                <label for="visNin">National ID (NIN) or Passport No.</label>
+                <input id="visNin" type="text" value="CM84019204812K" required />
+                <button type="submit" class="fp-btn fp-btn--primary">Generate Official QR Gate Pass</button>
+              </form>
+              <div id="qrPassOut" class="fp-qr-card" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: CIRCULARS & FORMS -->
+        <section class="fp-panel" data-panel="circulars" hidden>
+          <div class="fp-card">
+            <div class="fp-card-head">
+              <h3>Official 2027 Circulars &amp; Parent Documents</h3>
+              <a href="/circulars" class="fp-side-link">Open All 18 PDFs →</a>
+            </div>
+            <div class="fp-doc-grid">
+              <a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank" class="fp-doc-card">
+                <strong>Term 1 2027 Official Parent Circular</strong>
+                <span>Signed by Principal Luqman Swaleh Ngobi · Dates, Fees &amp; Welfare</span>
+              </a>
+              <a href="/docs/Jiddah_Student_and_Parent_Handbook_2027.pdf" target="_blank" class="fp-doc-card">
+                <strong>2027 Student &amp; Parent Handbook</strong>
+                <span>Honor Code, Boarding Care &amp; Safeguarding Policies</span>
+              </a>
+              <a href="/docs/Jiddah_Uniform_and_Dress_Code_Standards_2027.pdf" target="_blank" class="fp-doc-card">
+                <strong>2027 Official Uniform &amp; Modesty Standards</strong>
+                <span>Weekday Kit, Four Houses CAPE &amp; Weekend Wear</span>
+              </a>
+              <a href="/docs/Jiddah_Daily_Adhkar_and_Duas_Booklet_2027.pdf" target="_blank" class="fp-doc-card">
+                <strong>Daily Adhkar &amp; Du’as Pocket Booklet</strong>
+                <span>Vocalized Amiri Arabic, Transliteration &amp; Hadith</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Tab Bar (< 900px) -->
+    <nav class="fp-mobile-bar" aria-label="Mobile portal navigation">
+      <button type="button" class="is-active" data-tab="overview"><span>⌂</span>Home</button>
+      <button type="button" data-tab="academics"><span>▤</span>Reports</button>
+      <button type="button" data-tab="tahfeedh"><span>☽</span>Hifdh</button>
+      <button type="button" data-tab="finance"><span>◈</span>Fees</button>
+      <button type="button" data-tab="boarding"><span>✓</span>QR Pass</button>
+    </nav>
+
+    <script>
+      interface ScholarData {
+        id: string;
+        name: string;
+        studentNo: string;
+        schoolPay: string;
+        classLabel: string;
+        wing: string;
+        residency: string;
+        house: string;
+        houseColor: string;
+        attendance: string;
+        standing: string;
+        juzDone: number;
+        juzActive: number;
+        hifdhNote: string;
+        mutuun: Array<{ ar: string; en: string; status: string }>;
+        secular: Array<[string, number, string]>;
+        theology: Array<[string, number, string]>;
+        teacherRemark: string;
+        headRemark: string;
+        invoiceBase: Array<[string, number]>;
+        buyoutAmount: number;
+        buyoutOpted: boolean;
+        transactions: Array<{ date: string; ref: string; rail: string; amount: number; receipt: string }>;
+        welfare: Array<[string, string]>;
+      }
+
+      const SCHOLARS: Record<string, ScholarData> = {
+        bilal: {
+          id: 'bilal',
+          name: 'Bilal Ssemakula',
+          studentNo: 'JIS-2021-0118',
+          schoolPay: '1004829104',
+          classLabel: 'Primary 7 · Candidate Wing (UNEB PLE)',
+          wing: 'Upper Primary',
+          residency: 'Boarding Scholar (Mandatory Candidate Wing)',
+          house: 'Jiddah House (Green)',
+          houseColor: '#099847',
+          attendance: '99%',
+          standing: 'Division 1 (Agg 6)',
+          juzDone: 7,
+          juzActive: 8,
+          hifdhNote: 'Consistent morning Qur’an halqa (Juz 1–7 verified with crisp Madd & Idgham rules; currently revising Juz 8).',
+          mutuun: [
+            { ar: 'تُحْفَةُ الْأَطْفَالِ', en: 'Tuhfat al-Atfal (Tajweed)', status: 'Completed ✔' },
+            { ar: 'الْأُصُولُ الثَّلَاثَةُ', en: 'Usool ath-Thalaathah', status: 'Completed ✔' },
+            { ar: 'الْقَوَاعِدُ الْأَرْبَعُ', en: 'Al-Qawaid al-Arba‘', status: 'In Progress' },
+            { ar: 'الْأَرْبَعُونَ النَّوَوِيَّةُ', en: '40 Hadith an-Nawawi', status: '24 / 42 Memorized' },
+          ],
+          secular: [
+            ['English Language', 88, 'D1'],
+            ['Mathematics', 91, 'D1'],
+            ['Integrated Science', 86, 'D2'],
+            ['Social Studies & RE', 84, 'D2'],
+          ],
+          theology: [
+            ['Qur’an & Tajweed', 93, 'D1'],
+            ['Arabic Language', 85, 'D2'],
+            ['Fiqh & Ibadah', 90, 'D1'],
+            ['Aqeedah & Seerah', 89, 'D1'],
+          ],
+          teacherRemark: 'Bilal shows calm discipline in dawn Mathematics clinics and mentors younger Primary 4 boarders respectfully.',
+          headRemark: 'Strong Division 1 candidate on track for top national Islamic secondary placement. Keep up regular Fajr revision. — Ustadh Luqman Swaleh Ngobi',
+          invoiceBase: [
+            ['P.7 Boarding Tuition (Term 1 2027)', 750000],
+            ['UNEB PLE Registration & Mock Series', 150000],
+            ['Termly Medical Care', 30000],
+            ['Blessed Ramadhan Campus Care (2027)', 50000],
+          ],
+          buyoutAmount: 518000,
+          buyoutOpted: true,
+          transactions: [
+            { date: '18 Jan 2027', ref: 'SP-8841209', rail: 'SchoolPay (MTN *165*80#)', amount: 750000, receipt: 'JIS-RCT-2027-0194' },
+            { date: '29 Jan 2027', ref: 'MM-4920118', rail: 'MTN MoMo Push', amount: 350000, receipt: 'JIS-RCT-2027-0412' },
+          ],
+          welfare: [
+            ['Today · 05:00 AM', 'Present at Campus Masjid Subhi congregation & morning Adhkar.'],
+            ['14 Feb 2027', 'Completed Term 1 Beginning-of-Term Theology assessment cleanly.'],
+            ['30 Jan 2027', 'Dormitory Check-In cleared with Matron & Warden; metallic suitcase & bedding verified.'],
+          ],
+        },
+        amina: {
+          id: 'amina',
+          name: 'Amina Nakato',
+          studentNo: 'JIS-2024-0392',
+          schoolPay: '1004829105',
+          classLabel: 'Primary 3 · Lower Primary Foundation',
+          wing: 'Lower Primary',
+          residency: 'Day Scholar · School Van (Nsangi–Kisozi Zone)',
+          house: 'Blue House',
+          houseColor: '#1D4ED8',
+          attendance: '97%',
+          standing: 'Division 1 (Agg 7)',
+          juzDone: 3,
+          juzActive: 4,
+          hifdhNote: 'Joyful recitation of Juz Amma, Juz Tabarak, and Juz Qad Sami‘a with clear Makharij.',
+          mutuun: [
+            { ar: 'تُحْفَةُ الْأَطْفَالِ', en: 'Tuhfat al-Atfal (Intro)', status: 'In Progress' },
+            { ar: 'الْأُصُولُ الثَّلَاثَةُ', en: 'Usool ath-Thalaathah', status: 'Foundations' },
+            { ar: 'الْأَرْبَعُونَ النَّوَوِيَّةُ', en: 'Selected Daily Hadiths', status: '12 Memorized ✔' },
+          ],
+          secular: [
+            ['English Literacy', 90, 'D1'],
+            ['Mathematics', 84, 'D2'],
+            ['Integrated Science', 87, 'D2'],
+            ['Social Studies', 86, 'D2'],
+          ],
+          theology: [
+            ['Qur’an & Yasarnah', 94, 'D1'],
+            ['Arabic Reading & Writing', 88, 'D1'],
+            ['Fiqh (Wudhu & Salah)', 92, 'D1'],
+            ['Prophetic Adab & Seerah', 95, 'D1'],
+          ],
+          teacherRemark: 'Amina reads fluently ahead of grade level and takes wonderful care of her burnt-orange & green uniform.',
+          headRemark: 'Masha’Allah — exemplary manners and steady academic curiosity. Please note Term 1 fee balance is currently at 43%; clear UGX 40,000+ to pass the 50% reporting mark.',
+          invoiceBase: [
+            ['P.1–P.4 Day Scholar Tuition (Term 1 2027)', 300000],
+          ],
+          buyoutAmount: 214500,
+          buyoutOpted: true,
+          transactions: [
+            { date: '24 Jan 2027', ref: 'AM-7710291', rail: 'Airtel Money Push', amount: 220000, receipt: 'JIS-RCT-2027-0288' },
+          ],
+          welfare: [
+            ['Today · 07:12 AM', 'Boarded Jiddah School Van (Nsangi–Kisozi route); arrived Nsaggu campus safely.'],
+            ['10 Feb 2027', 'Participated in CAPE Girls’ Netball & Swimming orientation.'],
+            ['1 Feb 2027', 'Day Term 1 Opening checked in; uniform kit verified spotless.'],
+          ],
+        },
+        yusuf: {
+          id: 'yusuf',
+          name: 'Yusuf Kigozi',
+          studentNo: 'JIS-2025-0511',
+          schoolPay: '1004829106',
+          classLabel: 'Full-Time Residential Tahfeedh Wing',
+          wing: 'Tahfeedh Centre',
+          residency: 'Residential Boarding · Hifdh Sanctuary',
+          house: 'Orange House',
+          houseColor: '#E57217',
+          attendance: '100%',
+          standing: '18 / 30 Juz Verified',
+          juzDone: 18,
+          juzActive: 19,
+          hifdhNote: 'Memorizing 1.5 pages of new Sabak daily after Subhi with 96% weekly Manzil retention score.',
+          mutuun: [
+            { ar: 'تُحْفَةُ الْأَطْفَالِ', en: 'Tuhfat al-Atfal', status: 'Mastered ✔' },
+            { ar: 'الْمُقَدِّمَةُ الْجَزَرِيَّةُ', en: 'Al-Muqaddimah al-Jazariyyah', status: 'Mastered ✔' },
+            { ar: 'الْأُصُولُ الثَّلَاثَةُ', en: 'Usool ath-Thalaathah', status: 'Mastered ✔' },
+            { ar: 'الْقَوَاعِدُ الْأَرْبَعُ', en: 'Al-Qawaid al-Arba‘', status: 'Mastered ✔' },
+            { ar: 'كِتَابُ التَّوْحِيدِ', en: 'Kitab at-Tawheed', status: 'Active Study' },
+            { ar: 'الْأَرْبَعُونَ النَّوَوِيَّةُ', en: '40 Hadith an-Nawawi', status: '36 / 42 Verified' },
+          ],
+          secular: [
+            ['English Communication', 82, 'D2'],
+            ['Core Mathematics', 80, 'D2'],
+            ['General Science & Health', 84, 'D2'],
+            ['ICT & Typing Skills', 86, 'D2'],
+          ],
+          theology: [
+            ['30-Juz Hifdh (Sabak & Manzil)', 97, 'D1'],
+            ['Tajweed Application', 96, 'D1'],
+            ['Six Classical Mutuun', 94, 'D1'],
+            ['Arabic Morphology & Fiqh', 91, 'D1'],
+          ],
+          teacherRemark: 'Yusuf led Taraweeh practice smoothly and demonstrates remarkable serenity during evening Muraja‘ah.',
+          headRemark: 'A shining example inside our Full-Time Tahfeedh wing. Projected to complete full 30-Juz Khatm ahead of schedule, Insha’Allah.',
+          invoiceBase: [
+            ['Full-Time Tahfeedh 22-Item New Comer Package (Tuition, Uniforms, Books & Care)', 1476600],
+          ],
+          buyoutAmount: 0,
+          buyoutOpted: false,
+          transactions: [
+            { date: '15 Jan 2027', ref: 'PS-9012844', rail: 'Diaspora Visa / Mastercard (Pesapal)', amount: 1476600, receipt: 'JIS-RCT-2027-0110' },
+          ],
+          welfare: [
+            ['Today · 04:15 AM', 'Awake for dawn Sabak halqa; Subhi prayer led in congregation.'],
+            ['12 Feb 2027', 'Juz 18 full revision audit passed with Senior Ustadh (96%).'],
+            ['30 Jan 2027', 'All 7 mandatory Tahfeedh vetting records verified & filed.'],
+          ],
+        },
+      };
+
+      let activeChildId = 'bilal';
+
+      const fmt = (n: number) => `UGX ${Math.round(n).toLocaleString('en-US')}`;
+
+      const calcFinance = (s: ScholarData) => {
+        const lines: Array<[string, number]> = [...s.invoiceBase];
+        if (s.buyoutAmount > 0 && s.buyoutOpted) {
+          lines.push(['Optional Requirements Cash Buy-Out (Term 1 Circular)', s.buyoutAmount]);
+        }
+        const total = lines.reduce((sum, [, v]) => sum + v, 0);
+        const paid = s.transactions.reduce((sum, t) => sum + t.amount, 0);
+        const balance = Math.max(0, total - paid);
+        const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 100;
+        const cleared = pct >= 50;
+        return { lines, total, paid, balance, pct, cleared };
+      };
+
+      const render = () => {
+        const s = SCHOLARS[activeChildId];
+        const fin = calcFinance(s);
+
+        // Scholar banner
+        const banner = document.getElementById('scholarBanner');
+        if (banner) {
+          banner.innerHTML = `
+            <div>
+              <span class="fp-banner-kicker">${s.wing} &middot; Student ID: ${s.studentNo} &middot; SchoolPay: ${s.schoolPay}</span>
+              <h1>${s.name}</h1>
+              <p>${s.classLabel} &middot; ${s.residency} &middot; <strong style="color:#F2B830">${s.house}</strong></p>
+            </div>
+            <div class="fp-banner-status ${fin.cleared ? 'is-ok' : 'is-warn'}">
+              <span>Reporting Clearance (50% Rule)</span>
+              <strong>${fin.cleared ? 'CLEARED ✔' : 'PENDING (' + fin.pct + '%)'}</strong>
+            </div>
+          `;
+        }
+
+        // Overview KPIs
+        const kpis = document.getElementById('overviewKpis');
+        if (kpis) {
+          kpis.innerHTML = `
+            <div class="fp-kpi"><span>Term 1 Fee Balance</span><strong>${fmt(fin.balance)}</strong><small>${fin.pct}% of ${fmt(fin.total)} paid</small></div>
+            <div class="fp-kpi"><span>Academic / Hifdh Standing</span><strong>${s.standing}</strong><small>Dual NCDC &amp; Islamic Wing</small></div>
+            <div class="fp-kpi"><span>Qur’an Memorization</span><strong>${s.juzDone} / 30 Juz</strong><small>Active Revision: Juz ${s.juzActive}</small></div>
+            <div class="fp-kpi"><span>Term 1 Attendance</span><strong>${s.attendance}</strong><small>Zero Unexcused Absences</small></div>
+          `;
+        }
+
+        // Dual Report Card
+        const repSub = document.getElementById('reportSubtitle');
+        if (repSub) repSub.textContent = `${s.name} · ${s.classLabel} · Term 1 2027 Mid-Term Continuous Assessment`;
+        const repTables = document.getElementById('reportTables');
+        if (repTables) {
+          const buildTbl = (title: string, rows: Array<[string, number, string]>) => `
+            <div class="fp-table-wrap">
+              <h4 style="margin:0 0 10px;color:#0F2E20;">${title}</h4>
+              <table class="fp-table">
+                <thead><tr><th>Subject</th><th>Mark</th><th>Grade</th></tr></thead>
+                <tbody>${rows.map(([sub, m, g]) => `<tr><td>${sub}</td><td><strong>${m}%</strong></td><td><span class="fp-grade">${g}</span></td></tr>`).join('')}</tbody>
+              </table>
+            </div>`;
+          repTables.innerHTML = buildTbl('NCDC National Secular Track', s.secular) + buildTbl('Islamic Theology & Arabic Track', s.theology);
+        }
+        const repRem = document.getElementById('reportRemarks');
+        if (repRem) {
+          repRem.innerHTML = `<p><strong>Class Teacher Remark:</strong> ${s.teacherRemark}</p><p style="margin-bottom:0;"><strong>Headteacher Remark:</strong> ${s.headRemark}</p>`;
+        }
+
+        // Tahfeedh 30-Juz Grid & Mutuun
+        const hBadge = document.getElementById('hifdhBadge');
+        if (hBadge) hBadge.textContent = `${s.juzDone} of 30 Juz Completed`;
+        const hSum = document.getElementById('hifdhSummary');
+        if (hSum) hSum.textContent = s.hifdhNote;
+        const jGrid = document.getElementById('juzGrid');
+        if (jGrid) {
+          jGrid.innerHTML = Array.from({ length: 30 }, (_, idx) => {
+            const j = idx + 1;
+            const cls = j <= s.juzDone ? 'is-done' : j === s.juzActive ? 'is-now' : '';
+            return `<div class="fp-juz-cell ${cls}">Juz ${j}</div>`;
+          }).join('');
+        }
+        const mList = document.getElementById('mutuunList');
+        if (mList) {
+          mList.innerHTML = s.mutuun.map((m) => `
+            <div class="fp-mutuun-row">
+              <div>
+                <div class="fp-ar" lang="ar" dir="rtl">${m.ar}</div>
+                <strong>${m.en}</strong>
+              </div>
+              <span class="fp-chip ${m.status.includes('✔') ? 'fp-chip--green' : ''}">${m.status}</span>
+            </div>
+          `).join('');
+        }
+
+        // Finance Panel
+        const spEl = document.getElementById('finSchoolPayCode');
+        if (spEl) spEl.textContent = s.schoolPay;
+        const buyoutCb = document.getElementById('buyoutToggle') as HTMLInputElement | null;
+        if (buyoutCb) {
+          buyoutCb.disabled = s.buyoutAmount === 0;
+          buyoutCb.checked = s.buyoutAmount > 0 && s.buyoutOpted;
+        }
+        const clPill = document.getElementById('finClearancePill');
+        if (clPill) {
+          clPill.textContent = fin.cleared ? '50% Reporting Cleared ✔' : 'Below 50% Reporting Rule';
+          clPill.className = `fp-chip ${fin.cleared ? 'fp-chip--green' : 'fp-chip--warn'}`;
+        }
+        const invTbl = document.getElementById('invoiceTable');
+        if (invTbl) {
+          invTbl.innerHTML = `
+            <thead><tr><th>Term 1 2027 Fee Item</th><th style="text-align:right">Amount</th></tr></thead>
+            <tbody>
+              ${fin.lines.map(([l, v]) => `<tr><td>${l}</td><td style="text-align:right">${fmt(v)}</td></tr>`).join('')}
+              <tr class="fp-row-total"><td><strong>Total Term 1 Billed</strong></td><td style="text-align:right"><strong>${fmt(fin.total)}</strong></td></tr>
+              <tr><td>Total Confirmed Payments</td><td style="text-align:right;color:#0B6E3B;"><strong>− ${fmt(fin.paid)}</strong></td></tr>
+              <tr class="fp-row-bal"><td><strong>Outstanding Balance</strong></td><td style="text-align:right"><strong>${fmt(fin.balance)}</strong></td></tr>
+            </tbody>
+          `;
+        }
+        const pctLbl = document.getElementById('finPctLabel');
+        if (pctLbl) pctLbl.textContent = `${fin.pct}% Paid`;
+        const pctBar = document.getElementById('finPctBar');
+        if (pctBar) {
+          pctBar.style.width = `${fin.pct}%`;
+          pctBar.style.background = fin.cleared ? '#0B6E3B' : '#E57217';
+        }
+        const txTbl = document.getElementById('txTable');
+        if (txTbl) {
+          txTbl.innerHTML = `
+            <thead><tr><th>Date</th><th>Receipt No.</th><th>Channel</th><th>Ref</th><th style="text-align:right">Amount</th></tr></thead>
+            <tbody>
+              ${s.transactions.map((t) => `<tr><td>${t.date}</td><td><strong>${t.receipt}</strong></td><td>${t.rail}</td><td><code>${t.ref}</code></td><td style="text-align:right;color:#0B6E3B;"><strong>${fmt(t.amount)}</strong></td></tr>`).join('')}
+            </tbody>
+          `;
+        }
+
+        // Welfare & Attendance
+        const attChip = document.getElementById('attRateChip');
+        if (attChip) attChip.textContent = `${s.attendance} Present`;
+        const wList = document.getElementById('welfareList');
+        if (wList) {
+          wList.innerHTML = s.welfare.map(([dt, txt]) => `<li><strong>${dt}</strong><span>${txt}</span></li>`).join('');
+        }
+      };
+
+      const switchTab = (tab: string) => {
+        document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => {
+          const act = p.dataset.panel === tab;
+          p.hidden = !act;
+          p.classList.toggle('is-active', act);
+        });
+        document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.tab === tab);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      document.querySelectorAll<HTMLButtonElement>('[data-child]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeChildId = btn.dataset.child || 'bilal';
+          document.querySelectorAll<HTMLButtonElement>('[data-child]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          const rct = document.getElementById('liveReceiptBox');
+          if (rct) rct.hidden = true;
+          const qr = document.getElementById('qrPassOut');
+          if (qr) qr.hidden = true;
+          render();
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab || 'overview'));
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab || 'overview'));
+      });
+
+      document.getElementById('buyoutToggle')?.addEventListener('change', (e) => {
+        const s = SCHOLARS[activeChildId];
+        s.buyoutOpted = (e.target as HTMLInputElement).checked;
+        render();
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-quick-amt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const s = SCHOLARS[activeChildId];
+          const fin = calcFinance(s);
+          const input = document.getElementById('payAmount') as HTMLInputElement | null;
+          if (!input) return;
+          const mode = btn.dataset.quickAmt;
+          if (mode === 'full') input.value = String(Math.max(10000, fin.balance));
+          else if (mode === 'half') {
+            const needed = Math.max(10000, Math.ceil(fin.total * 0.5) - fin.paid);
+            input.value = String(needed);
+          } else input.value = String(Number(mode) || 100000);
+        });
+      });
+
+      document.getElementById('simPayForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = SCHOLARS[activeChildId];
+        const rail = (document.getElementById('payRail') as HTMLSelectElement).value;
+        const amt = Math.max(10000, Number((document.getElementById('payAmount') as HTMLInputElement).value || 0));
+        const rctNo = `JIS-RCT-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+        const refNo = `SIM-${Math.floor(1000000 + Math.random() * 9000000)}`;
+        s.transactions.unshift({ date: 'Today (Simulated)', ref: refNo, rail, amount: amt, receipt: rctNo });
+        render();
+        const fin = calcFinance(s);
+        const rct = document.getElementById('liveReceiptBox');
+        if (rct) {
+          rct.hidden = false;
+          rct.innerHTML = `
+            <div class="fp-rct-head">
+              <strong>OFFICIAL DIGITAL RECEIPT · ${rctNo}</strong>
+              <span>PAID ✔</span>
+            </div>
+            <p><strong>Scholar:</strong> ${s.name} (${s.studentNo})</p>
+            <p><strong>Channel:</strong> ${rail} &middot; Ref: <code>${refNo}</code></p>
+            <p><strong>Amount Credited:</strong> ${fmt(amt)} &middot; <strong>New Balance:</strong> ${fmt(fin.balance)} (${fin.pct}%)</p>
+            <button type="button" class="fp-btn fp-btn--outline" style="margin-top:8px;" onclick="window.print()">Print Stamped Receipt</button>
+          `;
+        }
+      });
+
+      document.getElementById('qrPassForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const s = SCHOLARS[activeChildId];
+        const vName = (document.getElementById('visName') as HTMLInputElement).value;
+        const vNin = (document.getElementById('visNin') as HTMLInputElement).value;
+        const passCode = `JIS-VD-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+        const out = document.getElementById('qrPassOut');
+        if (out) {
+          out.hidden = false;
+          out.innerHTML = `
+            <div class="fp-qr-svg" aria-hidden="true">
+              <svg viewBox="0 0 84 84" width="84" height="84">
+                <rect width="84" height="84" fill="#fff"/>
+                <rect x="6" y="6" width="22" height="22" fill="none" stroke="#0F2E20" stroke-width="5"/><rect x="13" y="13" width="8" height="8" fill="#0F2E20"/>
+                <rect x="56" y="6" width="22" height="22" fill="none" stroke="#0F2E20" stroke-width="5"/><rect x="63" y="13" width="8" height="8" fill="#0F2E20"/>
+                <rect x="6" y="56" width="22" height="22" fill="none" stroke="#0F2E20" stroke-width="5"/><rect x="13" y="63" width="8" height="8" fill="#0F2E20"/>
+                <rect x="35" y="12" width="6" height="6" fill="#0F2E20"/><rect x="44" y="18" width="6" height="6" fill="#E57217"/>
+                <rect x="34" y="34" width="16" height="16" fill="#0F2E20"/><rect x="39" y="39" width="6" height="6" fill="#F2B830"/>
+                <rect x="58" y="38" width="8" height="8" fill="#0F2E20"/><rect x="68" y="54" width="10" height="10" fill="#0F2E20"/>
+                <rect x="40" y="60" width="12" height="8" fill="#0F2E20"/><rect x="58" y="68" width="14" height="8" fill="#E57217"/>
+              </svg>
+            </div>
+            <div>
+              <span class="fp-chip fp-chip--green">AUTHORIZED GATE PASS · ${passCode}</span>
+              <h4 style="margin:6px 0 4px;">${vName}</h4>
+              <p style="margin:0 0 4px;font-size:13px;">NIN/ID: <strong>${vNin}</strong> &middot; Visiting: <strong>${s.name}</strong></p>
+              <p style="margin:0;font-size:12.5px;color:#4D5C55;">Valid: Saturday, 27 March 2027 (09:00 AM – 04:30 PM) · Nsaggu Main Gate</p>
+            </div>
+          `;
+        }
+      });
+
+      render();
+    </script>
+
+    <style is:global>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        font-family: "museo-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        background: #F3F6F4;
+        color: #16241D;
+        overflow-x: clip;
+      }
+      .fp-topbar {
+        background: #0A2216;
+        color: #fff;
+        padding: 12px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 3px solid #F2B830;
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .fp-topbar-left, .fp-topbar-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .fp-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+      .fp-crest { width: 38px; display: block; }
+      .fp-crest svg { width: 100%; height: auto; display: block; }
+      .fp-brand-txt { display: flex; flex-direction: column; }
+      .fp-brand-txt strong { font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: 16px; color: #F7CB4D; letter-spacing: 0.05em; }
+      .fp-brand-txt span { font-size: 10px; letter-spacing: 0.14em; color: #CFE2D6; font-weight: 700; }
+      .fp-proto-badge { background: rgba(229, 114, 23, 0.22); border: 1px solid #E57217; color: #FFC68A; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+      .fp-user-chip { display: flex; align-items: center; gap: 9px; }
+      .fp-avatar { width: 34px; height: 34px; border-radius: 50%; background: #E57217; color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+      .fp-user-meta { display: flex; flex-direction: column; line-height: 1.25; }
+      .fp-user-meta strong { font-size: 13px; color: #fff; }
+      .fp-user-meta span { font-size: 11px; color: #B8CEBF; }
+      .fp-exit-btn { color: #F2B830; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(242,184,48,0.45); padding: 7px 13px; border-radius: 999px; }
+      .fp-exit-btn:hover { background: #F2B830; color: #0A2216; }
+
+      /* Child Switcher */
+      .fp-child-strip { background: #ffffff; border-bottom: 1px solid #DCE5DF; padding: 12px 24px; }
+      .fp-child-strip-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .fp-strip-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #4E5F56; }
+      .fp-child-pills { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; }
+      .fp-child-pill {
+        border: 1.5px solid #D5E0D9; background: #F8FBF9; border-radius: 8px; padding: 8px 14px;
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; transition: all 170ms ease;
+      }
+      .fp-child-pill strong { font-size: 13.5px; color: #14221B; }
+      .fp-child-pill span { font-size: 11.5px; color: #52635A; }
+      .fp-child-pill.is-active { background: #0F2E20; border-color: #0F2E20; box-shadow: 0 6px 16px rgba(10,34,21,0.16); }
+      .fp-child-pill.is-active strong { color: #ffffff; }
+      .fp-child-pill.is-active span { color: #F2B830; }
+      .fp-house-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+      /* Main Layout */
+      .fp-shell { max-width: 1340px; margin: 22px auto 44px; padding: 0 20px; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 24px; align-items: start; }
+      .fp-sidebar { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 16px; }
+      .fp-nav { background: #ffffff; border: 1px solid #DCE5DF; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 10px 26px rgba(10,34,21,0.05); }
+      .fp-nav-item {
+        border: 0; background: transparent; text-align: left; padding: 11px 13px; border-radius: 7px;
+        font-size: 13.5px; font-weight: 700; color: #26362E; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 150ms ease;
+      }
+      .fp-nav-item:hover { background: #EEF6F1; color: #0F2E20; }
+      .fp-nav-item.is-active { background: #E57217; color: #ffffff; }
+      .fp-nav-ico { width: 18px; text-align: center; font-size: 15px; }
+      .fp-side-help { background: #FAF8F2; border: 1px solid #E5DEC8; border-radius: 10px; padding: 16px; font-size: 12.5px; color: #3D4B44; }
+      .fp-side-help strong { display: block; color: #0F2E20; margin-bottom: 6px; font-size: 13.5px; }
+      .fp-side-help p { margin: 0 0 4px; }
+      .fp-side-link { display: inline-block; margin-top: 8px; color: #C85D09; font-weight: 800; text-decoration: none; }
+
+      /* Scholar Banner */
+      .fp-scholar-banner {
+        background: linear-gradient(135deg, #0D2D1D 0%, #15462E 100%);
+        color: #fff; border-radius: 10px; padding: 22px 26px; margin-bottom: 20px;
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+        border-left: 5px solid #F2B830;
+      }
+      .fp-banner-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2B830; margin-bottom: 4px; }
+      .fp-scholar-banner h1 { font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 4px; color: #fff; }
+      .fp-scholar-banner p { margin: 0; font-size: 13.5px; color: #DFECE4; }
+      .fp-banner-status { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 10px 16px; text-align: right; }
+      .fp-banner-status span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #CFE2D6; }
+      .fp-banner-status strong { font-size: 15px; color: #6EE7A8; }
+      .fp-banner-status.is-warn strong { color: #FDBA74; }
+
+      /* Cards & Grids */
+      .fp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+      .fp-kpi { background: #ffffff; border: 1px solid #DCE5DF; border-top: 3px solid #0F2E20; border-radius: 8px; padding: 18px 18px 16px; box-shadow: 0 6px 18px rgba(10,34,21,0.04); }
+      .fp-kpi span { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #54655C; margin-bottom: 6px; }
+      .fp-kpi strong { display: block; font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: 21px; color: #0F2E20; margin-bottom: 4px; }
+      .fp-kpi small { font-size: 12px; color: #64756C; }
+
+      .fp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .fp-grid-finance { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+      .fp-card { background: #ffffff; border: 1px solid #DCE5DF; border-radius: 10px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(10,34,21,0.05); }
+      .fp-card--accent { border-top: 4px solid #E57217; background: #FFFDF9; }
+      .fp-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+      .fp-card-head h3 { font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: 18.5px; margin: 0; color: #14221B; }
+      .fp-muted { font-size: 13.5px; color: #4E5F56; margin: 4px 0 0; }
+      .fp-chip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #EEF4F0; color: #0F2E20; }
+      .fp-chip--green { background: #E3F6EA; color: #0B6E3B; }
+      .fp-chip--gold { background: #FDF3DC; color: #A66304; }
+      .fp-chip--warn { background: #FEF0E4; color: #C25305; }
+
+      .fp-timeline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+      .fp-timeline li { padding-left: 14px; border-left: 3px solid #E57217; }
+      .fp-timeline strong { display: block; font-size: 13px; color: #0F2E20; }
+      .fp-timeline span { font-size: 13.5px; color: #3D4B44; }
+
+      .fp-quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .fp-action-tile { border: 1px solid #DCE5DF; background: #FAFBF9; border-radius: 8px; padding: 14px; text-align: left; cursor: pointer; transition: all 160ms ease; }
+      .fp-action-tile:hover { border-color: #E57217; background: #FFF8F0; transform: translateY(-2px); }
+      .fp-action-tile strong { display: block; font-size: 13.5px; color: #0F2E20; margin-bottom: 4px; }
+      .fp-action-tile span { font-size: 12px; color: #54655C; line-height: 1.4; }
+
+      /* Tables & Grades */
+      .fp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .fp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+      .fp-table th { background: #0F2E20; color: #fff; text-align: left; padding: 9px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .fp-table td { padding: 10px 12px; border-bottom: 1px solid #E5ECE7; }
+      .fp-grade { display: inline-block; background: #E3F6EA; color: #0B6E3B; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+      .fp-remarks-box { margin-top: 18px; background: #FAF8F2; border: 1px solid #E5DEC8; border-left: 4px solid #F2B830; border-radius: 6px; padding: 14px 18px; font-size: 13.8px; line-height: 1.62; }
+      .fp-row-total td { background: #F5F9F6; }
+      .fp-row-bal td { background: #FDF6E7; font-size: 14.5px; }
+
+      /* 30-Juz Grid & Mutuun */
+      .fp-juz-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 16px 0 14px; }
+      .fp-juz-cell { text-align: center; padding: 9px 4px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #EDF2EF; color: #53645B; }
+      .fp-juz-cell.is-done { background: #0B6E3B; color: #fff; }
+      .fp-juz-cell.is-now { background: #E57217; color: #fff; box-shadow: 0 0 0 2px rgba(229,114,23,0.3); }
+      .fp-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #4E5F56; }
+      .fp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+      .fp-mutuun-list { display: flex; flex-direction: column; gap: 10px; }
+      .fp-mutuun-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #FAF8F2; border: 1px solid #E5DEC8; border-radius: 7px; }
+      .fp-ar { font-family: "Amiri", Georgia, serif; font-size: 20px; color: #0F2E20; line-height: 1.45; }
+
+      /* Finance Forms & Receipt */
+      .fp-toggle-row { display: flex; align-items: center; gap: 10px; background: #FAF8F2; border: 1px solid #E5DEC8; padding: 11px 14px; border-radius: 7px; font-size: 13.2px; margin-bottom: 14px; cursor: pointer; }
+      .fp-progress-wrap { margin-top: 16px; }
+      .fp-progress-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; color: #3D4B44; }
+      .fp-progress-bar { height: 11px; background: #E5ECE7; border-radius: 999px; overflow: hidden; }
+      .fp-progress-fill { height: 100%; border-radius: 999px; transition: width 320ms ease; }
+      .fp-form label { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #24342C; margin: 10px 0 4px; }
+      .fp-form input, .fp-form select { width: 100%; padding: 10px 12px; border: 1.5px solid #CAD7CF; border-radius: 6px; font-size: 14px; font-family: inherit; background: #fff; color: #14221B; }
+      .fp-quick-amts { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+      .fp-quick-amts button { flex: 1; min-width: 90px; border: 1px solid #C6D6CC; background: #F4F8F5; color: #0F2E20; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 5px; cursor: pointer; }
+      .fp-quick-amts button:hover { border-color: #E57217; color: #C25305; }
+      .fp-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 22px; cursor: pointer; border: 0; }
+      .fp-btn--primary { background: #E57217; color: #fff; }
+      .fp-btn--primary:hover { background: #C85D09; }
+      .fp-btn--outline { background: transparent; color: #0F2E20; border: 1.5px solid #0F2E20; }
+      .fp-receipt { margin-top: 16px; background: #EDF8F1; border: 1.5px solid #0B6E3B; border-radius: 8px; padding: 14px 16px; font-size: 13px; }
+      .fp-rct-head { display: flex; justify-content: space-between; align-items: center; color: #0B6E3B; border-bottom: 1px dashed #8AC4A0; padding-bottom: 8px; margin-bottom: 8px; }
+      .fp-receipt p { margin: 0 0 5px; }
+
+      .fp-qr-card { margin-top: 16px; display: flex; align-items: center; gap: 16px; background: #FAF8F2; border: 1.5px solid #E5A01D; border-radius: 8px; padding: 14px; }
+      .fp-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .fp-doc-card { display: block; border: 1px solid #DCE5DF; border-left: 4px solid #E57217; border-radius: 7px; padding: 15px 16px; text-decoration: none; background: #FAFBF9; }
+      .fp-doc-card strong { display: block; color: #0F2E20; font-size: 14.5px; margin-bottom: 4px; }
+      .fp-doc-card span { font-size: 12.5px; color: #54655C; }
+
+      /* Mobile Bottom Bar */
+      .fp-mobile-bar { display: none; }
+      @media (max-width: 960px) {
+        body { padding-bottom: 74px; }
+        .fp-topbar { padding: 10px 14px; }
+        .fp-topbar-inner { flex-wrap: nowrap; gap: 8px; }
+        .fp-brand-text strong { font-size: 13.5px; }
+        .fp-brand-text span { font-size: 9.5px; }
+        .fp-exit { padding: 6px 11px; font-size: 11px; white-space: nowrap; }
+        .fp-proto-badge, .fp-user-meta, .fp-avatar { display: none; }
+        .fp-child-strip { padding: 10px 12px; }
+        .fp-child-strip-inner { flex-direction: column; align-items: stretch; gap: 7px; }
+        .fp-child-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 8px; padding-bottom: 2px; scrollbar-width: none; }
+        .fp-child-pills::-webkit-scrollbar { display: none; }
+        .fp-child-pill { flex: 0 0 auto; padding: 8px 12px; white-space: nowrap; }
+        .fp-scholar-banner { padding: 18px 16px; gap: 12px; }
+        .fp-scholar-banner h1 { font-size: 22px; }
+        .fp-shell { grid-template-columns: 1fr; padding: 0 12px; margin-top: 14px; }
+        .fp-sidebar { display: none; }
+        .fp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .fp-kpi { padding: 12px 13px; }
+        .fp-kpi strong { font-size: 17px; }
+        .fp-grid-2, .fp-grid-finance, .fp-quick-actions, .fp-doc-grid { grid-template-columns: 1fr; }
+        .fp-card { padding: 16px 14px; }
+        .fp-table th, .fp-table td { padding: 8px 9px; font-size: 12.5px; }
+        .fp-juz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .fp-qr-card { flex-direction: column; text-align: center; }
+        .fp-mobile-bar {
+          display: grid; grid-template-columns: repeat(5, 1fr);
+          position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+          background: #0A2216; border-top: 2px solid #F2B830; padding: 6px 4px;
+        }
+        .fp-mobile-bar button {
+          border: 0; background: transparent; color: #CFE2D6; font-size: 10.5px; font-weight: 700;
+          display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; cursor: pointer;
+        }
+        .fp-mobile-bar button span { font-size: 16px; }
+        .fp-mobile-bar button.is-active { color: #F2B830; }
+      }
+    </style>
+  </body>
+</html>

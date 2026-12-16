@@ -274,11 +274,22 @@ body.support-body {
 }
 
 @media (max-width: 900px) {
+  .support-tooltip-link {
+    top: 16px;
+    right: 20px;
+  }
+
+  .support-tooltip-box {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
   .support-header {
     position: absolute;
-    top: 22px;
-    left: 24px;
-    right: 24px;
+    top: 64px;
+    left: 22px;
+    right: 22px;
+    max-width: none;
   }
 
   .support-mark {

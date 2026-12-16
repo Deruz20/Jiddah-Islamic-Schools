@@ -6306,3 +6306,48 @@ body.accessibility-reduce-motion [data-aos] {
   .jbEventTile { flex: 1 1 100%; }
   .jbDonateCard { padding: 24px 20px; }
 }
+
+/* ---------- Mobile 390px Viewport Craft & Ergonomics Polish ---------- */
+@media (max-width: 768px) {
+  /* Keep ADA accessibility trigger clear of hero copy on phones WITHOUT overriding its off-screen right offset */
+  #accessibility {
+    top: auto !important;
+    bottom: 88px !important;
+  }
+
+  /* Ensure mobile menu drawer bottom CTA clears the floating mobile dock cleanly */
+  .mobileMenuWrap {
+    padding-bottom: 92px !important;
+  }
+
+  /* Add comfortable breathing room between hero PLAY FULL VIDEO and orange Venture card */
+  .playbutton {
+    margin-bottom: 22px !important;
+  }
+
+  /* Make multi-column institutional fee/exam tables compact & clearly swipeable on mobile */
+  .jbTableWrap {
+    position: relative;
+  }
+  .jbTableWrap::before {
+    content: "← Swipe horizontally to view all columns →";
+    display: block;
+    background: #F3F7F4;
+    color: #0B6E3B;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #DCE5E0;
+  }
+  .jbTable th,
+  .jbTable td,
+  .jbFeeTable th,
+  .jbFeeTable td {
+    padding: 9px 10px !important;
+    font-size: 12.8px !important;
+    line-height: 1.4 !important;
+  }
+}
