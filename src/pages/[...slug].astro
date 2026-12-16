@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Subfooter from '../components/Subfooter.astro';
-import DailyRhythm from '../components/DailyRhythm.astro';
-import UniformLookbook from '../components/UniformLookbook.astro';
 import InteriorStructuredSection, { type StructuredSection } from '../components/InteriorStructuredSection.astro';
 import subpagesRaw from '../data/subpages.json';
 
@@ -44,10 +42,7 @@ export function getStaticPaths() {
   return paths;
 }
 
-const { pageData, routeSlug } = Astro.props;
-const slugLower = routeSlug.toLowerCase();
-const showDailyRhythm = false;
-const showUniformLookbook = slugLower === 'uniforms';
+const { pageData } = Astro.props;
 const pageTitle = pageData.title.includes('Jiddah')
   ? pageData.title
   : `${pageData.title} | Jiddah Islamic Schools`;
@@ -78,9 +73,6 @@ const pageTitle = pageData.title.includes('Jiddah')
       ))}
     </>
   )}
-
-  {showDailyRhythm && <DailyRhythm />}
-  {showUniformLookbook && <UniformLookbook />}
 
   {pageData.hasSubfooter && <Subfooter variant="general" />}
 </BaseLayout>

@@ -564,4 +564,44 @@ export function initJiddah(): void {
       });
     });
   });
+
+  /* ---------- 15. Official Circulars & Downloads Live Vault Filter (/circulars) ---------- */
+  document.querySelectorAll<HTMLElement>('[data-jb-doc-vault]').forEach((vault) => {
+    const catBtns = Array.from(vault.querySelectorAll<HTMLButtonElement>('[data-doc-cat]'));
+    const searchInput = vault.querySelector<HTMLInputElement>('[data-doc-search]');
+    const countEl = vault.querySelector<HTMLElement>('[data-doc-count]');
+    const emptyEl = vault.querySelector<HTMLElement>('[data-doc-empty]');
+    const rows = Array.from(vault.querySelectorAll<HTMLElement>('[data-doc-item]'));
+    let activeCat = 'all';
+
+    const applyFilter = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((row) => {
+        const rowCat = row.dataset.docItem || '';
+        const text = (row.textContent || '').toLowerCase();
+        const matchCat = activeCat === 'all' || rowCat === activeCat;
+        const matchQ = !q || text.includes(q);
+        const visible = matchCat && matchQ;
+        row.style.display = visible ? '' : 'none';
+        if (visible) shown += 1;
+      });
+      if (countEl) countEl.textContent = `Showing ${shown} of ${rows.length} official 2027 documents`;
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    };
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.docCat || 'all';
+        catBtns.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-pressed', String(isAct));
+        });
+        applyFilter();
+      });
+    });
+    searchInput?.addEventListener('input', applyFilter);
+    applyFilter();
+  });
 }

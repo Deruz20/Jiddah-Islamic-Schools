@@ -7,22 +7,43 @@ import Subfooter from '../components/Subfooter.astro';
 <BaseLayout title="SIS Family & Staff Portal | Jiddah Islamic Schools">
   <PageBanner
     title="Jiddah SIS Family Portal"
-    description="Sign in to view termly academic & Theology report cards, SchoolPay fee statements, attendance records, and official circulars."
-    background="/images/real/campus-sky.webp"
+    description="Sign in to view termly NCDC & Theology report cards, Hifdh progress logs, SchoolPay fee statements, attendance records, and official circulars."
+    background="/images/alumni/parent-teacher-visit.webp"
   />
 
+  <!-- Current Families Top Quick Menu Bar -->
+  <div class="jbFamilyQuickBar">
+    <div class="container">
+      <div class="jbFamilyQuickInner">
+        <div class="jbFamilyQuickTag">Current Families</div>
+        <div class="jbFamilyQuickLinks">
+          <a href="/parents">Family Hub</a>
+          <a href="/circulars">Circulars &amp; PDFs</a>
+          <a href="/calendar">2027 Calendar</a>
+          <a href="/uniforms">Uniforms</a>
+          <a href="/visitation-day">Visitation Day</a>
+          <a href="/parent-teacher-partnership">Parent–Teacher PTA</a>
+          <a href="/student-parent-handbook">Handbook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: White Band — Access Instructions + Live SIS Portal Sign-In -->
   <div class="contentArea contentAreaLarge _bg-white content-style">
     <div class="contentAreaWrap">
       <div class="container">
         <div class="twoCol row">
           <div class="twoColLeft col-lg-5 _mb-30">
-            <div class="lightGreyContent" style="padding: 32px 34px; border-radius: 6px; border-top: 5px solid var(--color-yellow);">
-              <h3>SIS Family &amp; Staff Login</h3>
-              <p>Enter your Jiddah SIS credentials below (District Code: <strong>JIS-UG</strong>).</p>
+            <div class="lightGreyContent" style="padding: 32px 34px; border-radius: 8px; border-top: 5px solid var(--jb-orange); box-shadow: 0 14px 34px rgba(10,34,21,0.07);">
+              <h3 style="margin-bottom: 8px;">SIS Family &amp; Staff Login</h3>
+              <p style="font-size: 14.5px; color: #3D4B44; margin-bottom: 18px;">
+                Enter your registered Jiddah SIS credentials below (School Code: <strong>JIS-UG</strong>).
+              </p>
               <form class="jbForm" data-orthodox-form="sis-portal-login" method="post">
                 <div class="mwFormStatus" aria-live="polite"></div>
                 <div class="row">
-                  <div class="col-12">
+                  <div class="col-12" style="margin-bottom: 14px;">
                     <label for="sis_role">Account Type <span class="req">*</span></label>
                     <select id="sis_role" name="role" required>
                       <option value="Parent / Guardian">Parent / Guardian Portal</option>
@@ -30,61 +51,119 @@ import Subfooter from '../components/Subfooter.astro';
                       <option value="Faculty & Staff">Faculty &amp; Staff Directory</option>
                     </select>
                   </div>
-                  <div class="col-12">
-                    <label for="sis_user">Username or Registered Email <span class="req">*</span></label>
-                    <input id="sis_user" name="username" type="text" placeholder="parent@example.com" required />
+                  <div class="col-12" style="margin-bottom: 14px;">
+                    <label for="sis_user">Registered Email or Parent Phone <span class="req">*</span></label>
+                    <input id="sis_user" name="username" type="text" placeholder="parent@example.com or +256 7XX XXX XXX" required />
                   </div>
-                  <div class="col-12">
-                    <label for="sis_pass">Password <span class="req">*</span></label>
+                  <div class="col-12" style="margin-bottom: 18px;">
+                    <label for="sis_pass">Portal Password <span class="req">*</span></label>
                     <input id="sis_pass" name="password" type="password" placeholder="••••••••" required />
                   </div>
                 </div>
                 <div class="btn btnYellow btnRounded">
-                  <button type="submit" class="medium" style="background:var(--color-yellow);color:#fff;padding:13px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;border:0;cursor:pointer;">
+                  <button type="submit" class="medium" style="background:var(--jb-orange);color:#fff;padding:13px 32px;border-radius:30px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;border:0;cursor:pointer;width:100%;">
                     Sign In to SIS Portal
                   </button>
                 </div>
               </form>
-              <hr />
+              <hr style="margin: 22px 0 16px; border-color: #DCE5DF;" />
               <p style="font-size: 14px; margin-bottom: 0;">
-                New applicant family? <a href="/admissions-portal#register"><strong>Create an Admissions Account →</strong></a>
+                Applying for Term 1 2027 admission? <a href="/admissions-portal#register"><strong>Open Online Admissions Portal →</strong></a>
               </p>
             </div>
           </div>
 
           <div class="twoColRight col-lg-7 _mb-30">
-            <h2>Everything Families Need in One Place</h2>
+            <h2>Everything Jiddah Families Need in One Portal</h2>
             <p>
-              Our Student Information System connects parents in Wakiso, Kampala, and the diaspora directly with their child’s classroom progress, Hifdh milestones, and Bursar records.
+              Our Student Information System connects parents across Wakiso, Kampala, Entebbe, and the international diaspora directly with classroom academic progress, Hifdh Juz tracking, and transparent Bursar fee statements.
             </p>
-            <div class="twoCol row">
+            <div class="twoCol row" style="margin-top: 18px;">
               <div class="twoColLeft col-md-6 _mb-20">
                 <div class="jbCallout">
-                  <h4>Report Cards &amp; PLE/IPLE</h4>
-                  <p>Access mid-term and end-of-term NCDC secular results, Theology grades, and Juz memorization evaluations.</p>
+                  <h4>Report Cards &amp; Hifdh Logs</h4>
+                  <p>View mid-term and end-of-term NCDC secular grades, Theology scores, P.6 IPLE / P.7 PLE mock reports, and weekly Qur’an memorization milestones.</p>
                 </div>
               </div>
               <div class="twoColRight col-md-6 _mb-20">
                 <div class="jbCallout jbCallout--gold">
-                  <h4>Tuition &amp; SchoolPay</h4>
-                  <p>View termly fee balances, optional requirements buy-out receipts, and SchoolPay / bank payment schedules.</p>
+                  <h4>SchoolPay &amp; Bursar Receipts</h4>
+                  <p>Review termly tuition statements, verify SchoolPay codes and instalment balances, and confirm optional Requirements Cash Buy-Out receipts.</p>
                 </div>
               </div>
             </div>
 
-            <h3 style="margin-top: 16px;">Direct 2027 Document Downloads</h3>
+            <h3 style="margin-top: 22px; margin-bottom: 14px;">Essential 2027 Family Documents</h3>
             <div class="fileDownload">
-              <p>Term 1 2027 Official Parent Circular</p>
-              <p><a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank">Download PDF</a></p>
+              <p>Term 1 2027 Official Parent Circular (PDF)</p>
+              <p><a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank">Download File</a></p>
             </div>
             <div class="fileDownload">
-              <p>Daily Boarding &amp; School Programme (04:00 AM – 10:00 PM)</p>
-              <p><a href="/files/Jiddah_Daily_School_Programme_2027.pdf" target="_blank">Download PDF</a></p>
+              <p>2027 Student &amp; Parent Handbook (PDF)</p>
+              <p><a href="/docs/Jiddah_Student_and_Parent_Handbook_2027.pdf" target="_blank">Download File</a></p>
             </div>
             <div class="fileDownload">
-              <p>Full-Time Residential Tahfeedh Admissions Circular</p>
-              <p><a href="/files/Jiddah_Tahfeedh_Circular_2027.pdf" target="_blank">Download PDF</a></p>
+              <p>2027 Official Uniform &amp; Modesty Standards (PDF)</p>
+              <p><a href="/docs/Jiddah_Uniform_and_Dress_Code_Standards_2027.pdf" target="_blank">Download File</a></p>
             </div>
+            <div class="fileDownload">
+              <p>Full-Time Residential Tahfeedh Circular (PDF)</p>
+              <p><a href="/files/Jiddah_Tahfeedh_Circular_2027.pdf" target="_blank">Download File</a></p>
+            </div>
+            <p style="margin-top: 14px; font-size: 14.5px;">
+              Looking for all 17 circulars, fee schedules, and Adhkar booklets? <a href="/circulars"><strong>Browse the Complete 2027 Document Vault →</strong></a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Deep Forest Onboarding Band (First-Time Family Activation Guide) -->
+  <div class="jbPortalDarkBand">
+    <div class="container">
+      <div class="twoCol row">
+        <div class="twoColLeft col-lg-4 _mb-30">
+          <span style="display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--jb-gold);margin-bottom:8px;">First-Time Activation</span>
+          <h2 style="font-size: clamp(24px, 2.5vw, 31px); margin-bottom: 14px;">Creating Your First Family Portal Login</h2>
+          <p>
+            Every newly admitted Nursery, Primary, Boarding, and Tahfeedh family receives portal activation details upon completing Term 1 registration at the Nsaggu Main Office.
+          </p>
+          <div style="margin-top: 20px;">
+            <a href="/contact-us" class="jbBoardPill jbBoardPill--solid" style="padding: 11px 24px;">Need Login Help? Contact Office</a>
+          </div>
+        </div>
+        <div class="twoColRight col-lg-8">
+          <ol class="jbPortalSteps">
+            <li><span class="jbPortalStepNum">1</span><span>Confirm your child’s admission and register your primary parent email address and Ugandan/diaspora phone number with the <strong>Admissions &amp; Records Desk</strong>.</span></li>
+            <li><span class="jbPortalStepNum">2</span><span>Receive your official family <strong>School Code (JIS-UG)</strong> and unique Learner Student ID printed on your Admission Confirmation Slip and Bursar Invoice.</span></li>
+            <li><span class="jbPortalStepNum">3</span><span>Sign in above using <strong>Parent / Guardian Portal</strong> to view your scholar’s class allocation, Boarding House (Jiddah, Blue, Red, or Orange), and assigned teacher.</span></li>
+            <li><span class="jbPortalStepNum">4</span><span>Use your child’s registered <strong>SchoolPay Payment Code</strong> (issued by the Bursar on <strong>+256 788 057 499</strong>) for instant digital fee reconciliation and termly receipts.</span></li>
+            <li><span class="jbPortalStepNum">5</span><span>Termly academic, Theology, and Hifdh assessment tabs become active automatically following mid-term evaluations and end-of-term closing.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Menu Footer Strip -->
+  <div class="contentArea contentAreaSmall _bg-white content-style jbQuickMenuBand">
+    <div class="contentAreaWrap">
+      <div class="container">
+        <h2 class="jbNextHeading" style="text-align: center;">Where will you explore next?</h2>
+        <div class="quickMenuHolder jbQuickMenuBar">
+          <h5>Quick Menu</h5>
+          <div class="qmHolder">
+            <div class="mwPageBlock Menu"><div class="blockContents">
+              <ul>
+                <li class="no-children"><a href="/parents"><span class="Title">Family Hub</span></a></li>
+                <li class="no-children"><a href="/alumni"><span class="Title">Graduates &amp; Alumni</span></a></li>
+                <li class="no-children"><a href="/circulars"><span class="Title">Circulars &amp; Downloads</span></a></li>
+                <li class="no-children"><a href="/uniforms"><span class="Title">Uniform Guidelines</span></a></li>
+                <li class="no-children"><a href="/visitation-day"><span class="Title">Visitation &amp; Careers Day</span></a></li>
+                <li class="no-children"><a href="/parent-teacher-partnership"><span class="Title">Parent–Teacher Partnership</span></a></li>
+              </ul>
+            </div></div>
           </div>
         </div>
       </div>
