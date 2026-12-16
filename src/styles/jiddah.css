@@ -2377,8 +2377,8 @@ body.accessibility-reduce-motion [data-aos] {
   font-size: 16.5px !important;
   line-height: 1.62 !important;
 }
-.jbQuickMenuBand { padding: 62px 0 74px !important; }
-.jbQuickMenuBand .jbNextHeading { font-size: clamp(26px, 3vw, 38px) !important; margin-bottom: 26px !important; }
+.jbQuickMenuBand { padding: 36px 0 58px !important; border-top: 1px solid #EEF1EF; }
+.jbQuickMenuBand .jbNextHeading { font-size: clamp(26px, 3vw, 38px) !important; margin-bottom: 24px !important; }
 
 /* 8a. Mission & Values 6-Pillar Grid + Dramatic Dark Mission Climax */
 .jbPillarBand { padding: 54px 0 !important; }
@@ -3220,6 +3220,27 @@ body.accessibility-reduce-motion [data-aos] {
 .jbAffordPage,
 .jbVisitIntroBand {
   padding-top: 78px !important;
+}
+/* Eliminate dead bottom whitespace before Quick Menu band site-wide */
+.jbAffordPage,
+.jbEventsSection,
+.jbFindUsPage,
+.jbStaffDirPage,
+.jbNewsPage,
+.jbBoardAccordions,
+.jbPdfEmbedBand {
+  padding-bottom: 44px !important;
+}
+.jbAffordRow:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+.mwPageBlock:has(.jbQuickMenuBand) {
+  margin-top: 0 !important;
+}
+.mwPageBlock:has(+ .mwPageBlock .jbQuickMenuBand) > .blockContents > .contentArea._bg-white {
+  padding-bottom: 42px !important;
 }
 .jbWhyIntroBar {
   display: flex;
@@ -4450,6 +4471,9 @@ body.accessibility-reduce-motion [data-aos] {
   border: 1px solid #D4DFD8 !important;
   border-radius: 8px !important;
 }
+.jbTableWrap .jbFeeTable {
+  margin-bottom: 0 !important;
+}
 .jbFeeTable thead th {
   border-bottom: 2.5px solid var(--jb-gold);
   padding: 14px 16px !important;
@@ -4505,4 +4529,307 @@ body.accessibility-reduce-motion [data-aos] {
   .jbStudentSpotPhoto { max-width: 300px; }
   .jbWhyTrackItem:first-child .jbWhyTrackLine span:first-child,
   .jbWhyTrackItem:last-child .jbWhyTrackLine span:last-child { margin: 0; }
+}
+
+/* ---------- 11. Academics Pillar Architecture (Departments, Nursery, Lower/Upper, PASS, Theology, ICT/Media Center, PLE/IPLE, Honors, Camps) ---------- */
+.jbDeptGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.jbDeptCard {
+  background: #ffffff;
+  border: 1px solid #DDE5E0;
+  border-top: 3px solid var(--jb-emerald);
+  border-radius: 6px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(10, 34, 21, 0.05);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease;
+}
+.jbDeptCard:hover {
+  transform: translateY(-3px);
+  border-top-color: var(--jb-orange);
+}
+.jbDeptCard h5 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 19px !important;
+  color: #14221B !important;
+  margin: 0 0 10px !important;
+}
+.jbDeptCard p {
+  font-size: 14.8px !important;
+  line-height: 1.66 !important;
+  color: #3A4640 !important;
+  margin: 0 0 16px !important;
+  flex: 1;
+}
+.jbDeptLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--jb-orange-dark) !important;
+  text-decoration: none !important;
+}
+.jbDeptLink:hover { color: var(--jb-emerald) !important; }
+
+.jbWingGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.jbWingCard {
+  display: block;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(242, 184, 48, 0.28);
+  border-radius: 6px;
+  padding: 24px 22px;
+  text-decoration: none !important;
+  transition: background-color 180ms ease, transform 220ms ease, border-color 180ms ease;
+}
+.jbWingCard:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--jb-gold);
+  transform: translateY(-3px);
+}
+.jbWingStep {
+  display: inline-block;
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: 24px;
+  color: var(--jb-gold);
+  margin-bottom: 8px;
+}
+.jbWingCard h6 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 17px !important;
+  color: #ffffff !important;
+  margin-bottom: 8px !important;
+}
+.jbWingCard p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  margin: 0 !important;
+}
+
+/* PASS-Inspired Upper Primary Wordmark & Dual Photo Cards */
+.jbPassHeadBand { padding: 66px 0 38px !important; }
+.jbPassLockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.jbPassRule {
+  flex: 1;
+  max-width: 190px;
+  height: 2px;
+  background: #23332B;
+}
+.jbPassMain {
+  display: block;
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: clamp(34px, 4.6vw, 58px);
+  letter-spacing: 0.08em;
+  color: #14221B;
+  line-height: 1;
+}
+.jbPassMain em {
+  font-family: "Dancing Script", Georgia, serif;
+  font-style: normal;
+  color: var(--jb-orange);
+  letter-spacing: 0;
+  font-size: 1.12em;
+}
+.jbPassSub {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #B87209;
+}
+.jbPassTwoPhotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.jbPassPhotoCard {
+  background: #ffffff;
+  border: 1px solid #E2E8E4;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(10, 34, 21, 0.08);
+}
+.jbPassPhotoCard img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+.jbPassPhotoCard p {
+  padding: 22px 24px 24px;
+  margin: 0 !important;
+  font-size: 14.8px !important;
+  line-height: 1.68 !important;
+  color: #36433D !important;
+}
+
+/* Media Center Stacked Gold Accordion Cards */
+.jbMediaStack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.jbMediaStack .accordionContent {
+  padding: 20px 26px 22px !important;
+}
+
+/* Graduation-and-Grading Framed Photographic Statement Band */
+.jbGradHeroFrame {
+  position: relative;
+  min-height: 330px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 24px;
+  box-shadow: 0 20px 44px rgba(10, 34, 21, 0.18);
+}
+.jbGradHeroFrame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 22, 14, 0.72) 0%, rgba(6, 22, 14, 0.45) 55%, rgba(6, 22, 14, 0.80) 100%);
+}
+.jbGradHeroText {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+.jbGradHeroScript {
+  font-family: "Dancing Script", Georgia, serif;
+  font-size: clamp(38px, 5vw, 66px);
+  color: #ffffff;
+  font-weight: 700;
+}
+.jbGradHeroCaps {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: clamp(30px, 4.2vw, 54px);
+  letter-spacing: 0.05em;
+  color: var(--jb-gold);
+}
+.jbTwoColList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+/* Academic Honors 4-Card Distinction Grid */
+.jbHonorsGrid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+.jbHonorCard {
+  background: #FAFBF9;
+  border: 1px solid #E2E8E4;
+  border-top: 3px solid var(--jb-gold);
+  border-radius: 6px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.jbHonorIco {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.jbHonorCard h5 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 17px !important;
+  color: #14221B !important;
+  margin-bottom: 8px !important;
+}
+.jbHonorCard p {
+  font-size: 14px !important;
+  line-height: 1.62 !important;
+  color: #3E4B45 !important;
+  margin: 0 !important;
+}
+
+/* Holiday Camps 2-Col Studio Emblem Cards (Exact bfc-acad-camps.png Upgraded!) */
+.jbCampGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+.jbCampCard {
+  background: #ffffff;
+  border: 1px solid #E1E8E3;
+  border-top: 3px solid var(--jb-gold);
+  border-radius: 8px;
+  padding: 32px 28px 30px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 12px 30px rgba(10, 34, 21, 0.06);
+}
+.jbCampIcon {
+  margin-bottom: 14px;
+}
+.jbCampCard h4 {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif !important;
+  font-size: 20px !important;
+  color: #14221B !important;
+  margin: 0 0 4px !important;
+}
+.jbCampSub {
+  font-size: 13px !important;
+  font-weight: 700;
+  color: var(--jb-emerald) !important;
+  margin: 0 0 14px !important;
+}
+.jbCampMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background: #F6F9F7;
+  border: 1px solid #E5ECE8;
+  width: 100%;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2B3A32;
+}
+.jbCampMeta i { color: var(--jb-orange); margin-right: 4px; }
+.jbCampDesc {
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  color: #3A4640 !important;
+  margin: 0 0 22px !important;
+  flex: 1;
+}
+
+@media (max-width: 991px) {
+  .jbDeptGrid, .jbWingGrid4, .jbPassTwoPhotos, .jbTwoColList, .jbHonorsGrid4, .jbCampGrid {
+    grid-template-columns: 1fr;
+  }
+  .jbPassRule { display: none; }
 }

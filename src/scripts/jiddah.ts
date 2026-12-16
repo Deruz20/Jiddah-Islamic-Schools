@@ -535,4 +535,20 @@ export function initJiddah(): void {
     sel.closest('[data-jb-fee-calc]')?.addEventListener('jb-select-sync', syncUI);
     syncUI();
   });
+
+  /* ---------- 13. Interactive Academic Department Explorer (/academics) ---------- */
+  const deptWrap = document.querySelector<HTMLElement>('[data-jb-dept-explorer]');
+  if (deptWrap) {
+    const tabs = Array.from(deptWrap.querySelectorAll<HTMLButtonElement>('[data-dept-filter]'));
+    const cards = Array.from(deptWrap.querySelectorAll<HTMLElement>('[data-dept-cat]'));
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const cat = tab.dataset.deptFilter || 'all';
+        tabs.forEach((t) => t.classList.toggle('active', t === tab));
+        cards.forEach((c) => {
+          c.style.display = cat === 'all' || c.dataset.deptCat === cat ? '' : 'none';
+        });
+      });
+    });
+  }
 }
