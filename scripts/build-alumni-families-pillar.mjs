@@ -91,7 +91,7 @@ subpages.parents = {
           <a href="/calendar" class="jbServiceCard">
             ${ICON_CAL}
             <h4>2027 Term 1 Calendar</h4>
-            <p>Track Term 1 Opening Weekend (6&ndash;7 Feb 2027), Blessed Ramadhan dates (8 Feb &ndash; 10 Mar), Visitation Sunday, and Term Closing (1 May).</p>
+            <p>Track Term 1 Opening (30&ndash;31 Jan / 1 Feb 2027), Blessed Ramadhan (8 Feb &ndash; 10 Mar), Visitation &amp; Careers Day (27 Mar), and Closing (30 Apr).</p>
             <span class="jbServiceArrow">View 2027 Calendar &rarr;</span>
           </a>
           <a href="/uniforms" class="jbServiceCard">
@@ -119,7 +119,7 @@ subpages.parents = {
     `<div class="jbFamilyGoldBand" style="padding:46px 0;">
       <div class="container jbFamilyGoldInner">
         <p style="font-size:18px !important;font-weight:700;margin-bottom:8px !important;">Term 1 2027 Key Reporting &amp; Ramadhan Family Milestones</p>
-        <p style="font-size:15.5px !important;margin-bottom:22px !important;">Boarders &amp; Tahfeedh report <strong>6&ndash;7 February 2027</strong> &middot; Day classes open <strong>8 February 2027</strong> &middot; Expected Ramadhan <strong>8 Feb &ndash; 10 Mar 2027</strong> (UGX 50,000 Ramadhan Care) &middot; Term Closes <strong>1 May 2027</strong>.</p>
+        <p style="font-size:15.5px !important;margin-bottom:22px !important;">Boarders &amp; Tahfeedh report <strong>30&ndash;31 January 2027</strong> &middot; Day classes open <strong>1 February 2027</strong> &middot; Expected Ramadhan <strong>8 Feb &ndash; 10 Mar 2027</strong> (UGX 50,000) &middot; Visitation &amp; Careers Day <strong>27 March 2027</strong> &middot; Term Closes <strong>30 April 2027</strong>.</p>
         <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
           <a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank" class="jbWhitePillBtn">DOWNLOAD TERM 1 CIRCULAR (PDF)</a>
           <a href="/school-fees" class="jbWhitePillBtn">OPEN 2027 FEE ESTIMATOR</a>
@@ -349,7 +349,7 @@ subpages.alumni = {
    3. /circulars — OFFICIAL CIRCULARS & 17-DOCUMENT 2027 VAULT
    ========================================================================= */
 const ALL_DOCS = [
-  ['circulars', 'Official Circular', 'Term 1 2027 Official Parent Circular', 'Complete Term 1 opening dates (6–7 Feb 2027), Ramadhan care guidance, fee schedules, and reporting rules.', '/files/Jiddah_Term1_2027_Parent_Circular.pdf'],
+  ['circulars', 'Official Circular', 'Term 1 2027 Official Parent Circular', 'Complete Term 1 opening dates (30–31 Jan / 1 Feb 2027), Ramadhan care guidance, Visitation (27 Mar), and fee schedules.', '/files/Jiddah_Term1_2027_Parent_Circular.pdf'],
   ['circulars', 'Daily Schedule', 'Daily Boarding & School Programme (04:00 AM – 10:00 PM)', 'Hour-by-hour residential routine covering Subhi prayer, classes, halal meals, CAPE sports, and prep.', '/files/Jiddah_Daily_School_Programme_2027.pdf'],
   ['tahfeedh', 'Tahfeedh Circular', 'Full-Time Residential Tahfeedh Admissions Circular', 'Official 2027 Hifdh wing entry requirements, UGX 1,476,600 New Comer 22-item schedule, and vetting list.', '/files/Jiddah_Tahfeedh_Circular_2027.pdf'],
   ['admissions', 'Fees & Buy-Out', '2027 Tuition Fee Structure & Optional Cash Buy-Out Schedule', 'Transparent Nursery, Lower Primary, Upper Primary, P.6/P.7 Candidate, and Boarding fee breakdown.', '/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf'],
@@ -391,14 +391,14 @@ subpages.circulars = {
           <div class="twoColRight col-lg-8">
             <div class="jbNoticeList">
               <div class="jbNoticeItem">
-                <span class="jbNoticeDate">Reporting Weekend &middot; 6 &ndash; 7 February 2027</span>
+                <span class="jbNoticeDate">Reporting Weekend &middot; 30 &ndash; 31 January 2027</span>
                 <h4>Term 1 2027 Boarding &amp; Full-Time Tahfeedh Reporting</h4>
-                <p>All continuing and newly admitted residential scholars report to Nsaggu Campus between 08:30 AM and 04:30 PM on Saturday 6 or Sunday 7 February 2027. Please bring permanent name-labelled bedding, Bursar payment slips, and medical notes.</p>
+                <p>All continuing and newly admitted residential scholars report to Nsaggu Campus on Saturday 30 or Sunday 31 January 2027 (08:00 AM &ndash; 05:00 PM). Please bring permanent name-labelled bedding, Bursar payment slips (minimum 50% fees cleared), and medical forms.</p>
               </div>
               <div class="jbNoticeItem">
-                <span class="jbNoticeDate">Term Opening &middot; Monday, 8 February 2027</span>
-                <h4>First Day of Day Classes &amp; Expected Start of Blessed Ramadhan</h4>
-                <p>Day school vans begin morning routes across all Kampala, Entebbe, and Wakiso zones on Monday 8 February 2027. Term 1 Ramadhan Campus Care contribution is <strong>UGX 50,000</strong> supporting hot pre-dawn Suhoor, dates, fresh fruit, and shared Iftar platters.</p>
+                <span class="jbNoticeDate">Term Opening &middot; Monday, 1 February 2027</span>
+                <h4>First Day of Day Classes &amp; Expected Ramadhan Start (8 February 2027)</h4>
+                <p>Day school vans begin morning routes at 07:00 AM on Monday 1 February 2027. Expected start of Blessed Ramadhan is <strong>Monday 8 February 2027</strong> (Ramadhan Care contribution: <strong>UGX 50,000</strong>), culminating in Eid al-Fitr on <strong>10 March 2027</strong>.</p>
               </div>
               <div class="jbNoticeItem">
                 <span class="jbNoticeDate">Admissions &amp; Bursar Notice &middot; 2027</span>
@@ -411,9 +411,9 @@ subpages.circulars = {
                 <p>All Primary 6 (UMEA IPLE) and Primary 7 (UNEB PLE) candidates reside on campus to benefit from structured dawn revision, evening Science &amp; Mathematics clinics, and weekly mock evaluations.</p>
               </div>
               <div class="jbNoticeItem">
-                <span class="jbNoticeDate">End of Term 1 &middot; Saturday, 1 May 2027</span>
-                <h4>Term 1 Closing, Signed Report Pickup &amp; Holiday Camp Registration</h4>
-                <p>Parents collect signed dual NCDC and Theology report cards in person on Saturday 1 May 2027 alongside registration details for our supervised Holiday Qur&rsquo;an &amp; Skills Camp.</p>
+                <span class="jbNoticeDate">End of Term 1 &middot; Friday, 30 April 2027</span>
+                <h4>Term 1 Breaking Off, Signed Report Pickup &amp; Holiday Camp Registration</h4>
+                <p>Following End-of-Term Theology (20&ndash;21 Apr) and Secular (22&ndash;23 Apr) examinations, Term 1 officially breaks off on Friday 30 April 2027 with signed report card pickup and Holiday Qur&rsquo;an Camp registration.</p>
               </div>
             </div>
           </div>
@@ -622,7 +622,7 @@ subpages.uniforms = {
           </div>
           <div class="twoColRight col-lg-8">
             <ul class="jbChevronList">
-              <li><strong>Permanent Name Marking (Mandatory for Boarders):</strong> Stitch or permanently ink-mark every shirt, dress, sweater, veil, kofia, towel, and shoe pair with the learner&rsquo;s full name and class before Reporting Weekend (6&ndash;7 February 2027).</li>
+              <li><strong>Permanent Name Marking (Mandatory for Boarders):</strong> Stitch or permanently ink-mark every shirt, dress, sweater, veil, kofia, towel, and shoe pair with the learner&rsquo;s full name and class before Reporting Weekend (30&ndash;31 January 2027).</li>
               <li><strong>Modesty &amp; Cleanliness:</strong> Girls wear securely pinned hijabs covering hair and chest; boys keep neat short hairstyles with clean white or black kofia caps. Fingernails must remain short and clean.</li>
               <li><strong>Campus Fitting Only:</strong> To guarantee uniform colour consistency across every class, official uniforms are fitted and issued directly at our Nsaggu Campus Store (Mon&ndash;Sat, 08:30 AM &ndash; 04:30 PM).</li>
             </ul>
@@ -685,8 +685,8 @@ subpages['visitation-day'] = {
               <img src="/images/alumni/parent-teacher-visit.webp" alt="Parents and class teacher reviewing a scholar's progress book on Visitation Day" />
             </div>
             <div class="jbEventShowcaseBody">
-              <span class="jbEventRibbon">Mid-Term Sunday &middot; 10:00 AM &ndash; 04:30 PM</span>
-              <h3>Termly Visitation Sunday &amp; Academic Reviews</h3>
+              <span class="jbEventRibbon">Term 1 Date &middot; Saturday, 27 March 2027 &middot; 09:00 AM &ndash; 04:30 PM</span>
+              <h3>Termly Visitation &amp; Academic Review Day</h3>
               <p>Once every term, our manicured Nsaggu lawn opens warmly to Boarding and Tahfeedh families. Parents meet class teachers and Ustadh mentors one-on-one to inspect exercise books, mid-term test scripts, and Hifdh logs before sharing a peaceful afternoon meal with their children.</p>
               <p style="margin-bottom:0;"><strong>Congregational Dhuhr &amp; Asr:</strong> Visiting fathers and mothers are warmly welcome to join scholars for Dhuhr and Asr prayers inside our sunlit Campus Masjid.</p>
             </div>

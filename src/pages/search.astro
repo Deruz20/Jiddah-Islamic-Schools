@@ -9,27 +9,36 @@ interface RawPage {
   banner?: { title?: string; description?: string } | null;
 }
 
+const subMap = new Map(
+  Object.entries(subpagesRaw as Record<string, RawPage>).map(([slug, data]) => [`/${slug.toLowerCase()}`, data])
+);
+
+const descFor = (href: string, fallback: string) => {
+  const entry = subMap.get(href.toLowerCase());
+  return entry?.banner?.description?.trim() || fallback;
+};
+
 const navItems = [
   ...MEGA_MENUS.flatMap((m) => [
-    { title: m.title, category: 'Main Section', href: m.learnMoreHref, summary: m.description },
+    { title: m.title, category: 'Main Pillar', href: m.learnMoreHref, summary: descFor(m.learnMoreHref, m.description) },
     ...m.links.map((l) => ({
       title: l.label,
       category: m.navLabel,
       href: l.href,
-      summary: `${m.navLabel} — ${l.label}`,
+      summary: descFor(l.href, `Explore ${l.label} under ${m.navLabel} at Jiddah Islamic Schools.`),
     })),
   ]),
   ...CURRENT_FAMILIES_LINKS.filter((l) => l.href.startsWith('/')).map((l) => ({
     title: l.label,
     category: 'Current Families',
     href: l.href,
-    summary: `Resources for Jiddah families: ${l.label}`,
+    summary: descFor(l.href, `Essential Current Families resource: ${l.label}.`),
   })),
   ...[...UTILITY_LEFT_LINKS, ...UTILITY_RIGHT_LINKS, HEADER_CTAS.apply, HEADER_CTAS.support].map((l) => ({
     title: l.label,
     category: 'Portals & Quick Access',
     href: l.href,
-    summary: `Direct portal & quick access: ${l.label}`,
+    summary: descFor(l.href, `Direct portal and quick access to ${l.label}.`),
   })),
 ];
 
@@ -45,79 +54,103 @@ const extraSubpageItems = Object.entries(subpagesRaw as Record<string, RawPage>)
     summary: p.banner?.description || `Jiddah Islamic Schools page: ${(p.title || slug).replace(/\s*\|.*$/, '')}`,
   }));
 
-const allSearchItems = [...uniqueNav, ...extraSubpageItems];
+const officialPdfItems = [
+  { title: 'Term 1 2027 Official Parent Circular (PDF)', category: 'Official 2027 PDF', href: '/files/Jiddah_Term1_2027_Parent_Circular.pdf', summary: 'Signed Principal circular covering 30–31 Jan boarding reporting, 1 Feb opening, 27 Mar Visitation & Careers Day, fees, and welfare.' },
+  { title: 'Daily Boarding & School Programme (PDF)', category: 'Official 2027 PDF', href: '/files/Jiddah_Daily_School_Programme_2027.pdf', summary: 'Complete 04:00 AM – 10:00 PM residential timetable covering Subhi prayer, classes, halal meals, CAPE sports, and evening prep.' },
+  { title: 'Full-Time Residential Tahfeedh Circular (PDF)', category: 'Official 2027 PDF', href: '/files/Jiddah_Tahfeedh_Circular_2027.pdf', summary: '2027 Full-Time Hifdh wing entry checklist and UGX 1,476,600 New Comer 22-item schedule.' },
+  { title: '2027 Fee Structure & Cash Buy-Out Schedule (PDF)', category: 'Official 2027 PDF', href: '/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf', summary: 'Complete Nursery, Lower Primary, Upper Primary, Candidate, and Boarding tuition & buy-out tables.' },
+  { title: '2027 Student & Parent Handbook (PDF)', category: 'Official 2027 PDF', href: '/docs/Jiddah_Student_and_Parent_Handbook_2027.pdf', summary: 'Campus Honor Code, Adab expectations, boarding care protocols, and family communication guidelines.' },
+  { title: 'Daily Adhkar & Du’as Pocket Booklet (PDF)', category: 'Official 2027 PDF', href: '/docs/Jiddah_Daily_Adhkar_and_Duas_Booklet_2027.pdf', summary: 'Single-page bilingual booklet with vocalized Amiri Arabic supplications, transliteration, and Sahih Hadith citations.' },
+  { title: '2027 Official Uniform & Modesty Standards (PDF)', category: 'Official 2027 PDF', href: '/docs/Jiddah_Uniform_and_Dress_Code_Standards_2027.pdf', summary: 'Boys & Girls weekday orange-and-green kit, Four Houses CAPE sportswear, weekend boarding wear, and store pricing.' },
+  { title: '2027 Parent–Teacher Partnership Charter (PDF)', category: 'Official 2027 PDF', href: '/docs/Jiddah_Parent_Teacher_Partnership_Charter_2027.pdf', summary: 'Official PTA communication desks, Visitation Day touchpoints, and Home–School Covenant.' },
+  { title: '2027 Masjid & Waqf Endowment Prospectus (PDF)', category: 'Official 2027 PDF', href: '/docs/Jiddah_Masjid_and_Waqf_Endowment_2027.pdf', summary: 'Sadaqah Jariyah allocations for Orphans Bursary, Young Hafidh sponsorship, Mushaf Waqf, and Ramadhan Iftar.' },
+];
+
+const allSearchItems = [...uniqueNav, ...extraSubpageItems, ...officialPdfItems];
 ---
 
 <BaseLayout title="Search | Jiddah Islamic Schools">
   <PageBanner
     title="Search Jiddah"
-    description="Search admissions portals, 2027 tuition schedules, Nursery–P.7 academics, Full-Time Tahfeedh, daily boarding life, and parent resources."
-    background="/images/real/campus-sky.webp"
+    description="Search admissions portals, 2027 tuition schedules, Nursery–P.7 academics, Full-Time Tahfeedh, daily boarding life, and official 2027 PDFs."
+    background="/images/academics/library-reading.webp"
   />
 
-  <div class="contentArea contentAreaLarge _bg-white content-style">
+  <div class="contentArea contentAreaLarge _bg-white content-style" style="padding: 58px 0 64px;">
     <div class="contentAreaWrap">
       <div class="container">
-        <form id="pageSearchForm" action="/search" method="GET" style="max-width: 680px; margin: 0 auto 36px;">
+        <form id="pageSearchForm" action="/search" method="GET" style="max-width: 700px; margin: 0 auto 28px;">
           <div style="display: flex; gap: 10px;">
             <input
               id="searchPageInput"
               type="text"
               name="q"
-              placeholder="Search Jiddah Islamic Schools…"
+              placeholder="Search pages, 2027 fees, Tahfeedh, uniforms, circulars, Adhkar…"
               aria-label="Search query"
-              style="flex: 1; padding: 12px 16px; border: 2px solid var(--color-yellow); border-radius: 6px; font-size: 16px;"
+              style="flex: 1; padding: 13px 18px; border: 2px solid #D5E2DA; border-radius: 6px; font-size: 15.5px; color: #14221B;"
             />
-            <button type="submit" class="btn btnYellow btnRounded medium" style="border: none; padding: 12px 28px; cursor: pointer; background: var(--color-yellow); color: #fff; font-weight: 700;">
+            <button type="submit" class="jbBoardPill jbBoardPill--solid" style="border: none; padding: 13px 30px; cursor: pointer;">
               Search
             </button>
           </div>
         </form>
 
-        <p id="searchSummary" style="text-align: center; margin-bottom: 24px; color: #46564c;"></p>
+        <p id="searchSummary" style="text-align: center; margin-bottom: 28px; color: #3D4B44; font-weight: 600;"></p>
 
         <div id="searchResultsGrid" class="threeCol row">
           {allSearchItems.map((item) => (
             <div class="threeColItem col-lg-4 col-md-6 _mb-20 jb-search-card" data-search-text={`${item.title} ${item.category} ${item.summary}`.toLowerCase()}>
-              <div style="border: 1px solid #DDE5DF; border-top: 3px solid var(--color-yellow); padding: 20px; height: 100%; background: #FBF8F1;">
-                <p style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-blue); margin-bottom: 6px;">
-                  <strong>{item.category}</strong>
+              <div style="border: 1px solid #DDE5DF; border-top: 3px solid var(--jb-orange); border-radius: 6px; padding: 22px; height: 100%; background: #FAFBF9; display: flex; flex-direction: column;">
+                <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #0B6E3B; margin-bottom: 6px; font-weight: 800;">
+                  {item.category}
                 </p>
-                <h4 style="margin-bottom: 8px;">
-                  <a href={item.href}>{item.title}</a>
+                <h4 style="margin-bottom: 8px; font-size: 17px; line-height: 1.35;">
+                  <a href={item.href} target={item.href.endsWith('.pdf') ? '_blank' : undefined} style="color: #14221B; text-decoration: none;">{item.title}</a>
                 </h4>
-                <p style="font-size: 14px; color: #46564c; margin-bottom: 12px;">{item.summary}</p>
-                <a href={item.href} style="font-weight: 700; color: var(--color-yellow);">Open Page →</a>
+                <p style="font-size: 14px; line-height: 1.58; color: #46564c; margin-bottom: 14px; flex: 1;">{item.summary}</p>
+                <a href={item.href} target={item.href.endsWith('.pdf') ? '_blank' : undefined} style="font-weight: 800; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--jb-orange-dark); text-decoration: none;">
+                  {item.href.endsWith('.pdf') ? 'Open Official PDF →' : 'Open Page →'}
+                </a>
               </div>
             </div>
           ))}
         </div>
+
+        <p id="searchEmpty" style="display: none; text-align: center; padding: 36px; background: #FAF8F2; border: 1px solid #E5DEC8; border-radius: 6px;">
+          No matching pages or PDFs found. Try searching for <strong>Admissions</strong>, <strong>Fees</strong>, <strong>Tahfeedh</strong>, <strong>Uniforms</strong>, <strong>Ramadhan</strong>, or <strong>Circular</strong>.
+        </p>
       </div>
     </div>
   </div>
 
   <script>
-    function runSearchFilter() {
-      const params = new URLSearchParams(window.location.search);
-      const q = (params.get('q') || '').trim();
-      const input = document.getElementById('searchPageInput') as HTMLInputElement | null;
-      const summary = document.getElementById('searchSummary');
-      const cards = Array.from(document.querySelectorAll('.jb-search-card')) as HTMLElement[];
-      if (input && q) input.value = q;
-      const lower = q.toLowerCase();
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const hay = card.dataset.searchText || '';
-        const match = !lower || hay.includes(lower);
-        card.style.display = match ? '' : 'none';
-        if (match) visibleCount++;
+    const input = document.getElementById('searchPageInput') as HTMLInputElement | null;
+    const summary = document.getElementById('searchSummary');
+    const emptyMsg = document.getElementById('searchEmpty');
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.jb-search-card'));
+
+    const applySearch = (raw: string) => {
+      const q = raw.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach((c) => {
+        const match = !q || (c.dataset.searchText || '').includes(q);
+        c.style.display = match ? '' : 'none';
+        if (match) shown += 1;
       });
       if (summary) {
         summary.textContent = q
-          ? `Showing ${visibleCount} result(s) for "${q}"`
-          : `Showing all ${visibleCount} Jiddah Islamic Schools pages`;
+          ? `Showing ${shown} result${shown === 1 ? '' : 's'} for “${raw.trim()}”`
+          : `Browsing all ${cards.length} Jiddah Islamic Schools pages & official 2027 PDFs`;
       }
+      if (emptyMsg) emptyMsg.style.display = shown === 0 ? 'block' : 'none';
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('q') || '';
+    if (input) {
+      input.value = initial;
+      input.addEventListener('input', () => applySearch(input.value));
     }
-    runSearchFilter();
+    applySearch(initial);
   </script>
 </BaseLayout>

@@ -1,4 +1,4 @@
-/* Support Launchpad (Jiddah Islamic Schools Support give.bishopfoley.org Community baseline) */
+/* Support & Waqf Giving Launchpad (Jiddah Islamic Schools) */
 html,
 body.support-body {
   margin: 0;
@@ -22,15 +22,15 @@ body.support-body {
 
 .support-header {
   position: fixed;
-  top: 24px;
-  left: 32px;
-  right: 260px;
+  top: 32px;
+  left: 38px;
+  max-width: 44vw;
   z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
-  gap: 6px;
+  gap: 5px;
   pointer-events: none;
 }
 
@@ -63,12 +63,12 @@ body.support-body {
 
 .support-title {
   font-family: 'ITC Leawood W03 Bold', Arial, Helvetica, sans-serif;
-  font-size: clamp(17px, 1.55vw, 28px);
+  font-size: clamp(16px, 1.45vw, 24px);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: 0.08em;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
   color: #FFFFFF;
 }
 
@@ -236,13 +236,13 @@ body.support-body {
 
 .support-panel:hover img,
 .support-panel.is-active img {
-  opacity: 0.52;
-  transform: scale(1.08);
+  opacity: 0.72;
+  transform: scale(1.06);
 }
 
 .support-panel:hover::before,
 .support-panel.is-active::before {
-  background: rgba(77, 77, 77, 0.68);
+  background: linear-gradient(to top, rgba(6, 24, 15, 0.88) 0%, rgba(10, 34, 21, 0.48) 52%, rgba(6, 24, 15, 0.52) 100%);
 }
 
 .support-panel:hover::after,

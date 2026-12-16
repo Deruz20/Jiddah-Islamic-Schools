@@ -85,7 +85,7 @@ const uniformHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${b
     <li><strong>Permanent Name Labelling:</strong> Every garment, sweater, veil, bedsheet, and shoe pair for Boarding learners must be permanently stitched or ink-marked with the pupil&rsquo;s full name and class before reporting day.</li>
     <li><strong>Grooming &amp; Modesty:</strong> Clean trimmed fingernails, neat short hairstyles for boys, securely pinned modest hijabs for girls, and zero expensive jewellery or personal electronics on campus.</li>
   </ul>
-  <div class="note"><strong>Campus Fitting Hours:</strong> The Nsaggu Campus Uniform &amp; Scholastic Store is open Monday&ndash;Saturday (08:30 AM &ndash; 04:30 PM) and throughout Term 1 Reporting Weekend (6&ndash;7 February 2027). Call <strong>+256 705 399 893</strong> for sizing inquiries.</div>
+  <div class="note"><strong>Campus Fitting Hours:</strong> The Nsaggu Campus Uniform &amp; Scholastic Store is open Monday&ndash;Saturday (08:30 AM &ndash; 04:30 PM) and throughout Term 1 Reporting Weekend (30&ndash;31 January 2027). Call <strong>+256 705 399 893</strong> for sizing inquiries.</div>
   <div class="ftr"><span>Jiddah Islamic Schools &middot; Official Uniform &amp; Modesty Guide (2027)</span><span>info@jiddahislamicschools.ac.ug &middot; Nsaggu, Wakiso</span></div>
 </body></html>`;
 
@@ -107,10 +107,10 @@ const ptaHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${baseC
   <table>
     <thead><tr><th style="width:28%">Touchpoint</th><th style="width:26%">Timing</th><th style="width:46%">Purpose &amp; Outcome</th></tr></thead>
     <tbody>
-      <tr><td><strong>Reporting &amp; Welcome Desk</strong></td><td>Term Opening Weekend<br/>(6&ndash;7 Feb 2027)</td><td>Matron &amp; warden handover, medical note updates, Bursar clearance, and class teacher introductions.</td></tr>
-      <tr><td><strong>Official Visitation &amp; Careers Day</strong></td><td>Mid-Term Sunday<br/>(Announced per Circular)</td><td>Family picnic on campus, 1-on-1 teacher academic &amp; Theology consultations, and Career Mentorship talks.</td></tr>
+      <tr><td><strong>Reporting &amp; Welcome Desk</strong></td><td>Term Opening Weekend<br/>(30&ndash;31 Jan / 1 Feb 2027)</td><td>Matron &amp; warden handover, medical note updates, Bursar clearance, and class teacher introductions.</td></tr>
+      <tr><td><strong>Official Visitation &amp; Careers Day</strong></td><td>Saturday, 27 March 2027<br/>(Mid-Term Milestone)</td><td>Family gathering on campus, 1-on-1 teacher academic &amp; Theology consultations, and Career Mentorship displays.</td></tr>
       <tr><td><strong>P.6 IPLE &amp; P.7 PLE Candidate Briefings</strong></td><td>Term 1 &amp; Term 2</td><td>Joint Headteacher, parent, and candidate strategy conferences tracking mock grades and revision plans.</td></tr>
-      <tr><td><strong>Term Closing &amp; Report Card Review</strong></td><td>End of Term<br/>(1 May 2027 for Term 1)</td><td>Signed NCDC &amp; Theology report card pickup, holiday revision pack collection, and next-term circular briefing.</td></tr>
+      <tr><td><strong>Term Closing &amp; Report Card Review</strong></td><td>Friday, 30 April 2027<br/>(Breaking Off Term 1)</td><td>Signed NCDC &amp; Theology report card pickup, holiday revision pack collection, and next-term circular briefing.</td></tr>
     </tbody>
   </table>
 
