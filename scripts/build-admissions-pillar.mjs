@@ -48,25 +48,214 @@ const banner = (bg, title, desc = '') => `<div class="mwPageBlock File"><div cla
   </div>
 </div></div>`;
 
-// Golden 76x76 Line-Art SVG Emblems (Matching Why-BFC / Mission & Values aesthetic)
-const ico = (inner) => `<svg viewBox="0 0 80 80" width="76" height="76" fill="none" stroke="#E09B18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+// =========================================================================
+// STUDIO-GRADE MULTI-LAYERED DUOTONE EDITORIAL SVG ILLUSTRATIONS (96x96)
+// Dual-weight line craft (2.0px primary + 1.15px ornamental detail) + warm duotone washes
+// =========================================================================
+const studioSvg = (inner, stroke = '#D98E14') =>
+  `<svg class="jbStudioIllus" viewBox="0 0 96 96" width="94" height="94" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 
 const admIcons = {
-  backpack: ico(`<rect x="20" y="26" width="40" height="40" rx="8"/><path d="M29 26v-5a11 11 0 0 1 22 0v5"/><rect x="28" y="42" width="24" height="14" rx="3"/><line x1="20" y1="36" x2="60" y2="36"/><line x1="40" y1="42" x2="40" y2="48"/>`),
-  campus: ico(`<path d="M12 64h56"/><path d="M18 64V36l22-14 22 14v28"/><path d="M33 64V48a7 7 0 0 1 14 0v16"/><path d="M40 12v10"/><circle cx="40" cy="33" r="4"/><line x1="24" y1="44" x2="28" y2="44"/><line x1="52" y1="44" x2="56" y2="44"/>`),
-  seedling: ico(`<path d="M16 54c8-2 15 2 22 8h18c4 0 8-3 8-7s-4-6-9-5l-9 2"/><path d="M40 50V26"/><path d="M40 36c-11 0-18-7-18-17 10 0 17 6 18 14"/><path d="M40 32c11 0 18-7 18-17-10 0-17 6-18 14"/>`),
-  masjid: ico(`<path d="M14 66h52"/><path d="M20 66V44h40v22"/><path d="M26 44c0-11 7-19 14-24 7 5 14 13 14 24"/><path d="M40 12v8"/><path d="M34 66V53a6 6 0 0 1 12 0v13"/><path d="M14 66V34l4-6 4 6v32"/><path d="M58 66V34l4-6 4 6v32"/>`),
-  quran: ico(`<path d="M16 24c8 0 18 2 24 8 6-6 16-8 24-8v34c-8 0-18 2-24 8-6-6-16-8-24-8V24z"/><line x1="40" y1="32" x2="40" y2="66"/><path d="M34 15a7 7 0 1 0 9 7 5.5 5.5 0 1 1-9-7z" fill="#E09B18" stroke="none"/>`),
-  heart: ico(`<circle cx="40" cy="40" r="24" stroke-dasharray="3 5"/><path d="M40 53s-14-8.5-14-18a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 9.5-14 18-14 18z"/>`),
-  grad: ico(`<polygon points="40,18 66,29 40,40 14,29"/><path d="M24 34v14c0 5 7.2 9 16 9s16-4 16-9V34"/><line x1="66" y1="29" x2="66" y2="48"/><circle cx="66" cy="51" r="3"/>`),
-  exam: ico(`<rect x="20" y="14" width="40" height="52" rx="4"/><line x1="28" y1="26" x2="52" y2="26"/><line x1="28" y1="36" x2="52" y2="36"/><line x1="28" y1="46" x2="42" y2="46"/><circle cx="50" cy="52" r="8"/><polyline points="46.5,52 49,54.5 54,49.5"/>`),
-  lab: ico(`<rect x="14" y="18" width="52" height="36" rx="4"/><line x1="30" y1="62" x2="50" y2="62"/><line x1="40" y1="54" x2="40" y2="62"/><polyline points="28,36 35,42 52,28"/>`),
-  trophy: ico(`<path d="M26 18h28v16a14 14 0 0 1-28 0V18z"/><path d="M26 22H16v8a10 10 0 0 0 10 10"/><path d="M54 22h10v8a10 10 0 0 1-10 10"/><line x1="40" y1="48" x2="40" y2="60"/><rect x="28" y="60" width="24" height="6" rx="2"/>`),
-  swim: ico(`<circle cx="32" cy="24" r="6"/><path d="M22 40l12-8 14 6 10-8"/><path d="M12 52c5 4 9 4 14 0s9-4 14 0 9 4 14 0 9-4 14 0"/><path d="M12 62c5 4 9 4 14 0s9-4 14 0 9 4 14 0 9-4 14 0"/>`),
-  career: ico(`<rect x="14" y="26" width="52" height="36" rx="5"/><path d="M30 26v-6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6"/><line x1="14" y1="42" x2="66" y2="42"/><rect x="35" y="38" width="10" height="8" rx="1.5"/>`),
-  matron: ico(`<circle cx="40" cy="24" r="9"/><path d="M22 62v-6c0-9 8-15 18-15s18 6 18 15v6"/><polyline points="34,52 38,56 47,47"/>`),
-  van: ico(`<rect x="12" y="26" width="56" height="28" rx="5"/><path d="M46 26v28"/><line x1="12" y1="40" x2="68" y2="40"/><circle cx="25" cy="56" r="5.5"/><circle cx="55" cy="56" r="5.5"/>`),
-  clock: ico(`<circle cx="40" cy="40" r="24"/><polyline points="40,26 40,40 50,46"/>`),
+  // 1. Nursery, Primary & Tahfeedh — Ornate Heraldic Satchel & Rising Star Crest
+  backpack: studioSvg(`
+    <circle cx="48" cy="48" r="41" stroke-opacity="0.22" stroke-dasharray="3 4" stroke-width="1.2"/>
+    <path d="M24 36a10 10 0 0 1 10-10h28a10 10 0 0 1 10 10v34a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V36z" fill="#F2B830" fill-opacity="0.13"/>
+    <path d="M36 26v-6a12 12 0 0 1 24 0v6"/>
+    <path d="M40 26v-5a8 8 0 0 1 16 0v5" stroke-width="1.2"/>
+    <path d="M24 44c8 4 16 6 24 6s16-2 24-6"/>
+    <rect x="33" y="55" width="30" height="16" rx="4" fill="#ffffff"/>
+    <line x1="33" y1="62" x2="63" y2="62" stroke-width="1.2"/>
+    <rect x="44" y="45" width="8" height="10" rx="2" fill="#ffffff"/>
+    <path d="M18 44h6v22h-6a3 3 0 0 1-3-3V47a3 3 0 0 1 3-3z"/>
+    <path d="M72 44h6a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3h-6V44z"/>
+    <circle cx="48" cy="36" r="5" fill="#F2B830" fill-opacity="0.25" stroke-width="1.3"/>
+    <line x1="48" y1="33" x2="48" y2="39" stroke-width="1.2"/><line x1="45" y1="36" x2="51" y2="36" stroke-width="1.2"/>
+  `),
+
+  // 2. Focused Class Sizes — Mentor & Three Scholars Framed by Arch & Laurel
+  campus: studioSvg(`
+    <path d="M20 74a38 38 0 0 1-7-26c0-19 16-35 35-35s35 16 35 35a38 38 0 0 1-7 26" stroke-opacity="0.25" stroke-width="1.2"/>
+    <circle cx="48" cy="31" r="8.5" fill="#F2B830" fill-opacity="0.16"/>
+    <path d="M34 56c0-7.5 6.2-13 14-13s14 5.5 14 13v8H34v-8z" fill="#F2B830" fill-opacity="0.12"/>
+    <circle cx="24" cy="40" r="6"/>
+    <path d="M14 64v-4c0-5 4.2-9 10-9 3.6 0 6.8 1.5 8.8 4"/>
+    <circle cx="72" cy="40" r="6"/>
+    <path d="M82 64v-4c0-5-4.2-9-10-9-3.6 0-6.8 1.5-8.8 4"/>
+    <polygon points="48,14 60,19 48,24 36,19" fill="#ffffff"/>
+    <line x1="60" y1="19" x2="60" y2="27" stroke-width="1.3"/>
+    <path d="M16 74h64" stroke-width="2.1"/>
+    <path d="M26 79h44" stroke-width="1.2" stroke-opacity="0.6"/>
+  `),
+
+  // 3. Whole-Child Growth — Botanical Sprout Rising from Nurturing Palms + Sun Rays
+  seedling: studioSvg(`
+    <circle cx="48" cy="30" r="18" fill="#F2B830" fill-opacity="0.10" stroke="none"/>
+    <path d="M48 56V26"/>
+    <path d="M48 44c-14 0-22-8-22-21 12 0 20 6 22 17" fill="#F2B830" fill-opacity="0.16"/>
+    <path d="M48 39c14 0 22-8 22-21-12 0-20 6-22 17" fill="#F2B830" fill-opacity="0.16"/>
+    <path d="M32 29c5 3 10 7 15 13" stroke-width="1.15"/>
+    <path d="M64 24c-5 3-10 7-15 13" stroke-width="1.15"/>
+    <path d="M16 61c6-3 12-3 18 1l14 7h22c4 0 7-2.8 7-6.2S74 57 69 58l-15 2"/>
+    <path d="M16 61v13l24 6h26c5 0 11-5 14-10"/>
+    <path d="M48 11v5M26 14l3 4M70 14l-3 4" stroke-width="1.4"/>
+  `),
+
+  // 4. Five Daily Prayers — Architectural Campus Masjid with Dome, Minarets & Crescent
+  masjid: studioSvg(`
+    <path d="M12 78h72"/>
+    <rect x="24" y="48" width="48" height="30" fill="#F2B830" fill-opacity="0.11"/>
+    <path d="M30 48c0-15 8-24 18-30 10 6 18 15 18 30" fill="#F2B830" fill-opacity="0.18"/>
+    <path d="M38 48c0-10 4.5-17 10-22 5.5 5 10 12 10 22" stroke-width="1.15"/>
+    <line x1="48" y1="10" x2="48" y2="18"/>
+    <path d="M51 9a4.2 4.2 0 1 0 0 8 3.2 3.2 0 1 1 0-8z" fill="#D98E14" stroke="none"/>
+    <path d="M40 78V63c0-5 3.6-9 8-11 4.4 2 8 6 8 11v15" fill="#ffffff"/>
+    <path d="M48 52v26" stroke-width="1.1" stroke-opacity="0.45"/>
+    <path d="M14 78V38l5-8 5 8v40"/>
+    <path d="M72 78V38l5-8 5 8v40"/>
+    <line x1="14" y1="48" x2="24" y2="48" stroke-width="1.2"/><line x1="72" y1="48" x2="82" y2="48" stroke-width="1.2"/>
+    <path d="M29 64v6m38-6v6" stroke-width="1.4"/>
+  `),
+
+  // 5. Qur'an & Classical Mutuun — Open Mushaf on Carved Wooden Rehal + Octagram
+  quran: studioSvg(`
+    <path d="M48 11l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="#F2B830" fill-opacity="0.16" stroke-width="1.2"/>
+    <circle cx="48" cy="25" r="4" stroke-width="1.2"/>
+    <path d="M16 40c10 0 22 2.5 32 9 10-6.5 22-9 32-9v24c-10 0-22 2.5-32 9-10-6.5-22-9-32-9V40z" fill="#ffffff"/>
+    <path d="M16 40c10 0 22 2.5 32 9v24c-10-6.5-22-9-32-9V40z" fill="#F2B830" fill-opacity="0.13"/>
+    <line x1="48" y1="49" x2="48" y2="73"/>
+    <path d="M23 48c5 .5 11 1.8 17 4.2M23 55c5 .5 11 1.8 17 4.2M73 48c-5 .5-11 1.8-17 4.2M73 55c-5 .5-11 1.8-17 4.2" stroke-width="1.2"/>
+    <path d="M30 71l18 11 18-11M36 84l12-7 12 7" stroke-width="2"/>
+  `),
+
+  // 6. Adab & Ramadhan Care — Islamic Rub-el-Hizb Medallion with Radiant Heart & Crescent
+  heart: studioSvg(`
+    <rect x="22" y="22" width="52" height="52" rx="4" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="22" y="22" width="52" height="52" rx="4" transform="rotate(45 48 48)" fill="#F2B830" fill-opacity="0.12" stroke-width="1.5"/>
+    <circle cx="48" cy="48" r="22" fill="#ffffff" stroke-width="1.5"/>
+    <path d="M48 61s-13-7.8-13-16.5a7.5 7.5 0 0 1 13-4.8 7.5 7.5 0 0 1 13 4.8C61 53.2 48 61 48 61z" fill="#F2B830" fill-opacity="0.24"/>
+    <path d="M48 12v5M48 79v5M12 48h5M79 48h5" stroke-width="1.5"/>
+  `),
+
+  // 7. Ugandan NCDC Rigor — Laurel-Crowned Academic Shield & Open Book
+  grad: studioSvg(`
+    <path d="M24 26c-8 10-8 28 2 40 5 6 12 10 22 12 10-2 17-6 22-12 10-12 10-30 2-40" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <polygon points="48,14 74,25 48,36 22,25" fill="#F2B830" fill-opacity="0.18"/>
+    <path d="M32 30v12c0 5 7.2 8.5 16 8.5s16-3.5 16-8.5V30"/>
+    <line x1="74" y1="25" x2="74" y2="44"/><circle cx="74" cy="47" r="2.8" fill="#D98E14"/>
+    <path d="M26 57h44v15H26z" fill="#ffffff"/>
+    <path d="M26 57c7-2 15-1 22 3 7-4 15-5 22-3v15c-7-2-15-1-22 3-7-4-15-5-22-3V57z" fill="#F2B830" fill-opacity="0.12"/>
+    <line x1="48" y1="60" x2="48" y2="75"/>
+  `),
+
+  // 8. Dual P.6 IPLE & P.7 UNEB PLE — Formal Diploma Scroll with Wax Seal & Ribbons
+  exam: studioSvg(`
+    <rect x="22" y="14" width="46" height="62" rx="4" fill="#F2B830" fill-opacity="0.11"/>
+    <rect x="27" y="19" width="36" height="52" rx="2" stroke-width="1.1" stroke-opacity="0.55"/>
+    <line x1="33" y1="29" x2="57" y2="29"/><line x1="33" y1="37" x2="57" y2="37"/>
+    <line x1="33" y1="45" x2="47" y2="45" stroke-width="1.3"/>
+    <circle cx="60" cy="56" r="12" fill="#ffffff"/>
+    <circle cx="60" cy="56" r="8.5" fill="#F2B830" fill-opacity="0.22" stroke-width="1.3"/>
+    <polyline points="56,56 59,59 64.5,53" stroke-width="2"/>
+    <path d="M54 67l-3 14 9-5 9 5-3-14" fill="#F2B830" fill-opacity="0.18"/>
+  `),
+
+  // 9. ICT, Library & Study Skills — Modern Workstation + Laurel Excellence Crest
+  lab: studioSvg(`
+    <rect x="14" y="18" width="68" height="44" rx="5" fill="#F2B830" fill-opacity="0.12"/>
+    <rect x="20" y="24" width="56" height="32" rx="2" fill="#ffffff" stroke-width="1.2"/>
+    <line x1="36" y1="74" x2="60" y2="74" stroke-width="2.2"/>
+    <path d="M43 62l-2 12M53 62l2 12"/>
+    <circle cx="48" cy="40" r="11" fill="#F2B830" fill-opacity="0.20" stroke-width="1.4"/>
+    <polyline points="43,40 46.5,43.5 53.5,36" stroke-width="2"/>
+    <line x1="25" y1="32" x2="32" y2="32" stroke-width="1.2"/><line x1="25" y1="38" x2="31" y2="38" stroke-width="1.2"/>
+    <line x1="64" y1="32" x2="71" y2="32" stroke-width="1.2"/><line x1="65" y1="38" x2="71" y2="38" stroke-width="1.2"/>
+  `),
+
+  // 10. Four Houses Athletics — Laurel-Wreathed Championship Chalice Trophy
+  trophy: studioSvg(`
+    <path d="M29 18h38v19a19 19 0 0 1-38 0V18z" fill="#F2B830" fill-opacity="0.16"/>
+    <path d="M29 23H16v10c0 7 5.5 12 13 12"/>
+    <path d="M67 23h13v10c0 7-5.5 12-13 12"/>
+    <polygon points="48,26 50.4,31.5 56,32 51.8,35.8 53,41.5 48,38.4 43,41.5 44.2,35.8 40,32 45.6,31.5" fill="#D98E14" stroke="none"/>
+    <line x1="48" y1="56" x2="48" y2="69"/>
+    <rect x="33" y="69" width="30" height="8" rx="2.5" fill="#F2B830" fill-opacity="0.22"/>
+    <line x1="26" y1="77" x2="70" y2="77" stroke-width="2.1"/>
+    <path d="M18 66c3 4 7 7 12 8M78 66c-3 4-7 7-12 8" stroke-width="1.3"/>
+  `),
+
+  // 11. 2027 CAPE Swimming & Fire Safety — Lifesaver Ring + Crisp Water Waves
+  swim: studioSvg(`
+    <circle cx="48" cy="37" r="20" fill="#F2B830" fill-opacity="0.14"/>
+    <circle cx="48" cy="37" r="10" fill="#ffffff"/>
+    <line x1="34" y1="23" x2="41" y2="30"/><line x1="62" y1="23" x2="55" y2="30"/>
+    <line x1="34" y1="51" x2="41" y2="44"/><line x1="62" y1="51" x2="55" y2="44"/>
+    <path d="M12 66c6 4.5 12 4.5 18 0s12-4.5 18 0 12 4.5 18 0 12-4.5 18 0"/>
+    <path d="M16 76c6 4 11 4 16 0s11-4 16 0 11 4 16 0 11-4 16 0" stroke-width="1.35" stroke-opacity="0.7"/>
+  `),
+
+  // 12. Careers Day & Mentorship — Executive Briefcase + Rising Compass Star
+  career: studioSvg(`
+    <rect x="16" y="32" width="64" height="44" rx="6" fill="#F2B830" fill-opacity="0.13"/>
+    <path d="M35 32v-7a5 5 0 0 1 5-5h16a5 5 0 0 1 5 5v7"/>
+    <path d="M16 49c10 4 21 6 32 6s22-2 32-6"/>
+    <rect x="42" y="48" width="12" height="10" rx="2" fill="#ffffff"/>
+    <line x1="48" y1="51" x2="48" y2="55" stroke-width="1.4"/>
+    <path d="M24 39h8M64 39h8" stroke-width="1.2"/>
+    <path d="M48 9v6M33 13l3 4M63 13l-3 4" stroke-width="1.4"/>
+  `),
+
+  // White Studio Illustrations for Full-Width Gold Band (Why Day, Boarding & Tahfeedh!)
+  whiteDay: studioSvg(`
+    <circle cx="48" cy="48" r="36" stroke-opacity="0.32" stroke-dasharray="3 4" stroke-width="1.3"/>
+    <circle cx="48" cy="36" r="12" fill="#ffffff" fill-opacity="0.15"/>
+    <path d="M48 16v4M48 52v4M28 36h4M64 36h4M34 22l3 3M62 22l-3 3"/>
+    <path d="M22 68h52M30 68V54l18-10 18 10v14"/>
+    <path d="M43 68v-9h10v9"/>
+  `, '#FFFFFF'),
+
+  whiteBoarding: studioSvg(`
+    <circle cx="48" cy="48" r="36" stroke-opacity="0.32" stroke-dasharray="3 4" stroke-width="1.3"/>
+    <path d="M54 20a18 18 0 1 0 14 29 14 14 0 1 1-14-29z" fill="#ffffff" fill-opacity="0.18"/>
+    <path d="M24 68h48M28 68V52h40v16"/>
+    <path d="M36 52v-6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v6"/>
+    <circle cx="68" cy="24" r="2.2" fill="#ffffff"/><circle cx="75" cy="32" r="1.5" fill="#ffffff"/>
+  `, '#FFFFFF'),
+
+  whiteTahfeedh: studioSvg(`
+    <circle cx="48" cy="48" r="36" stroke-opacity="0.32" stroke-dasharray="3 4" stroke-width="1.3"/>
+    <path d="M22 36c9 0 19 2.5 26 8 7-5.5 17-8 26-8v25c-9 0-19 2.5-26 8-7-5.5-17-8-26-8V36z" fill="#ffffff" fill-opacity="0.16"/>
+    <line x1="48" y1="44" x2="48" y2="69"/>
+    <path d="M35 72l13 8 13-8"/>
+    <path d="M48 18l2.5 5 5.5.8-4 3.8 1 5.4-5-2.6-5 2.6 1-5.4-4-3.8 5.5-.8z" fill="#ffffff" stroke="none"/>
+  `, '#FFFFFF'),
+
+  // Transport Safety Illustrations (Studio Quality!)
+  matron: studioSvg(`
+    <circle cx="48" cy="48" r="39" stroke-opacity="0.22" stroke-dasharray="3 4" stroke-width="1.2"/>
+    <path d="M48 16l24 9v17c0 16-10 28-24 34-14-6-24-18-24-34V25l24-9z" fill="#F2B830" fill-opacity="0.14"/>
+    <circle cx="48" cy="37" r="7.5" fill="#ffffff"/>
+    <path d="M35 61v-4c0-6.5 5.8-11 13-11s13 4.5 13 11v4" fill="#ffffff"/>
+    <polyline points="42,56 46.5,60 55,51" stroke-width="2.1"/>
+  `),
+  van: studioSvg(`
+    <circle cx="48" cy="48" r="39" stroke-opacity="0.22" stroke-dasharray="3 4" stroke-width="1.2"/>
+    <rect x="16" y="31" width="64" height="31" rx="7" fill="#F2B830" fill-opacity="0.15"/>
+    <path d="M16 47h64"/>
+    <path d="M54 31v31M36 31v16"/>
+    <rect x="22" y="36" width="11" height="8" rx="1.5" fill="#ffffff" stroke-width="1.2"/>
+    <rect x="40" y="36" width="11" height="8" rx="1.5" fill="#ffffff" stroke-width="1.2"/>
+    <rect x="58" y="36" width="16" height="8" rx="1.5" fill="#ffffff" stroke-width="1.2"/>
+    <circle cx="31" cy="64" r="6.5" fill="#ffffff"/><circle cx="31" cy="64" r="2.2" fill="#D98E14"/>
+    <circle cx="65" cy="64" r="6.5" fill="#ffffff"/><circle cx="65" cy="64" r="2.2" fill="#D98E14"/>
+  `),
+  clock: studioSvg(`
+    <circle cx="48" cy="48" r="34" fill="#F2B830" fill-opacity="0.12"/>
+    <circle cx="48" cy="48" r="28" fill="#ffffff" stroke-width="1.4"/>
+    <line x1="48" y1="24" x2="48" y2="28"/><line x1="48" y1="68" x2="48" y2="72"/>
+    <line x1="24" y1="48" x2="28" y2="48"/><line x1="68" y1="48" x2="72" y2="48"/>
+    <polyline points="48,32 48,48 60,55" stroke-width="2.4"/>
+    <circle cx="48" cy="48" r="3" fill="#D98E14"/>
+  `),
 };
 
 const whyTrackRow = (heading, bgClass, items) => `
@@ -93,7 +282,7 @@ const p = path.resolve('src/data/subpages.json');
 const data = JSON.parse(fs.readFileSync(p, 'utf8'));
 
 // =========================================================================
-// 1. /admissions  (Why Choose Jiddah — Mirrors Why-BFC + Future-Ventures!)
+// 1. /admissions  (Why Choose Jiddah — Surpassing Why-BFC + Future-Ventures!)
 // =========================================================================
 data['admissions'] = {
   mode: 'rich-html',
@@ -103,16 +292,32 @@ data['admissions'] = {
   sections: [
     banner('/images/admissions/tour-family.webp', 'Why Choose Jiddah', 'Discover how Jiddah Islamic Schools unites Ugandan NCDC primary excellence, serene daily Salah, and 30-Juz Tahfeedh mastery inside one caring family campus in Nsaggu.'),
 
-    // Intro Bar with Downward Golden Chevron + Apply CTA (Mirrors Why-BFC!)
-    `<div class="contentArea contentAreaSmall _bg-white content-style jbWhyIntro">
+    // Iconic Full-Width 3-Chevron Graphic Band ("Strive Forward AT JIDDAH" — Inspired by Why-BFC Screenshot #4!)
+    `<div class="jbStriveBand" aria-label="Strive Forward at Jiddah">
+      <svg class="jbStriveBg" viewBox="0 0 1440 310" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="35,0 385,0 535,155 385,310 35,310 185,155" fill="#F2B830"/>
+        <polygon points="445,0 795,0 945,155 795,310 445,310 595,155" fill="#E57217"/>
+        <polygon points="855,0 1205,0 1355,155 1205,310 855,310 1005,155" fill="#143B27"/>
+      </svg>
+      <div class="container jbStriveInner">
+        <span class="jbStriveScript">Strive Forward</span>
+        <span class="jbStriveAt">
+          <span class="jbStriveAtWord">AT JIDDAH</span>
+          <img src="/brand/favicon.svg" alt="" width="44" height="44" aria-hidden="true" />
+        </span>
+      </div>
+    </div>`,
+
+    // Intro Bar with Downward Golden Chevron + Apply CTA
+    `<div class="contentArea contentAreaSmall _bg-white content-style jbWhyIntro" style="padding-top:52px !important;">
       <div class="contentAreaWrap"><div class="container">
         <div class="row">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Jiddah is so much more than a primary school')}</h3></div>
           <div class="col-lg-9">
-            <p style="font-size:16.5px;line-height:1.72;color:#2E3A34;">Jiddah Islamic Nursery &amp; Primary School provides your child with an authentic Islamic upbringing in a joyful, disciplined campus that emphasizes academic excellence while developing the whole child in faith, mind, body, and character. Jiddah is <a href="/faith">Unmistakably Islamic</a> and <a href="/academics">Academically Excellent</a>, while offering rich opportunities to thrive <a href="/cape-and-sports">outside of the classroom</a>.</p>
+            <p style="font-size:16.5px;line-height:1.74;color:#2E3A34;">Jiddah Islamic Nursery &amp; Primary School offers your child an authentic Islamic upbringing on a joyful, disciplined campus that champions academic excellence while nurturing the whole child in faith, mind, body, and character. Jiddah is <a href="/faith">Unmistakably Islamic</a> and <a href="/academics">Academically Excellent</a>, while opening rich avenues to grow <a href="/cape-and-sports">outside of the classroom</a>.</p>
             <div class="jbWhyIntroBar">
               <a href="#jiddah-basics" class="jbScrollCue">
-                <span>Scroll down to learn about <strong>The Jiddah Difference</strong></span>
+                <span>Scroll down to discover <strong>The Jiddah Difference</strong></span>
                 <svg viewBox="0 0 24 28" width="20" height="24" fill="none" stroke="#E09B18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4,4 12,22 20,4"/></svg>
               </a>
               <a href="/admissions-portal" class="jbBoardPill jbBoardPill--solid">APPLY TO JIDDAH</a>
@@ -123,13 +328,13 @@ data['admissions'] = {
     </div>`,
 
     `<div id="jiddah-basics">` + whyTrackRow('Jiddah: The Basics', '_bg-gray-light', [
-      [admIcons.backpack, 'Nursery, Primary & Tahfeedh', 'One seamless campus along Nakawuka Road serving Early Childhood Nursery, Primary 1–7 (Day &amp; Boarding), and Full-Time Residential Tahfeedh.'],
+      [admIcons.backpack, 'Nursery, Primary & Tahfeedh', 'One cohesive campus along Nakawuka Road serving Early Childhood Nursery, Primary 1–7 (Day &amp; Boarding), and Full-Time Residential Tahfeedh.'],
       [admIcons.campus, 'Focused Class Sizes', 'Intentional pupil-to-teacher ratios ensure our “Parent-Teachers” know every child’s strengths, learning pace, and emotional wellbeing personally.'],
       [admIcons.seedling, 'Whole-Child Growth', 'From Baby Class phonics to Primary 6 IPLE and Primary 7 UNEB PLE, learners grow into confident, God-fearing, self-reliant young citizens.'],
     ]) + `</div>`,
 
     whyTrackRow('Unmistakably Islamic', '_bg-white', [
-      [admIcons.masjid, 'Five Daily Prayers', 'Our sunlit campus masjid sits at the heart of daily life — learners pray Subhi, Dhuhr, Asr, Maghrib, and Isha in calm congregation with daily Adhkar.'],
+      [admIcons.masjid, 'Five Daily Prayers', 'Our sunlit campus Masjid sits at the heart of daily life — learners pray Subhi, Dhuhr, Asr, Maghrib, and Isha in calm congregation with daily Adhkar.'],
       [admIcons.quran, 'Qur’an & Classical Mutuun', 'Every primary pupil receives daily Yasarnah, Qur’an, Aqeedah, and Fiqh, while Full-Time Tahfeedh scholars pursue 30-Juz memorization plus 6 classical Islamic texts.'],
       [admIcons.heart, 'Adab & Ramadhan Care', 'Prophetic manners, respectful speech, voluntary Monday/Thursday Sunnah fasts, and warm campus Ramadhan Suhoor and Iftar shape lasting moral character.'],
     ]),
@@ -140,38 +345,64 @@ data['admissions'] = {
       [admIcons.lab, 'ICT, Library & Study Skills', 'Hands-on computer lab literacy, reading circles, debate, and teacher-supervised evening prep give scholars a decisive edge for top secondary schools.'],
     ]),
 
-    // Full-Width Student Perspective Cutout Spotlight (Exact Why-BFC Sophia Moceri Band!)
+    // Pure-White Student Perspective Spotlight with Giant Translucent Golden Chevrons (Exact Why-BFC Screenshot #5!)
     `<div class="jbStudentSpotBand">
+      <svg class="jbSpotChevBg" viewBox="0 0 1440 440" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 245,0 385,220 245,440 0,440 140,220" fill="url(#spotGrad)"/>
+        <polygon points="350,0 760,0 900,220 760,440 350,440 490,220" fill="url(#spotGrad)"/>
+        <polygon points="875,0 1265,0 1405,220 1265,440 875,440 1015,220" fill="url(#spotGrad)"/>
+        <defs>
+          <linearGradient id="spotGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F2B830" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#E5A21A" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+      </svg>
       <div class="container">
         <div class="jbStudentSpotGrid">
           <div class="jbStudentSpotPhoto">
             <img src="/images/admissions/student-spotlight.webp" alt="Smiling Primary 7 Jiddah scholar in burnt-orange and forest-green uniform" width="864" height="1152" />
           </div>
           <div class="jbStudentSpotQuote">
-            <span class="jbSpotKicker">A Scholar Perspective</span>
-            <blockquote>
-              “I genuinely love Jiddah Islamic Schools. <mark>Our teachers push us to try our best and never leave anyone behind in Mathematics or Qur’an.</mark> Boarding with my classmates feels like living with sisters — we wake together for Subhi prayer, revise cleanly in evening prep, and cheer for our houses on the sports field. <mark>Joining Jiddah gave me confidence for PLE and pride in my Deen.</mark>”
-            </blockquote>
+            <span class="jbSpotKicker">${sc('A Scholar Perspective')}</span>
+            <p>“I genuinely love Jiddah Islamic Schools. <span class="jbQuoteGold">Our teachers push you to try your hardest to bring out the very best in your Mathematics, English, and Qur’an.</span> I feel confident that my years here are preparing me strongly for both PLE and secondary school.”</p>
+            <p>“Boarding with my classmates feels like living with true sisters — we wake peacefully for Subhi prayer, revise cleanly in evening prep, and cheer for our houses on the green sports field.”</p>
+            <p>“I am proud to be a Primary 7 candidate at Nsaggu. <span class="jbQuoteGold">Every day at Jiddah has given me calm confidence in my studies and deep love for my Deen.</span>”</p>
             <p class="jbSpotAuthor">— Amina N., Primary 7 Candidate &middot; Class of 2026</p>
           </div>
         </div>
       </div>
     </div>`,
 
-    // Why Integrated Day, Boarding & Tahfeedh? (Exact Why-BFC "Why Co-Ed?" Narrative Row)
-    `<div class="contentArea contentAreaMedium _bg-white content-style">
-      <div class="contentAreaWrap"><div class="container">
+    // Full-Width Warm Gold Accent Band with Crisp White Studio Illustrations (Exact Why-BFC Screenshot #5 Gold Band!)
+    `<div class="jbGoldPathBand">
+      <div class="container">
         <div class="row">
-          <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Why Day, Boarding & Tahfeedh?')}</h3></div>
+          <div class="col-lg-3"><h3 class="jbGoldBandTitle">${sc('Why Day, Boarding & Tahfeedh?')}</h3></div>
           <div class="col-lg-9">
-            <ul class="jbGoldChevList">
-              <li><strong>Flexible Family Entry (Nursery – P.5):</strong> Wakiso and Kampala families choose either supervised Day school (with branded school van routes) or calm residential Boarding as their child grows.</li>
-              <li><strong>Focused Candidate Excellence (P.6 &amp; P.7 Boarding):</strong> Primary 6 and Primary 7 are structured strictly as Boarding classes so every IPLE and UNEB PLE candidate benefits from quiet evening prep, early-morning revision, and balanced nutrition without traffic fatigue.</li>
-              <li><strong>Dedicated Full-Time Residential Tahfeedh:</strong> Families seeking full 30-Juz Qur’an memorization (Girls &lt;18, Boys &lt;15) join a serene boarding wing guided by experienced Huffadh Ustadh mentors alongside foundational Arabic and Islamic texts.</li>
-            </ul>
+            <div class="jbWhyTrackGrid jbWhyTrackGrid--white">
+              <div class="jbWhyTrackItem">
+                <div class="jbWhyTrackIcon">${admIcons.whiteDay}</div>
+                <div class="jbWhyTrackLine jbWhyTrackLine--white" aria-hidden="true"><span></span><svg viewBox="0 0 14 20" width="14" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,3 11,10 3,17"/></svg><span></span></div>
+                <h6>Flexible Family Entry (Nursery–P.5)</h6>
+                <p>Wakiso and Kampala families choose either supervised Day school with branded school vans or calm residential Boarding as their child grows.</p>
+              </div>
+              <div class="jbWhyTrackItem">
+                <div class="jbWhyTrackIcon">${admIcons.whiteBoarding}</div>
+                <div class="jbWhyTrackLine jbWhyTrackLine--white" aria-hidden="true"><span></span><svg viewBox="0 0 14 20" width="14" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,3 11,10 3,17"/></svg><span></span></div>
+                <h6>Focused Candidate Boarding (P.6–P.7)</h6>
+                <p>Primary 6 and Primary 7 are strictly Boarding classes so every IPLE and UNEB PLE candidate thrives with quiet evening prep, morning revision, and zero traffic fatigue.</p>
+              </div>
+              <div class="jbWhyTrackItem">
+                <div class="jbWhyTrackIcon">${admIcons.whiteTahfeedh}</div>
+                <div class="jbWhyTrackLine jbWhyTrackLine--white" aria-hidden="true"><span></span><svg viewBox="0 0 14 20" width="14" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,3 11,10 3,17"/></svg><span></span></div>
+                <h6>Full-Time Residential Tahfeedh</h6>
+                <p>Dedicated 30-Juz Qur’an memorization wing (Girls &lt;18, Boys &lt;15) guided by experienced Huffadh mentors alongside Arabic and six classical Mutuun.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </div></div>
+      </div>
     </div>`,
 
     whyTrackRow('Outside of the Classroom', '_bg-gray-light', [
@@ -180,7 +411,7 @@ data['admissions'] = {
       [admIcons.career, 'Careers Day & Mentorship', 'Annual Visitation &amp; Careers Day brings Muslim doctors, engineers, scholars, and parents onto campus to inspire learners early in life.'],
     ]),
 
-    // Future Scholars 3-Card Action Gateway (Exact Future-Ventures 3-Card Section!)
+    // Future Scholars 3-Card Action Gateway
     `<div class="contentArea contentAreaLarge _bg-white content-style">
       <div class="contentAreaWrap"><div class="container">
         <div class="jbFutureHead">
@@ -223,7 +454,7 @@ data['admissions'] = {
           </article>
         </div>
 
-        <!-- Direct Admissions Contact Card (Exact Why-BFC Bottom Contact!) -->
+        <!-- Direct Admissions Contact Card -->
         <div class="jbAdmOfficerCard">
           <div class="jbAdmOfficerAvatar">
             <img src="/images/about/ethos-portrait.webp" alt="Ustadh Luqman Swaleh Ngobi — Headteacher & Principal" width="220" height="220" />
@@ -243,7 +474,7 @@ data['admissions'] = {
 };
 
 // =========================================================================
-// 2. /school-fees  (Affording Jiddah — Exact Affording-BFC + Live UGX Estimator!)
+// 2. /school-fees  (Affording Jiddah — Executive Tables + Custom Dropdown Estimator!)
 // =========================================================================
 data['school-fees'] = {
   mode: 'rich-html',
@@ -256,53 +487,51 @@ data['school-fees'] = {
     `<div class="contentArea contentAreaLarge _bg-white content-style jbAffordPage">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1120px;">
 
-        <!-- Row 1: Investing in Your Child's Future -->
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Investing in Your Child’s Future')}</h3></div>
           <div class="col-lg-9">
             <p>We deeply appreciate every family considering Jiddah Islamic Nursery &amp; Primary School for their child. Guided by our Core Value of <strong>Transparency</strong>, our Board of Governors keeps termly fees accessible while maintaining high Ugandan NCDC academic standards, clean halal campus meals, five daily prayers, and dedicated boarding care.</p>
-            <p>Families experiencing bereavement or temporary hardship are warmly encouraged to speak confidentially with our Headteacher regarding our <strong>Orphans Bursary</strong> and structured termly payment plans — never let uncertainty stop you from visiting Nsaggu.</p>
+            <p>Families experiencing bereavement or temporary hardship are warmly encouraged to speak confidentially with our Headteacher regarding our <strong>Orphans Bursary</strong> and structured termly payment plans — never let uncertainty keep you from visiting Nsaggu.</p>
           </div>
         </div>
 
-        <!-- Row 2: 2027 Tuition & Fees Complete Table + Itemised Extras -->
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('2027 Tuition & Fees')}</h3></div>
           <div class="col-lg-9">
-            <p style="margin-bottom:14px;"><strong>Official Term 1 2027 Published Circular Schedule</strong> <em>(Final termly invoice confirmed at Bursar Office upon placement)</em>:</p>
+            <p style="margin-bottom:14px;"><strong>Official Term 1 2027 Published Circular Schedule</strong> <em>(Final termly invoice confirmed at the Bursar Office upon placement)</em>:</p>
             <div class="jbTableWrap">
               <table class="jbFeeTable">
                 <thead>
                   <tr>
                     <th>Section / Programme</th>
-                    <th>Day Scholar (Termly)</th>
-                    <th>Boarding Scholar (Termly)</th>
+                    <th class="jbNumHead">Day Scholar (Termly)</th>
+                    <th class="jbNumHead">Boarding Scholar (Termly)</th>
                     <th>Programme Scope</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>Nursery (Baby, Middle, Top)</strong></td>
-                    <td><strong>UGX 250,000</strong></td>
-                    <td><strong>UGX 550,000</strong></td>
+                    <td class="jbNumCell">UGX 250,000</td>
+                    <td class="jbNumCell">UGX 550,000</td>
                     <td>ECD literacy, numeracy &amp; gentle Du’a; campus stationery coordinated at UGX 50,000</td>
                   </tr>
                   <tr>
-                    <td><strong>Lower &amp; Transition Primary (P.1 – P.4)</strong></td>
-                    <td><strong>UGX 300,000</strong></td>
-                    <td><strong>UGX 650,000</strong></td>
+                    <td><strong>Lower &amp; Transition Primary (P.1–P.4)</strong></td>
+                    <td class="jbNumCell">UGX 300,000</td>
+                    <td class="jbNumCell">UGX 650,000</td>
                     <td>NCDC Thematic &amp; P.4 transition + daily Islamic Theology &amp; Yasarnah</td>
                   </tr>
                   <tr>
-                    <td><strong>Upper Primary (P.5 – P.7)</strong></td>
-                    <td><strong>UGX 350,000</strong> <em>(P.5 only)</em></td>
-                    <td><strong>UGX 750,000</strong></td>
+                    <td><strong>Upper Primary (P.5–P.7)</strong></td>
+                    <td class="jbNumCell">UGX 350,000 <span class="jbBadgePill jbBadgePill--amber">P.5 Day Only</span></td>
+                    <td class="jbNumCell">UGX 750,000</td>
                     <td><strong>P.6 (IPLE) &amp; P.7 (UNEB PLE) are strictly Boarding</strong> for supervised evening prep</td>
                   </tr>
                   <tr>
                     <td><strong>Full-Time Residential Tahfeedh</strong></td>
-                    <td><em>Boarding Only</em></td>
-                    <td><strong>UGX 750,000</strong></td>
+                    <td class="jbNumCell"><span class="jbBadgePill jbBadgePill--forest">Boarding Only</span></td>
+                    <td class="jbNumCell">UGX 750,000</td>
                     <td>Girls &lt;18, Boys &lt;15; complete 22-item New Comer entry package UGX 1,476,600</td>
                   </tr>
                 </tbody>
@@ -321,7 +550,6 @@ data['school-fees'] = {
           </div>
         </div>
 
-        <!-- Row 3: Interactive Live 2027 UGX Fee Estimator -->
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('2027 Budget Estimator')}</h3></div>
           <div class="col-lg-9">
@@ -336,7 +564,7 @@ data['school-fees'] = {
                     <label for="calcLevel">Academic / Tahfeedh Section</label>
                     <select id="calcLevel" data-calc-level>
                       <option value="nursery">Nursery ECD (Baby, Middle, Top)</option>
-                      <option value="lower" selected>Lower &amp; Transition Primary (P.1 – P.4)</option>
+                      <option value="lower" selected>Lower &amp; Transition Primary (P.1–P.4)</option>
                       <option value="p5">Upper Primary — P.5</option>
                       <option value="p6">Candidate — Primary 6 (IPLE · Boarding Only)</option>
                       <option value="p7">Candidate — Primary 7 (UNEB PLE · Boarding Only)</option>
@@ -371,7 +599,7 @@ data['school-fees'] = {
                   <div class="jbCalcTotal" data-calc-total>UGX 990,000</div>
                   <ul class="jbCalcLines" data-calc-lines></ul>
                   <p class="jbCalcFine"><em>Indicative estimate based on published 2027 circulars. Final student invoice is issued by the School Bursar (+256 788 057 499).</em></p>
-                  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
                     <a href="/admissions-portal" class="jbBoardPill jbBoardPill--solid" style="padding:10px 20px;">PROCEED TO APPLY</a>
                     <a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" target="_blank" rel="noopener noreferrer" class="jbBoardPill jbBoardPill--outline" style="padding:10px 18px;">PDF SCHEDULE</a>
                   </div>
@@ -381,7 +609,6 @@ data['school-fees'] = {
           </div>
         </div>
 
-        <!-- Row 4: Payment Plans & Bursar Transparency -->
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Payment Plans & SchoolPay')}</h3></div>
           <div class="col-lg-9">
@@ -394,7 +621,6 @@ data['school-fees'] = {
           </div>
         </div>
 
-        <!-- Row 5: Financial Aid & Orphans Bursary -->
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Orphans Bursary & Aid')}</h3></div>
           <div class="col-lg-9">
@@ -409,7 +635,6 @@ data['school-fees'] = {
           </div>
         </div>
 
-        <!-- Row 6: Accordion + Official Downloadable Fee Circulars (Exact Affording-BFC Bottom!) -->
         <div class="row jbAffordRow" style="border-bottom:0;padding-bottom:0;">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Official 2027 Fee Circulars')}</h3></div>
           <div class="col-lg-9">
@@ -453,7 +678,7 @@ data['requirements-and-buy-out'] = {
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Physical Items vs. Cash Buy-Out')}</h3></div>
           <div class="col-lg-9">
-            <p>Preparing children for a new term can take an entire weekend of shopping across Kampala and Wakiso. To give busy parents genuine convenience without sacrificing quality, Jiddah Islamic Schools offers two completely equal options on Reporting Day (<strong>30–31 January 2027</strong> for Boarders; <strong>1 February 2027</strong> for Day scholars):</p>
+            <p>Preparing children for a new term can take an entire weekend of shopping across Kampala and Wakiso. To give busy parents genuine convenience without compromising quality, Jiddah Islamic Schools offers two completely equal options on Reporting Day (<strong>30–31 January 2027</strong> for Boarders; <strong>1 February 2027</strong> for Day scholars):</p>
             <div class="jbChoiceCards">
               <div class="jbChoiceCard">
                 <span class="jbChoiceTag">Option A · Bring Physical Supplies</span>
@@ -473,12 +698,11 @@ data['requirements-and-buy-out'] = {
           </div>
         </div>
 
-        <!-- Interactive Track Switcher: Day / Boarding / Tahfeedh -->
         <div class="row jbAffordRow" data-jb-req-tabs>
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Termly Checklists by Track')}</h3></div>
           <div class="col-lg-9">
             <div class="jbDirTabs" role="tablist" aria-label="Select requirements checklist track" style="margin-bottom:22px;">
-              <button type="button" class="jbDirTab active" data-req-tab="boarding">Boarding Primary (P.1 – P.7)</button>
+              <button type="button" class="jbDirTab active" data-req-tab="boarding">Boarding Primary (P.1–P.7)</button>
               <button type="button" class="jbDirTab" data-req-tab="day">Day Primary &amp; Nursery</button>
               <button type="button" class="jbDirTab" data-req-tab="tahfeedh">Full-Time Tahfeedh</button>
             </div>
@@ -492,7 +716,7 @@ data['requirements-and-buy-out'] = {
                     <tr><td><strong>Campus Nutrition Rice</strong></td><td>5 kg clean rice per term</td><td>Supports balanced, nutritious halal campus meals</td></tr>
                     <tr><td><strong>Sugar</strong></td><td>5 kg per term</td><td>Verified at Store Desk on reporting day</td></tr>
                     <tr><td><strong>Laundry &amp; Hygiene</strong></td><td>5 bars White Star soap + 1 medium tin Omo</td><td>Plus 10 rolls toilet tissue, 1 soft &amp; 1 hard broom</td></tr>
-                    <tr><td><strong>Personal Dormitory Trunk</strong></td><td>3–4&quot; mattress, 2 bedsheets, blanket, mosquito net, lockable suitcase, basin, towel, Mushaf &amp; prayer mat</td><td>Clearly label every garment and metallic plate/cup with pupil’s name</td></tr>
+                    <tr><td><strong>Personal Dormitory Trunk</strong></td><td>3–4&quot; mattress, 2 bedsheets, blanket, mosquito net, lockable suitcase, basin, towel, Mushaf &amp; prayer mat</td><td>Clearly label every garment and metallic plate/cup with the pupil’s name</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -505,7 +729,7 @@ data['requirements-and-buy-out'] = {
                   <tbody>
                     <tr><td><strong>Nursery Classroom Stationery</strong></td><td>UGX 50,000 coordinated on campus</td><td>Covers crayons, pencils, serviettes, charts &amp; clear learning bag</td></tr>
                     <tr><td><strong>Ream of Paper</strong></td><td>1 Ream (Dolphin / Rotatrim) or UGX 25,000</td><td>Nursery–P.3 once/year; P.4–P.5 termly</td></tr>
-                    <tr><td><strong>Sugar</strong></td><td>3 kg per term (P.1 – P.5 Day)</td><td>Supports daily warm school porridge &amp; tea</td></tr>
+                    <tr><td><strong>Sugar</strong></td><td>3 kg per term (P.1–P.5 Day)</td><td>Supports daily warm school porridge &amp; tea</td></tr>
                     <tr><td><strong>Hygiene &amp; Class Care</strong></td><td>6 rolls toilet tissue &middot; 1 soft &amp; 1 hard broom</td><td>Exercise books &amp; mathematical set per class circular</td></tr>
                     <tr><td><strong>Daily Backpack</strong></td><td>Labeled water bottle, Mushaf/Yasarnah, neat black shoes &amp; daily uniform</td><td>No external sweets, sodas, or packaged snacks permitted</td></tr>
                   </tbody>
@@ -529,7 +753,6 @@ data['requirements-and-buy-out'] = {
           </div>
         </div>
 
-        <!-- Food Safety & Uniform Standard Band -->
         <div class="row jbAffordRow" style="border-bottom:0;padding-bottom:0;">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Zero-Outside-Snacks & Uniforms')}</h3></div>
           <div class="col-lg-9">
@@ -553,7 +776,7 @@ data['requirements-and-buy-out'] = {
 };
 
 // =========================================================================
-// 4. /orphans-bursary  (Compassionate Aid + Transfer-Style Accordion Steps)
+// 4. /orphans-bursary  (Compassionate Aid + Bulletproof Accordion Steps)
 // =========================================================================
 data['orphans-bursary'] = {
   mode: 'rich-html',
@@ -597,19 +820,18 @@ data['orphans-bursary'] = {
           </div>
         </div>
 
-        <!-- Exact Transfer-Students Interactive Accordion Steps -->
         <div class="row jbAffordRow" style="border-bottom:0;padding-bottom:0;">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Confidential Application Process')}</h3></div>
           <div class="col-lg-9">
             <p style="margin-bottom:22px;">Guardians applying for Term 1 2027 Orphans Bursary consideration complete three private, respectful steps starting <strong>11 January 2027</strong>:</p>
             <div class="accordion accordionTwo accordionGroup">
               <div class="accordionWrap active">
-                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-minus"></i></div><h6>1. GATHER OFFICIAL NIRA &amp; GUARDIAN DOCUMENTS</h6></div>
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>1. GATHER OFFICIAL NIRA &amp; GUARDIAN DOCUMENTS</h6></div>
                 <div class="accordionContent _bg-white" style="display:block;">
                   <div class="jbAccSplit">
-                    <ul>
+                    <ul class="jbGoldChevList" style="margin:0 !important;">
                       <li><strong>NIRA Death Certificate(s):</strong> Official death certificate(s) of the deceased parent(s).</li>
-                      <li><strong>Learner NIRA Birth Certificate:</strong> Confirms child’s legal identity, parentage, and age.</li>
+                      <li><strong>Learner NIRA Birth Certificate:</strong> Confirms the child’s legal identity, parentage, and age.</li>
                       <li><strong>Passport Photographs:</strong> Two recent passport photos of the learner and one of the sponsoring guardian.</li>
                       <li><strong>Academic &amp; Community Verification:</strong> Latest school report card (for Primary entrants) plus a brief LC1 Chairperson or Mosque Imam verification note.</li>
                     </ul>
@@ -632,7 +854,6 @@ data['orphans-bursary'] = {
       </div></div>
     </div>`,
 
-    // Matte Charcoal Sponsor a Scholar Band
     `<div class="jbBoardAlignBand">
       <div class="container" style="max-width: 840px; text-align: center;">
         <h3 style="font-family:'ITC Leawood W03 Bold',serif;color:#F2B830;font-size:26px;margin-bottom:12px;">${sc('Sponsor an Orphan Scholar — Sadaqah Jariyah')}</h3>
@@ -649,7 +870,7 @@ data['orphans-bursary'] = {
 };
 
 // =========================================================================
-// 5. /diaspora-and-transfers  (Exact International-students + Transfer-Students!)
+// 5. /diaspora-and-transfers  (International-students + Transfer-Students!)
 // =========================================================================
 data['diaspora-and-transfers'] = {
   mode: 'rich-html',
@@ -659,10 +880,9 @@ data['diaspora-and-transfers'] = {
   sections: [
     banner('/images/about/card-boarding.webp', 'Diaspora & Transfers', 'Welcoming Ugandan diaspora families living abroad and transferring pupils from across Uganda and East Africa into our serene, high-performing boarding and academic community.'),
 
-    // Centered Eligibility Summary + Orange Apply Pill (Exact International-students Top Band!)
     `<div class="contentArea contentAreaSmall _bg-gray-light content-style jbBoardIntro">
       <div class="contentAreaWrap"><div class="container" style="max-width: 960px;">
-        <p style="font-size:16px;color:#2A3730;margin-bottom:14px;">Jiddah Islamic Schools welcomes new boarding scholars from Ugandan diaspora families (UK, UAE, USA, Europe, Kenya, South Sudan) as well as mid-year and start-of-year transfer pupils into Nursery, Primary 1–6, and Full-Time Tahfeedh. To begin admission, families provide:</p>
+        <p style="font-size:16px;color:#2A3730;margin-bottom:14px;">Jiddah Islamic Schools welcomes new boarding scholars from Ugandan diaspora families (UK, UAE, USA, Europe, Kenya, and South Sudan) as well as mid-year and start-of-year transfer pupils into Nursery, Primary 1–6, and Full-Time Tahfeedh. To begin admission, families provide:</p>
         <ul class="jbGoldChevList">
           <li><strong>Online Application &amp; Previous Report Cards:</strong> Completed via our Online Admissions Portal along with the learner’s latest academic report and NIRA Birth Certificate or Passport copy.</li>
           <li><strong>Designated Local Guardian (Diaspora Families):</strong> Contact details for an authorized Uganda-based relative or guardian for emergencies and end-of-term holiday pick-up.</li>
@@ -674,7 +894,6 @@ data['diaspora-and-transfers'] = {
       </div></div>
     </div>`,
 
-    // International-students 2-Col Info Rows + Transfer-Students Interactive Accordion Steps!
     `<div class="contentArea contentAreaLarge _bg-white content-style jbAffordPage">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1120px;">
 
@@ -697,13 +916,13 @@ data['diaspora-and-transfers'] = {
         <div class="row jbAffordRow">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Transfer Application Process')}</h3></div>
           <div class="col-lg-9">
-            <p style="margin-bottom:20px;">Pupils transferring from another Ugandan or international school into Primary 1 – Primary 6 (or Full-Time Tahfeedh) complete three clear steps:</p>
+            <p style="margin-bottom:20px;">Pupils transferring from another Ugandan or international school into Primary 1–Primary 6 (or Full-Time Tahfeedh) complete three clear steps:</p>
             <div class="accordion accordionTwo accordionGroup">
               <div class="accordionWrap active">
-                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-minus"></i></div><h6>1. COMPLETE ONLINE APPLICATION &amp; REPORT UPLOAD</h6></div>
+                <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>1. COMPLETE ONLINE APPLICATION &amp; REPORT UPLOAD</h6></div>
                 <div class="accordionContent _bg-white" style="display:block;">
                   <div class="jbAccSplit">
-                    <ul>
+                    <ul class="jbGoldChevList" style="margin:0 !important;">
                       <li><strong>Academic Records:</strong> Submit your child’s two most recent end-of-term report cards and current class level.</li>
                       <li><strong>Qur’an &amp; Islamic Background:</strong> Note whether your child is new to Arabic/Yasarnah or already reading/memorizing — our teachers provide gentle bridging support for every transfer learner.</li>
                     </ul>
@@ -713,7 +932,7 @@ data['diaspora-and-transfers'] = {
               </div>
               <div class="accordionWrap">
                 <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>2. IN-PERSON ASSESSMENT &amp; CAMPUS TOUR AT NSAGGU</h6></div>
-                <div class="accordionContent _bg-white"><p>Meet our Director of Studies and Headteacher at Nsaggu Campus (Mon–Fri, 8:00 AM – 5:00 PM) for a supportive placement evaluation in English, Mathematics, and Qur’an readiness (assessment fee: UGX 20,000).</p></div>
+                <div class="accordionContent _bg-white"><p>Meet our Director of Studies and Headteacher at Nsaggu Campus (Monday – Friday, 8:00 AM – 5:00 PM) for a supportive placement evaluation in English, Mathematics, and Qur’an readiness (assessment fee: UGX 20,000).</p></div>
               </div>
               <div class="accordionWrap">
                 <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>3. UNEB / EMIS TRANSFER CLEARANCE &amp; REPORTING</h6></div>
@@ -734,7 +953,6 @@ data['diaspora-and-transfers'] = {
               <div class="jbDownloadRow"><span>Daily Residential Boarding Schedule 04:00 AM – 10:00 PM (PDF)</span><a href="/files/Jiddah_Daily_School_Programme_2027.pdf" download>Download File</a></div>
             </div>
 
-            <!-- Signature Thank You Photographic Strip (Exact International-students Climax!) -->
             <div class="jbThankYouBanner" style="background-image:url('/images/about/about-banner.webp');">
               <div class="jbThankYouInner">
                 <span>Thank you for your interest in</span>
@@ -752,7 +970,7 @@ data['diaspora-and-transfers'] = {
 };
 
 // =========================================================================
-// 6. /transport-zones  (New School Van Photo + Crisp Architectural SVG Road Map + Live Map!)
+// 6. /transport-zones  (Studio Safety Icons + Executive Table + Vector Road Map!)
 // =========================================================================
 data['transport-zones'] = {
   mode: 'rich-html',
@@ -762,10 +980,9 @@ data['transport-zones'] = {
   sections: [
     banner('/images/admissions/school-van.webp', 'Transport & Directions', 'Supervised Day-scholar school van routes across four published Wakiso & Nakawuka Road fare zones — plus our official corridor road map and live campus pin.'),
 
-    // Editorial Van Intro + New Documentary School Van Photo
     `<div class="contentArea contentAreaLarge _bg-white content-style jbFindUsPage">
       <div class="contentAreaWrap"><div class="container">
-        <div class="jbAspectBlock" style="margin-bottom:54px;">
+        <div class="jbAspectBlock" style="margin-bottom:58px;">
           <div class="jbAspectImg"><img src="/images/admissions/school-van.webp" alt="Jiddah Islamic Schools matron welcoming uniformed pupils aboard supervised school minibus" width="1280" height="720" /></div>
           <div class="jbAspectCard">
             <h5>${sc('Safe, Punctual School Vans to Nsaggu')}</h5>
@@ -774,8 +991,7 @@ data['transport-zones'] = {
           </div>
         </div>
 
-        <!-- 3 Golden Icon Safety Standards -->
-        <div class="jbWhyTrackGrid" style="margin-bottom:56px;">
+        <div class="jbWhyTrackGrid" style="margin-bottom:58px;">
           <div class="jbWhyTrackItem">
             <div class="jbWhyTrackIcon">${admIcons.matron}</div>
             <div class="jbWhyTrackLine" aria-hidden="true"><span></span><svg viewBox="0 0 14 20" width="14" height="20" fill="none" stroke="#E09B18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,3 11,10 3,17"/></svg><span></span></div>
@@ -796,7 +1012,6 @@ data['transport-zones'] = {
           </div>
         </div>
 
-        <!-- Official 4-Zone Fare Table -->
         <div class="row jbAffordRow" style="border-bottom:0;padding-bottom:0;">
           <div class="col-lg-3"><h3 class="jbSideTitle">${sc('Day-Scholar Transport Zones')}</h3></div>
           <div class="col-lg-9">
@@ -806,41 +1021,40 @@ data['transport-zones'] = {
                 <thead>
                   <tr>
                     <th>Transport Zone &amp; Stages</th>
-                    <th>Termly Van Fare (UGX)</th>
+                    <th class="jbNumHead">Termly Van Fare (UGX)</th>
                     <th>Corridor Notes</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><strong>Zone 1 &middot; Butega / Nankonge / Nkungulutale</strong></td>
-                    <td><strong>UGX 150,000</strong></td>
+                    <td class="jbNumCell">UGX 150,000</td>
                     <td>Immediate Nsaggu – Nakawuka neighbourhood stages</td>
                   </tr>
                   <tr>
                     <td><strong>Zone 2 &middot; Nalubudde / Kisozi</strong></td>
-                    <td><strong>UGX 200,000</strong></td>
+                    <td class="jbNumCell">UGX 200,000</td>
                     <td>Mid-corridor Nakawuka Road residential stages</td>
                   </tr>
                   <tr>
                     <td><strong>Zone 3 &middot; Nakigalala / Kasenge</strong></td>
-                    <td><strong>UGX 300,000</strong></td>
+                    <td class="jbNumCell">UGX 300,000</td>
                     <td>Kasenge – Buddo junction &amp; Nakigalala feeders</td>
                   </tr>
                   <tr>
                     <td><strong>Zone 4 &middot; Nakawuka / Kinaawa</strong></td>
-                    <td><strong>UGX 350,000</strong></td>
+                    <td class="jbNumCell">UGX 350,000</td>
                     <td>Extended Nakawuka Trading Centre &amp; Kinaawa approach</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p style="font-size:14px;color:#55625C;margin-top:10px;"><em>Tip: Families comparing Day + Zone 3/4 Transport versus Boarding can model both options side-by-side on our <a href="/school-fees">2027 Budget Estimator</a>.</em></p>
+            <p style="font-size:14px;color:#55625C;margin-top:12px;"><em>Tip: Families comparing Day + Zone 3 or 4 Transport versus Boarding can model both options side-by-side on our <a href="/school-fees">2027 Budget Estimator</a>.</em></p>
           </div>
         </div>
       </div></div>
     </div>`,
 
-    // Charcoal Section Banner + Brand-New Custom Architectural Vector Road Map + Live Google Map!
     `<div class="jbCharcoalStripe"><h3>${sc('Official Road Map & Live Campus Pin')}</h3></div>`,
     `<div class="contentArea contentAreaMedium _bg-gray-light content-style">
       <div class="contentAreaWrap"><div class="container">
@@ -878,7 +1092,7 @@ data['transport-zones'] = {
 };
 
 // =========================================================================
-// 7. /admissions-faq  (Exact HSPT + Events & Documents 9-Card Grid + FAQ Accordions!)
+// 7. /admissions-faq  (HSPT + Events & Documents 9-Card Grid + FAQ Accordions!)
 // =========================================================================
 data['admissions-faq'] = {
   mode: 'rich-html',
@@ -888,15 +1102,13 @@ data['admissions-faq'] = {
   sections: [
     banner('/images/admissions/assessment-desk.webp', 'Assessment, FAQ & Documents', 'Everything families need for Term 1 2027 — our warm placement assessment guide, all official downloadable circulars and checklists, and clear answers to parent questions.'),
 
-    // Centered Intro + Register CTA (Exact HSPT Top Band!)
     `<div class="contentArea contentAreaSmall _bg-white content-style jbBrandIntro">
       <div class="contentAreaWrap"><div class="container" style="max-width: 860px; text-align: center;">
-        <p style="font-size:16.5px;line-height:1.72;color:#2E3A34;margin-bottom:24px;">Jiddah Islamic Schools holds friendly, one-on-one placement assessments throughout our admissions window so every Nursery, Primary, and Tahfeedh learner is placed in the exact class where they will feel confident and supported. Submit your online inquiry ahead of arrival to speed up campus check-in.</p>
+        <p style="font-size:16.5px;line-height:1.72;color:#2E3A34;margin-bottom:24px;">Jiddah Islamic Schools holds friendly, one-on-one placement assessments throughout our admissions window so every Nursery, Primary, and Tahfeedh learner is placed in the exact class where they will feel confident and supported. Submit your online inquiry ahead of arrival to expedite campus check-in.</p>
         <a href="/admissions-portal" class="jbBoardPill jbBoardPill--solid">REGISTER FOR 2027 ASSESSMENT</a>
       </div></div>
     </div>`,
 
-    // Exact HSPT 2-Col Band: About the Placement Assessment
     `<div class="contentArea contentAreaMedium _bg-gray-light content-style">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1080px;">
         <div class="row">
@@ -911,9 +1123,9 @@ data['admissions-faq'] = {
 
             <h5 class="jbAffordSubHead">What to Carry on Assessment Day</h5>
             <ul class="jbGoldChevList">
-              <li>Two sharpened pencils / pen and your child’s calm, rested morning smile</li>
-              <li>Photocopy of learner’s <strong>NIRA Birth Certificate</strong> &amp; two recent passport photographs</li>
-              <li>Latest academic report card (for learners entering Primary 1 – Primary 6)</li>
+              <li>Two sharpened pencils or a pen, and your child’s calm, rested morning smile</li>
+              <li>Photocopy of the learner’s <strong>NIRA Birth Certificate</strong> &amp; two recent passport photographs</li>
+              <li>Latest academic report card (for learners entering Primary 1–Primary 6)</li>
               <li><strong>UGX 20,000</strong> placement assessment fee payable at the Bursar Office (receipt issued immediately)</li>
             </ul>
 
@@ -924,7 +1136,6 @@ data['admissions-faq'] = {
       </div></div>
     </div>`,
 
-    // Exact Events & Documents 9-Card 3x3 Visual Documents Grid!
     `<div class="contentArea contentAreaLarge _bg-white content-style">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1120px;">
         <div style="text-align:center;margin-bottom:38px;">
@@ -964,13 +1175,12 @@ data['admissions-faq'] = {
       </div></div>
     </div>`,
 
-    // Categorized Interactive Admissions FAQ Accordions
     `<div class="contentArea contentAreaMedium _bg-gray-light content-style">
       <div class="contentAreaWrap"><div class="container" style="max-width: 1020px;">
         <h3 class="jbBoardSecTitle" style="margin-bottom:24px !important;">${sc('Frequently Asked Admissions Questions')}</h3>
         <div class="accordion accordionTwo accordionGroup">
           <div class="accordionWrap active">
-            <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-minus"></i></div><h6>WHAT AGES &amp; CLASSES DOES JIDDAH ADMIT?</h6></div>
+            <div class="accordionBtn"><div class="accordionIcon"><i class="fas fa-plus"></i></div><h6>WHAT AGES &amp; CLASSES DOES JIDDAH ADMIT?</h6></div>
             <div class="accordionContent _bg-white" style="display:block;"><p>We admit learners from <strong>Baby Class Nursery (age 3+)</strong> through Middle &amp; Top Class, Primary 1 through Primary 7 (NCDC secular + Theology), and our <strong>Full-Time Residential Tahfeedh</strong> wing (Girls under 18, Boys under 15).</p></div>
           </div>
           <div class="accordionWrap">
@@ -1010,4 +1220,4 @@ data['admissions-faq'] = {
 };
 
 fs.writeFileSync(p, JSON.stringify(data, null, 2) + '\n', 'utf8');
-console.log('Rebuilt ALL 7 JSON-driven Admissions sub-pages cleanly in src/data/subpages.json!');
+console.log('Upgraded ALL 7 Admissions pages with studio illustrations, Strive Forward chevron band, white spotlight & tabular tables!');

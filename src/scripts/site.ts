@@ -206,40 +206,68 @@ export function initSiteInteractions(): void {
   burgerOpen?.addEventListener('click', openMobileMenu);
   mobileClosers.forEach((el) => el.addEventListener('click', closeMobileMenu));
 
-  document.querySelectorAll('.accordion.active > .accordionWrap > .accordionContent').forEach((el) => {
-    (el as HTMLElement).style.display = 'block';
-  });
+  // 5. Bulletproof Accordions (per-wrap state, normalized +/× icon, keyboard accessible)
+  document.querySelectorAll<HTMLElement>('.accordionWrap').forEach((wrap) => {
+    const btn = wrap.querySelector<HTMLElement>(':scope > .accordionBtn');
+    const content = wrap.querySelector<HTMLElement>(':scope > .accordionContent');
+    if (!btn || !content) return;
 
-  document.querySelectorAll('.accordion .accordionBtn, .accordionBtn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const accordionEl = btn.closest('.accordion');
-      const wrap = btn.closest('.accordionWrap');
-      const content = wrap?.querySelector('.accordionContent') as HTMLElement | null;
-      if (!content) return;
-      const isOpen = accordionEl?.classList.contains('active') || content.style.display === 'block';
-      // Close siblings only inside mobile drawer or explicit accordionGroup
-      const container = btn.closest('.mobileMenuNav, .accordionGroup');
-      container?.querySelectorAll('.accordionWrap').forEach((sib) => {
-        if (sib !== wrap) {
-          sib.classList.remove('active');
-          sib.closest('.accordion')?.classList.remove('active');
-          const c = sib.querySelector('.accordionContent') as HTMLElement | null;
-          if (c) c.style.display = 'none';
-        }
-      });
-      if (isOpen) {
-        wrap?.classList.remove('active');
-        accordionEl?.classList.remove('active');
-        content.style.display = 'none';
-      } else {
-        wrap?.classList.add('active');
-        accordionEl?.classList.add('active');
-        content.style.display = 'block';
+    const parentAcc = wrap.closest<HTMLElement>('.accordion');
+    const isSingleAcc = parentAcc && parentAcc.querySelectorAll('.accordionWrap').length === 1;
+    const startOpen =
+      wrap.classList.contains('active') ||
+      (Boolean(isSingleAcc) && Boolean(parentAcc?.classList.contains('active'))) ||
+      content.style.display === 'block';
+
+    // Normalize any hardcoded fa-minus inside accordionTwo so CSS rotates + -> × cleanly
+    const iconI = btn.querySelector<HTMLElement>('.accordionIcon i');
+    if (iconI && parentAcc?.classList.contains('accordionTwo') && iconI.classList.contains('fa-minus')) {
+      iconI.classList.remove('fa-minus');
+      iconI.classList.add('fa-plus');
+    }
+
+    if (parentAcc && !isSingleAcc) {
+      parentAcc.classList.remove('active');
+    }
+
+    wrap.classList.toggle('active', startOpen);
+    content.style.display = startOpen ? 'block' : 'none';
+    if (!btn.hasAttribute('role')) btn.setAttribute('role', 'button');
+    if (!btn.hasAttribute('tabindex')) btn.setAttribute('tabindex', '0');
+    btn.setAttribute('aria-expanded', startOpen ? 'true' : 'false');
+
+    const toggleWrap = () => {
+      const isOpen = wrap.classList.contains('active');
+      const groupContainer = btn.closest('.mobileMenuNav, .accordionGroup');
+      if (groupContainer && !isOpen) {
+        groupContainer.querySelectorAll<HTMLElement>('.accordionWrap').forEach((sib) => {
+          if (sib !== wrap) {
+            sib.classList.remove('active');
+            const sibBtn = sib.querySelector<HTMLElement>(':scope > .accordionBtn');
+            const sibContent = sib.querySelector<HTMLElement>(':scope > .accordionContent');
+            if (sibBtn) sibBtn.setAttribute('aria-expanded', 'false');
+            if (sibContent) sibContent.style.display = 'none';
+          }
+        });
       }
+      const nextOpen = !isOpen;
+      wrap.classList.toggle('active', nextOpen);
+      if (isSingleAcc && parentAcc) parentAcc.classList.toggle('active', nextOpen);
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      content.style.display = nextOpen ? 'block' : 'none';
+
       const jq = (window as unknown as { jQuery?: (s: string) => { slick?: (cmd: string) => void } }).jQuery;
       if (jq) {
         const sl = jq('.slick-initialized');
         if (sl && typeof sl.slick === 'function') sl.slick('setPosition');
+      }
+    };
+
+    btn.addEventListener('click', toggleWrap);
+    btn.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleWrap();
       }
     });
   });
