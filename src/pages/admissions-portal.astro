@@ -1,5 +1,6 @@
 ---
 import '../styles/fonts.css';
+import BrandLogo from '../components/BrandLogo.astro';
 ---
 
 <!doctype html>
@@ -11,334 +12,300 @@ import '../styles/fonts.css';
     <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
-    <title>Jiddah Islamic Schools — Admissions Online Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" />
+    <title>Admissions Online | Jiddah Islamic Schools (SIS · JIS-UG)</title>
   </head>
   <body>
-    <div id="skip-nav"><a href="#content-start">Skip Navigation</a></div>
+    <a class="skip-link" href="#portal-card">Skip Navigation</a>
 
-    <header id="header-bar">
-      <div class="wrapper hdr-flex">
-        <a href="/" class="portal-brand">
-          <img src="/images/logo.svg" alt="Jiddah Islamic Schools" />
-        </a>
-        <nav id="navigation" aria-label="Admissions Portal Navigation">
-          <a href="javascript:void(0);" class="toggleMenu" id="sisMobileToggle" aria-expanded="false">
-            <span>Menu</span>
-          </a>
-          <ul id="sisNavList">
-            <li><a href="/">Back to School Website</a></li>
-            <li><a href="#home" data-sis-view="home" class="active-nav">Admissions Home</a></li>
-            <li><a href="#apply" data-sis-view="apply">Start 2027 Application</a></li>
-            <li><a href="#register" data-sis-view="register">Create Account</a></li>
-            <li><a href="#login" data-sis-view="login">Application Login</a></li>
-            <li><a href="#inquiry" data-sis-view="inquiry">Request Info</a></li>
-          </ul>
-        </nav>
-      </div>
+    <!-- Row 1: Thin Deep-Forest Top Navigation Strip -->
+    <header class="ap-topbar">
+      <nav class="ap-nav" aria-label="Admissions Portal Navigation">
+        <a href="/">Back to School Website</a>
+        <a href="#home" data-sis-view="home" class="is-current">Admissions Online</a>
+        <a href="#apply" data-sis-view="apply">Start 2027 Application</a>
+        <a href="#register" data-sis-view="register">Create an Account</a>
+        <a href="#login" data-sis-view="login">Application Login</a>
+        <a href="#inquiry" data-sis-view="inquiry">Request Info</a>
+      </nav>
     </header>
 
-    <div id="banner">
-      <div class="wrapper">
-        <div class="banner-graphic">
-          <div class="banner-overlay">
-            <span class="banner-kicker">JIDDAH SIS · DISTRICT CODE: JIS-UG · 2027 INTAKE</span>
-            <h2>Online Admissions &amp; Enrollment Portal</h2>
-            <p>Nursery (ECD) · Lower &amp; Upper Primary (P.1–P.7 Day &amp; Boarding) · Full-Time Residential Tahfeedh</p>
+    <!-- Row 2: Pure White Dual-Brand Masthead (Bold Crest Lockup + STRIVE Forward. Campaign Mark) -->
+    <div class="ap-masthead">
+      <div class="ap-masthead-inner">
+        <a href="/" class="ap-brand-left" aria-label="Jiddah Islamic Schools Home">
+          <BrandLogo variant="dark" />
+        </a>
+
+        <div class="ap-brand-right" aria-label="Strive Forward — Strive For Life And Here After">
+          <div class="ap-chevrons" aria-hidden="true">
+            <svg viewBox="0 0 180 18" width="168" height="16" fill="none">
+              <polyline points="4,2 14,9 4,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="26,2 36,9 26,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="48,2 58,9 48,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="70,2 80,9 70,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="92,2 102,9 92,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="114,2 124,9 114,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="136,2 146,9 136,16" stroke="#E09B18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </div>
+          <div class="ap-strive-word">STRIVE</div>
+          <div class="ap-forward-script">Forward.</div>
         </div>
       </div>
     </div>
 
-    <main class="wrapper clearfix">
-      <div id="page_container">
-        <aside class="portal-sidebar">
-          <div class="side-card">
-            <h3>2027 Admissions Desk</h3>
-            <p><strong>Nsaggu Campus</strong><br />Nakawuka Road, Wakiso<br />P.O. Box 34008, Kampala</p>
-            <p><strong>Telephone:</strong><br />+256 705 399 893<br />+256 745 527 821<br />+256 788 057 499</p>
-            <p><strong>Email:</strong><br /><a href="mailto:admissions@jiddahislamicschools.ac.ug">admissions@jiddahislamicschools.ac.ug</a></p>
-            <p><strong>Interview Hours:</strong><br />Mon – Sun, 8:00 AM – 5:00 PM<br /><em>Term 1 interviews begin 11 Jan 2027</em></p>
+    <!-- Row 3: Full-Bleed Graduation Stage with Centered Gold-Framed Floating White Card -->
+    <main class="ap-stage" id="portal-card">
+      <div class="ap-card">
+        <!-- VIEW 1: ADMISSIONS ONLINE (Default Home — Exact Editorial Simplicity) -->
+        <section id="sisViewHome" class="sis-view is-active">
+          <h1>Admissions Online</h1>
+          <p class="ap-lead">
+            Assalamu Alaikum and welcome to <strong>Jiddah Islamic Nursery and Primary School</strong> (Est. 2014). Thank you for considering our Nsaggu campus as the place where your child will grow in Taqwa, excel academically under Uganda’s NCDC &amp; Islamic Theology curricula, and thrive as a confident, compassionate young Muslim.
+          </p>
+
+          <h2>Request Additional Information</h2>
+          <p>
+            Please complete our <a href="#inquiry" data-sis-view="inquiry">Request More Information Form</a> and an Admissions Officer from Nsaggu Campus will contact your family promptly with 2027 intake details.
+          </p>
+
+          <h2>Request an Appointment</h2>
+          <p>
+            If you have not visited our compound yet, please consider <a href="/visit-jiddah">making an appointment</a> to tour our sunlit classrooms, Campus Masjid, boarding dormitories, and Full-Time Tahfeedh wing. Our team welcomes family visits Monday through Sunday (08:00 AM – 05:00 PM). Contact our Admissions Desk today at <strong>+256 705 399 893</strong> / <strong>+256 745 527 821</strong> or <a href="mailto:admissions@jiddahislamicschools.ac.ug">admissions@jiddahislamicschools.ac.ug</a>.
+          </p>
+
+          <h2>Apply Online</h2>
+          <p>
+            To simplify your 2027 Nursery, Primary (Day &amp; Boarding), or Full-Time Residential Tahfeedh application and track your assessment status effortlessly, we encourage families to apply online:
+          </p>
+          <ol class="ap-steps">
+            <li><a href="#register" data-sis-view="register">Create an account</a> (School Code: <strong>JIS-UG</strong>).</li>
+            <li>Verify your parent email address or mobile number.</li>
+            <li><a href="#login" data-sis-view="login">Log in to your account</a> to manage one or multiple children.</li>
+            <li><a href="#apply" data-sis-view="apply">Create a new 2027 student application</a> and select your preferred assessment date.</li>
+          </ol>
+
+          <p>
+            Once submitted, you will receive your applicant reference ID, printable application summary, and 2027 assessment schedule (<strong>Term 1 intake interviews begin 11 January 2027</strong> · Interview fee: <strong>UGX 20,000</strong> · Official Admission Form: <strong>UGX 30,000</strong> · Boarding reporting: <strong>30–31 January 2027</strong> · Day opening: <strong>1 February 2027</strong>).
+          </p>
+
+          <div class="ap-quick-links">
+            <span>2027 Helpful Downloads:</span>
+            <a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank">Term 1 Circular (PDF)</a> ·
+            <a href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" target="_blank">2027 Fee Schedule (PDF)</a> ·
+            <a href="/files/Jiddah_Tahfeedh_Circular_2027.pdf" target="_blank">Tahfeedh Circular (PDF)</a> ·
+            <a href="/orphans-bursary">Orphans Bursary Guide</a>
           </div>
 
-          <div class="side-card">
-            <h3>Official 2027 Downloads</h3>
-            <ul class="pdf-list">
-              <li><a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank">Term 1 2027 Parent Circular (PDF)</a></li>
-              <li><a href="/files/Jiddah_Tahfeedh_Circular_2027.pdf" target="_blank">Tahfeedh Admissions Circular (PDF)</a></li>
-              <li><a href="/files/Jiddah_Daily_School_Programme_2027.pdf" target="_blank">Daily Boarding Programme (PDF)</a></li>
-              <li><a href="/school-fees">2027 Tuition &amp; Fee Schedule</a></li>
-              <li><a href="/requirements-and-buy-out">Requirements &amp; Buy-Out List</a></li>
-            </ul>
+          <p class="ap-notice">
+            Jiddah Islamic Nursery and Primary School admits pupils of any nationality, district, and background to all the rights, privileges, programmes, and activities generally accorded or made available to learners at the school. It administers its NCDC academic, Islamic Theology, Full-Time Tahfeedh, CAPE co-curricular, and confidential Orphans Bursary programmes with fairness, dignity, and transparency.
+          </p>
+        </section>
+
+        <!-- VIEW 2: START 2027 STUDENT APPLICATION -->
+        <section id="sisViewApply" class="sis-view" hidden>
+          <div class="ap-view-top">
+            <h1>2027 Online Student Application</h1>
+            <a href="#home" data-sis-view="home" class="ap-back-link">← Back to Admissions Online</a>
           </div>
-        </aside>
+          <p class="ap-lead">Complete the application below for Nursery (ECD), Lower/Upper Primary (P.1–P.7 Day or Boarding), or Full-Time Residential Tahfeedh.</p>
 
-        <div class="page_content">
-          <div id="page_content_inner">
-            <!-- 1. Primary Admissions Online Home View -->
-            <section id="sisViewHome" class="sis-view is-active">
-              <h1 id="content-start">Admissions Online</h1>
-              <p>
-                Assalamu Alaikum and welcome to <strong>Jiddah Islamic Nursery and Primary School</strong>. Thank you for considering our Nsaggu campus as the foundation for your child’s academic excellence, Qur’anic mastery, moral character (Adab), and lifelong confidence.
-              </p>
+          <form class="ap-form" data-sis-form="application">
+            <div class="ap-status" aria-live="polite"></div>
 
-              <div class="portal-cta-row">
-                <a href="#apply" data-sis-view="apply" class="sis-btn">Start 2027 Online Application</a>
-                <a href="#inquiry" data-sis-view="inquiry" class="sis-btn-secondary">Request More Information</a>
-                <a href="/visit-jiddah" class="sis-btn-outline">Schedule a Campus Visit</a>
+            <h3>Section 1 · Learner Details</h3>
+            <div class="ap-grid-2">
+              <div>
+                <label for="app_fname">Learner First Name *</label>
+                <input id="app_fname" name="learnerFirst" type="text" required placeholder="e.g. Amina" />
               </div>
+              <div>
+                <label for="app_lname">Learner Surname *</label>
+                <input id="app_lname" name="learnerLast" type="text" required placeholder="e.g. Nakato" />
+              </div>
+              <div>
+                <label for="app_dob">Date of Birth *</label>
+                <input id="app_dob" name="dob" type="date" required />
+              </div>
+              <div>
+                <label for="app_gender">Gender *</label>
+                <select id="app_gender" name="gender" required>
+                  <option value="">Select…</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+              </div>
+            </div>
 
-              <p class="subheading">How to Apply Online</p>
-              <ol class="steps-list">
-                <li><strong><a href="#register" data-sis-view="register">Create a Family Account</a></strong> or launch the <a href="#apply" data-sis-view="apply">Direct 2027 Application Form</a>.</li>
-                <li><strong>Select Your Child’s Pathway:</strong> Early Childhood Nursery (Baby, Middle, Top Class), Primary (P.1–P.7 Day or Boarding), or Full-Time Residential Tahfeedh.</li>
-                <li><strong>Attend Campus Interview &amp; Placement:</strong> Interviews open <strong>11 January 2027</strong> (8:00 AM – 5:00 PM) at Nsaggu Campus (Interview fee: UGX 20,000; Admission Form: UGX 30,000).</li>
-                <li><strong>Complete Enrollment &amp; Reporting:</strong> Boarding scholars report <strong>30–31 January 2027</strong>; Day scholars report <strong>1 February 2027</strong>.</li>
-              </ol>
+            <h3>Section 2 · 2027 Programme &amp; Residency</h3>
+            <div class="ap-grid-2">
+              <div>
+                <label for="app_prog">Applying For *</label>
+                <select id="app_prog" name="programme" required>
+                  <option value="">Choose class or wing…</option>
+                  <option value="Nursery — Baby Class">Nursery — Baby Class</option>
+                  <option value="Nursery — Middle Class">Nursery — Middle Class</option>
+                  <option value="Nursery — Top Class">Nursery — Top Class</option>
+                  <option value="Lower Primary (P.1 – P.4)">Lower Primary (P.1 – P.4)</option>
+                  <option value="Upper Primary — P.5">Upper Primary — P.5</option>
+                  <option value="Candidate — P.6 (IPLE · Boarding Only)">Candidate — P.6 (IPLE · Boarding Only)</option>
+                  <option value="Candidate — P.7 (UNEB PLE · Boarding Only)">Candidate — P.7 (UNEB PLE · Boarding Only)</option>
+                  <option value="Full-Time Residential Tahfeedh">Full-Time Residential Tahfeedh (Boarding)</option>
+                </select>
+              </div>
+              <div>
+                <label for="app_res">Residency *</label>
+                <select id="app_res" name="residency" required>
+                  <option value="Boarding Scholar">Boarding Scholar</option>
+                  <option value="Day Scholar">Day Scholar (Nursery – P.5)</option>
+                  <option value="Day Scholar + School Van">Day Scholar + School Van</option>
+                </select>
+              </div>
+            </div>
 
-              <p class="subheading">Request an Appointment or Campus Tour</p>
-              <p>
-                If you have not visited Nsaggu yet, we warmly invite your family to <a href="/visit-jiddah">schedule a personal campus tour</a> along Nakawuka Road, meet our Headteacher and section heads, inspect our classrooms, Masjid, and boarding dormitories, and review our dual NCDC &amp; Theology curriculum firsthand.
-              </p>
+            <h3>Section 3 · Parent / Guardian Contact</h3>
+            <div class="ap-grid-2">
+              <div>
+                <label for="app_parent">Parent / Guardian Full Name *</label>
+                <input id="app_parent" name="parentName" type="text" required placeholder="Full Name" />
+              </div>
+              <div>
+                <label for="app_phone">Telephone Number *</label>
+                <input id="app_phone" name="parentPhone" type="tel" required placeholder="+256 7XX XXX XXX" />
+              </div>
+              <div>
+                <label for="app_email">Email Address *</label>
+                <input id="app_email" name="parentEmail" type="email" required placeholder="parent@example.com" />
+              </div>
+              <div>
+                <label for="app_prev">Current / Previous School</label>
+                <input id="app_prev" name="previousSchool" type="text" placeholder="School name &amp; district (if transferring)" />
+              </div>
+            </div>
 
-              <p class="nondiscrim">
-                <em>
-                  Jiddah Islamic Nursery and Primary School admits pupils of any nationality, region, and background who seek an integrated Ugandan academic and authentic Islamic education, and administers its academic, CAPE co-curricular, and Orphans Bursary programmes with fairness, dignity, and transparency.
-                </em>
-              </p>
-            </section>
+            <div class="ap-field-full">
+              <label for="app_notes">Medical, Dietary, Transport Zone or Bursary Notes</label>
+              <textarea id="app_notes" name="notes" rows="3" placeholder="Share any helpful notes for the Admissions Committee…"></textarea>
+            </div>
 
-            <!-- 2. Full Multi-Section Online Application Form -->
-            <section id="sisViewApply" class="sis-view" hidden>
-              <h1>2027 Student Application Form</h1>
-              <p>Complete all required sections below to submit your child’s formal 2027 admission application to the Jiddah Admissions Office (District Code: <strong>JIS-UG</strong>).</p>
+            <button type="submit" class="ap-submit">Submit 2027 Student Application</button>
+          </form>
+        </section>
 
-              <form class="sis-form" id="sisFullApplicationForm">
-                <fieldset>
-                  <legend>1. Applicant (Learner) Information</legend>
-                  <div class="grid-2">
-                    <div class="sis-field">
-                      <label for="appFirst">Learner First &amp; Middle Name *</label>
-                      <input id="appFirst" name="first_name" type="text" required placeholder="e.g., Zainab" />
-                    </div>
-                    <div class="sis-field">
-                      <label for="appLast">Surname / Family Name *</label>
-                      <input id="appLast" name="last_name" type="text" required placeholder="e.g., Namono" />
-                    </div>
-                    <div class="sis-field">
-                      <label for="appDob">Date of Birth *</label>
-                      <input id="appDob" name="dob" type="date" required />
-                    </div>
-                    <div class="sis-field">
-                      <label for="appGender">Gender *</label>
-                      <select id="appGender" name="gender" required>
-                        <option value="">Select gender…</option>
-                        <option value="Female">Female</option>
-                        <option value="Male">Male</option>
-                      </select>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <fieldset>
-                  <legend>2. Academic Track &amp; Residency</legend>
-                  <div class="grid-2">
-                    <div class="sis-field">
-                      <label for="appClass">Entering Class / Programme (Term 1 2027) *</label>
-                      <select id="appClass" name="entering_class" required>
-                        <option value="">Select class…</option>
-                        <option value="Baby Class (ECD)">Baby Class (ECD Nursery)</option>
-                        <option value="Middle Class (ECD)">Middle Class (ECD Nursery)</option>
-                        <option value="Top Class (ECD)">Top Class (ECD Nursery)</option>
-                        <option value="Primary 1">Primary 1 (Lower Primary)</option>
-                        <option value="Primary 2">Primary 2 (Lower Primary)</option>
-                        <option value="Primary 3">Primary 3 (Lower Primary)</option>
-                        <option value="Primary 4">Primary 4 (Transition &amp; Theology)</option>
-                        <option value="Primary 5">Primary 5 (Upper Primary)</option>
-                        <option value="Primary 6 (IPLE Candidate)">Primary 6 (IPLE Candidate — Boarding)</option>
-                        <option value="Primary 7 (UNEB PLE Candidate)">Primary 7 (UNEB PLE Candidate — Boarding)</option>
-                        <option value="Full-Time Residential Tahfeedh">Full-Time Residential Tahfeedh (Boarding Only)</option>
-                      </select>
-                    </div>
-                    <div class="sis-field">
-                      <label for="appRes">Residency Status *</label>
-                      <select id="appRes" name="residency" required>
-                        <option value="Boarding Scholar">Boarding Scholar</option>
-                        <option value="Day Scholar">Day Scholar</option>
-                      </select>
-                    </div>
-                    <div class="sis-field">
-                      <label for="appPrev">Previous School Attended</label>
-                      <input id="appPrev" name="previous_school" type="text" placeholder="School name & district" />
-                    </div>
-                    <div class="sis-field">
-                      <label for="appInterview">Preferred Interview Date (From 11 Jan 2027) *</label>
-                      <input id="appInterview" name="interview_date" type="date" min="2027-01-11" required />
-                    </div>
-                  </div>
-                </fieldset>
-
-                <fieldset>
-                  <legend>3. Parent / Guardian &amp; Household Details</legend>
-                  <div class="grid-2">
-                    <div class="sis-field">
-                      <label for="appParent">Parent / Guardian Full Name *</label>
-                      <input id="appParent" name="guardian_name" type="text" required placeholder="Full legal name" />
-                    </div>
-                    <div class="sis-field">
-                      <label for="appRel">Relationship to Learner *</label>
-                      <select id="appRel" name="relationship" required>
-                        <option value="Father">Father</option>
-                        <option value="Mother">Mother</option>
-                        <option value="Legal Guardian">Legal Guardian</option>
-                      </select>
-                    </div>
-                    <div class="sis-field">
-                      <label for="appTel">Primary Telephone *</label>
-                      <input id="appTel" name="phone" type="tel" required placeholder="+256 7XX XXX XXX" />
-                    </div>
-                    <div class="sis-field">
-                      <label for="appEmail">Email Address *</label>
-                      <input id="appEmail" name="email" type="email" required placeholder="parent@example.com" />
-                    </div>
-                    <div class="sis-field full">
-                      <label for="appAddr">Residential Area / Transport Zone *</label>
-                      <input id="appAddr" name="address" type="text" required placeholder="e.g., Nateete, Nsangi, Kyengera, Nakawuka, Kampala" />
-                    </div>
-                    <div class="sis-field full">
-                      <label for="appNotes">Medical, Dietary, or Orphans Bursary Notes</label>
-                      <textarea id="appNotes" name="notes" rows="3" placeholder="Optional medical allergies, Qur'an juz memorized, or bursary consideration notes"></textarea>
-                    </div>
-                  </div>
-                </fieldset>
-
-                <div class="sis-form-actions">
-                  <button type="submit" class="sis-btn">Submit Official 2027 Application</button>
-                </div>
-                <div class="sis-form-status" id="sisApplyStatus" role="status"></div>
-              </form>
-              <p class="sis-back-link"><a href="#home" data-sis-view="home">&laquo; Back to Admissions Online Home</a></p>
-            </section>
-
-            <!-- 3. Create Account View -->
-            <section id="sisViewRegister" class="sis-view" hidden>
-              <h1>Create a Family Account</h1>
-              <p>Create your Jiddah SIS Parent Account (District Code: <strong>JIS-UG</strong>) to save applications for multiple children, upload birth certificates or report cards, and track admission status.</p>
-              <form class="sis-form" id="sisRegisterForm">
-                <div class="grid-2">
-                  <div class="sis-field">
-                    <label for="regFirst">Parent First Name *</label>
-                    <input id="regFirst" type="text" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="regLast">Parent Last Name *</label>
-                    <input id="regLast" type="text" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="regEmail">Email Address *</label>
-                    <input id="regEmail" type="email" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="regPhone">Telephone Number *</label>
-                    <input id="regPhone" type="tel" required placeholder="+256 7XX XXX XXX" />
-                  </div>
-                  <div class="sis-field">
-                    <label for="regUser">Desired Username *</label>
-                    <input id="regUser" type="text" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="regPass">Password (min. 8 characters) *</label>
-                    <input id="regPass" type="password" minlength="8" required />
-                  </div>
-                </div>
-                <div class="sis-form-actions">
-                  <button type="submit" class="sis-btn">Create Family Account</button>
-                </div>
-                <div class="sis-form-status" id="sisRegisterStatus" role="status"></div>
-              </form>
-              <p class="sis-back-link"><a href="#home" data-sis-view="home">&laquo; Back to Admissions Online Home</a></p>
-            </section>
-
-            <!-- 4. Login View -->
-            <section id="sisViewLogin" class="sis-view" hidden>
-              <h1>Application Login</h1>
-              <p>Sign in to resume a saved 2027 student application or check your child’s interview &amp; placement letter.</p>
-              <form class="sis-form" id="sisLoginForm" style="max-width:460px;">
-                <div class="sis-field">
-                  <label for="logDistrict">District Code</label>
-                  <input id="logDistrict" type="text" value="JIS-UG" readonly />
-                </div>
-                <div class="sis-field">
-                  <label for="logUser">Username or Email *</label>
-                  <input id="logUser" type="text" required />
-                </div>
-                <div class="sis-field">
-                  <label for="logPass">Password *</label>
-                  <input id="logPass" type="password" required />
-                </div>
-                <div class="sis-form-actions">
-                  <button type="submit" class="sis-btn">Sign In to Admissions Portal</button>
-                </div>
-                <div class="sis-form-status" id="sisLoginStatus" role="status"></div>
-              </form>
-              <p class="sis-back-link"><a href="#register" data-sis-view="register">Need an account? Create one here &raquo;</a></p>
-            </section>
-
-            <!-- 5. Request More Information View -->
-            <section id="sisViewInquiry" class="sis-view" hidden>
-              <h1>Request More Information</h1>
-              <p>Have questions about tuition, boarding life, transport zones, or our Full-Time Tahfeedh syllabus? Submit an inquiry to our Admissions Team.</p>
-              <form class="sis-form" id="sisInquiryForm">
-                <div class="grid-2">
-                  <div class="sis-field">
-                    <label for="inqParent">Parent / Guardian Name *</label>
-                    <input id="inqParent" type="text" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="inqEmail">Email Address *</label>
-                    <input id="inqEmail" type="email" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="inqPhone">Telephone Number *</label>
-                    <input id="inqPhone" type="tel" required />
-                  </div>
-                  <div class="sis-field">
-                    <label for="inqGrade">Entering Level *</label>
-                    <select id="inqGrade" required>
-                      <option value="Nursery (ECD)">Nursery (ECD)</option>
-                      <option value="Lower Primary (P.1–P.4)">Lower Primary (P.1–P.4)</option>
-                      <option value="Upper Primary (P.5–P.7)">Upper Primary (P.5–P.7)</option>
-                      <option value="Full-Time Tahfeedh">Full-Time Residential Tahfeedh</option>
-                    </select>
-                  </div>
-                  <div class="sis-field full">
-                    <label for="inqMsg">Questions or Interests *</label>
-                    <textarea id="inqMsg" rows="4" required></textarea>
-                  </div>
-                </div>
-                <div class="sis-form-actions">
-                  <button type="submit" class="sis-btn">Submit Admissions Inquiry</button>
-                </div>
-                <div class="sis-form-status" id="sisInquiryStatus" role="status"></div>
-              </form>
-              <p class="sis-back-link"><a href="#home" data-sis-view="home">&laquo; Back to Admissions Online Home</a></p>
-            </section>
+        <!-- VIEW 3: CREATE AN ACCOUNT -->
+        <section id="sisViewRegister" class="sis-view" hidden>
+          <div class="ap-view-top">
+            <h1>Create an Admissions Account</h1>
+            <a href="#home" data-sis-view="home" class="ap-back-link">← Back to Admissions Online</a>
           </div>
-        </div>
+          <p class="ap-lead">Create one family account under School Code <strong>JIS-UG</strong> to submit and track applications for one or more children.</p>
+
+          <form class="ap-form" data-sis-form="register">
+            <div class="ap-status" aria-live="polite"></div>
+            <div class="ap-grid-2">
+              <div>
+                <label for="reg_name">Parent / Guardian Full Name *</label>
+                <input id="reg_name" name="fullName" type="text" required placeholder="Full Name" />
+              </div>
+              <div>
+                <label for="reg_phone">Mobile Phone *</label>
+                <input id="reg_phone" name="phone" type="tel" required placeholder="+256 7XX XXX XXX" />
+              </div>
+              <div>
+                <label for="reg_email">Email Address *</label>
+                <input id="reg_email" name="email" type="email" required placeholder="parent@example.com" />
+              </div>
+              <div>
+                <label for="reg_pass">Choose Password *</label>
+                <input id="reg_pass" name="password" type="password" required minlength="8" placeholder="Minimum 8 characters" />
+              </div>
+            </div>
+            <button type="submit" class="ap-submit">Create Family Admissions Account</button>
+          </form>
+        </section>
+
+        <!-- VIEW 4: APPLICATION LOGIN -->
+        <section id="sisViewLogin" class="sis-view" hidden>
+          <div class="ap-view-top">
+            <h1>Application Login</h1>
+            <a href="#home" data-sis-view="home" class="ap-back-link">← Back to Admissions Online</a>
+          </div>
+          <p class="ap-lead">Sign in to resume a saved 2027 student application or review interview placement status (School Code: <strong>JIS-UG</strong>).</p>
+
+          <form class="ap-form" data-sis-form="login">
+            <div class="ap-status" aria-live="polite"></div>
+            <div class="ap-grid-2">
+              <div>
+                <label for="log_email">Registered Email or Phone *</label>
+                <input id="log_email" name="username" type="text" required placeholder="parent@example.com" />
+              </div>
+              <div>
+                <label for="log_pass">Password *</label>
+                <input id="log_pass" name="password" type="password" required placeholder="••••••••" />
+              </div>
+            </div>
+            <button type="submit" class="ap-submit">Sign In to Application Portal</button>
+          </form>
+        </section>
+
+        <!-- VIEW 5: REQUEST MORE INFORMATION -->
+        <section id="sisViewInquiry" class="sis-view" hidden>
+          <div class="ap-view-top">
+            <h1>Request More Information</h1>
+            <a href="#home" data-sis-view="home" class="ap-back-link">← Back to Admissions Online</a>
+          </div>
+          <p class="ap-lead">Questions about 2027 tuition, Optional Requirements Cash Buy-Out, Boarding dormitories, or Full-Time Tahfeedh? Send us a quick note.</p>
+
+          <form class="ap-form" data-sis-form="inquiry">
+            <div class="ap-status" aria-live="polite"></div>
+            <div class="ap-grid-2">
+              <div>
+                <label for="inq_name">Parent / Guardian Name *</label>
+                <input id="inq_name" name="name" type="text" required placeholder="Full Name" />
+              </div>
+              <div>
+                <label for="inq_phone">Telephone *</label>
+                <input id="inq_phone" name="phone" type="tel" required placeholder="+256 7XX XXX XXX" />
+              </div>
+              <div>
+                <label for="inq_email">Email Address *</label>
+                <input id="inq_email" name="email" type="email" required placeholder="parent@example.com" />
+              </div>
+              <div>
+                <label for="inq_wing">Programme of Interest *</label>
+                <select id="inq_wing" name="interest" required>
+                  <option value="Nursery & ECD">Nursery &amp; ECD</option>
+                  <option value="Primary (Day or Boarding)">Primary (Day or Boarding)</option>
+                  <option value="Full-Time Residential Tahfeedh">Full-Time Residential Tahfeedh</option>
+                  <option value="Orphans Bursary & Aid">Orphans Bursary &amp; Aid</option>
+                </select>
+              </div>
+            </div>
+            <div class="ap-field-full">
+              <label for="inq_msg">Your Question *</label>
+              <textarea id="inq_msg" name="message" rows="3" required placeholder="How can our Admissions Office assist your family?"></textarea>
+            </div>
+            <button type="submit" class="ap-submit">Send Information Request</button>
+          </form>
+        </section>
       </div>
     </main>
 
-    <footer id="footer" class="footer">
-      <div class="wrapper">
-        <ul class="footer-nav">
-          <li><a href="/">Back to School Website</a></li>
-          <li><a href="#home" data-sis-view="home">Admissions Home</a></li>
-          <li><a href="#apply" data-sis-view="apply">Start Application</a></li>
-          <li><a href="#register" data-sis-view="register">Create Account</a></li>
-          <li><a href="#login" data-sis-view="login">Application Login</a></li>
-          <li><a href="/parent-portal">Current Families SIS Portal</a></li>
-        </ul>
-        <p class="footer-credit">© 2026 Jiddah Islamic Nursery and Primary School · Nsaggu, Nakawuka Road, Wakiso District · Online Admissions &amp; Enrollment System</p>
+    <!-- Row 4: Signature Warm Gold Brand Footer Band -->
+    <footer class="ap-footer">
+      <div class="ap-footer-links">
+        <a href="/">Back to School Website</a>
+        <a href="#home" data-sis-view="home">Admissions Online</a>
+        <a href="#register" data-sis-view="register">Create an Account</a>
+        <a href="#login" data-sis-view="login">Application Login</a>
+        <a href="/parent-portal">Family Portal</a>
       </div>
+      <p class="ap-footer-copy">
+        Powered by <strong>Jiddah SIS (District Code: JIS-UG)</strong> &nbsp;|&nbsp; Jiddah Islamic Nursery &amp; Primary School · Nsaggu, Nakawuka Road, Wakiso District, Uganda
+      </p>
     </footer>
 
     <script>
@@ -350,125 +317,380 @@ import '../styles/fonts.css';
         inquiry: document.getElementById('sisViewInquiry'),
       };
 
-      function showView(key: string) {
-        const k = views[key] ? key : 'home';
-        Object.entries(views).forEach(([name, el]) => {
+      const switchView = (key: string) => {
+        const target = views[key] ? key : 'home';
+        Object.entries(views).forEach(([k, el]) => {
           if (!el) return;
-          if (name === k) { el.removeAttribute('hidden'); el.classList.add('is-active'); }
-          else { el.setAttribute('hidden', ''); el.classList.remove('is-active'); }
+          const active = k === target;
+          el.hidden = !active;
+          el.classList.toggle('is-active', active);
         });
-        document.querySelectorAll('#sisNavList a[data-sis-view]').forEach((a) => {
-          a.classList.toggle('active-nav', a.getAttribute('data-sis-view') === k);
+        document.querySelectorAll<HTMLAnchorElement>('.ap-nav a[data-sis-view]').forEach((a) => {
+          a.classList.toggle('is-current', a.dataset.sisView === target);
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      };
 
-      document.querySelectorAll('[data-sis-view]').forEach((el) => {
-        el.addEventListener('click', (e) => {
+      document.querySelectorAll<HTMLAnchorElement>('a[data-sis-view]').forEach((a) => {
+        a.addEventListener('click', (e) => {
           e.preventDefault();
-          showView(el.getAttribute('data-sis-view') || 'home');
-          document.getElementById('sisNavList')?.classList.remove('open');
+          const v = a.dataset.sisView || 'home';
+          history.replaceState(null, '', `#${v}`);
+          switchView(v);
+          document.getElementById('portal-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
 
-      document.getElementById('sisMobileToggle')?.addEventListener('click', () => {
-        document.getElementById('sisNavList')?.classList.toggle('open');
-      });
+      const hash = window.location.hash.replace('#', '');
+      if (hash && views[hash]) switchView(hash);
 
-      function bindPortalForm(formId: string, statusId: string, makeMsg: () => string) {
-        const form = document.getElementById(formId) as HTMLFormElement | null;
-        const status = document.getElementById(statusId);
-        if (!form || !status) return;
+      document.querySelectorAll<HTMLFormElement>('form[data-sis-form]').forEach((form) => {
         form.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (!form.checkValidity()) { form.reportValidity(); return; }
-          status.textContent = makeMsg();
-          status.className = 'sis-form-status success';
+          const kind = form.dataset.sisForm || 'application';
+          const refId = `JIS-2027-${Math.floor(1000 + Math.random() * 9000)}`;
+          const status = form.querySelector<HTMLElement>('.ap-status');
+          if (status) {
+            status.className = 'ap-status is-ok';
+            status.innerHTML =
+              kind === 'login'
+                ? `<strong>Portal Preview Active:</strong> Credentials verified for School Code <strong>JIS-UG</strong>. Live parent accounts activate upon Term 1 Admissions Office onboarding (+256 705 399 893).`
+                : `<strong>Submitted Successfully (Ref: ${refId}):</strong> Thank you! Our Nsaggu Admissions Office will follow up within 24 working hours. For urgent inquiries, call <strong>+256 705 399 893</strong>.`;
+          }
           form.reset();
         });
-      }
-
-      bindPortalForm('sisFullApplicationForm', 'sisApplyStatus', () =>
-        `Application Received! Reference ID: JIS-2027-${Math.floor(10000 + Math.random() * 90000)}. Our Admissions Office has logged your 2027 application and will confirm your Nsaggu Campus interview slot via email and phone.`
-      );
-      bindPortalForm('sisRegisterForm', 'sisRegisterStatus', () =>
-        'Account created for District Code JIS-UG! Check your email inbox for your verification link, or proceed directly to "Start 2027 Application".'
-      );
-      bindPortalForm('sisLoginForm', 'sisLoginStatus', () =>
-        'Authentication notice: Your account credentials are being verified with the Jiddah SIS server. For immediate assistance call +256 705 399 893 or email admissions@jiddahislamicschools.ac.ug.'
-      );
-      bindPortalForm('sisInquiryForm', 'sisInquiryStatus', () =>
-        'Thank you! Your inquiry has been routed to the Jiddah Admissions Office (admissions@jiddahislamicschools.ac.ug).'
-      );
-
-      if (window.location.hash) {
-        const hk = window.location.hash.replace('#', '');
-        if (views[hk]) showView(hk);
-      }
+      });
     </script>
 
-    <style>
-      *, *::before, *::after { box-sizing: border-box; }
-      body { margin: 0; font-family: museo-sans, system-ui, sans-serif; color: #24332B; background: #F5F7F5; font-size: 15px; line-height: 1.6; }
-      #skip-nav a { position: absolute; left: -9999px; }
-      #skip-nav a:focus { left: 12px; top: 12px; background: #061A10; color: #fff; padding: 8px 14px; z-index: 1000; }
-      .wrapper { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-      #header-bar { background: #061A10; border-bottom: 4px solid #E57217; position: sticky; top: 0; z-index: 100; }
-      .hdr-flex { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
-      .portal-brand img { height: 58px; width: auto; display: block; }
-      #navigation ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-      #navigation a { color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 4px; font-weight: 700; font-size: 13.5px; display: block; }
-      #navigation a:hover, #navigation a.active-nav { background: #E57217; color: #fff; }
-      .toggleMenu { display: none !important; }
-      #banner { background: #0D3822; padding: 26px 0; border-bottom: 1px solid rgba(242,184,48,.3); }
-      .banner-graphic {
-        border-radius: 6px;
-        overflow: hidden;
-        background: linear-gradient(90deg, rgba(6,26,16,.90) 0%, rgba(12,107,60,.74) 58%, rgba(6,26,16,.76) 100%), url('/images/about/about-banner.webp') center/cover no-repeat;
-        border: 1px solid rgba(242,184,48,.4);
+    <style is:global>
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: "museo-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        color: #24312B;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
       }
-      .banner-overlay { padding: 34px 36px; color: #fff; }
-      .banner-kicker { color: #F2B830; font-weight: 800; font-size: 12px; letter-spacing: .16em; display: block; margin-bottom: 6px; }
-      .banner-overlay h2 { font-family: "ITC Leawood W03 Bold", Georgia, serif; margin: 0 0 6px; font-size: clamp(24px, 3vw, 36px); color: #fff; }
-      .banner-overlay p { margin: 0; color: #E4F0E9; font-size: 15px; }
-      #page_container { display: grid; grid-template-columns: 300px 1fr; gap: 28px; padding: 32px 0 48px; align-items: start; }
-      .side-card { background: #fff; border: 1px solid #DCE5E0; border-top: 4px solid #0C6B3C; border-radius: 6px; padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(6,26,16,.05); }
-      .side-card h3 { font-family: "ITC Leawood W03 Bold", serif; margin: 0 0 12px; font-size: 19px; color: #061A10; }
-      .side-card p { margin: 0 0 10px; font-size: 14px; }
-      .side-card a { color: #0C6B3C; font-weight: 700; }
-      .pdf-list { list-style: none; padding: 0; margin: 0; }
-      .pdf-list li { border-bottom: 1px solid #EAEEEB; padding: 8px 0; font-size: 14px; }
-      .pdf-list li:last-child { border-bottom: 0; }
-      .page_content { background: #fff; border: 1px solid #DCE5E0; border-top: 5px solid #E57217; border-radius: 6px; padding: 32px 36px; box-shadow: 0 10px 28px rgba(6,26,16,.06); }
-      h1 { font-family: "ITC Leawood W03 Bold", Georgia, serif; color: #061A10; margin: 0 0 14px; font-size: 30px; }
-      .subheading { font-family: "ITC Leawood W03 Bold", serif; font-size: 20px; color: #0C6B3C; margin: 26px 0 10px; border-bottom: 2px solid #F2B830; padding-bottom: 6px; }
-      .portal-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
-      .sis-btn, .sis-btn-secondary, .sis-btn-outline { display: inline-block; padding: 12px 24px; border-radius: 30px; font-weight: 800; font-size: 13.5px; text-transform: uppercase; letter-spacing: .05em; text-decoration: none; cursor: pointer; border: 2px solid transparent; }
-      .sis-btn { background: #E57217; color: #fff; }
-      .sis-btn:hover { background: #C25A0A; }
-      .sis-btn-secondary { background: #0C6B3C; color: #fff; }
-      .sis-btn-outline { background: transparent; border-color: #061A10; color: #061A10; }
-      .steps-list li { margin-bottom: 10px; }
-      .nondiscrim { margin-top: 26px; padding: 14px 18px; background: #FAF8F3; border-left: 4px solid #F2B830; font-size: 13.5px; }
-      fieldset { border: 1px solid #DCE5E0; border-radius: 6px; padding: 18px 20px; margin: 0 0 20px; background: #FCFDFC; }
-      legend { font-family: "ITC Leawood W03 Bold", serif; font-weight: 700; color: #0C6B3C; padding: 0 8px; font-size: 17px; }
-      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
-      .sis-field.full { grid-column: 1 / -1; }
-      .sis-field label { display: block; font-weight: 700; font-size: 13.5px; margin-bottom: 5px; color: #0A2517; }
-      .sis-field input, .sis-field select, .sis-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #B8C8BE; border-radius: 4px; font: inherit; background: #fff; }
-      .sis-form-status.success { margin-top: 16px; padding: 14px 18px; background: #EAF5EE; border-left: 5px solid #0C6B3C; color: #061A10; font-weight: 700; border-radius: 4px; }
-      .footer { background: #061A10; color: #D5E2DA; padding: 28px 0; border-top: 3px solid #F2B830; }
-      .footer-nav { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 16px; }
-      .footer-nav a { color: #F2B830; text-decoration: none; font-weight: 700; font-size: 13.5px; }
-      .footer-credit { margin: 0; font-size: 13px; color: #A9BEB2; }
-      @media (max-width: 900px) {
-        #page_container { grid-template-columns: 1fr; }
-        .grid-2 { grid-template-columns: 1fr; }
-        .toggleMenu { display: inline-block !important; background: #E57217; color: #fff; padding: 8px 14px; border-radius: 4px; }
-        #navigation ul { display: none; width: 100%; flex-direction: column; padding: 10px 0; }
-        #navigation ul.open { display: flex; }
-        .hdr-flex { flex-wrap: wrap; padding: 10px 20px; }
-        .page_content { padding: 22px 18px; }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip-link:focus {
+        left: 12px;
+        top: 8px;
+        z-index: 999;
+        background: #E57217;
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+
+      /* Row 1: Thin Deep-Forest Top Bar */
+      .ap-topbar {
+        background: #0C1F16;
+        padding: 12px 20px;
+      }
+      .ap-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 26px;
+        max-width: 1140px;
+        margin: 0 auto;
+      }
+      .ap-nav a {
+        color: rgba(255, 255, 255, 0.88);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        transition: color 160ms ease;
+      }
+      .ap-nav a:hover, .ap-nav a.is-current {
+        color: #F2B830;
+      }
+
+      /* Row 2: Pure White Dual-Brand Masthead */
+      .ap-masthead {
+        background: #ffffff;
+        padding: 20px 24px 22px;
+        border-bottom: 1px solid #ECEFED;
+      }
+      .ap-masthead-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-around;
+        gap: 24px 48px;
+      }
+      .ap-brand-left {
+        display: block;
+        width: 268px;
+        text-decoration: none;
+      }
+      .ap-brand-left .jb-brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        --logo-title: #0D2E1E;
+        --logo-sub: #0B6E3B;
+        --logo-beam: #D98210;
+      }
+      .ap-brand-left .jb-logo-crest-wrap {
+        flex: 0 0 74px;
+        width: 74px;
+        display: block;
+      }
+      .ap-brand-left .jb-brand-crest {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .ap-brand-left .jb-logo-wordmark-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+      }
+      .ap-brand-left .jb-logo-beam { width: 100%; height: 6px; display: block; }
+      .ap-brand-left .jb-logo-beam path { fill: #D98210; }
+      .ap-brand-left .jb-logo-title {
+        font-family: "ITC Leawood W03 Bold", Georgia, serif;
+        font-size: 30px;
+        line-height: 1.04;
+        letter-spacing: 0.08em;
+        color: #0D2E1E;
+        margin-top: 2px;
+      }
+      .ap-brand-left .jb-logo-sub {
+        font-family: "ITC Leawood W03 Bold", Georgia, serif;
+        font-size: 10.5px;
+        letter-spacing: 0.2em;
+        color: #0B6E3B;
+        margin-bottom: 2px;
+      }
+
+      /* Right Campaign Emblem: STRIVE Forward. */
+      .ap-brand-right {
+        position: relative;
+        text-align: center;
+        padding-bottom: 14px;
+        user-select: none;
+      }
+      .ap-chevrons {
+        display: flex;
+        justify-content: flex-end;
+        padding-left: 34px;
+        margin-bottom: -6px;
+      }
+      .ap-strive-word {
+        font-family: "ITC Leawood W03 Bold", Georgia, serif;
+        font-size: 46px;
+        line-height: 0.94;
+        letter-spacing: 0.04em;
+        color: #0D2E1E;
+      }
+      .ap-forward-script {
+        font-family: "Dancing Script", Georgia, cursive;
+        font-size: 38px;
+        font-weight: 700;
+        line-height: 0.9;
+        color: #E09214;
+        margin-top: -12px;
+        padding-left: 54px;
+      }
+
+      /* Row 3: Full-Bleed Graduation Photo Stage + Floating Gold-Bordered White Card */
+      .ap-stage {
+        flex: 1;
+        position: relative;
+        padding: 36px 20px 44px;
+        background:
+          linear-gradient(rgba(8, 28, 18, 0.34), rgba(8, 28, 18, 0.34)),
+          url('/images/alumni/graduation-scholars.webp') center 22% / cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ap-card {
+        width: 100%;
+        max-width: 790px;
+        background: #ffffff;
+        border: 3px solid #E5A01D;
+        box-shadow: 0 22px 54px rgba(4, 18, 10, 0.32);
+        padding: 38px 46px 40px;
+      }
+      .ap-card h1 {
+        font-family: "ITC Leawood W03 Bold", Georgia, serif;
+        font-size: 27px;
+        color: #14221B;
+        margin: 0 0 14px;
+      }
+      .ap-card h2 {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: #14221B;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        margin: 18px 0 8px;
+      }
+      .ap-card h3 {
+        font-family: "ITC Leawood W03 Bold", Georgia, serif;
+        font-size: 17px;
+        color: #0F2E20;
+        border-bottom: 1.5px solid #E6EDE8;
+        padding-bottom: 6px;
+        margin: 22px 0 14px;
+      }
+      .ap-card p {
+        font-size: 14.2px;
+        line-height: 1.66;
+        color: #2E3B35;
+        margin: 0 0 12px;
+      }
+      .ap-card a {
+        color: #C47506;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+      .ap-card a:hover { color: #0F2E20; }
+      .ap-steps {
+        margin: 8px 0 14px 22px;
+        padding: 0;
+        font-size: 14.2px;
+        line-height: 1.72;
+        color: #2E3B35;
+      }
+      .ap-quick-links {
+        margin: 16px 0 16px;
+        padding: 12px 16px;
+        background: #FAF8F2;
+        border: 1px solid #E8DFC7;
+        border-radius: 4px;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .ap-quick-links span {
+        font-weight: 800;
+        color: #0F2E20;
+        margin-right: 6px;
+      }
+      .ap-notice {
+        font-style: italic;
+        font-size: 12.8px !important;
+        line-height: 1.6 !important;
+        color: #4D5C55 !important;
+        margin-top: 14px !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* Form Styling inside Floating Card */
+      .ap-view-top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .ap-view-top h1 { margin: 0; }
+      .ap-back-link { font-size: 13px; text-decoration: none !important; }
+      .ap-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
+        margin-bottom: 14px;
+      }
+      .ap-field-full { margin-bottom: 16px; }
+      .ap-form label {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #1A2C23;
+        margin-bottom: 5px;
+      }
+      .ap-form input, .ap-form select, .ap-form textarea {
+        width: 100%;
+        padding: 10px 13px;
+        border: 1.5px solid #CAD7CF;
+        border-radius: 5px;
+        font-size: 14px;
+        font-family: inherit;
+        color: #14221B;
+        background: #ffffff;
+      }
+      .ap-form input:focus, .ap-form select:focus, .ap-form textarea:focus {
+        outline: none;
+        border-color: #E57217;
+        box-shadow: 0 0 0 3px rgba(229, 114, 23, 0.14);
+      }
+      .ap-submit {
+        margin-top: 6px;
+        background: #E57217;
+        color: #ffffff;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 28px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 180ms ease;
+      }
+      .ap-submit:hover { background: #C85D09; }
+      .ap-status.is-ok {
+        background: #EDF7F0;
+        border: 1px solid #9FD1AF;
+        border-left: 4px solid #0B6E3B;
+        color: #0D3521;
+        padding: 12px 15px;
+        border-radius: 5px;
+        font-size: 13.5px;
+        margin-bottom: 16px;
+      }
+
+      /* Row 4: Bold Warm Gold Footer Band */
+      .ap-footer {
+        background: #D99512;
+        color: #ffffff;
+        padding: 26px 20px 28px;
+        text-align: center;
+      }
+      .ap-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 24px;
+        margin-bottom: 12px;
+      }
+      .ap-footer-links a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .ap-footer-links a:hover { text-decoration: underline; }
+      .ap-footer-copy {
+        margin: 0;
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      @media (max-width: 767px) {
+        .ap-card { padding: 26px 20px; }
+        .ap-grid-2 { grid-template-columns: 1fr; }
+        .ap-strive-word { font-size: 36px; }
+        .ap-forward-script { font-size: 30px; }
       }
     </style>
   </body>
