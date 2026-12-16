@@ -73,7 +73,8 @@ node scripts/audit-enterprise.mjs
 │   ├── scripts/               # site.ts (nav, mega-menu, accordions) & jiddah.ts (interactive widgets)
 │   └── styles/                # fonts.css, styles.css, jiddah.css, support.css
 └── docs/
-    ├── INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md   # Complete 56-route & client handoff guide
+    ├── INSTITUTIONAL_HANDOFF_AND_SITE_GUIDE.md   # Complete 58-route & client handoff guide
+    ├── SIS_FAMILY_PORTAL_ARCHITECTURE_BLUEPRINT.md # Backend ERD, APIs & unified SchoolPay/MoMo spec
     ├── OPEN_QUESTIONS.md                         # Items pending Principal/Bursar sign-off
     ├── PREVIEW_ACCESS.md                         # Protected preview deployment instructions
     └── research/                                 # Ugandan & Islamic school research teardowns
