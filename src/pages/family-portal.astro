@@ -1,7 +1,9 @@
 ---
 import '../styles/fonts.css';
 import '../styles/custom-forms.css';
+import '../styles/family-portal.css';
 import BrandCrest from '../components/BrandCrest.astro';
+import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
 ---
 
 <!doctype html>
@@ -14,171 +16,274 @@ import BrandCrest from '../components/BrandCrest.astro';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" />
-    <title>Jiddah Family Portal — Interactive SIS Prototype (JIS-UG)</title>
+    <title>Jiddah One — Unified Family &amp; Administrator Portal (JIS-UG)</title>
   </head>
   <body>
-    <!-- Top Enterprise Portal App Bar -->
+    <!-- Top Enterprise Command Bar -->
     <header class="fp-topbar">
-      <div class="fp-topbar-left">
-        <a href="/" class="fp-brand" aria-label="Back to Jiddah Islamic Schools Website">
-          <span class="fp-crest"><BrandCrest variant="royal" decorative /></span>
-          <span class="fp-brand-txt">
-            <strong>JIDDAH FAMILY PORTAL</strong>
-            <span>SCHOOL CODE: JIS-UG &middot; TERM 1 2027</span>
-          </span>
-        </a>
-        <span class="fp-proto-badge">Interactive Prototype</span>
-      </div>
-      <div class="fp-topbar-right">
-        <div class="fp-user-chip">
-          <span class="fp-avatar">IS</span>
-          <div class="fp-user-meta">
-            <strong>Hajji Ibrahim Ssemakula</strong>
-            <span>Household: JIS-FAM-0412</span>
+      <div class="fp-topbar-inner">
+        <a href="/" class="fp-brand" aria-label="Jiddah Islamic Schools Home">
+          <BrandCrest class="fp-crest" />
+          <div class="fp-brand-text">
+            <strong>JIDDAH ONE PORTAL</strong>
+            <span>School Code: JIS-UG &middot; Term 1 2027</span>
           </div>
+        </a>
+
+        <!-- Dual Perspective Switcher: Parent vs Administrator -->
+        <div class="fp-role-switch" role="tablist" aria-label="Switch portal perspective">
+          <button type="button" class="fp-role-btn is-active" data-role="parent" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Parent View
+          </button>
+          <button type="button" class="fp-role-btn is-admin" data-role="admin" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Administrator View
+          </button>
         </div>
-        <a href="/parent-portal" class="fp-exit-btn">← Portal Guide</a>
+
+        <div class="fp-topbar-right">
+          <div class="fp-notif-wrap">
+            <button type="button" class="fp-icon-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="fp-notif-dot" id="notifCount">3</span>
+            </button>
+            <div class="fp-notif-pop" id="notifPop" hidden>
+              <h4>
+                <span>Campus Alerts</span>
+                <button type="button" class="fp-btn fp-btn--outline fp-btn--sm" id="markReadBtn" style="padding:3px 9px;font-size:10px;">Mark Read</button>
+              </h4>
+              <div class="fp-notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <div class="fp-user-chip">
+            <div class="fp-avatar-ring" id="topAvatar">IS</div>
+            <div class="fp-user-meta">
+              <strong id="topUserName">Hajji Ibrahim Ssemakula</strong>
+              <span id="topUserSub">Household: JIS-FAM-0412</span>
+            </div>
+          </div>
+          <a href="/parent-portal" class="fp-exit">&larr; Website</a>
+        </div>
       </div>
     </header>
 
-    <!-- Multi-Child Household Switcher Strip -->
-    <div class="fp-child-strip" role="region" aria-label="Select enrolled child">
+    <!-- Multi-Child Scholar Switcher Bar (Visible in Parent Perspective) -->
+    <div class="fp-child-strip" id="childStrip" role="region" aria-label="Select enrolled child">
       <div class="fp-child-strip-inner">
-        <span class="fp-strip-label">My Scholars (3):</span>
-        <div class="fp-child-pills" id="childSwitcher">
-          <button type="button" class="fp-child-pill is-active" data-child="bilal">
-            <span class="fp-house-dot" style="background:#099847"></span>
-            <strong>Bilal Ssemakula</strong>
-            <span>P.7 Candidate · Boarding</span>
-          </button>
-          <button type="button" class="fp-child-pill" data-child="amina">
-            <span class="fp-house-dot" style="background:#1D4ED8"></span>
-            <strong>Amina Nakato</strong>
-            <span>P.3 · Day + Van</span>
-          </button>
-          <button type="button" class="fp-child-pill" data-child="yusuf">
-            <span class="fp-house-dot" style="background:#E57217"></span>
-            <strong>Yusuf Kigozi</strong>
-            <span>Full-Time Tahfeedh</span>
-          </button>
+        <div class="fp-child-left">
+          <span class="fp-strip-label">My Scholars (3):</span>
+          <div class="fp-child-pills" id="childSwitcher">
+            <button type="button" class="fp-child-pill is-active" data-child="bilal">
+              <img src="/images/home/perspective-bilal.webp" alt="Bilal Ssemakula" />
+              <div>
+                <strong>Bilal Ssemakula</strong>
+                <span>P.7 &middot; Boarding</span>
+              </div>
+            </button>
+            <button type="button" class="fp-child-pill" data-child="amina">
+              <img src="/images/home/perspective-amina.webp" alt="Amina Nakato" />
+              <div>
+                <strong>Amina Nakato</strong>
+                <span>P.3 &middot; Day + Van</span>
+              </div>
+            </button>
+            <button type="button" class="fp-child-pill" data-child="yusuf">
+              <img src="/images/home/perspective-scholar.webp" alt="Yusuf Kigozi" />
+              <div>
+                <strong>Yusuf Kigozi</strong>
+                <span>Tahfeedh &middot; 18 Juz</span>
+              </div>
+            </button>
+          </div>
         </div>
+
+        <button type="button" class="fp-add-child-pill" data-jump-tab="admissions">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Enroll New Child (2027)
+        </button>
       </div>
     </div>
 
-    <!-- Main Split Portal Shell -->
-    <div class="fp-shell">
-      <!-- Desktop Left Sidebar Navigation -->
-      <aside class="fp-sidebar" aria-label="Portal modules">
+    <!-- ================================================================
+         PERSPECTIVE 1: PARENT & FAMILY PORTAL WORKSPACE
+         ================================================================ -->
+    <div class="fp-shell" id="parentWorkspace">
+      <aside class="fp-sidebar" aria-label="Parent portal navigation">
         <nav class="fp-nav" id="portalNav">
+          <div class="fp-nav-group-label">Scholar Command</div>
           <button type="button" class="fp-nav-item is-active" data-tab="overview">
-            <span class="fp-nav-ico">⌂</span> Overview Dashboard
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              Overview Pulse
+            </span>
           </button>
           <button type="button" class="fp-nav-item" data-tab="academics">
-            <span class="fp-nav-ico">▤</span> Dual Report Card
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              Dual Academics
+            </span>
           </button>
           <button type="button" class="fp-nav-item" data-tab="tahfeedh">
-            <span class="fp-nav-ico">☽</span> Tahfeedh &amp; Hifdh
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Tahfeedh &amp; Hifdh
+            </span>
           </button>
           <button type="button" class="fp-nav-item" data-tab="finance">
-            <span class="fp-nav-ico">◈</span> Tuition &amp; Payments
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              Fees &amp; Receipts
+            </span>
+            <span class="fp-nav-pill" id="navFinanceBadge">1 Due</span>
           </button>
           <button type="button" class="fp-nav-item" data-tab="boarding">
-            <span class="fp-nav-ico">✓</span> Attendance &amp; QR Pass
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              Health, Meals &amp; QR
+            </span>
+          </button>
+
+          <div class="fp-nav-group-label" style="margin-top:6px;">Family &amp; Campus</div>
+          <button type="button" class="fp-nav-item" data-tab="admissions">
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+              Admissions (2027)
+            </span>
+            <span class="fp-nav-pill" id="navAppCount">1</span>
+          </button>
+          <button type="button" class="fp-nav-item" data-tab="community">
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              News, Events &amp; Chat
+            </span>
           </button>
           <button type="button" class="fp-nav-item" data-tab="circulars">
-            <span class="fp-nav-ico">☰</span> Circulars &amp; Forms
+            <span class="fp-nav-item-left">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Circulars &amp; Vault
+            </span>
           </button>
         </nav>
 
-        <div class="fp-side-help">
+        <div class="fp-side-card">
           <strong>Nsaggu Direct Desks</strong>
           <p>Main Office: +256 705 399 893</p>
-          <p>Bursar: +256 788 057 499</p>
-          <p>Headteacher: +256 745 527 821</p>
-          <a href="/docs/Jiddah_Stakeholder_Executive_Brief_and_Budget_2027.pdf" target="_blank" class="fp-side-link">Stakeholder Budget PDF →</a>
+          <p>Bursar Desk: +256 788 057 499</p>
+          <p>Principal: +256 745 527 821</p>
+          <a href="/docs/Jiddah_Stakeholder_Executive_Brief_and_Budget_2027.pdf" target="_blank" rel="noopener noreferrer" class="fp-side-cta">
+            Stakeholder Budget PDF
+          </a>
         </div>
       </aside>
 
-      <!-- Active Workspace Panel -->
       <main class="fp-main" id="portalMain">
-        <!-- Dynamic Scholar Header Banner -->
-        <div class="fp-scholar-banner" id="scholarBanner"></div>
+        <!-- Dynamic Scholar Hero Card with Portrait & Animated SVG Clearance Ring -->
+        <div class="fp-scholar-hero" id="scholarBanner"></div>
 
-        <!-- TAB 1: OVERVIEW -->
+        <!-- TAB 1: OVERVIEW PULSE -->
         <section class="fp-panel is-active" data-panel="overview">
           <div class="fp-kpi-grid" id="overviewKpis"></div>
 
           <div class="fp-grid-2">
             <div class="fp-card">
               <div class="fp-card-head">
-                <h3>Term 1 2027 Key School Dates</h3>
-                <span class="fp-chip">Signed Circular</span>
+                <div>
+                  <h3>Today’s Live Campus Pulse</h3>
+                  <p class="fp-muted">Real-time attendance, Salah, meals &amp; academic check-ins</p>
+                </div>
+                <span class="fp-chip fp-chip--green">Live Sync</span>
               </div>
-              <ul class="fp-timeline">
-                <li><strong>30–31 Jan 2027</strong><span>Boarding &amp; Tahfeedh Reporting (50% Fee Clearance Required)</span></li>
-                <li><strong>1 Feb 2027</strong><span>Day Scholars Term 1 Opening (07:00 AM)</span></li>
-                <li><strong>8 Feb – 10 Mar 2027</strong><span>Blessed Ramadhan Campus Care (UGX 50,000) &amp; Eid al-Fitr</span></li>
-                <li><strong>27 Mar 2027</strong><span>Official Visitation Day &amp; Careers Mentorship Day</span></li>
-                <li><strong>30 Apr 2027</strong><span>End of Term 1 Breaking Off &amp; Report Pickup</span></li>
-              </ul>
+              <div class="fp-pulse-list" id="todayPulseList"></div>
             </div>
 
             <div class="fp-card">
               <div class="fp-card-head">
-                <h3>Quick Parent Actions</h3>
-                <span class="fp-chip fp-chip--gold">Unified SIS</span>
+                <div>
+                  <h3>Quick Parent Actions</h3>
+                  <p class="fp-muted">One-tap access to fees, admissions, passes &amp; messages</p>
+                </div>
+                <span class="fp-chip fp-chip--gold">Jiddah One</span>
               </div>
               <div class="fp-quick-actions">
                 <button type="button" class="fp-action-tile" data-jump-tab="finance">
-                  <strong>Pay Tuition / SchoolPay</strong>
-                  <span>MTN MoMo, Airtel Money, SchoolPay &amp; Diaspora Card</span>
+                  <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                  <div><strong>Pay Fees / SchoolPay</strong><span>MoMo, Airtel, USSD &amp; Stamped Receipt</span></div>
                 </button>
                 <button type="button" class="fp-action-tile" data-jump-tab="academics">
-                  <strong>View Dual Report Card</strong>
-                  <span>NCDC Secular + Islamic Theology Term Results</span>
+                  <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                  <div><strong>Dual Report Card</strong><span>NCDC + Islamic Theology Marks</span></div>
                 </button>
                 <button type="button" class="fp-action-tile" data-jump-tab="boarding">
-                  <strong>Generate Visitation QR Pass</strong>
-                  <span>Fast Nsaggu Gate Check-In for 27 Mar 2027</span>
+                  <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+                  <div><strong>Visitation QR Pass</strong><span>Fast Gate Entry · 27 Mar 2027</span></div>
                 </button>
-                <button type="button" class="fp-action-tile" data-jump-tab="tahfeedh">
-                  <strong>Inspect Hifdh &amp; Mutuun</strong>
-                  <span>30-Juz Progress Ring &amp; Weekly Ustadh Notes</span>
+                <button type="button" class="fp-action-tile" data-jump-tab="admissions">
+                  <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></span>
+                  <div><strong>Enroll Another Child</strong><span>Multi-Child Sibling Discount Ready</span></div>
                 </button>
+              </div>
+              <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E5ECE7;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <strong style="font-size:12.5px;color:#0F2E20;text-transform:uppercase;letter-spacing:0.05em;">Latest Campus Bulletin</strong>
+                  <button type="button" class="fp-btn fp-btn--outline fp-btn--sm" data-jump-tab="community" style="padding:4px 10px;">All News</button>
+                </div>
+                <div id="overviewPinnedNews"></div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- TAB 2: DUAL NCDC + THEOLOGY REPORT CARD -->
+        <!-- TAB 2: DUAL ACADEMICS, TRENDS & HOMEWORK -->
         <section class="fp-panel" data-panel="academics" hidden>
-          <div class="fp-card">
+          <div class="fp-card" style="margin-bottom:20px;">
             <div class="fp-card-head">
               <div>
                 <h3>Dual NCDC Secular &amp; Islamic Theology Report Card</h3>
                 <p class="fp-muted" id="reportSubtitle"></p>
               </div>
-              <button type="button" class="fp-btn fp-btn--outline" onclick="window.print()">Print Report Card</button>
+              <button type="button" class="fp-btn fp-btn--outline fp-btn--sm" onclick="window.print()">Print Official Report Card</button>
             </div>
             <div class="fp-grid-2" id="reportTables"></div>
             <div class="fp-remarks-box" id="reportRemarks"></div>
           </div>
+
+          <div class="fp-grid-2">
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Term-over-Term Mastery Trajectory</h3>
+                <span class="fp-chip fp-chip--green">Upward Trend</span>
+              </div>
+              <div id="trendChartWrap"></div>
+            </div>
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Active Homework &amp; Upcoming Assessments</h3>
+                <span class="fp-chip fp-chip--gold">Term 1 2027</span>
+              </div>
+              <div id="homeworkList"></div>
+            </div>
+          </div>
         </section>
 
-        <!-- TAB 3: TAHFEEDH & HIFDH TRACKER -->
+        <!-- TAB 3: TAHFEEDH, HIFDH & SIX MUTUUN -->
         <section class="fp-panel" data-panel="tahfeedh" hidden>
           <div class="fp-grid-2">
             <div class="fp-card">
               <div class="fp-card-head">
-                <h3>30-Juz Holy Qur’an Memorization Map</h3>
+                <div>
+                  <h3>30-Juz Holy Qur’an Memorization Map</h3>
+                  <p class="fp-muted">Tap any Juz cell to inspect Sheikh verification &amp; Tajweed status</p>
+                </div>
                 <span class="fp-chip fp-chip--green" id="hifdhBadge"></span>
               </div>
               <p class="fp-muted" id="hifdhSummary"></p>
               <div class="fp-juz-grid" id="juzGrid"></div>
-              <div class="fp-legend">
-                <span><i style="background:#0B6E3B"></i> Memorized &amp; Verified</span>
-                <span><i style="background:#E57217"></i> Active Sabak / Revision</span>
-                <span><i style="background:#E5ECE7"></i> Upcoming</span>
+              <div class="fp-juz-detail" id="juzDetailBox"></div>
+              <h4 style="margin:18px 0 10px;font-size:13.5px;color:#0F2E20;">Recent Sabak &amp; Manzil Recitation Log</h4>
+              <div class="fp-table-wrap">
+                <table class="fp-table" id="sabakTable"></table>
               </div>
             </div>
 
@@ -192,22 +297,23 @@ import BrandCrest from '../components/BrandCrest.astro';
           </div>
         </section>
 
-        <!-- TAB 4: UNIFIED TUITION, BUY-OUT & LIVE PAYMENT SIMULATOR -->
+        <!-- TAB 4: FEES, RECEIPTS & UNIFIED PAYMENTS -->
         <section class="fp-panel" data-panel="finance" hidden>
+          <div class="fp-household-bar" id="householdFeeStrip"></div>
+
           <div class="fp-grid-finance">
             <div class="fp-card">
               <div class="fp-card-head">
                 <div>
-                  <h3>Term 1 2027 Fee Statement &amp; Buy-Out</h3>
-                  <p class="fp-muted">SchoolPay Code: <strong id="finSchoolPayCode"></strong> &middot; Dial <code>*165*80#</code> (MTN) or <code>*185*6*2#</code> (Airtel)</p>
+                  <h3>Term 1 2027 Fee Statement &amp; Discounts</h3>
+                  <p class="fp-muted">SchoolPay Code: <strong class="fp-num" id="finSchoolPayCode"></strong> &middot; Dial <code>*165*80#</code> (MTN) or <code>*185*6*2#</code> (Airtel)</p>
                 </div>
                 <span id="finClearancePill" class="fp-chip"></span>
               </div>
 
-              <!-- Live Optional Cash Buy-Out Toggle -->
               <label class="fp-toggle-row">
                 <input type="checkbox" id="buyoutToggle" checked />
-                <span>Include <strong>Optional Requirements Cash Buy-Out</strong> (Instead of bringing tangible items on reporting day)</span>
+                <span>Include <strong>Optional Requirements Cash Buy-Out</strong> (Campus supplies all scholastic &amp; hygiene items automatically)</span>
               </label>
 
               <div class="fp-table-wrap">
@@ -217,19 +323,18 @@ import BrandCrest from '../components/BrandCrest.astro';
               <div class="fp-progress-wrap">
                 <div class="fp-progress-meta">
                   <span>Reporting Clearance Progress (50% Minimum per Term 1 Circular)</span>
-                  <strong id="finPctLabel">0%</strong>
+                  <strong class="fp-num" id="finPctLabel">0%</strong>
                 </div>
                 <div class="fp-progress-bar"><div class="fp-progress-fill" id="finPctBar"></div></div>
               </div>
             </div>
 
-            <!-- Interactive Multi-Rail Payment Simulator -->
             <div class="fp-card fp-card--accent">
               <div class="fp-card-head">
-                <h3>Unified Payment Simulator</h3>
-                <span class="fp-chip fp-chip--gold">Live Test</span>
+                <h3>Instant Payment Simulator</h3>
+                <span class="fp-chip fp-chip--gold">Live Ledger</span>
               </div>
-              <p class="fp-muted" style="margin-bottom:14px;">Test how a parent pays via SchoolPay, MTN MoMo, Airtel Money, or Diaspora Card and immediately receives a stamped receipt.</p>
+              <p class="fp-muted" style="margin-bottom:12px;">Simulate a real-time parent payment — updates this child’s 50% clearance badge, issues a stamped receipt, AND syncs straight to the Administrator Revenue Dashboard.</p>
 
               <form id="simPayForm" class="fp-form">
                 <label for="payRail">Payment Channel</label>
@@ -238,6 +343,14 @@ import BrandCrest from '../components/BrandCrest.astro';
                   <option value="MTN MoMo Instant Push">MTN MoMo Collections Push</option>
                   <option value="Airtel Money Push">Airtel Money Open API Push</option>
                   <option value="Diaspora Visa / Mastercard (Pesapal)">Diaspora Visa / Mastercard (Pesapal)</option>
+                </select>
+
+                <label for="payCategory">Fee Allocation</label>
+                <select id="payCategory">
+                  <option value="Tuition">Term 1 Tuition &amp; Boarding</option>
+                  <option value="Uniform & Store">Uniform &amp; Scholastic Store</option>
+                  <option value="Van Transport">School Van Transport</option>
+                  <option value="Exam Fee">PLE / IPLE Examination Fee</option>
                 </select>
 
                 <label for="payPhone">Payer Phone / Reference</label>
@@ -262,7 +375,7 @@ import BrandCrest from '../components/BrandCrest.astro';
           <div class="fp-card" style="margin-top:20px;">
             <div class="fp-card-head">
               <h3>Verified Transaction Ledger &amp; Digital Receipts</h3>
-              <span class="fp-chip">Double-Entry Audit</span>
+              <span class="fp-chip fp-chip--green">Double-Entry Audit</span>
             </div>
             <div class="fp-table-wrap">
               <table class="fp-table" id="txTable"></table>
@@ -270,58 +383,238 @@ import BrandCrest from '../components/BrandCrest.astro';
           </div>
         </section>
 
-        <!-- TAB 5: ATTENDANCE, BOARDING WELFARE & VISITATION QR PASS -->
+        <!-- TAB 5: HEALTH, SICKBAY, HALAL MEALS & VISITATION QR PASS -->
         <section class="fp-panel" data-panel="boarding" hidden>
-          <div class="fp-grid-2">
+          <div class="fp-grid-2" style="margin-bottom:20px;">
             <div class="fp-card">
               <div class="fp-card-head">
-                <h3>Attendance &amp; Boarding Welfare Log</h3>
-                <span class="fp-chip fp-chip--green" id="attRateChip">98% Present</span>
+                <h3>Campus Sickbay &amp; Health Profile</h3>
+                <span class="fp-chip fp-chip--green" id="healthStatusChip">Cleared</span>
               </div>
-              <ul class="fp-timeline" id="welfareList"></ul>
+              <div class="fp-health-grid" id="healthGrid"></div>
+              <p class="fp-muted" id="nurseNoteBox" style="background:#F5F9F6;padding:10px 12px;border-radius:8px;margin-bottom:12px;"></p>
+              <div class="fp-table-wrap">
+                <table class="fp-table" id="healthVisitsTable"></table>
+              </div>
             </div>
 
-            <div class="fp-card">
+            <div class="fp-card fp-card--accent">
               <div class="fp-card-head">
                 <h3>Visitation Day QR Gate Pass (27 Mar 2027)</h3>
-                <span class="fp-chip fp-chip--gold">Nsaggu Security</span>
+                <span class="fp-chip fp-chip--gold">Nsaggu Main Gate</span>
               </div>
-              <p class="fp-muted" style="margin-bottom:14px;">Pre-register authorized visitors for rapid Main Gate verification on Visitation &amp; Careers Day.</p>
+              <p class="fp-muted" style="margin-bottom:12px;">Pre-register authorized family visitors for rapid Gate Check-In on Visitation &amp; Careers Day. Strict CID zero-outside-snacks safety rule applies.</p>
               <form id="qrPassForm" class="fp-form">
                 <label for="visName">Authorized Visitor Full Name</label>
                 <input id="visName" type="text" value="Hajji Ibrahim Ssemakula" required />
                 <label for="visNin">National ID (NIN) or Passport No.</label>
                 <input id="visNin" type="text" value="CM84019204812K" required />
-                <button type="submit" class="fp-btn fp-btn--primary">Generate Official QR Gate Pass</button>
+                <button type="submit" class="fp-btn fp-btn--primary" style="margin-top:12px;width:100%;">Generate Official QR Gate Pass</button>
               </form>
               <div id="qrPassOut" class="fp-qr-card" hidden></div>
             </div>
           </div>
+
+          <div class="fp-grid-2">
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>This Week’s Supervised Halal Dining Menu</h3>
+                <span class="fp-chip fp-chip--green">CID Safe Kitchen</span>
+              </div>
+              <div class="fp-table-wrap">
+                <table class="fp-table">
+                  <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Supper (Boarders)</th></tr></thead>
+                  <tbody>
+                    {WEEKLY_HALAL_MENU.map((m) => (
+                      <tr>
+                        <td><strong>{m.day}</strong></td>
+                        <td>{m.breakfast}</td>
+                        <td>{m.lunch}</td>
+                        <td>{m.supper}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <h3>Attendance &amp; Boarding Matron Log</h3>
+                <span class="fp-chip fp-chip--green" id="attRateChip">99% Present</span>
+              </div>
+              <div class="fp-pulse-list" id="welfareList"></div>
+            </div>
+          </div>
         </section>
 
-        <!-- TAB 6: CIRCULARS & FORMS -->
+        <!-- TAB 6: ADMISSIONS & ENROLL NEW CHILD (FACTS-INSPIRED WIZARD!) -->
+        <section class="fp-panel" data-panel="admissions" hidden>
+          <div class="fp-card" style="margin-bottom:20px;">
+            <div class="fp-card-head">
+              <div>
+                <h3>Household 2027 Applications &amp; Enrollment Status</h3>
+                <p class="fp-muted">Track every sibling’s admission checklist, screening score &amp; placement offer in one place</p>
+              </div>
+              <span class="fp-chip fp-chip--gold">Multi-Child Sibling Discount Eligible</span>
+            </div>
+            <div class="fp-table-wrap">
+              <table class="fp-table" id="applicationsTable"></table>
+            </div>
+          </div>
+
+          <div class="fp-card fp-card--forest">
+            <div class="fp-card-head">
+              <div>
+                <h3>Start New Child Application (Guided 4-Step Wizard)</h3>
+                <p class="fp-muted">Mirrors our full Admissions Online flow — automatically inherits verified household details &amp; routes straight to the Principal’s Review Queue</p>
+              </div>
+              <span class="fp-chip fp-chip--green">Live Sync to Admin</span>
+            </div>
+
+            <div class="fp-wizard-steps" id="wizStepBar">
+              <span class="fp-step-badge is-now" data-wiz-ind="1"><span class="fp-step-circle">1</span> Learner Profile</span>
+              <span class="fp-step-badge" data-wiz-ind="2"><span class="fp-step-circle">2</span> Wing &amp; Residency</span>
+              <span class="fp-step-badge" data-wiz-ind="3"><span class="fp-step-circle">3</span> Scholarships / Aid</span>
+              <span class="fp-step-badge" data-wiz-ind="4"><span class="fp-step-circle">4</span> Review &amp; Submit</span>
+            </div>
+
+            <form id="newChildForm" class="fp-form">
+              <div class="fp-grid-2">
+                <div>
+                  <label for="ncName">Child Full Name *</label>
+                  <input id="ncName" type="text" placeholder="e.g. Halima Nakimuli" required />
+                </div>
+                <div>
+                  <label for="ncDob">Date of Birth *</label>
+                  <input id="ncDob" type="date" value="2020-05-14" required />
+                </div>
+                <div>
+                  <label for="ncProg">Programme / Class Applied *</label>
+                  <select id="ncProg" required>
+                    <option value="Nursery — Baby Class (ECD)">Nursery — Baby Class (ECD)</option>
+                    <option value="Nursery — Top Class (ECD)">Nursery — Top Class (ECD)</option>
+                    <option value="Lower Primary (P.1 – P.4)" selected>Lower Primary (P.1 – P.4)</option>
+                    <option value="Upper Primary — P.5">Upper Primary — P.5</option>
+                    <option value="Candidate — P.6 (IPLE · Boarding)">Candidate — P.6 (IPLE · Boarding)</option>
+                    <option value="Full-Time Residential Tahfeedh">Full-Time Residential Tahfeedh</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ncRes">Residency &amp; Transport *</label>
+                  <select id="ncRes" required>
+                    <option value="Boarding Scholar">Boarding Scholar (Nsaggu Dormitories)</option>
+                    <option value="Day Scholar + School Van">Day Scholar + School Van</option>
+                    <option value="Day Scholar (Own Transport)">Day Scholar (Own Transport)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ncAid">Scholarship / Family Discount Track</label>
+                  <select id="ncAid">
+                    <option value="Multi-Child Sibling Discount (Auto-Applied)">Multi-Child Sibling Discount (Auto-Applied)</option>
+                    <option value="Academic Distinction Merit Exam (P.5–P.7)">Academic Distinction Merit Exam (P.5–P.7)</option>
+                    <option value="Young Hafidh Oral Audition Award">Young Hafidh Oral Audition Award</option>
+                    <option value="Need-Based Family Grant (Confidential Screening)">Need-Based Family Grant (Confidential Screening)</option>
+                    <option value="Standard Full Tuition">Standard Full Tuition</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="ncInterview">Preferred Campus Screening Date</label>
+                  <input id="ncInterview" type="date" value="2027-01-14" />
+                </div>
+              </div>
+              <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                <button type="submit" class="fp-btn fp-btn--primary">Submit 2027 Sibling Application &rarr; Sync to Admin</button>
+                <a href="/admissions-portal" class="fp-btn fp-btn--outline fp-btn--sm">Open Full Standalone Admissions Portal</a>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- TAB 7: NEWS, ANNOUNCEMENTS, EVENTS & DIRECT MESSAGING -->
+        <section class="fp-panel" data-panel="community" hidden>
+          <div class="fp-grid-2">
+            <div>
+              <div class="fp-card" style="margin-bottom:20px;">
+                <div class="fp-card-head">
+                  <h3>School News &amp; Principal Announcements</h3>
+                  <span class="fp-chip fp-chip--green">Live Feed</span>
+                </div>
+                <div class="fp-filter-pills" id="newsFilters">
+                  <button type="button" class="fp-filter-pill is-active" data-news-cat="All">All</button>
+                  <button type="button" class="fp-filter-pill" data-news-cat="Circular">Circulars</button>
+                  <button type="button" class="fp-filter-pill" data-news-cat="Ramadhan">Ramadhan</button>
+                  <button type="button" class="fp-filter-pill" data-news-cat="Academic">Academic</button>
+                  <button type="button" class="fp-filter-pill" data-news-cat="Event">Events</button>
+                </div>
+                <div id="newsFeedList"></div>
+              </div>
+
+              <div class="fp-card">
+                <div class="fp-card-head">
+                  <h3>Upcoming 2027 Events &amp; Parent RSVP</h3>
+                  <span class="fp-chip fp-chip--gold">Calendar</span>
+                </div>
+                <div id="eventsRsvpList"></div>
+              </div>
+            </div>
+
+            <div class="fp-card">
+              <div class="fp-card-head">
+                <div>
+                  <h3>Direct Parent–School Messaging</h3>
+                  <p class="fp-muted">Message Class Teachers, Tahfeedh Sheikhs, Matrons or Bursar</p>
+                </div>
+                <span class="fp-chip fp-chip--green">Encrypted Thread</span>
+              </div>
+              <div class="fp-chat-box" id="chatMessages"></div>
+              <form id="chatForm" class="fp-form" style="border-top:1px solid #E5ECE7;padding-top:12px;">
+                <label for="msgRecipient">Send To Desk</label>
+                <select id="msgRecipient">
+                  <option value="Class Teacher (Tr. Sulaiman Mukasa)">Class Teacher (Tr. Sulaiman Mukasa)</option>
+                  <option value="School Bursar Office (+256 788 057 499)">School Bursar Office</option>
+                  <option value="Senior Tahfeedh Sheikh">Senior Tahfeedh Sheikh</option>
+                  <option value="Boarding Matron / Campus Nurse">Boarding Matron / Campus Nurse</option>
+                </select>
+                <label for="msgText">Message</label>
+                <textarea id="msgText" placeholder="Write a note regarding homework, boarding welfare, or fees..." required></textarea>
+                <button type="submit" class="fp-btn fp-btn--primary" style="margin-top:10px;width:100%;">Send Message to Nsaggu Desk</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: CIRCULARS & OFFICIAL VAULT -->
         <section class="fp-panel" data-panel="circulars" hidden>
           <div class="fp-card">
             <div class="fp-card-head">
-              <h3>Official 2027 Circulars &amp; Parent Documents</h3>
-              <a href="/circulars" class="fp-side-link">Open All 18 PDFs →</a>
+              <h3>Official 2027 Circulars, Handbooks &amp; Executive Briefs</h3>
+              <span class="fp-chip fp-chip--green">19 Verified PDFs</span>
             </div>
-            <div class="fp-doc-grid">
-              <a href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank" class="fp-doc-card">
-                <strong>Term 1 2027 Official Parent Circular</strong>
-                <span>Signed by Principal Luqman Swaleh Ngobi · Dates, Fees &amp; Welfare</span>
+            <div class="fp-grid-2">
+              <a class="fp-action-tile" style="text-decoration:none;" href="/files/Jiddah_Term1_2027_Parent_Circular.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                <div><strong>Term 1 2027 Official Parent Circular</strong><span>Signed by Principal Luqman Swaleh Ngobi · Dates &amp; 50% Rule</span></div>
               </a>
-              <a href="/docs/Jiddah_Student_and_Parent_Handbook_2027.pdf" target="_blank" class="fp-doc-card">
-                <strong>2027 Student &amp; Parent Handbook</strong>
-                <span>Honor Code, Boarding Care &amp; Safeguarding Policies</span>
+              <a class="fp-action-tile" style="text-decoration:none;" href="/docs/Jiddah_2027_Fee_Structure_and_BuyOut_Schedule.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                <div><strong>2027 Fee Structure, Discounts &amp; Plans</strong><span>Tuition, Multi-Child Discounts, Van Zones &amp; Buy-Out</span></div>
               </a>
-              <a href="/docs/Jiddah_Uniform_and_Dress_Code_Standards_2027.pdf" target="_blank" class="fp-doc-card">
-                <strong>2027 Official Uniform &amp; Modesty Standards</strong>
-                <span>Weekday Kit, Four Houses CAPE &amp; Weekend Wear</span>
+              <a class="fp-action-tile" style="text-decoration:none;" href="/docs/Jiddah_Orphans_Bursary_Application_Guide_2027.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+                <div><strong>2027 Scholarships &amp; Financial Aid Packet</strong><span>Merit Awards, Need-Based Grants, Kafalah &amp; Screening</span></div>
               </a>
-              <a href="/docs/Jiddah_Daily_Adhkar_and_Duas_Booklet_2027.pdf" target="_blank" class="fp-doc-card">
-                <strong>Daily Adhkar &amp; Du’as Pocket Booklet</strong>
-                <span>Vocalized Amiri Arabic, Transliteration &amp; Hadith</span>
+              <a class="fp-action-tile" style="text-decoration:none;" href="/docs/Jiddah_Student_and_Parent_Handbook_2027.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                <div><strong>Student &amp; Parent Handbook (2027)</strong><span>Boarding Standards, Adab Code &amp; Campus Safety</span></div>
+              </a>
+              <a class="fp-action-tile" style="text-decoration:none;" href="/docs/Jiddah_Daily_Adhkar_and_Duas_Booklet_2027.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="fp-action-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <div><strong>Bilingual Daily Adhkar &amp; Du’as Booklet</strong><span>Vocalized Amiri Arabic + English Campus Supplications</span></div>
+              </a>
+              <a class="fp-action-tile" style="text-decoration:none;border-color:#E57217;background:#FFF9F2;" href="/docs/Jiddah_Stakeholder_Executive_Brief_and_Budget_2027.pdf" target="_blank" rel="noopener noreferrer">
+                <span class="fp-action-ico" style="background:#FFF2E6;color:#E57217;"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                <div><strong>Stakeholder Proposal &amp; Budget Brief (PDF)</strong><span>Domain (.sc.ug), PDPO, Cloud &amp; Phase 1/2 Launch Costs</span></div>
               </a>
             </div>
           </div>
@@ -329,209 +622,190 @@ import BrandCrest from '../components/BrandCrest.astro';
       </main>
     </div>
 
-    <!-- Mobile Bottom Tab Bar (< 900px) -->
-    <nav class="fp-mobile-bar" aria-label="Mobile portal navigation">
-      <button type="button" class="is-active" data-tab="overview"><span>⌂</span>Home</button>
-      <button type="button" data-tab="academics"><span>▤</span>Reports</button>
-      <button type="button" data-tab="tahfeedh"><span>☽</span>Hifdh</button>
-      <button type="button" data-tab="finance"><span>◈</span>Fees</button>
-      <button type="button" data-tab="boarding"><span>✓</span>QR Pass</button>
+    <!-- ================================================================
+         PERSPECTIVE 2: PRINCIPAL, BURSAR & BOARD ADMINISTRATOR COMMAND
+         ================================================================ -->
+    <div class="fp-shell" id="adminWorkspace" hidden style="grid-template-columns: minmax(0, 1fr);">
+      <main>
+        <div class="fp-admin-banner">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <img src="/images/home/perspective-ustadh.webp" alt="Principal Ustadh Luqman Swaleh Ngobi" class="fp-hero-avatar" />
+            <div>
+              <span class="fp-hero-kicker">ADMINISTRATOR COMMAND CENTER &middot; PRINCIPAL &amp; BURSAR VIEW</span>
+              <h1>Ustadh Luqman Swaleh Ngobi &middot; Executive Dashboard</h1>
+              <p>Live Term 1 2027 Revenue Reconciliation, 50% Opening-Day Clearance, Admissions &amp; Merit Screening Queue, and Campus Broadcasts.</p>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="/docs/Jiddah_Stakeholder_Executive_Brief_and_Budget_2027.pdf" target="_blank" rel="noopener noreferrer" class="fp-btn fp-btn--primary fp-btn--sm">Board Budget Brief (PDF)</a>
+            <button type="button" class="fp-btn fp-btn--outline fp-btn--sm" style="color:#F2B830;border-color:#F2B830;" data-role="parent">Switch to Parent View</button>
+          </div>
+        </div>
+
+        <!-- 4 Executive School KPIs (Live-Synced with Parent Portal Actions!) -->
+        <div class="fp-kpi-grid" id="adminKpis"></div>
+
+        <div class="fp-grid-2" style="margin-bottom:20px;">
+          <!-- Revenue Collection Channels Breakdown -->
+          <div class="fp-card">
+            <div class="fp-card-head">
+              <div>
+                <h3>Digital Payment Channel Reconciliation</h3>
+                <p class="fp-muted">Zero cash-handling leakage &middot; Automated double-entry ledger</p>
+              </div>
+              <span class="fp-chip fp-chip--green">Term 1 Live</span>
+            </div>
+            <div class="fp-rail-bars">
+              <div>
+                <div class="fp-rail-row-head"><span>SchoolPay USSD (MTN *165*80# / Airtel *185*6*2#)</span><span class="fp-num" style="color:#0B6E3B;">46% &middot; UGX 130.9M</span></div>
+                <div class="fp-progress-bar"><div class="fp-progress-fill" style="width:46%;background:#0B6E3B;"></div></div>
+              </div>
+              <div>
+                <div class="fp-rail-row-head"><span>MTN MoMo Collections Push</span><span class="fp-num" style="color:#B96B04;">27% &middot; UGX 76.8M</span></div>
+                <div class="fp-progress-bar"><div class="fp-progress-fill" style="width:27%;background:#E5A01D;"></div></div>
+              </div>
+              <div>
+                <div class="fp-rail-row-head"><span>Airtel Money Open API</span><span class="fp-num" style="color:#C25305;">15% &middot; UGX 42.7M</span></div>
+                <div class="fp-progress-bar"><div class="fp-progress-fill" style="width:15%;background:#E57217;"></div></div>
+              </div>
+              <div>
+                <div class="fp-rail-row-head"><span>Diaspora Visa / Mastercard (Pesapal) &amp; Bank</span><span class="fp-num" style="color:#0F2E20;">12% &middot; UGX 34.2M</span></div>
+                <div class="fp-progress-bar"><div class="fp-progress-fill" style="width:12%;background:#0F2E20;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Principal Broadcast Announcement Publisher (Live-Syncs to Parent Feed!) -->
+          <div class="fp-card fp-card--accent">
+            <div class="fp-card-head">
+              <div>
+                <h3>Instant Campus Broadcast &amp; SMS Alert</h3>
+                <p class="fp-muted">Publish straight into every Parent Portal News Feed &amp; Notification Bell</p>
+              </div>
+              <span class="fp-chip fp-chip--gold">Live Demo</span>
+            </div>
+            <form id="adminBroadcastForm" class="fp-form">
+              <label for="bcTarget">Target Audience</label>
+              <select id="bcTarget">
+                <option value="Circular">All Enrolled Households (468 Families)</option>
+                <option value="Ramadhan">Boarding &amp; Tahfeedh Wing Only</option>
+                <option value="Academic">P.6 IPLE &amp; P.7 UNEB PLE Candidates</option>
+                <option value="Event">Visitation Day Registered Parents</option>
+              </select>
+              <label for="bcTitle">Announcement Headline *</label>
+              <input id="bcTitle" type="text" placeholder="e.g. Term 1 Mid-Term Results Published Live on Portal" required />
+              <label for="bcBody">Message Body *</label>
+              <textarea id="bcBody" placeholder="Write clear instructions for parents..." required></textarea>
+              <button type="submit" class="fp-btn fp-btn--primary" style="margin-top:10px;width:100%;">Publish Live Notice to Parent Portal</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Live Admissions & Scholarship Screening Queue -->
+        <div class="fp-card" style="margin-bottom:20px;">
+          <div class="fp-card-head">
+            <div>
+              <h3>2027 Admissions &amp; Merit Scholarship Review Queue</h3>
+              <p class="fp-muted">Approve placement offers or schedule screening interviews — synced live with Parent Applications</p>
+            </div>
+            <span class="fp-chip fp-chip--gold" id="adminQueueBadge">3 Pending</span>
+          </div>
+          <div class="fp-table-wrap">
+            <table class="fp-table" id="adminQueueTable"></table>
+          </div>
+        </div>
+
+        <!-- Live Bursar Receipt Audit Feed -->
+        <div class="fp-card">
+          <div class="fp-card-head">
+            <h3>Live Bursar Payment &amp; Receipt Stream</h3>
+            <span class="fp-chip fp-chip--green">Real-Time Webhook Sync</span>
+          </div>
+          <div class="fp-table-wrap">
+            <table class="fp-table" id="adminTxTable"></table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (Parent View) -->
+    <nav class="fp-mobile-bar" id="mobileBar" aria-label="Mobile portal shortcuts">
+      <button type="button" class="is-active" data-tab="overview">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        Home
+      </button>
+      <button type="button" data-tab="academics">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Grades
+      </button>
+      <button type="button" data-tab="finance">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        Fees
+      </button>
+      <button type="button" data-tab="boarding">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Welfare
+      </button>
+      <button type="button" data-tab="community">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        News
+      </button>
     </nav>
+
+    <!-- Slide-In Toast Confirmation -->
+    <div class="fp-toast" id="fpToast" role="status" aria-live="polite"></div>
 
     <script>
       import { enhanceCustomSelects } from '../scripts/customSelect';
+      import {
+        INITIAL_SCHOLARS,
+        INITIAL_APPLICATIONS,
+        INITIAL_NEWS,
+        INITIAL_EVENTS,
+        INITIAL_MESSAGES,
+        INITIAL_ADMIN_QUEUE,
+        type ScholarProfile,
+      } from '../data/familyPortalData';
+
       enhanceCustomSelects(document);
 
-      interface ScholarData {
-        id: string;
-        name: string;
-        studentNo: string;
-        schoolPay: string;
-        classLabel: string;
-        wing: string;
-        residency: string;
-        house: string;
-        houseColor: string;
-        attendance: string;
-        standing: string;
-        juzDone: number;
-        juzActive: number;
-        hifdhNote: string;
-        mutuun: Array<{ ar: string; en: string; status: string }>;
-        secular: Array<[string, number, string]>;
-        theology: Array<[string, number, string]>;
-        teacherRemark: string;
-        headRemark: string;
-        invoiceBase: Array<[string, number]>;
-        buyoutAmount: number;
-        buyoutOpted: boolean;
-        transactions: Array<{ date: string; ref: string; rail: string; amount: number; receipt: string }>;
-        welfare: Array<[string, string]>;
-      }
+      // Mutable live session state (shared seamlessly between Parent & Admin views!)
+      const scholars = structuredClone(INITIAL_SCHOLARS);
+      const applications = structuredClone(INITIAL_APPLICATIONS);
+      const newsItems = structuredClone(INITIAL_NEWS);
+      const events = structuredClone(INITIAL_EVENTS);
+      const messages = structuredClone(INITIAL_MESSAGES);
+      const adminQueue = structuredClone(INITIAL_ADMIN_QUEUE);
 
-      const SCHOLARS: Record<string, ScholarData> = {
-        bilal: {
-          id: 'bilal',
-          name: 'Bilal Ssemakula',
-          studentNo: 'JIS-2021-0118',
-          schoolPay: '1004829104',
-          classLabel: 'Primary 7 · Candidate Wing (UNEB PLE)',
-          wing: 'Upper Primary',
-          residency: 'Boarding Scholar (Mandatory Candidate Wing)',
-          house: 'Jiddah House (Green)',
-          houseColor: '#099847',
-          attendance: '99%',
-          standing: 'Division 1 (Agg 6)',
-          juzDone: 7,
-          juzActive: 8,
-          hifdhNote: 'Consistent morning Qur’an halqa (Juz 1–7 verified with crisp Madd & Idgham rules; currently revising Juz 8).',
-          mutuun: [
-            { ar: 'تُحْفَةُ الْأَطْفَالِ', en: 'Tuhfat al-Atfal (Tajweed)', status: 'Completed ✔' },
-            { ar: 'الْأُصُولُ الثَّلَاثَةُ', en: 'Usool ath-Thalaathah', status: 'Completed ✔' },
-            { ar: 'الْقَوَاعِدُ الْأَرْبَعُ', en: 'Al-Qawaid al-Arba‘', status: 'In Progress' },
-            { ar: 'الْأَرْبَعُونَ النَّوَوِيَّةُ', en: '40 Hadith an-Nawawi', status: '24 / 42 Memorized' },
-          ],
-          secular: [
-            ['English Language', 88, 'D1'],
-            ['Mathematics', 91, 'D1'],
-            ['Integrated Science', 86, 'D2'],
-            ['Social Studies & RE', 84, 'D2'],
-          ],
-          theology: [
-            ['Qur’an & Tajweed', 93, 'D1'],
-            ['Arabic Language', 85, 'D2'],
-            ['Fiqh & Ibadah', 90, 'D1'],
-            ['Aqeedah & Seerah', 89, 'D1'],
-          ],
-          teacherRemark: 'Bilal shows calm discipline in dawn Mathematics clinics and mentors younger Primary 4 boarders respectfully.',
-          headRemark: 'Strong Division 1 candidate on track for top national Islamic secondary placement. Keep up regular Fajr revision. — Ustadh Luqman Swaleh Ngobi',
-          invoiceBase: [
-            ['P.7 Boarding Tuition (Term 1 2027)', 750000],
-            ['UNEB PLE Registration & Mock Series', 150000],
-            ['Termly Medical Care', 30000],
-            ['Blessed Ramadhan Campus Care (2027)', 50000],
-          ],
-          buyoutAmount: 518000,
-          buyoutOpted: true,
-          transactions: [
-            { date: '18 Jan 2027', ref: 'SP-8841209', rail: 'SchoolPay (MTN *165*80#)', amount: 750000, receipt: 'JIS-RCT-2027-0194' },
-            { date: '29 Jan 2027', ref: 'MM-4920118', rail: 'MTN MoMo Push', amount: 350000, receipt: 'JIS-RCT-2027-0412' },
-          ],
-          welfare: [
-            ['Today · 05:00 AM', 'Present at Campus Masjid Subhi congregation & morning Adhkar.'],
-            ['14 Feb 2027', 'Completed Term 1 Beginning-of-Term Theology assessment cleanly.'],
-            ['30 Jan 2027', 'Dormitory Check-In cleared with Matron & Warden; metallic suitcase & bedding verified.'],
-          ],
-        },
-        amina: {
-          id: 'amina',
-          name: 'Amina Nakato',
-          studentNo: 'JIS-2024-0392',
-          schoolPay: '1004829105',
-          classLabel: 'Primary 3 · Lower Primary Foundation',
-          wing: 'Lower Primary',
-          residency: 'Day Scholar · School Van (Nsangi–Kisozi Zone)',
-          house: 'Blue House',
-          houseColor: '#1D4ED8',
-          attendance: '97%',
-          standing: 'Division 1 (Agg 7)',
-          juzDone: 3,
-          juzActive: 4,
-          hifdhNote: 'Joyful recitation of Juz Amma, Juz Tabarak, and Juz Qad Sami‘a with clear Makharij.',
-          mutuun: [
-            { ar: 'تُحْفَةُ الْأَطْفَالِ', en: 'Tuhfat al-Atfal (Intro)', status: 'In Progress' },
-            { ar: 'الْأُصُولُ الثَّلَاثَةُ', en: 'Usool ath-Thalaathah', status: 'Foundations' },
-            { ar: 'الْأَرْبَعُونَ النَّوَوِيَّةُ', en: 'Selected Daily Hadiths', status: '12 Memorized ✔' },
-          ],
-          secular: [
-            ['English Literacy', 90, 'D1'],
-            ['Mathematics', 84, 'D2'],
-            ['Integrated Science', 87, 'D2'],
-            ['Social Studies', 86, 'D2'],
-          ],
-          theology: [
-            ['Qur’an & Yasarnah', 94, 'D1'],
-            ['Arabic Reading & Writing', 88, 'D1'],
-            ['Fiqh (Wudhu & Salah)', 92, 'D1'],
-            ['Prophetic Adab & Seerah', 95, 'D1'],
-          ],
-          teacherRemark: 'Amina reads fluently ahead of grade level and takes wonderful care of her burnt-orange & green uniform.',
-          headRemark: 'Masha’Allah — exemplary manners and steady academic curiosity. Please note Term 1 fee balance is currently at 43%; clear UGX 40,000+ to pass the 50% reporting mark.',
-          invoiceBase: [
-            ['P.1–P.4 Day Scholar Tuition (Term 1 2027)', 300000],
-          ],
-          buyoutAmount: 214500,
-          buyoutOpted: true,
-          transactions: [
-            { date: '24 Jan 2027', ref: 'AM-7710291', rail: 'Airtel Money Push', amount: 220000, receipt: 'JIS-RCT-2027-0288' },
-          ],
-          welfare: [
-            ['Today · 07:12 AM', 'Boarded Jiddah School Van (Nsangi–Kisozi route); arrived Nsaggu campus safely.'],
-            ['10 Feb 2027', 'Participated in CAPE Girls’ Netball & Swimming orientation.'],
-            ['1 Feb 2027', 'Day Term 1 Opening checked in; uniform kit verified spotless.'],
-          ],
-        },
-        yusuf: {
-          id: 'yusuf',
-          name: 'Yusuf Kigozi',
-          studentNo: 'JIS-2025-0511',
-          schoolPay: '1004829106',
-          classLabel: 'Full-Time Residential Tahfeedh Wing',
-          wing: 'Tahfeedh Centre',
-          residency: 'Residential Boarding · Hifdh Sanctuary',
-          house: 'Orange House',
-          houseColor: '#E57217',
-          attendance: '100%',
-          standing: '18 / 30 Juz Verified',
-          juzDone: 18,
-          juzActive: 19,
-          hifdhNote: 'Memorizing 1.5 pages of new Sabak daily after Subhi with 96% weekly Manzil retention score.',
-          mutuun: [
-            { ar: 'تُحْفَةُ الْأَطْفَالِ', en: 'Tuhfat al-Atfal', status: 'Mastered ✔' },
-            { ar: 'الْمُقَدِّمَةُ الْجَزَرِيَّةُ', en: 'Al-Muqaddimah al-Jazariyyah', status: 'Mastered ✔' },
-            { ar: 'الْأُصُولُ الثَّلَاثَةُ', en: 'Usool ath-Thalaathah', status: 'Mastered ✔' },
-            { ar: 'الْقَوَاعِدُ الْأَرْبَعُ', en: 'Al-Qawaid al-Arba‘', status: 'Mastered ✔' },
-            { ar: 'كِتَابُ التَّوْحِيدِ', en: 'Kitab at-Tawheed', status: 'Active Study' },
-            { ar: 'الْأَرْبَعُونَ النَّوَوِيَّةُ', en: '40 Hadith an-Nawawi', status: '36 / 42 Verified' },
-          ],
-          secular: [
-            ['English Communication', 82, 'D2'],
-            ['Core Mathematics', 80, 'D2'],
-            ['General Science & Health', 84, 'D2'],
-            ['ICT & Typing Skills', 86, 'D2'],
-          ],
-          theology: [
-            ['30-Juz Hifdh (Sabak & Manzil)', 97, 'D1'],
-            ['Tajweed Application', 96, 'D1'],
-            ['Six Classical Mutuun', 94, 'D1'],
-            ['Arabic Morphology & Fiqh', 91, 'D1'],
-          ],
-          teacherRemark: 'Yusuf led Taraweeh practice smoothly and demonstrates remarkable serenity during evening Muraja‘ah.',
-          headRemark: 'A shining example inside our Full-Time Tahfeedh wing. Projected to complete full 30-Juz Khatm ahead of schedule, Insha’Allah.',
-          invoiceBase: [
-            ['Full-Time Tahfeedh 22-Item New Comer Package (Tuition, Uniforms, Books & Care)', 1476600],
-          ],
-          buyoutAmount: 0,
-          buyoutOpted: false,
-          transactions: [
-            { date: '15 Jan 2027', ref: 'PS-9012844', rail: 'Diaspora Visa / Mastercard (Pesapal)', amount: 1476600, receipt: 'JIS-RCT-2027-0110' },
-          ],
-          welfare: [
-            ['Today · 04:15 AM', 'Awake for dawn Sabak halqa; Subhi prayer led in congregation.'],
-            ['12 Feb 2027', 'Juz 18 full revision audit passed with Senior Ustadh (96%).'],
-            ['30 Jan 2027', 'All 7 mandatory Tahfeedh vetting records verified & filed.'],
-          ],
-        },
-      };
-
-      let activeChildId = 'bilal';
+      let activeRole: 'parent' | 'admin' = 'parent';
+      let activeChildId: 'bilal' | 'amina' | 'yusuf' = 'bilal';
+      let activeNewsCat = 'All';
+      let selectedJuz: number | null = null;
+      let adminRevenueTotal = 284600000;
+      let adminClearedCount = 412;
+      let unreadNotifs = 3;
 
       const fmt = (n: number) => `UGX ${Math.round(n).toLocaleString('en-US')}`;
+      const fmtM = (n: number) => `UGX ${(n / 1000000).toFixed(2)}M`;
 
-      const calcFinance = (s: ScholarData) => {
+      // Toast helper
+      let toastTimer: number | undefined;
+      const showToast = (msg: string) => {
+        const el = document.getElementById('fpToast');
+        if (!el) return;
+        el.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#F2B830" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>${msg}</span>`;
+        el.classList.add('is-show');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => el.classList.remove('is-show'), 3600);
+      };
+
+      const calcFinance = (s: ScholarProfile) => {
         const lines: Array<[string, number]> = [...s.invoiceBase];
         if (s.buyoutAmount > 0 && s.buyoutOpted) {
           lines.push(['Optional Requirements Cash Buy-Out (Term 1 Circular)', s.buyoutAmount]);
+        }
+        if (s.siblingDiscount > 0) {
+          lines.push(['Multi-Child Sibling Family Discount (Loyalty Credit)', -s.siblingDiscount]);
         }
         const total = lines.reduce((sum, [, v]) => sum + v, 0);
         const paid = s.transactions.reduce((sum, t) => sum + t.amount, 0);
@@ -541,60 +815,205 @@ import BrandCrest from '../components/BrandCrest.astro';
         return { lines, total, paid, balance, pct, cleared };
       };
 
-      const render = () => {
-        const s = SCHOLARS[activeChildId];
-        const fin = calcFinance(s);
+      const buildSparklineSvg = (vals: number[], labels: string[]) => {
+        const max = Math.max(...vals, 100);
+        const min = Math.min(...vals, 0);
+        const span = Math.max(10, max - min);
+        const pts = vals.map((v, i) => {
+          const x = 36 + i * 95;
+          const y = 92 - ((v - min) / span) * 62;
+          return { x, y, v, l: labels[i] || '' };
+        });
+        const poly = pts.map((p) => `${p.x},${p.y}`).join(' ');
+        return `
+          <svg viewBox="0 0 360 122" style="width:100%;height:auto;display:block;">
+            <defs>
+              <linearGradient id="fpAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0B6E3B" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#0B6E3B" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="20" y1="96" x2="340" y2="96" stroke="#E2EAE5" stroke-width="1"/>
+            <polygon points="${pts[0].x},96 ${poly} ${pts[pts.length - 1].x},96" fill="url(#fpAreaGrad)"/>
+            <polyline points="${poly}" fill="none" stroke="#0B6E3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            ${pts.map((p) => `
+              <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#E57217" stroke="#fff" stroke-width="2"/>
+              <text x="${p.x}" y="${p.y - 11}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2E20">${p.v}${max <= 30 ? ' Juz' : '%'}</text>
+              <text x="${p.x}" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#52645B">${p.l}</text>
+            `).join('')}
+          </svg>
+        `;
+      };
 
-        // Scholar banner
+      const renderNotifs = () => {
+        const badge = document.getElementById('notifCount');
+        if (badge) {
+          badge.textContent = String(unreadNotifs);
+          badge.hidden = unreadNotifs === 0;
+        }
+        const list = document.getElementById('notifList');
+        if (list) {
+          list.innerHTML = newsItems.slice(0, 4).map((n) => `
+            <div class="fp-notif-item">
+              <strong>${n.title}</strong>
+              <span>${n.date} &middot; ${n.author}</span>
+            </div>
+          `).join('');
+        }
+      };
+
+      const renderParent = () => {
+        const s = scholars[activeChildId];
+        const fin = calcFinance(s);
+        const circ = 2 * Math.PI * 24;
+        const dashOffset = circ - (fin.pct / 100) * circ;
+
+        // Hero Banner
         const banner = document.getElementById('scholarBanner');
         if (banner) {
           banner.innerHTML = `
-            <div>
-              <span class="fp-banner-kicker">${s.wing} &middot; Student ID: ${s.studentNo} &middot; SchoolPay: ${s.schoolPay}</span>
-              <h1>${s.name}</h1>
-              <p>${s.classLabel} &middot; ${s.residency} &middot; <strong style="color:#F2B830">${s.house}</strong></p>
+            <div class="fp-hero-left">
+              <img src="${s.avatar}" alt="${s.name}" class="fp-hero-avatar" />
+              <div>
+                <div class="fp-hero-kicker">
+                  <span>${s.wing} &middot; ${s.studentNo}</span>
+                  <button type="button" class="fp-copy-code" id="copySpBtn" title="Copy SchoolPay Code">
+                    SchoolPay: <strong class="fp-num">${s.schoolPay}</strong> · Copy
+                  </button>
+                </div>
+                <h1>${s.name}</h1>
+                <p>${s.classLabel} &middot; ${s.residency} &middot; <strong style="color:#F2B830">${s.house}</strong></p>
+              </div>
             </div>
-            <div class="fp-banner-status ${fin.cleared ? 'is-ok' : 'is-warn'}">
-              <span>Reporting Clearance (50% Rule)</span>
-              <strong>${fin.cleared ? 'CLEARED ✔' : 'PENDING (' + fin.pct + '%)'}</strong>
+            <div class="fp-hero-ring-card">
+              <div class="fp-ring-wrap">
+                <svg viewBox="0 0 58 58">
+                  <circle class="fp-ring-bg" cx="29" cy="29" r="24"/>
+                  <circle class="fp-ring-fg" cx="29" cy="29" r="24" stroke="${fin.cleared ? '#5BF0A0' : '#F2B830'}" stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"/>
+                </svg>
+                <span class="fp-ring-pct fp-num">${fin.pct}%</span>
+              </div>
+              <div class="fp-hero-ring-meta ${fin.cleared ? 'is-ok' : 'is-warn'}">
+                <span>50% Reporting Rule</span>
+                <strong>${fin.cleared ? 'CLEARED ✔' : 'PENDING'}</strong>
+              </div>
             </div>
           `;
+          document.getElementById('copySpBtn')?.addEventListener('click', () => {
+            navigator.clipboard?.writeText(s.schoolPay).catch(() => {});
+            showToast(`Copied SchoolPay code ${s.schoolPay} for ${s.name}`);
+          });
         }
 
-        // Overview KPIs
+        // Sidebar Due Badge
+        const allCleared = Object.values(scholars).filter((ch) => !calcFinance(ch).cleared).length;
+        const finBadge = document.getElementById('navFinanceBadge');
+        if (finBadge) {
+          finBadge.textContent = allCleared > 0 ? `${allCleared} Pending` : 'Cleared';
+          finBadge.style.background = allCleared > 0 ? '#FFF2E6' : '#E5F5EC';
+          finBadge.style.color = allCleared > 0 ? '#C25305' : '#0B6E3B';
+        }
+        const appBadge = document.getElementById('navAppCount');
+        if (appBadge) appBadge.textContent = String(applications.length);
+
+        // Overview 4 KPIs
         const kpis = document.getElementById('overviewKpis');
         if (kpis) {
           kpis.innerHTML = `
-            <div class="fp-kpi"><span>Term 1 Fee Balance</span><strong>${fmt(fin.balance)}</strong><small>${fin.pct}% of ${fmt(fin.total)} paid</small></div>
-            <div class="fp-kpi"><span>Academic / Hifdh Standing</span><strong>${s.standing}</strong><small>Dual NCDC &amp; Islamic Wing</small></div>
-            <div class="fp-kpi"><span>Qur’an Memorization</span><strong>${s.juzDone} / 30 Juz</strong><small>Active Revision: Juz ${s.juzActive}</small></div>
-            <div class="fp-kpi"><span>Term 1 Attendance</span><strong>${s.attendance}</strong><small>Zero Unexcused Absences</small></div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">Term 1 Fee Balance</span><span class="fp-kpi-ico fp-kpi-ico--orange"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span></div>
+              <strong class="fp-num">${fmt(fin.balance)}</strong>
+              <small class="fp-num">${fin.pct}% of ${fmt(fin.total)} confirmed</small>
+            </div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">Academic Standing</span><span class="fp-kpi-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span></div>
+              <strong>${s.standing}</strong>
+              <small>Dual NCDC &amp; Islamic Wing</small>
+            </div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">Qur’an Hifdh</span><span class="fp-kpi-ico fp-kpi-ico--gold"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span></div>
+              <strong class="fp-num">${s.juzDone} / ${s.juzTarget} Juz</strong>
+              <small>Active Sabak: Juz ${s.juzActive}</small>
+            </div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">Attendance &amp; Health</span><span class="fp-kpi-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <strong class="fp-num">${s.attendance}% Present</strong>
+              <small>${s.health.sickbayStatus}</small>
+            </div>
           `;
         }
 
-        // Dual Report Card
+        // Today's Live Pulse
+        const pulse = document.getElementById('todayPulseList');
+        if (pulse) {
+          pulse.innerHTML = s.todayPulse.map((p) => `
+            <div class="fp-pulse-item">
+              <span class="fp-pulse-dot is-${p.tone}"></span>
+              <span class="fp-pulse-time fp-num">${p.time}</span>
+              <div class="fp-pulse-body"><strong>${p.label}</strong><span>${p.meta}</span></div>
+            </div>
+          `).join('');
+        }
+
+        // Pinned latest news on overview
+        const pinned = document.getElementById('overviewPinnedNews');
+        if (pinned && newsItems[0]) {
+          const n = newsItems[0];
+          pinned.innerHTML = `
+            <div class="fp-news-card ${n.isNew ? 'is-new' : ''}" style="margin-bottom:0;">
+              <div class="fp-news-meta"><span class="fp-chip fp-chip--gold">${n.category}</span><span>${n.date}</span></div>
+              <h4 style="font-size:14px;">${n.title}</h4>
+              <p style="font-size:12.6px;margin:0;">${n.summary.slice(0, 145)}…</p>
+            </div>
+          `;
+        }
+
+        // Dual Academics & Trend Chart & Homework
         const repSub = document.getElementById('reportSubtitle');
-        if (repSub) repSub.textContent = `${s.name} · ${s.classLabel} · Term 1 2027 Mid-Term Continuous Assessment`;
+        if (repSub) repSub.textContent = `${s.name} · ${s.classLabel} · Term 1 2027 Continuous Assessment`;
         const repTables = document.getElementById('reportTables');
         if (repTables) {
           const buildTbl = (title: string, rows: Array<[string, number, string]>) => `
             <div class="fp-table-wrap">
-              <h4 style="margin:0 0 10px;color:#0F2E20;">${title}</h4>
+              <h4 style="margin:0 0 10px;color:#0F2E20;font-size:14px;">${title}</h4>
               <table class="fp-table">
-                <thead><tr><th>Subject</th><th>Mark</th><th>Grade</th></tr></thead>
-                <tbody>${rows.map(([sub, m, g]) => `<tr><td>${sub}</td><td><strong>${m}%</strong></td><td><span class="fp-grade">${g}</span></td></tr>`).join('')}</tbody>
+                <thead><tr><th>Subject</th><th>Mastery</th><th style="text-align:right">Score</th><th>Grade</th></tr></thead>
+                <tbody>${rows.map(([sub, m, g]) => `
+                  <tr>
+                    <td>${sub}</td>
+                    <td><div class="fp-bar-track"><div class="fp-bar-fill" style="width:${m}%"></div></div></td>
+                    <td style="text-align:right" class="fp-num"><strong>${m}%</strong></td>
+                    <td><span class="fp-grade">${g}</span></td>
+                  </tr>
+                `).join('')}</tbody>
               </table>
             </div>`;
           repTables.innerHTML = buildTbl('NCDC National Secular Track', s.secular) + buildTbl('Islamic Theology & Arabic Track', s.theology);
         }
         const repRem = document.getElementById('reportRemarks');
         if (repRem) {
-          repRem.innerHTML = `<p><strong>Class Teacher Remark:</strong> ${s.teacherRemark}</p><p style="margin-bottom:0;"><strong>Headteacher Remark:</strong> ${s.headRemark}</p>`;
+          repRem.innerHTML = `<p style="margin:0 0 6px;"><strong>Class Teacher Remark:</strong> ${s.teacherRemark}</p><p style="margin:0;"><strong>Headteacher Remark:</strong> ${s.headRemark}</p>`;
+        }
+        const trendWrap = document.getElementById('trendChartWrap');
+        if (trendWrap) trendWrap.innerHTML = buildSparklineSvg(s.aggregateTrend, s.trendLabels);
+
+        const hwList = document.getElementById('homeworkList');
+        if (hwList) {
+          hwList.innerHTML = s.homework.map((h) => `
+            <div class="fp-pulse-item" style="margin-bottom:9px;justify-content:space-between;align-items:center;">
+              <div>
+                <strong style="font-size:13.5px;display:block;">${h.subject}</strong>
+                <span style="font-size:12.5px;color:#52645B;">${h.task}</span>
+                <small style="display:block;font-size:11px;color:#7B8C83;margin-top:2px;">Due: ${h.due}</small>
+              </div>
+              <span class="fp-chip ${h.status === 'Due Soon' ? 'fp-chip--warn' : 'fp-chip--green'}">${h.status}</span>
+            </div>
+          `).join('');
         }
 
-        // Tahfeedh 30-Juz Grid & Mutuun
+        // Tahfeedh 30-Juz Interactive Grid & Sabak Log
         const hBadge = document.getElementById('hifdhBadge');
-        if (hBadge) hBadge.textContent = `${s.juzDone} of 30 Juz Completed`;
+        if (hBadge) hBadge.textContent = `${s.juzDone} of 30 Juz Verified`;
         const hSum = document.getElementById('hifdhSummary');
         if (hSum) hSum.textContent = s.hifdhNote;
         const jGrid = document.getElementById('juzGrid');
@@ -602,8 +1021,24 @@ import BrandCrest from '../components/BrandCrest.astro';
           jGrid.innerHTML = Array.from({ length: 30 }, (_, idx) => {
             const j = idx + 1;
             const cls = j <= s.juzDone ? 'is-done' : j === s.juzActive ? 'is-now' : '';
-            return `<div class="fp-juz-cell ${cls}">Juz ${j}</div>`;
+            return `<button type="button" class="fp-juz-cell ${cls}" data-juz="${j}">Juz ${j}</button>`;
           }).join('');
+          jGrid.querySelectorAll<HTMLButtonElement>('[data-juz]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              selectedJuz = Number(btn.dataset.juz);
+              renderJuzDetail(s);
+            });
+          });
+        }
+        selectedJuz = s.juzActive;
+        renderJuzDetail(s);
+
+        const sabakTbl = document.getElementById('sabakTable');
+        if (sabakTbl) {
+          sabakTbl.innerHTML = `
+            <thead><tr><th>Session</th><th>New Sabak</th><th>Manzil Revision</th><th>Ustadh Rating</th></tr></thead>
+            <tbody>${s.sabakLog.map((l) => `<tr><td><strong>${l.day}</strong></td><td>${l.sabak}</td><td>${l.manzil}</td><td><span class="fp-grade">${l.rating}</span></td></tr>`).join('')}</tbody>
+          `;
         }
         const mList = document.getElementById('mutuunList');
         if (mList) {
@@ -611,14 +1046,30 @@ import BrandCrest from '../components/BrandCrest.astro';
             <div class="fp-mutuun-row">
               <div>
                 <div class="fp-ar" lang="ar" dir="rtl">${m.ar}</div>
-                <strong>${m.en}</strong>
+                <strong style="font-size:13.5px;">${m.en}</strong>
               </div>
-              <span class="fp-chip ${m.status.includes('✔') ? 'fp-chip--green' : ''}">${m.status}</span>
+              <span class="fp-chip ${m.mastered ? 'fp-chip--green' : 'fp-chip--gold'}">${m.status}</span>
             </div>
           `).join('');
         }
 
-        // Finance Panel
+        // Household Consolidated Finance Summary Bar
+        const hStrip = document.getElementById('householdFeeStrip');
+        if (hStrip) {
+          const allFin = Object.values(scholars).map(calcFinance);
+          const hhTotal = allFin.reduce((a, b) => a + b.total, 0);
+          const hhPaid = allFin.reduce((a, b) => a + b.paid, 0);
+          const hhBal = allFin.reduce((a, b) => a + b.balance, 0);
+          const hhSavings = Object.values(scholars).reduce((a, b) => a + b.siblingDiscount, 0);
+          hStrip.innerHTML = `
+            <div><span>Household Consolidated Billed (3 Scholars)</span><strong class="fp-num">${fmt(hhTotal)}</strong></div>
+            <div><span>Total Confirmed Payments</span><strong class="fp-num" style="color:#67F3A8;">${fmt(hhPaid)}</strong></div>
+            <div><span>Combined Balance Remaining</span><strong class="fp-num" style="color:#FFD166;">${fmt(hhBal)}</strong></div>
+            <div><span>Multi-Child Sibling Savings</span><strong class="fp-num">${fmt(hhSavings)} Saved</strong></div>
+          `;
+        }
+
+        // Selected Child Finance Panel
         const spEl = document.getElementById('finSchoolPayCode');
         if (spEl) spEl.textContent = s.schoolPay;
         const buyoutCb = document.getElementById('buyoutToggle') as HTMLInputElement | null;
@@ -636,10 +1087,10 @@ import BrandCrest from '../components/BrandCrest.astro';
           invTbl.innerHTML = `
             <thead><tr><th>Term 1 2027 Fee Item</th><th style="text-align:right">Amount</th></tr></thead>
             <tbody>
-              ${fin.lines.map(([l, v]) => `<tr><td>${l}</td><td style="text-align:right">${fmt(v)}</td></tr>`).join('')}
-              <tr class="fp-row-total"><td><strong>Total Term 1 Billed</strong></td><td style="text-align:right"><strong>${fmt(fin.total)}</strong></td></tr>
-              <tr><td>Total Confirmed Payments</td><td style="text-align:right;color:#0B6E3B;"><strong>− ${fmt(fin.paid)}</strong></td></tr>
-              <tr class="fp-row-bal"><td><strong>Outstanding Balance</strong></td><td style="text-align:right"><strong>${fmt(fin.balance)}</strong></td></tr>
+              ${fin.lines.map(([l, v]) => `<tr><td>${l}</td><td style="text-align:right;${v < 0 ? 'color:#0B6E3B;font-weight:700;' : ''}" class="fp-num">${v < 0 ? '− ' + fmt(Math.abs(v)) : fmt(v)}</td></tr>`).join('')}
+              <tr class="fp-row-total"><td><strong>Net Term 1 Billed</strong></td><td style="text-align:right" class="fp-num"><strong>${fmt(fin.total)}</strong></td></tr>
+              <tr><td>Total Confirmed Payments</td><td style="text-align:right;color:#0B6E3B;" class="fp-num"><strong>− ${fmt(fin.paid)}</strong></td></tr>
+              <tr class="fp-row-bal"><td><strong>Outstanding Balance</strong></td><td style="text-align:right" class="fp-num"><strong>${fmt(fin.balance)}</strong></td></tr>
             </tbody>
           `;
         }
@@ -653,23 +1104,257 @@ import BrandCrest from '../components/BrandCrest.astro';
         const txTbl = document.getElementById('txTable');
         if (txTbl) {
           txTbl.innerHTML = `
-            <thead><tr><th>Date</th><th>Receipt No.</th><th>Channel</th><th>Ref</th><th style="text-align:right">Amount</th></tr></thead>
+            <thead><tr><th>Date</th><th>Receipt No.</th><th>Category</th><th>Channel</th><th>Ref</th><th style="text-align:right">Amount</th></tr></thead>
             <tbody>
-              ${s.transactions.map((t) => `<tr><td>${t.date}</td><td><strong>${t.receipt}</strong></td><td>${t.rail}</td><td><code>${t.ref}</code></td><td style="text-align:right;color:#0B6E3B;"><strong>${fmt(t.amount)}</strong></td></tr>`).join('')}
+              ${s.transactions.map((t) => `<tr><td>${t.date}</td><td><strong>${t.receipt}</strong></td><td><span class="fp-chip">${t.category}</span></td><td>${t.rail}</td><td><code>${t.ref}</code></td><td style="text-align:right;color:#0B6E3B;" class="fp-num"><strong>${fmt(t.amount)}</strong></td></tr>`).join('')}
             </tbody>
           `;
         }
 
-        // Welfare & Attendance
+        // Health & Welfare
+        const hChip = document.getElementById('healthStatusChip');
+        if (hChip) hChip.textContent = s.health.sickbayStatus;
+        const hGrid = document.getElementById('healthGrid');
+        if (hGrid) {
+          hGrid.innerHTML = `
+            <div class="fp-health-stat"><span>Blood Group</span><strong>${s.health.bloodGroup}</strong></div>
+            <div class="fp-health-stat"><span>Allergies / Diet</span><strong>${s.health.allergies}</strong></div>
+            <div class="fp-health-stat"><span>Immunization</span><strong>${s.health.immunization}</strong></div>
+            <div class="fp-health-stat"><span>Last Checkup</span><strong>${s.health.lastCheckup}</strong></div>
+          `;
+        }
+        const nBox = document.getElementById('nurseNoteBox');
+        if (nBox) nBox.innerHTML = `<strong>Campus Nurse Note:</strong> ${s.health.nurseNote}`;
+        const hvTbl = document.getElementById('healthVisitsTable');
+        if (hvTbl) {
+          hvTbl.innerHTML = `
+            <thead><tr><th>Date</th><th>Sickbay Log</th><th>Action Taken</th></tr></thead>
+            <tbody>${s.health.visits.map((v) => `<tr><td><strong>${v.date}</strong></td><td>${v.reason}</td><td>${v.action}</td></tr>`).join('')}</tbody>
+          `;
+        }
         const attChip = document.getElementById('attRateChip');
-        if (attChip) attChip.textContent = `${s.attendance} Present`;
+        if (attChip) attChip.textContent = `${s.attendance}% Present`;
         const wList = document.getElementById('welfareList');
         if (wList) {
-          wList.innerHTML = s.welfare.map(([dt, txt]) => `<li><strong>${dt}</strong><span>${txt}</span></li>`).join('');
+          wList.innerHTML = s.welfare.map((w) => `
+            <div class="fp-pulse-item">
+              <span class="fp-pulse-dot is-green"></span>
+              <span class="fp-pulse-time">${w.time}</span>
+              <div class="fp-pulse-body"><strong>${w.tag}</strong><span>${w.detail}</span></div>
+            </div>
+          `).join('');
+        }
+
+        // Applications Table
+        const appTbl = document.getElementById('applicationsTable');
+        if (appTbl) {
+          appTbl.innerHTML = `
+            <thead><tr><th>Ref ID</th><th>Learner</th><th>Programme</th><th>Residency</th><th>Discount / Aid Track</th><th>Progress</th><th>Status</th></tr></thead>
+            <tbody>${applications.map((a) => `
+              <tr>
+                <td><code>${a.id}</code></td>
+                <td><strong>${a.learnerName}</strong></td>
+                <td>${a.programme}</td>
+                <td>${a.residency}</td>
+                <td>${a.aidTrack}</td>
+                <td class="fp-num">${a.stepsDone} / ${a.stepsTotal} Steps</td>
+                <td><span class="fp-chip ${a.status.includes('Offer') ? 'fp-chip--green' : a.status.includes('Submitted') ? 'fp-chip--gold' : 'fp-chip--warn'}">${a.status}</span></td>
+              </tr>
+            `).join('')}</tbody>
+          `;
+        }
+
+        // News, Events & Messaging
+        const nFeed = document.getElementById('newsFeedList');
+        if (nFeed) {
+          const filtered = activeNewsCat === 'All' ? newsItems : newsItems.filter((n) => n.category === activeNewsCat);
+          nFeed.innerHTML = filtered.map((n) => `
+            <article class="fp-news-card ${n.isNew ? 'is-new' : ''}">
+              <div class="fp-news-meta">
+                <span class="fp-chip ${n.isNew ? 'fp-chip--warn' : 'fp-chip--gold'}">${n.isNew ? 'NEW · ' : ''}${n.category}</span>
+                <span>${n.date}</span>
+              </div>
+              <h4>${n.title}</h4>
+              <p>${n.summary}</p>
+              <div class="fp-news-meta"><strong>${n.author}</strong></div>
+            </article>
+          `).join('');
+        }
+
+        const evList = document.getElementById('eventsRsvpList');
+        if (evList) {
+          evList.innerHTML = events.map((ev) => `
+            <div class="fp-event-card">
+              <div>
+                <span class="fp-chip fp-chip--gold" style="margin-bottom:5px;">${ev.date} &middot; ${ev.time}</span>
+                <strong style="display:block;font-size:14.5px;color:#0F2E20;">${ev.title}</strong>
+                <span style="font-size:12.5px;color:#52645B;">${ev.location}</span>
+              </div>
+              <button type="button" class="fp-btn ${ev.rsvped ? 'fp-btn--forest' : 'fp-btn--outline'} fp-btn--sm" data-rsvp-id="${ev.id}">
+                ${ev.rsvped ? 'RSVP Confirmed ✔' : 'Confirm Attendance'}
+              </button>
+            </div>
+          `).join('');
+          evList.querySelectorAll<HTMLButtonElement>('[data-rsvp-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = events.find((x) => x.id === btn.dataset.rsvpId);
+              if (target) {
+                target.rsvped = !target.rsvped;
+                renderParent();
+                showToast(target.rsvped ? `RSVP confirmed for ${target.title}` : `RSVP cancelled for ${target.title}`);
+              }
+            });
+          });
+        }
+
+        const chatBox = document.getElementById('chatMessages');
+        if (chatBox) {
+          chatBox.innerHTML = messages.map((m) => `
+            <div class="fp-msg ${m.fromParent ? 'is-parent' : ''}">
+              <div class="fp-msg-meta"><span>${m.sender} (${m.role})</span><span>${m.time}</span></div>
+              <div>${m.text}</div>
+            </div>
+          `).join('');
+        }
+
+        renderNotifs();
+      };
+
+      const renderJuzDetail = (s: ScholarProfile) => {
+        const box = document.getElementById('juzDetailBox');
+        if (!box || !selectedJuz) return;
+        if (selectedJuz <= s.juzDone) {
+          box.innerHTML = `<strong>Juz ${selectedJuz} — Memorized &amp; Verified ✔</strong> &middot; Passed Senior Ustadh Manzil audit with Tajweed fluency (&ge;95% retention score).`;
+        } else if (selectedJuz === s.juzActive) {
+          box.innerHTML = `<strong>Juz ${selectedJuz} — Active Sabak &amp; Daily Revision</strong> &middot; Currently memorizing daily after Subhi prayer; scheduled for Ustadh full-Juz sign-off next Friday.`;
+        } else {
+          box.innerHTML = `<strong>Juz ${selectedJuz} — Upcoming Milestone</strong> &middot; Queued on ${s.shortName}’s personalized 2027 Hifdh roadmap.`;
         }
       };
 
+      const renderAdmin = () => {
+        const targetRev = 348000000;
+        const revPct = ((adminRevenueTotal / targetRev) * 100).toFixed(1);
+        const pendingApps = adminQueue.filter((q) => q.status === 'Pending Review').length;
+
+        const aKpis = document.getElementById('adminKpis');
+        if (aKpis) {
+          aKpis.innerHTML = `
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">Term 1 Revenue Collected</span><span class="fp-kpi-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div>
+              <strong class="fp-num">${fmtM(adminRevenueTotal)}</strong>
+              <small class="fp-num">${revPct}% of UGX 348.0M Term 1 Target</small>
+            </div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">50% Opening-Day Clearance</span><span class="fp-kpi-ico fp-kpi-ico--gold"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+              <strong class="fp-num">${adminClearedCount} / 468 Pupils</strong>
+              <small class="fp-num">${Math.round((adminClearedCount / 468) * 100)}% Gate-Cleared via Digital Rails</small>
+            </div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">2027 Admissions &amp; Merit Queue</span><span class="fp-kpi-ico fp-kpi-ico--orange"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/></svg></span></div>
+              <strong class="fp-num">${pendingApps} Pending Review</strong>
+              <small>Includes Academic, Hifdh &amp; Need-Based</small>
+            </div>
+            <div class="fp-kpi">
+              <div class="fp-kpi-top"><span class="fp-kpi-label">Campus Attendance &amp; Sickbay</span><span class="fp-kpi-ico"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></div>
+              <strong class="fp-num">98.4% Present</strong>
+              <small>2 Routine Sickbay Checks · 0 Emergencies</small>
+            </div>
+          `;
+        }
+
+        const qBadge = document.getElementById('adminQueueBadge');
+        if (qBadge) qBadge.textContent = `${pendingApps} Pending`;
+
+        const qTbl = document.getElementById('adminQueueTable');
+        if (qTbl) {
+          qTbl.innerHTML = `
+            <thead><tr><th>Ref</th><th>Applicant</th><th>Guardian</th><th>Wing</th><th>Merit / Aid Track</th><th>Screening</th><th>Status</th><th>Decision</th></tr></thead>
+            <tbody>${adminQueue.map((q) => `
+              <tr>
+                <td><code>${q.id}</code></td>
+                <td><strong>${q.learner}</strong></td>
+                <td>${q.parent}</td>
+                <td>${q.classTarget}</td>
+                <td>${q.track}</td>
+                <td><strong>${q.score}</strong></td>
+                <td><span class="fp-chip ${q.status.includes('Approved') ? 'fp-chip--green' : 'fp-chip--warn'}">${q.status}</span></td>
+                <td>${q.status === 'Pending Review' ? `<button type="button" class="fp-btn fp-btn--primary fp-btn--sm" data-approve-id="${q.id}">Approve Offer</button>` : '<span style="color:#0B6E3B;font-weight:700;font-size:12px;">Offer Sent ✔</span>'}</td>
+              </tr>
+            `).join('')}</tbody>
+          `;
+          qTbl.querySelectorAll<HTMLButtonElement>('[data-approve-id]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const row = adminQueue.find((x) => x.id === btn.dataset.approveId);
+              if (row) {
+                row.status = 'Approved · Offer Issued';
+                const matchingApp = applications.find((a) => a.id === row.id);
+                if (matchingApp) matchingApp.status = 'Offer Issued ✔';
+                renderAdmin();
+                renderParent();
+                showToast(`Official Offer issued for ${row.learner} — Parent Portal synced!`);
+              }
+            });
+          });
+        }
+
+        // Combined Live Bursar Transaction Stream
+        const allTx = Object.values(scholars).flatMap((sc) => sc.transactions.map((t) => ({ ...t, scholar: sc.name, studentNo: sc.studentNo })));
+        const aTxTbl = document.getElementById('adminTxTable');
+        if (aTxTbl) {
+          aTxTbl.innerHTML = `
+            <thead><tr><th>Date</th><th>Receipt</th><th>Scholar</th><th>Channel</th><th>Ref</th><th style="text-align:right">Amount</th><th>Sync</th></tr></thead>
+            <tbody>${allTx.map((t) => `
+              <tr>
+                <td>${t.date}</td>
+                <td><strong>${t.receipt}</strong></td>
+                <td>${t.scholar} <small style="color:#52645B;">(${t.studentNo})</small></td>
+                <td>${t.rail}</td>
+                <td><code>${t.ref}</code></td>
+                <td style="text-align:right;color:#0B6E3B;" class="fp-num"><strong>${fmt(t.amount)}</strong></td>
+                <td><span class="fp-chip fp-chip--green">Reconciled ✔</span></td>
+              </tr>
+            `).join('')}</tbody>
+          `;
+        }
+      };
+
+      const switchRole = (role: 'parent' | 'admin') => {
+        activeRole = role;
+        const pWrap = document.getElementById('parentWorkspace');
+        const aWrap = document.getElementById('adminWorkspace');
+        const cStrip = document.getElementById('childStrip');
+        const mBar = document.getElementById('mobileBar');
+        if (pWrap) pWrap.hidden = role !== 'parent';
+        if (aWrap) aWrap.hidden = role !== 'admin';
+        if (cStrip) cStrip.hidden = role !== 'parent';
+        if (mBar) mBar.style.display = role === 'parent' ? '' : 'none';
+
+        document.querySelectorAll<HTMLButtonElement>('[data-role]').forEach((b) => {
+          const act = b.dataset.role === role;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-selected', act ? 'true' : 'false');
+        });
+
+        const av = document.getElementById('topAvatar');
+        const nm = document.getElementById('topUserName');
+        const sb = document.getElementById('topUserSub');
+        if (role === 'admin') {
+          if (av) av.textContent = 'LN';
+          if (nm) nm.textContent = 'Ustadh Luqman S. Ngobi';
+          if (sb) sb.textContent = 'Principal & Bursar Command';
+          renderAdmin();
+        } else {
+          if (av) av.textContent = 'IS';
+          if (nm) nm.textContent = 'Hajji Ibrahim Ssemakula';
+          if (sb) sb.textContent = 'Household: JIS-FAM-0412';
+          renderParent();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
       const switchTab = (tab: string) => {
+        if (activeRole !== 'parent') switchRole('parent');
         document.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => {
           const act = p.dataset.panel === tab;
           p.hidden = !act;
@@ -681,15 +1366,20 @@ import BrandCrest from '../components/BrandCrest.astro';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
+      // Event Bindings
+      document.querySelectorAll<HTMLButtonElement>('[data-role]').forEach((btn) => {
+        btn.addEventListener('click', () => switchRole((btn.dataset.role as 'parent' | 'admin') || 'parent'));
+      });
+
       document.querySelectorAll<HTMLButtonElement>('[data-child]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          activeChildId = btn.dataset.child || 'bilal';
+          activeChildId = (btn.dataset.child as 'bilal' | 'amina' | 'yusuf') || 'bilal';
           document.querySelectorAll<HTMLButtonElement>('[data-child]').forEach((b) => b.classList.toggle('is-active', b === btn));
           const rct = document.getElementById('liveReceiptBox');
           if (rct) rct.hidden = true;
           const qr = document.getElementById('qrPassOut');
           if (qr) qr.hidden = true;
-          render();
+          renderParent();
         });
       });
 
@@ -700,15 +1390,37 @@ import BrandCrest from '../components/BrandCrest.astro';
         btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab || 'overview'));
       });
 
-      document.getElementById('buyoutToggle')?.addEventListener('change', (e) => {
-        const s = SCHOLARS[activeChildId];
-        s.buyoutOpted = (e.target as HTMLInputElement).checked;
-        render();
+      // Notification bell popover
+      const notifBtn = document.getElementById('notifBtn');
+      const notifPop = document.getElementById('notifPop');
+      notifBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!notifPop) return;
+        const willShow = notifPop.hidden;
+        notifPop.hidden = !willShow;
+        notifBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+      });
+      document.getElementById('markReadBtn')?.addEventListener('click', () => {
+        unreadNotifs = 0;
+        renderNotifs();
+        if (notifPop) notifPop.hidden = true;
+      });
+      document.addEventListener('click', (e) => {
+        if (notifPop && !notifPop.hidden && !(e.target as HTMLElement)?.closest('.fp-notif-wrap')) {
+          notifPop.hidden = true;
+        }
       });
 
+      // Buy-out toggle
+      document.getElementById('buyoutToggle')?.addEventListener('change', (e) => {
+        scholars[activeChildId].buyoutOpted = (e.target as HTMLInputElement).checked;
+        renderParent();
+      });
+
+      // Quick payment buttons
       document.querySelectorAll<HTMLButtonElement>('[data-quick-amt]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const s = SCHOLARS[activeChildId];
+          const s = scholars[activeChildId];
           const fin = calcFinance(s);
           const input = document.getElementById('payAmount') as HTMLInputElement | null;
           if (!input) return;
@@ -721,35 +1433,45 @@ import BrandCrest from '../components/BrandCrest.astro';
         });
       });
 
+      // Payment simulator (syncs to Admin revenue & clearance count!)
       document.getElementById('simPayForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const s = SCHOLARS[activeChildId];
+        const s = scholars[activeChildId];
+        const wasCleared = calcFinance(s).cleared;
         const rail = (document.getElementById('payRail') as HTMLSelectElement).value;
+        const category = (document.getElementById('payCategory') as HTMLSelectElement).value as 'Tuition' | 'Uniform & Store' | 'Exam Fee' | 'Van Transport';
         const amt = Math.max(10000, Number((document.getElementById('payAmount') as HTMLInputElement).value || 0));
         const rctNo = `JIS-RCT-2027-${Math.floor(1000 + Math.random() * 9000)}`;
         const refNo = `SIM-${Math.floor(1000000 + Math.random() * 9000000)}`;
-        s.transactions.unshift({ date: 'Today (Simulated)', ref: refNo, rail, amount: amt, receipt: rctNo });
-        render();
-        const fin = calcFinance(s);
+        s.transactions.unshift({ date: 'Today (Live)', ref: refNo, rail, category, amount: amt, receipt: rctNo });
+        adminRevenueTotal += amt;
+        const nowFin = calcFinance(s);
+        if (!wasCleared && nowFin.cleared) adminClearedCount += 1;
+
+        renderParent();
+        renderAdmin();
+
         const rct = document.getElementById('liveReceiptBox');
         if (rct) {
           rct.hidden = false;
           rct.innerHTML = `
             <div class="fp-rct-head">
-              <strong>OFFICIAL DIGITAL RECEIPT · ${rctNo}</strong>
+              <strong>OFFICIAL DIGITAL RECEIPT &middot; ${rctNo}</strong>
               <span>PAID ✔</span>
             </div>
             <p><strong>Scholar:</strong> ${s.name} (${s.studentNo})</p>
             <p><strong>Channel:</strong> ${rail} &middot; Ref: <code>${refNo}</code></p>
-            <p><strong>Amount Credited:</strong> ${fmt(amt)} &middot; <strong>New Balance:</strong> ${fmt(fin.balance)} (${fin.pct}%)</p>
-            <button type="button" class="fp-btn fp-btn--outline" style="margin-top:8px;" onclick="window.print()">Print Stamped Receipt</button>
+            <p class="fp-num"><strong>Amount Credited:</strong> ${fmt(amt)} &middot; <strong>New Balance:</strong> ${fmt(nowFin.balance)} (${nowFin.pct}%)</p>
+            <button type="button" class="fp-btn fp-btn--outline fp-btn--sm" style="margin-top:8px;" onclick="window.print()">Print Stamped Receipt</button>
           `;
         }
+        showToast(`Payment ${fmt(amt)} confirmed (${rctNo}) & synced to Bursar Ledger!`);
       });
 
+      // QR Gate Pass generator
       document.getElementById('qrPassForm')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const s = SCHOLARS[activeChildId];
+        const s = scholars[activeChildId];
         const vName = (document.getElementById('visName') as HTMLInputElement).value;
         const vNin = (document.getElementById('visNin') as HTMLInputElement).value;
         const passCode = `JIS-VD-2027-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -757,237 +1479,131 @@ import BrandCrest from '../components/BrandCrest.astro';
         if (out) {
           out.hidden = false;
           out.innerHTML = `
-            <div class="fp-qr-svg" aria-hidden="true">
-              <svg viewBox="0 0 84 84" width="84" height="84">
+            <div style="background:#fff;padding:6px;border-radius:6px;border:1px solid #D5E0D9;">
+              <svg viewBox="0 0 84 84" width="84" height="84" aria-label="Visitation QR Code">
                 <rect width="84" height="84" fill="#fff"/>
-                <rect x="6" y="6" width="22" height="22" fill="none" stroke="#0F2E20" stroke-width="5"/><rect x="13" y="13" width="8" height="8" fill="#0F2E20"/>
-                <rect x="56" y="6" width="22" height="22" fill="none" stroke="#0F2E20" stroke-width="5"/><rect x="63" y="13" width="8" height="8" fill="#0F2E20"/>
-                <rect x="6" y="56" width="22" height="22" fill="none" stroke="#0F2E20" stroke-width="5"/><rect x="13" y="63" width="8" height="8" fill="#0F2E20"/>
-                <rect x="35" y="12" width="6" height="6" fill="#0F2E20"/><rect x="44" y="18" width="6" height="6" fill="#E57217"/>
-                <rect x="34" y="34" width="16" height="16" fill="#0F2E20"/><rect x="39" y="39" width="6" height="6" fill="#F2B830"/>
-                <rect x="58" y="38" width="8" height="8" fill="#0F2E20"/><rect x="68" y="54" width="10" height="10" fill="#0F2E20"/>
-                <rect x="40" y="60" width="12" height="8" fill="#0F2E20"/><rect x="58" y="68" width="14" height="8" fill="#E57217"/>
+                <rect x="6" y="6" width="22" height="22" fill="#0F2E20"/><rect x="10" y="10" width="14" height="14" fill="#fff"/><rect x="13" y="13" width="8" height="8" fill="#0F2E20"/>
+                <rect x="56" y="6" width="22" height="22" fill="#0F2E20"/><rect x="60" y="10" width="14" height="14" fill="#fff"/><rect x="63" y="13" width="8" height="8" fill="#0F2E20"/>
+                <rect x="6" y="56" width="22" height="22" fill="#0F2E20"/><rect x="10" y="60" width="14" height="14" fill="#fff"/><rect x="13" y="63" width="8" height="8" fill="#0F2E20"/>
+                <rect x="34" y="10" width="8" height="8" fill="#0B6E3B"/><rect x="34" y="24" width="14" height="8" fill="#0F2E20"/>
+                <rect x="10" y="36" width="14" height="8" fill="#0F2E20"/><rect x="30" y="38" width="16" height="16" fill="#E57217"/>
+                <rect x="34" y="42" width="8" height="8" fill="#fff"/><rect x="52" y="36" width="10" height="10" fill="#0F2E20"/>
+                <rect x="68" y="36" width="10" height="14" fill="#0B6E3B"/><rect x="36" y="60" width="12" height="18" fill="#0F2E20"/>
+                <rect x="54" y="56" width="10" height="10" fill="#E57217"/><rect x="68" y="60" width="10" height="18" fill="#0F2E20"/>
               </svg>
             </div>
             <div>
-              <span class="fp-chip fp-chip--green">AUTHORIZED GATE PASS · ${passCode}</span>
-              <h4 style="margin:6px 0 4px;">${vName}</h4>
-              <p style="margin:0 0 4px;font-size:13px;">NIN/ID: <strong>${vNin}</strong> &middot; Visiting: <strong>${s.name}</strong></p>
-              <p style="margin:0;font-size:12.5px;color:#4D5C55;">Valid: Saturday, 27 March 2027 (09:00 AM – 04:30 PM) · Nsaggu Main Gate</p>
+              <span class="fp-chip fp-chip--green" style="margin-bottom:6px;">AUTHORIZED GATE PASS &middot; ${passCode}</span>
+              <strong style="display:block;font-size:15px;color:#0F2E20;">${vName}</strong>
+              <p style="margin:3px 0;font-size:12.5px;color:#3D4E45;">NIN/ID: <strong>${vNin}</strong> &middot; Visiting: <strong>${s.name}</strong></p>
+              <p style="margin:0;font-size:12px;color:#52645B;">Valid: Saturday, 27 March 2027 (09:00 AM – 04:30 PM) &middot; Nsaggu Main Gate</p>
             </div>
           `;
         }
+        showToast(`Visitation QR Pass ${passCode} ready for Nsaggu Main Gate!`);
       });
 
-      render();
+      // New Child Admissions Wizard Submission (Syncs live to Admin Review Queue!)
+      document.getElementById('newChildForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const form = e.currentTarget as HTMLFormElement;
+        const learner = (document.getElementById('ncName') as HTMLInputElement).value.trim();
+        const prog = (document.getElementById('ncProg') as HTMLSelectElement).value;
+        const res = (document.getElementById('ncRes') as HTMLSelectElement).value;
+        const aid = (document.getElementById('ncAid') as HTMLSelectElement).value;
+        const interview = (document.getElementById('ncInterview') as HTMLInputElement).value || '14 Jan 2027';
+        const appId = `APP-2027-${Math.floor(1000 + Math.random() * 8999)}`;
+
+        applications.unshift({
+          id: appId,
+          learnerName: learner,
+          year: '2027 (Term 1)',
+          programme: prog,
+          residency: res,
+          status: 'Submitted · Screening',
+          stepsDone: 4,
+          stepsTotal: 4,
+          screeningDate: interview,
+          aidTrack: aid,
+        });
+
+        adminQueue.unshift({
+          id: appId,
+          learner,
+          parent: 'Hajji Ibrahim Ssemakula',
+          classTarget: prog,
+          track: aid,
+          score: `Booked ${interview}`,
+          status: 'Pending Review',
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-wiz-ind]').forEach((b) => {
+          b.classList.remove('is-now');
+          b.classList.add('is-done');
+        });
+        form.reset();
+        renderParent();
+        renderAdmin();
+        showToast(`Application ${appId} submitted for ${learner} — visible in Administrator Queue!`);
+      });
+
+      // News category filter
+      document.querySelectorAll<HTMLButtonElement>('[data-news-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeNewsCat = btn.dataset.newsCat || 'All';
+          document.querySelectorAll<HTMLButtonElement>('[data-news-cat]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderParent();
+        });
+      });
+
+      // Direct Parent-Teacher Messaging
+      document.getElementById('chatForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desk = (document.getElementById('msgRecipient') as HTMLSelectElement).value;
+        const txtEl = document.getElementById('msgText') as HTMLTextAreaElement;
+        const text = txtEl.value.trim();
+        if (!text) return;
+        messages.push({
+          id: `m-${Date.now()}`,
+          sender: 'Hajji Ibrahim Ssemakula',
+          role: `To: ${desk}`,
+          time: 'Just now',
+          text,
+          fromParent: true,
+        });
+        txtEl.value = '';
+        renderParent();
+        const box = document.getElementById('chatMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+        showToast(`Message delivered to ${desk}`);
+      });
+
+      // Admin Broadcast Publisher (Injects live into Parent News Feed + Bell!)
+      document.getElementById('adminBroadcastForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cat = (document.getElementById('bcTarget') as HTMLSelectElement).value as 'Circular' | 'Event' | 'Academic' | 'Ramadhan';
+        const titleEl = document.getElementById('bcTitle') as HTMLInputElement;
+        const bodyEl = document.getElementById('bcBody') as HTMLTextAreaElement;
+        newsItems.unshift({
+          id: `bc-${Date.now()}`,
+          category: cat,
+          date: 'Just Now (Live Broadcast)',
+          title: titleEl.value.trim(),
+          summary: bodyEl.value.trim(),
+          author: 'Principal Ustadh Luqman Swaleh Ngobi',
+          isNew: true,
+        });
+        unreadNotifs += 1;
+        titleEl.value = '';
+        bodyEl.value = '';
+        renderParent();
+        renderAdmin();
+        showToast('Broadcast published live to all Parent News Feeds & Notification Bells!');
+      });
+
+      // Initial render
+      renderParent();
+      renderAdmin();
     </script>
-
-    <style is:global>
-      * { box-sizing: border-box; }
-      html, body {
-        margin: 0;
-        padding: 0;
-        font-family: "museo-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-        background: #F3F6F4;
-        color: #16241D;
-        overflow-x: clip;
-      }
-      .fp-topbar {
-        background: #0A2216;
-        color: #fff;
-        padding: 12px 24px;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        border-bottom: 3px solid #F2B830;
-        position: sticky;
-        top: 0;
-        z-index: 40;
-      }
-      .fp-topbar-left, .fp-topbar-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-      .fp-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-      .fp-crest { width: 38px; display: block; }
-      .fp-crest svg { width: 100%; height: auto; display: block; }
-      .fp-brand-txt { display: flex; flex-direction: column; }
-      .fp-brand-txt strong { font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: 16px; color: #F7CB4D; letter-spacing: 0.05em; }
-      .fp-brand-txt span { font-size: 10px; letter-spacing: 0.14em; color: #CFE2D6; font-weight: 700; }
-      .fp-proto-badge { background: rgba(229, 114, 23, 0.22); border: 1px solid #E57217; color: #FFC68A; font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-      .fp-user-chip { display: flex; align-items: center; gap: 9px; }
-      .fp-avatar { width: 34px; height: 34px; border-radius: 50%; background: #E57217; color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
-      .fp-user-meta { display: flex; flex-direction: column; line-height: 1.25; }
-      .fp-user-meta strong { font-size: 13px; color: #fff; }
-      .fp-user-meta span { font-size: 11px; color: #B8CEBF; }
-      .fp-exit-btn { color: #F2B830; text-decoration: none; font-size: 12.5px; font-weight: 700; border: 1px solid rgba(242,184,48,0.45); padding: 7px 13px; border-radius: 999px; }
-      .fp-exit-btn:hover { background: #F2B830; color: #0A2216; }
-
-      /* Child Switcher */
-      .fp-child-strip { background: #ffffff; border-bottom: 1px solid #DCE5DF; padding: 12px 24px; }
-      .fp-child-strip-inner { max-width: 1340px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-      .fp-strip-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #4E5F56; }
-      .fp-child-pills { display: flex; gap: 10px; flex-wrap: wrap; flex: 1; }
-      .fp-child-pill {
-        border: 1.5px solid #D5E0D9; background: #F8FBF9; border-radius: 8px; padding: 8px 14px;
-        display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; transition: all 170ms ease;
-      }
-      .fp-child-pill strong { font-size: 13.5px; color: #14221B; }
-      .fp-child-pill span { font-size: 11.5px; color: #52635A; }
-      .fp-child-pill.is-active { background: #0F2E20; border-color: #0F2E20; box-shadow: 0 6px 16px rgba(10,34,21,0.16); }
-      .fp-child-pill.is-active strong { color: #ffffff; }
-      .fp-child-pill.is-active span { color: #F2B830; }
-      .fp-house-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
-      /* Main Layout */
-      .fp-shell { max-width: 1340px; margin: 22px auto 44px; padding: 0 20px; display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 24px; align-items: start; }
-      .fp-sidebar { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 16px; }
-      .fp-nav { background: #ffffff; border: 1px solid #DCE5DF; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 10px 26px rgba(10,34,21,0.05); }
-      .fp-nav-item {
-        border: 0; background: transparent; text-align: left; padding: 11px 13px; border-radius: 7px;
-        font-size: 13.5px; font-weight: 700; color: #26362E; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 150ms ease;
-      }
-      .fp-nav-item:hover { background: #EEF6F1; color: #0F2E20; }
-      .fp-nav-item.is-active { background: #E57217; color: #ffffff; }
-      .fp-nav-ico { width: 18px; text-align: center; font-size: 15px; }
-      .fp-side-help { background: #FAF8F2; border: 1px solid #E5DEC8; border-radius: 10px; padding: 16px; font-size: 12.5px; color: #3D4B44; }
-      .fp-side-help strong { display: block; color: #0F2E20; margin-bottom: 6px; font-size: 13.5px; }
-      .fp-side-help p { margin: 0 0 4px; }
-      .fp-side-link { display: inline-block; margin-top: 8px; color: #C85D09; font-weight: 800; text-decoration: none; }
-
-      /* Scholar Banner */
-      .fp-scholar-banner {
-        background: linear-gradient(135deg, #0D2D1D 0%, #15462E 100%);
-        color: #fff; border-radius: 10px; padding: 22px 26px; margin-bottom: 20px;
-        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-        border-left: 5px solid #F2B830;
-      }
-      .fp-banner-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #F2B830; margin-bottom: 4px; }
-      .fp-scholar-banner h1 { font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 4px; color: #fff; }
-      .fp-scholar-banner p { margin: 0; font-size: 13.5px; color: #DFECE4; }
-      .fp-banner-status { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 10px 16px; text-align: right; }
-      .fp-banner-status span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #CFE2D6; }
-      .fp-banner-status strong { font-size: 15px; color: #6EE7A8; }
-      .fp-banner-status.is-warn strong { color: #FDBA74; }
-
-      /* Cards & Grids */
-      .fp-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-      .fp-kpi { background: #ffffff; border: 1px solid #DCE5DF; border-top: 3px solid #0F2E20; border-radius: 8px; padding: 18px 18px 16px; box-shadow: 0 6px 18px rgba(10,34,21,0.04); }
-      .fp-kpi span { display: block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #54655C; margin-bottom: 6px; }
-      .fp-kpi strong { display: block; font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: 21px; color: #0F2E20; margin-bottom: 4px; }
-      .fp-kpi small { font-size: 12px; color: #64756C; }
-
-      .fp-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-      .fp-grid-finance { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
-      .fp-card { background: #ffffff; border: 1px solid #DCE5DF; border-radius: 10px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(10,34,21,0.05); }
-      .fp-card--accent { border-top: 4px solid #E57217; background: #FFFDF9; }
-      .fp-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-      .fp-card-head h3 { font-family: "ITC Leawood W03 Bold", Georgia, serif; font-size: 18.5px; margin: 0; color: #14221B; }
-      .fp-muted { font-size: 13.5px; color: #4E5F56; margin: 4px 0 0; }
-      .fp-chip { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #EEF4F0; color: #0F2E20; }
-      .fp-chip--green { background: #E3F6EA; color: #0B6E3B; }
-      .fp-chip--gold { background: #FDF3DC; color: #A66304; }
-      .fp-chip--warn { background: #FEF0E4; color: #C25305; }
-
-      .fp-timeline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-      .fp-timeline li { padding-left: 14px; border-left: 3px solid #E57217; }
-      .fp-timeline strong { display: block; font-size: 13px; color: #0F2E20; }
-      .fp-timeline span { font-size: 13.5px; color: #3D4B44; }
-
-      .fp-quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .fp-action-tile { border: 1px solid #DCE5DF; background: #FAFBF9; border-radius: 8px; padding: 14px; text-align: left; cursor: pointer; transition: all 160ms ease; }
-      .fp-action-tile:hover { border-color: #E57217; background: #FFF8F0; transform: translateY(-2px); }
-      .fp-action-tile strong { display: block; font-size: 13.5px; color: #0F2E20; margin-bottom: 4px; }
-      .fp-action-tile span { font-size: 12px; color: #54655C; line-height: 1.4; }
-
-      /* Tables & Grades */
-      .fp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .fp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-      .fp-table th { background: #0F2E20; color: #fff; text-align: left; padding: 9px 12px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
-      .fp-table td { padding: 10px 12px; border-bottom: 1px solid #E5ECE7; }
-      .fp-grade { display: inline-block; background: #E3F6EA; color: #0B6E3B; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
-      .fp-remarks-box { margin-top: 18px; background: #FAF8F2; border: 1px solid #E5DEC8; border-left: 4px solid #F2B830; border-radius: 6px; padding: 14px 18px; font-size: 13.8px; line-height: 1.62; }
-      .fp-row-total td { background: #F5F9F6; }
-      .fp-row-bal td { background: #FDF6E7; font-size: 14.5px; }
-
-      /* 30-Juz Grid & Mutuun */
-      .fp-juz-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 16px 0 14px; }
-      .fp-juz-cell { text-align: center; padding: 9px 4px; border-radius: 6px; font-size: 12px; font-weight: 700; background: #EDF2EF; color: #53645B; }
-      .fp-juz-cell.is-done { background: #0B6E3B; color: #fff; }
-      .fp-juz-cell.is-now { background: #E57217; color: #fff; box-shadow: 0 0 0 2px rgba(229,114,23,0.3); }
-      .fp-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #4E5F56; }
-      .fp-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
-      .fp-mutuun-list { display: flex; flex-direction: column; gap: 10px; }
-      .fp-mutuun-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #FAF8F2; border: 1px solid #E5DEC8; border-radius: 7px; }
-      .fp-ar { font-family: "Amiri", Georgia, serif; font-size: 20px; color: #0F2E20; line-height: 1.45; }
-
-      /* Finance Forms & Receipt */
-      .fp-toggle-row { display: flex; align-items: center; gap: 10px; background: #FAF8F2; border: 1.5px solid #E5DEC8; padding: 11px 14px; border-radius: 8px; font-size: 13.2px; margin-bottom: 14px; cursor: pointer; transition: border-color 160ms ease; }
-      .fp-toggle-row:hover { border-color: #E57217; }
-      .fp-toggle-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #E57217; flex-shrink: 0; cursor: pointer; }
-      .fp-progress-wrap { margin-top: 16px; }
-      .fp-progress-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; color: #3D4B44; }
-      .fp-progress-bar { height: 11px; background: #E5ECE7; border-radius: 999px; overflow: hidden; }
-      .fp-progress-fill { height: 100%; border-radius: 999px; transition: width 320ms ease; }
-      .fp-form label { display: block; font-size: 11.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #24342C; margin: 12px 0 6px; }
-      .fp-form input, .fp-form select { width: 100%; min-height: 46px; padding: 10px 14px; border: 1.5px solid #CFDAD3; border-radius: 7px; font-size: 14.5px; font-family: inherit; background: #fff; color: #14221B; box-shadow: 0 1px 2px rgba(15, 46, 32, 0.04); transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease; }
-      .fp-form input:hover { border-color: #9FB5A8; background: #FCFDFC; }
-      .fp-form input:focus, .fp-form select:focus { outline: none; border-color: #E57217; box-shadow: 0 0 0 3.5px rgba(229, 114, 23, 0.16); }
-      .fp-quick-amts { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
-      .fp-quick-amts button { flex: 1; min-width: 90px; border: 1px solid #C6D6CC; background: #F4F8F5; color: #0F2E20; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 5px; cursor: pointer; }
-      .fp-quick-amts button:hover { border-color: #E57217; color: #C25305; }
-      .fp-btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 22px; cursor: pointer; border: 0; }
-      .fp-btn--primary { background: #E57217; color: #fff; }
-      .fp-btn--primary:hover { background: #C85D09; }
-      .fp-btn--outline { background: transparent; color: #0F2E20; border: 1.5px solid #0F2E20; }
-      .fp-receipt { margin-top: 16px; background: #EDF8F1; border: 1.5px solid #0B6E3B; border-radius: 8px; padding: 14px 16px; font-size: 13px; }
-      .fp-rct-head { display: flex; justify-content: space-between; align-items: center; color: #0B6E3B; border-bottom: 1px dashed #8AC4A0; padding-bottom: 8px; margin-bottom: 8px; }
-      .fp-receipt p { margin: 0 0 5px; }
-
-      .fp-qr-card { margin-top: 16px; display: flex; align-items: center; gap: 16px; background: #FAF8F2; border: 1.5px solid #E5A01D; border-radius: 8px; padding: 14px; }
-      .fp-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-      .fp-doc-card { display: block; border: 1px solid #DCE5DF; border-left: 4px solid #E57217; border-radius: 7px; padding: 15px 16px; text-decoration: none; background: #FAFBF9; }
-      .fp-doc-card strong { display: block; color: #0F2E20; font-size: 14.5px; margin-bottom: 4px; }
-      .fp-doc-card span { font-size: 12.5px; color: #54655C; }
-
-      /* Mobile Bottom Bar */
-      .fp-mobile-bar { display: none; }
-      @media (max-width: 960px) {
-        body { padding-bottom: 74px; }
-        .fp-topbar { padding: 10px 14px; }
-        .fp-topbar-inner { flex-wrap: nowrap; gap: 8px; }
-        .fp-brand-text strong { font-size: 13.5px; }
-        .fp-brand-text span { font-size: 9.5px; }
-        .fp-exit { padding: 6px 11px; font-size: 11px; white-space: nowrap; }
-        .fp-proto-badge, .fp-user-meta, .fp-avatar { display: none; }
-        .fp-child-strip { padding: 10px 12px; }
-        .fp-child-strip-inner { flex-direction: column; align-items: stretch; gap: 7px; }
-        .fp-child-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 8px; padding-bottom: 2px; scrollbar-width: none; }
-        .fp-child-pills::-webkit-scrollbar { display: none; }
-        .fp-child-pill { flex: 0 0 auto; padding: 8px 12px; white-space: nowrap; }
-        .fp-scholar-banner { padding: 18px 16px; gap: 12px; }
-        .fp-scholar-banner h1 { font-size: 22px; }
-        .fp-shell { grid-template-columns: 1fr; padding: 0 12px; margin-top: 14px; }
-        .fp-sidebar { display: none; }
-        .fp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-        .fp-kpi { padding: 12px 13px; }
-        .fp-kpi strong { font-size: 17px; }
-        .fp-grid-2, .fp-grid-finance, .fp-quick-actions, .fp-doc-grid { grid-template-columns: 1fr; }
-        .fp-card { padding: 16px 14px; }
-        .fp-table th, .fp-table td { padding: 8px 9px; font-size: 12.5px; }
-        .fp-juz-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        .fp-qr-card { flex-direction: column; text-align: center; }
-        .fp-mobile-bar {
-          display: grid; grid-template-columns: repeat(5, 1fr);
-          position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-          background: #0A2216; border-top: 2px solid #F2B830; padding: 6px 4px;
-        }
-        .fp-mobile-bar button {
-          border: 0; background: transparent; color: #CFE2D6; font-size: 10.5px; font-weight: 700;
-          display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; cursor: pointer;
-        }
-        .fp-mobile-bar button span { font-size: 16px; }
-        .fp-mobile-bar button.is-active { color: #F2B830; }
-      }
-    </style>
   </body>
 </html>
