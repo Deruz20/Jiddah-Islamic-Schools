@@ -185,12 +185,30 @@ import BrandLogo from '../components/BrandLogo.astro';
                 <label for="app_prev">Current / Previous School</label>
                 <input id="app_prev" name="previousSchool" type="text" placeholder="School name &amp; district (if transferring)" />
               </div>
+              <div>
+                <label for="app_emerg">Emergency Contact (Other Than Parents)</label>
+                <input id="app_emerg" name="emergencyContact" type="text" placeholder="Full Name &amp; Telephone Number" />
+              </div>
+              <div>
+                <label for="app_siblings">Existing Sibling(s) at Jiddah (Optional)</label>
+                <input id="app_siblings" name="existingSiblings" type="text" placeholder="Name &amp; Class (for Multi-Child Review)" />
+              </div>
             </div>
 
             <div class="ap-field-full">
-              <label for="app_notes">Medical, Dietary, Transport Zone or Bursary Notes</label>
-              <textarea id="app_notes" name="notes" rows="3" placeholder="Share any helpful notes for the Admissions Committee…"></textarea>
+              <label for="app_notes">Detailed Health, Allergies, Medications, Transport Zone or Bursary Notes</label>
+              <textarea id="app_notes" name="notes" rows="3" placeholder="Declare any medical conditions, allergies, medications (school medical forms are free at campus), transport zone, or bursary notes…"></textarea>
             </div>
+
+            <div class="ap-field-full" style="background:#f6f5f1;border:1px solid rgba(13,38,24,0.12);border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.55;color:#1b3325;">
+              <strong style="display:block;margin-bottom:4px;color:#0b2818;">Documents to Bring to Your Campus Interview (Official 2027 Circular &amp; Registration Form):</strong>
+              <span>1. Valid Birth Certificate (Original/Copy) &middot; 2. Immunization Card <em>(mandatory for Nursery applicants)</em> &middot; 3. Transfer Certificate &amp; Latest Progress Report Card <em>(for transferring Primary pupils)</em>.</span>
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;font-size:13px;line-height:1.5;color:#1d3427;cursor:pointer;">
+              <input type="checkbox" name="undertaking" required style="margin-top:3px;width:16px;height:16px;accent-color:#0b6e3b;" />
+              <span><strong>Parent / Guardian Undertaking:</strong> I certify that all information provided in this application is true and correct, and agree to abide by the rules, regulations, and Islamic code of conduct of Jiddah Islamic Schools.</span>
+            </label>
 
             <button type="submit" class="ap-submit">Submit 2027 Student Application</button>
           </form>

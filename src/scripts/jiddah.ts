@@ -156,20 +156,24 @@ export function initJiddah(): void {
           lines.push(['Official School Uniform Package (New Entry)', uni]);
         }
       }
-      if (buyout) {
-        const boAmt =
-          residency === 'boarding'
-            ? 200000
-            : section === 'nursery'
-            ? 50000
-            : 100000;
-        const boLabel =
-          residency === 'boarding'
-            ? 'Optional Requirements Cash Buy-Out (Boarding)'
-            : section === 'nursery'
-            ? 'All Nursery Class Items (Paid & Found at School)'
-            : 'Optional Requirements Cash Buy-Out (Day P.1–P.7)';
-        lines.push([boLabel, boAmt]);
+      if (buyout && section !== 'tahfeedh') {
+        const isNew = status === 'new';
+        let boAmt = 210000;
+        if (section === 'nursery') {
+          boAmt = residency === 'boarding' ? (isNew ? 331500 : 301500) : (isNew ? 240000 : 210000);
+        } else if (section === 'lower') {
+          boAmt = residency === 'boarding' ? (isNew ? 392000 : 356000) : (isNew ? 264500 : 214500);
+        } else if (section === 'upper') {
+          boAmt = residency === 'boarding' ? (isNew ? 429500 : 376500) : (isNew ? 265000 : 215000);
+        } else if (section === 'p6') {
+          boAmt = isNew ? 543000 : 493000;
+        } else if (section === 'p7') {
+          boAmt = isNew ? 568000 : 518000;
+        }
+        lines.push([
+          `2027 Basic Requirements Cash Alternative (${isNew ? 'New Comer' : 'Continuing'})`,
+          boAmt,
+        ]);
       }
 
       const total = lines.reduce((sum, [, val]) => sum + val, 0);
@@ -398,15 +402,23 @@ export function initJiddah(): void {
         }
       }
 
-      if (buyoutChk?.checked) {
-        const buyoutAmt = isBoarding ? 200000 : lvl === 'nursery' ? 50000 : 100000;
+      if (buyoutChk?.checked && lvl !== 'tahfeedh') {
+        const isNew = Boolean(newChk?.checked);
+        let boAmt = 210000;
+        if (lvl === 'nursery') {
+          boAmt = isBoarding ? (isNew ? 331500 : 301500) : (isNew ? 240000 : 210000);
+        } else if (lvl === 'p1_p4') {
+          boAmt = isBoarding ? (isNew ? 392000 : 356000) : (isNew ? 264500 : 214500);
+        } else if (lvl === 'p5') {
+          boAmt = isBoarding ? (isNew ? 429500 : 376500) : (isNew ? 265000 : 215000);
+        } else if (lvl === 'p6') {
+          boAmt = isNew ? 543000 : 493000;
+        } else if (lvl === 'p7') {
+          boAmt = isNew ? 568000 : 518000;
+        }
         items.push([
-          isBoarding
-            ? 'Optional Boarding Requirements Cash Buy-Out'
-            : lvl === 'nursery'
-            ? 'All Nursery Class Items (Paid & Found at School)'
-            : 'Optional Day Requirements Cash Buy-Out (P.1–P.7)',
-          buyoutAmt,
+          `2027 Basic Requirements Cash Alternative (${isNew ? 'New Comer' : 'Continuing'})`,
+          boAmt,
         ]);
       }
 
