@@ -544,7 +544,10 @@ export function initSpiritShop(): void {
           let thumb = prod?.variants[0].frontImage || '/images/spirit-shop/cutouts/daily-girls-dress.webp';
           let vIdx = 0;
           if (isSports && prod && prod.variants.length > 1) {
-            const matchIdx = prod.variants.findIndex((v) => v.id === drHouse);
+            const matchIdx =
+              prod.id === 'socks-official'
+                ? prod.variants.findIndex((v) => v.id === 'white-black')
+                : prod.variants.findIndex((v) => v.id === drHouse);
             if (matchIdx >= 0) {
               vIdx = matchIdx;
               thumb = prod.variants[matchIdx].frontImage;
@@ -857,7 +860,10 @@ export function initSpiritShop(): void {
       if (!prod || !prod.reservable || prod.isConcept) continue;
       let vIdx = 0;
       if (drSet === 'sports' && prod.variants.length > 1) {
-        const match = prod.variants.findIndex((v) => v.id === drHouse);
+        const match =
+          prod.id === 'socks-official'
+            ? prod.variants.findIndex((v) => v.id === 'white-black')
+            : prod.variants.findIndex((v) => v.id === drHouse);
         if (match >= 0) vIdx = match;
       }
       const size = prod.sizesPlaceholder.includes(drReserveSize)

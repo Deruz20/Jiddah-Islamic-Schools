@@ -97,9 +97,10 @@ try {
 
   await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-storefront.png') });
 
-  // Switch to Four Houses Sports -> scroll to 3D Spotlight -> MADIINAH -> Back Print
+  // Switch to Four Houses Sports -> capture sports grid -> scroll to 3D Spotlight -> MADIINAH -> Back Print
   await page.click('[data-cat="sports"]');
   await page.waitForTimeout(350);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-sports-grid.png') });
   await page.evaluate(() => {
     const el = document.getElementById('showroom');
     if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 122);
@@ -172,6 +173,12 @@ try {
   });
   await page.waitForTimeout(250);
   await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-room.png') });
+
+  // Also capture Girl's MADIINAH Sports Kit in Virtual Dressing Room (verifies skirt-trouser + white/black sports socks!)
+  await page.click('[data-dr-gender="girl"]');
+  await page.click('[data-dr-house="madiinah"]');
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-girls-sports.png') });
 
   // Verify Tahfeedh in Virtual Dressing Room is non-reservable
   await page.click('[data-dr-set="tahfeedh"]');

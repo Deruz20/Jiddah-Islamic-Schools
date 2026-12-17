@@ -157,8 +157,19 @@ export function initJiddah(): void {
         }
       }
       if (buyout) {
-        const boAmt = residency === 'day' ? 85000 : 130000;
-        lines.push([`Optional Requirements Cash Buy-Out (${residency === 'day' ? 'Day' : 'Boarding'})`, boAmt]);
+        const boAmt =
+          residency === 'boarding'
+            ? 200000
+            : section === 'nursery'
+            ? 50000
+            : 100000;
+        const boLabel =
+          residency === 'boarding'
+            ? 'Optional Requirements Cash Buy-Out (Boarding)'
+            : section === 'nursery'
+            ? 'All Nursery Class Items (Paid & Found at School)'
+            : 'Optional Requirements Cash Buy-Out (Day P.1–P.7)';
+        lines.push([boLabel, boAmt]);
       }
 
       const total = lines.reduce((sum, [, val]) => sum + val, 0);
@@ -388,8 +399,15 @@ export function initJiddah(): void {
       }
 
       if (buyoutChk?.checked) {
-        const buyoutAmt = isBoarding ? 450000 : 210000;
-        items.push(['Optional Requirements Cash Buy-Out (Indicative)', buyoutAmt]);
+        const buyoutAmt = isBoarding ? 200000 : lvl === 'nursery' ? 50000 : 100000;
+        items.push([
+          isBoarding
+            ? 'Optional Boarding Requirements Cash Buy-Out'
+            : lvl === 'nursery'
+            ? 'All Nursery Class Items (Paid & Found at School)'
+            : 'Optional Day Requirements Cash Buy-Out (P.1–P.7)',
+          buyoutAmt,
+        ]);
       }
 
       const vanFee = !isBoarding ? Number(vanSel.value || 0) : 0;

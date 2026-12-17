@@ -268,11 +268,11 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     pricePlaceholder: 'UGX — Placeholder Price',
     sizesPlaceholder: PLACEHOLDER_SIZES,
     description:
-      'Purpose-built modest athletic skirt-trouser in charcoal-black jersey: features an integrated modest skirt with crisp curved white hem piping seamlessly stitched over triple-striped cuffed track trousers.',
+      'Purpose-built modest athletic skirt-trouser in glossy charcoal-black athletic tricot: features an elasticated gathered waistband, soft flowing A-line skirt with crisp curved white dolphin-hem piping, triple white vertical athletic stripes down both outer legs, and elasticated jogger ankle cuffs.',
     fabricNotes: [
-      'Integrated modest skirt with white curved hem piping',
-      'Triple white vertical stripes along tapered cuffed legs',
-      'Elasticated athletic waist for full movement during games',
+      'Elasticated gathered waistband & elasticated jogger ankle cuffs',
+      'Flowing athletic skirt with curved white side-slit hem piping',
+      'Triple white vertical Adidas-style stripes down both outer legs',
     ],
     reservable: true,
     stageAccent: '#E2EAE5',
@@ -289,11 +289,11 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     pricePlaceholder: 'UGX — Placeholder Price',
     sizesPlaceholder: PLACEHOLDER_SIZES,
     description:
-      'Breathable charcoal-black athletic track trousers with classic triple white side stripes and cuffed ankles, paired with any of the four Boys’ short-sleeve house shirts.',
+      'Sporty charcoal-black athletic tricot track trousers (Adidas-style jogger fit) featuring an elasticated gathered waistband, relaxed athletic leg drape, triple white vertical side stripes, and elasticated jogger ankle cuffs.',
     fabricNotes: [
-      'Normal boys’ track trouser cut with cuffed ankles',
-      'Triple white athletic side stripes down both legs',
-      'Durable quick-dry sports knit',
+      'Elasticated gathered waistband & elasticated jogger ankle cuffs',
+      'Triple white athletic stripes down both outer legs',
+      'Breathable quick-dry athletic tricot fabric',
     ],
     reservable: true,
     stageAccent: '#D2DDD6',
@@ -388,23 +388,24 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
   },
   {
     id: 'socks-official',
-    name: 'Official School Socks (Green & Orange Stripes)',
+    name: 'Official School & Sports Socks',
     category: 'veils',
     audience: 'Girls & Boys',
-    tag: 'Footwear Accessory · Mon–Fri',
+    tag: 'Footwear Accessory · Daily & Sports',
     pricePlaceholder: 'UGX — Placeholder Price',
     sizesPlaceholder: ['Small · Nursery/P.1–P.2 (Placeholder)', 'Medium · P.3–P.5 (Placeholder)', 'Large · P.6–P.7 (Placeholder)'],
     description:
-      'Ribbed forest-green knee-length school socks striped with vivid twin burnt-orange bands (plain white socks are also permitted per dress code).',
+      'Official ribbed knee-length socks in two dress-code colourways: Forest-Green with twin burnt-orange stripes for Monday–Friday daily wear, and crisp White with twin jet-black stripes for Four Houses sportswear.',
     fabricNotes: [
-      'Forest-green knit with twin vivid orange bands',
-      'Soft cushioned sole for full campus days',
-      'Available in multi-packs at Nsaggu Campus Store',
+      'Daily Wear: Forest-green knit with twin vivid orange bands',
+      'Sportswear: Crisp white athletic knit with twin black bands',
+      'Soft cushioned sole available in multi-packs at Nsaggu Store',
     ],
     reservable: true,
     stageAccent: '#E57217',
     variants: [
-      { id: 'green-orange', label: 'Green w/ Orange Stripes', swatch: '#0B4F30', frontImage: '/images/spirit-shop/cutouts/socks-green-orange.webp' },
+      { id: 'green-orange', label: 'Daily · Green w/ Orange Stripes', swatch: '#0B4F30', frontImage: '/images/spirit-shop/cutouts/socks-green-orange.webp' },
+      { id: 'white-black', label: 'Sports · White w/ Black Stripes', swatch: '#EAECEB', frontImage: '/images/spirit-shop/cutouts/socks-sports-white-black.webp' },
     ],
   },
   {
@@ -474,15 +475,17 @@ export const DRESSING_SETS: DressingSetMeta[] = [
   {
     key: 'sports',
     label: 'Four Houses Sportswear',
-    shortDesc: 'Girls wear long-sleeved house shirts, skirt-trousers & split B&W veil; boys wear short sleeves & striped track trousers.',
+    shortDesc: 'Girls wear long-sleeved house shirts, elasticated skirt-trousers, split B&W veil & white black-striped sports socks; boys wear short sleeves, elasticated jogger track trousers & white black-striped sports socks.',
     girlPieces: [
       { name: 'Girls’ Long-Sleeve House Sports Shirt', productId: 'sports-house-girls' },
       { name: 'Girls’ Black Skirt-Trouser (White Hem & Stripes)', productId: 'sports-girls-skirt-trouser' },
       { name: 'Girls’ Two-Tone Black & White Sports Veil', productId: 'sports-girls-veil' },
+      { name: 'White & Black Striped Sports Socks', productId: 'socks-official' },
     ],
     boyPieces: [
       { name: 'Boys’ Short-Sleeve House Sports Shirt', productId: 'sports-house-boys' },
-      { name: 'Boys’ Black Triple-Striped Track Trousers', productId: 'sports-boys-trouser' },
+      { name: 'Boys’ Black Triple-Striped Jogger Track Trousers', productId: 'sports-boys-trouser' },
+      { name: 'White & Black Striped Sports Socks', productId: 'socks-official' },
     ],
   },
   {

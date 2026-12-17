@@ -17,7 +17,7 @@ fs.mkdirSync(SCRATCH, { recursive: true });
 /**
  * Clean studio ghost-mannequin extractor for seamless light studio packshots (#F6F5F2).
  * Strips both pure background AND soft neutral grey floor shadows connected to the border,
- * while preserving bright interior garment whites (cuffs, buttons, white veil half, crests).
+ * while preserving crisp interior garment whites (white cuffs, white sports socks, white veil half, stripes).
  */
 async function extractStudio(inputPath, opts = {}) {
   const {
@@ -27,6 +27,7 @@ async function extractStudio(inputPath, opts = {}) {
     shadowLumMin = 150,
     shadowSatMax = 0.065,
     allowShadowStrip = true,
+    cornerDistMax = null, // Optional strict color-distance gate against corner studio color (great for white socks / ivory robes!)
   } = opts;
 
   const { data, info } = await sharp(inputPath)
@@ -39,11 +40,24 @@ async function extractStudio(inputPath, opts = {}) {
   const w = info.width, h = info.height;
   const rgba = new Uint8Array(data);
 
+  const corners = [
+    [rgba[16], rgba[17], rgba[18]],
+    [rgba[(w - 5) * 4], rgba[(w - 5) * 4 + 1], rgba[(w - 5) * 4 + 2]],
+    [rgba[((h - 5) * w + 4) * 4], rgba[((h - 5) * w + 4) * 4 + 1], rgba[((h - 5) * w + 4) * 4 + 2]],
+    [rgba[((h - 5) * w + (w - 5)) * 4], rgba[((h - 5) * w + (w - 5)) * 4 + 1], rgba[((h - 5) * w + (w - 5)) * 4 + 2]],
+  ];
+
   const isBg = (idx) => {
     const r = rgba[idx], g = rgba[idx + 1], b = rgba[idx + 2];
     const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
     const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
     const lum = r * 0.299 + g * 0.587 + b * 0.114;
+    if (cornerDistMax !== null) {
+      for (const c of corners) {
+        if (Math.hypot(r - c[0], g - c[1], b - c[2]) <= cornerDistMax) return true;
+      }
+      return false;
+    }
     if (lum >= lumMin && sat <= satMax) return true;
     if (allowShadowStrip && lum >= shadowLumMin && sat <= shadowSatMax) return true;
     return false;
@@ -78,7 +92,7 @@ async function extractStudio(inputPath, opts = {}) {
     if (visited[p]) rgba[p * 4 + 3] = 0;
   }
 
-  // Keep connected components >= 8% of largest (keeps 2-sock pair, kills floating specks/shadows)
+  // Keep connected components >= 8% of largest (preserves 2-sock pairs, removes stray shadows)
   const fg = new Uint8Array(w * h);
   for (let p = 0; p < w * h; p++) if (rgba[p * 4 + 3] > 0) fg[p] = 1;
 
@@ -107,7 +121,7 @@ async function extractStudio(inputPath, opts = {}) {
     if (compId[p] && sizes[compId[p]] < bestSize * 0.08) rgba[p * 4 + 3] = 0;
   }
 
-  // Smooth 1px anti-aliased edge feathering
+  // Soft 1px anti-aliased edge feathering
   const alphaCopy = new Uint8Array(w * h);
   for (let p = 0; p < w * h; p++) alphaCopy[p] = rgba[p * 4 + 3];
   for (let y = 1; y < h - 1; y++) {
@@ -119,8 +133,8 @@ async function extractStudio(inputPath, opts = {}) {
           (alphaCopy[p + 1] === 0 ? 1 : 0) +
           (alphaCopy[p - w] === 0 ? 1 : 0) +
           (alphaCopy[p + w] === 0 ? 1 : 0);
-        if (bgN >= 2) rgba[p * 4 + 3] = 150;
-        else if (bgN === 1) rgba[p * 4 + 3] = 215;
+        if (bgN >= 2) rgba[p * 4 + 3] = 155;
+        else if (bgN === 1) rgba[p * 4 + 3] = 218;
       }
     }
   }
@@ -180,8 +194,7 @@ function hslToRgb(h, s, l) {
 
 /**
  * Photorealistically re-hue ONLY green jersey fabric pixels while leaving white cuffs,
- * inner neck label, AND the dark/white/gold embroidered shield crest emblem completely intact
- * (ZERO rectangular patch artifact!).
+ * inner neck label, AND dark/white/gold embroidered shield crest lines intact!
  */
 async function recolorGreenJersey(pngBuf, targetHue, satScale = 1.0, lumShift = 0, crestEllipse = null) {
   const { data, info } = await sharp(pngBuf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -194,7 +207,6 @@ async function recolorGreenJersey(pngBuf, targetHue, satScale = 1.0, lumShift = 
       const r = out[idx], g = out[idx + 1], b = out[idx + 2];
       const [hue, sat, lum] = rgbToHsl(r, g, b);
 
-      // Inside crest shield ellipse: protect the dark embroidered lines & bright white shield embroidery ONLY!
       if (crestEllipse) {
         const dx = (x - w * crestEllipse.cx) / (w * crestEllipse.rx);
         const dy = (y - h * crestEllipse.cy) / (h * crestEllipse.ry);
@@ -218,24 +230,23 @@ async function recolorGreenJersey(pngBuf, targetHue, satScale = 1.0, lumShift = 
 }
 
 /**
- * Create clean HD back-view athletic jersey base:
- * - Seamlessly removes front chest crest by feathered mirroring from left chest
- * - Fills ONLY the enclosed front V-neck cutout between the left & right collar shoulders (ZERO protruding triangle!)
+ * Create clean HD back-view athletic jersey base from ANY crisp HD front V-neck jersey
+ * (works seamlessly for BOTH Boys' Short-Sleeve and Girls' Long-Sleeve V-neck jerseys!).
  */
-async function createCleanBackJerseyBase(frontPngBuf) {
+async function createCleanBackJerseyBase(frontPngBuf, crestBox = { x1: 0.56, x2: 0.76, y1: 0.22, y2: 0.49 }) {
   const { data, info } = await sharp(frontPngBuf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const w = info.width, h = info.height;
   const out = new Uint8Array(data);
 
   // 1. Remove front embroidered crest via feathered mirror from opposite chest
-  for (let y = Math.round(h * 0.22); y < Math.round(h * 0.49); y++) {
-    for (let x = Math.round(w * 0.56); x < Math.round(w * 0.76); x++) {
+  for (let y = Math.round(h * crestBox.y1); y < Math.round(h * crestBox.y2); y++) {
+    for (let x = Math.round(w * crestBox.x1); x < Math.round(w * crestBox.x2); x++) {
       const mx = Math.round(w - 1 - x);
       const dst = (y * w + x) * 4;
       const src = (y * w + mx) * 4;
       if (out[dst + 3] > 200 && out[src + 3] > 200) {
-        const fx = Math.min((x - w * 0.56) / 14, (w * 0.76 - x) / 14, 1);
-        const fy = Math.min((y - h * 0.22) / 14, (h * 0.49 - y) / 14, 1);
+        const fx = Math.min((x - w * crestBox.x1) / 14, (w * crestBox.x2 - x) / 14, 1);
+        const fy = Math.min((y - h * crestBox.y1) / 14, (h * crestBox.y2 - y) / 14, 1);
         const t = Math.max(0, Math.min(1, Math.min(fx, fy)));
         out[dst] = Math.round(out[dst] * (1 - t) + out[src] * t);
         out[dst + 1] = Math.round(out[dst + 1] * (1 - t) + out[src + 1] * t);
@@ -244,10 +255,10 @@ async function createCleanBackJerseyBase(frontPngBuf) {
     }
   }
 
-  // 2. Sample natural upper-chest jersey fabric tone
+  // 2. Sample clean upper-chest jersey fabric tone
   let sr = 0, sg = 0, sb = 0, sc = 0;
   for (let y = Math.round(h * 0.26); y < Math.round(h * 0.35); y++) {
-    for (let x = Math.round(w * 0.31); x < Math.round(w * 0.43); x++) {
+    for (let x = Math.round(w * 0.32); x < Math.round(w * 0.44); x++) {
       const i = (y * w + x) * 4;
       if (out[i + 3] > 230) {
         sr += out[i]; sg += out[i + 1]; sb += out[i + 2]; sc++;
@@ -256,17 +267,16 @@ async function createCleanBackJerseyBase(frontPngBuf) {
   }
   sr /= Math.max(1, sc); sg /= Math.max(1, sc); sb /= Math.max(1, sc);
 
-  // 3. Find exact top-most opaque shoulder row so we NEVER draw anything above the garment!
+  // 3. Find exact top-most opaque shoulder row so we NEVER paint outside the collar silhouette
   let topRow = h;
   for (let y = 0; y < h; y++) {
     let rowOpaque = 0;
-    for (let x = Math.round(w * 0.32); x < Math.round(w * 0.68); x++) {
+    for (let x = Math.round(w * 0.34); x < Math.round(w * 0.66); x++) {
       if (out[(y * w + x) * 4 + 3] > 200) rowOpaque++;
     }
     if (rowOpaque > 20) { topRow = y; break; }
   }
 
-  // Fill ONLY enclosed interior pixels inside the front V-neck span (between left & right opaque collar bounds)
   const collarTop = topRow + Math.round(h * 0.015);
   const collarBottom = topRow + Math.round(h * 0.22);
   for (let y = collarTop; y < collarBottom; y++) {
@@ -298,11 +308,10 @@ async function createCleanBackJerseyBase(frontPngBuf) {
 }
 
 /**
- * Extract the EXACT untouched printed house name & slogan from the real ~/Desktop/grad back photo
- * using wide crop framing + adaptive high-pass ink isolation so 100% of letters remain crisp & intact!
+ * Extract the EXACT untouched printed house name & slogan from the real ~/Desktop/grad back photo.
  */
 async function extractRealBackPrintMask(gradPhotoPath, cropBox, targetW, opts = {}) {
-  const { minDiff = 8, gain = 26, inkRgb = [16, 22, 20] } = opts;
+  const { minDiff = 8, gain = 24, inkRgb = [16, 22, 20] } = opts;
   const meta = await sharp(gradPhotoPath).rotate().metadata();
   const cropBuf = await sharp(gradPhotoPath)
     .rotate()
@@ -325,11 +334,9 @@ async function extractRealBackPrintMask(gradPhotoPath, cropBox, targetW, opts = 
     for (let x = 0; x < w; x++) {
       const p = y * w + x;
       const diff = blurred[p] - orig[p];
-      // Keep full horizontal width open (only soft feather in outer 7% margin so NO letters ever clip!)
       const fx = Math.min(x / (w * 0.07), (w - 1 - x) / (w * 0.07), 1);
       const fy = Math.min(y / (h * 0.10), (h - 1 - y) / (h * 0.10), 1);
       const edgeFade = Math.max(0, Math.min(1, Math.min(fx, fy)));
-
       let alpha = 0;
       if (diff > minDiff) {
         alpha = Math.min(242, Math.round(((diff - minDiff) / gain) * 242 * edgeFade));
@@ -344,276 +351,10 @@ async function extractRealBackPrintMask(gradPhotoPath, cropBox, targetW, opts = 
   return sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
 }
 
-/**
- * Build a 100% SEAMLESS one-piece HD Girls' Long-Sleeve Sports Jersey (Green base)
- * directly from the smooth, pressed, one-piece long-sleeve upper bodice of `hd_daily_girls_dress`
- * (zero sleeve-stitch seam!), trimmed cleanly to athletic jersey waist length with crisp white wrist cuffs
- * and the crisp embroidered Jiddah chest crest from our HD jersey master!
- */
-async function buildGirlsLongSleeveGreenBase(boysJerseyPng, dailyDressPng) {
-  const dm = await sharp(dailyDressPng).metadata();
-  // Take upper bodice + full seamless long sleeves cleanly down to the dress waist seam (top ~38.5%)
-  // and crop to remove the dark green pleated skirt below the orange bodice!
-  const bodiceRaw = await sharp(dailyDressPng)
-    .extract({ left: 0, top: 0, width: dm.width, height: Math.round(dm.height * 0.56) })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-
-  const bw = bodiceRaw.info.width, bh = bodiceRaw.info.height;
-  const out = new Uint8Array(bodiceRaw.data);
-
-  // Strip the dark forest-green skirt pixels & lower waist-tie tails, keeping ONLY the vivid orange long-sleeve top!
-  // Also extend the clean jersey torso hem smoothly down to ~86% of sleeve wrist level so proportions match a real sports jersey!
-  let waistRow = Math.round(bh * 0.62);
-  let foundSkirt = false;
-  for (let y = Math.round(bh * 0.45); y < bh && !foundSkirt; y++) {
-    let greenCnt = 0;
-    for (let x = Math.round(bw * 0.36); x < Math.round(bw * 0.64); x++) {
-      const idx = (y * bw + x) * 4;
-      if (out[idx + 3] < 120) continue;
-      const [hue, sat] = rgbToHsl(out[idx], out[idx + 1], out[idx + 2]);
-      if (hue > 85 && hue < 200 && sat > 0.14) greenCnt++;
-    }
-    if (greenCnt > bw * 0.12) { waistRow = y; foundSkirt = true; }
-  }
-
-  // First pass: erase dark green skirt & side ties (keep ONLY orange bodice & full orange sleeves!)
-  const sleeveMaxY = new Int32Array(bw).fill(-1);
-  for (let y = 0; y < bh; y++) {
-    for (let x = 0; x < bw; x++) {
-      const idx = (y * bw + x) * 4;
-      if (out[idx + 3] < 20) continue;
-      const r = out[idx], g = out[idx + 1], b = out[idx + 2];
-      const [hue, sat, lum] = rgbToHsl(r, g, b);
-      // Erase dark green skirt + dark shadow ties
-      const isDarkGreenSkirt = (hue > 70 && hue < 220 && lum < 0.44) || (y >= waistRow && x > bw * 0.25 && x < bw * 0.75);
-      if (isDarkGreenSkirt) {
-        out[idx + 3] = 0;
-        continue;
-      }
-      // Track lowest sleeve pixel per x (left sleeve x < 0.28, right sleeve x > 0.72)
-      if ((x < bw * 0.30 || x > bw * 0.70) && out[idx + 3] > 180) {
-        if (y > sleeveMaxY[x]) sleeveMaxY[x] = y;
-      }
-    }
-  }
-
-  // Extend the jersey torso cleanly from (waistRow - 10) down by ~24% of bh using smooth sampled orange jersey rows
-  // (completely covering the waist seam line and staying strictly inside [0.31..0.69] so ZERO side ties appear!)
-  const extStart = Math.max(20, waistRow - 10);
-  const torsoExtendRows = Math.round(bh * 0.24);
-  const srcRowStart = Math.max(10, waistRow - 44);
-  const srcRowEnd = Math.max(srcRowStart + 8, waistRow - 16);
-  for (let dy = 0; dy < torsoExtendRows; dy++) {
-    const ty = extStart + dy;
-    if (ty >= bh) break;
-    const sy = srcRowStart + (dy % (srcRowEnd - srcRowStart));
-    const hemFade = dy > torsoExtendRows - 6 ? 0.90 : 1.0;
-    for (let x = Math.round(bw * 0.315); x < Math.round(bw * 0.685); x++) {
-      const sIdx = (sy * bw + x) * 4;
-      const dIdx = (ty * bw + x) * 4;
-      if (out[sIdx + 3] > 200) {
-        out[dIdx] = Math.round(out[sIdx] * hemFade);
-        out[dIdx + 1] = Math.round(out[sIdx + 1] * hemFade);
-        out[dIdx + 2] = Math.round(out[sIdx + 2] * hemFade);
-        out[dIdx + 3] = 255;
-      }
-    }
-  }
-
-  // Smoothly erase 100% of the centered dress crest on the bodice using clean uniform chest fabric from sides
-  for (let y = Math.round(bh * 0.14); y < Math.round(bh * 0.68); y++) {
-    const lx = Math.round(bw * 0.34);
-    const rx = Math.round(bw * 0.66);
-    const lIdx = (y * bw + lx) * 4;
-    const rIdx = (y * bw + rx) * 4;
-    if (out[lIdx + 3] < 200 || out[rIdx + 3] < 200) continue;
-    for (let x = Math.round(bw * 0.38); x < Math.round(bw * 0.62); x++) {
-      const dst = (y * bw + x) * 4;
-      if (out[dst + 3] < 200) continue;
-      const u = (x - bw * 0.38) / (bw * 0.24);
-      const ir = Math.round(out[lIdx] * (1 - u) + out[rIdx] * u);
-      const ig = Math.round(out[lIdx + 1] * (1 - u) + out[rIdx + 1] * u);
-      const ib = Math.round(out[lIdx + 2] * (1 - u) + out[rIdx + 2] * u);
-      const fx = Math.min((x - bw * 0.38) / 14, (bw * 0.62 - x) / 14, 1);
-      const fy = Math.min((y - bh * 0.14) / 14, (bh * 0.68 - y) / 14, 1);
-      const t = Math.max(0, Math.min(1, Math.min(fx, fy)));
-      out[dst] = Math.round(out[dst] * (1 - t) + ir * t);
-      out[dst + 1] = Math.round(out[dst + 1] * (1 - t) + ig * t);
-      out[dst + 2] = Math.round(out[dst + 2] * (1 - t) + ib * t);
-    }
-  }
-
-  // Re-hue the entire seamless one-piece jersey cleanly to JIDAH vibrant emerald green (138°) + paint crisp white cuffs!
-  for (let y = 0; y < bh; y++) {
-    for (let x = 0; x < bw; x++) {
-      const idx = (y * bw + x) * 4;
-      if (out[idx + 3] < 20) continue;
-      // Crisp white ribbed cuffs on the bottom 20px of both long sleeves!
-      if ((x < bw * 0.30 || x > bw * 0.70) && sleeveMaxY[x] > 0 && y >= sleeveMaxY[x] - 20 && y <= sleeveMaxY[x]) {
-        const rib = 242 + Math.round(Math.sin(x * 0.5) * 4);
-        out[idx] = rib; out[idx + 1] = rib; out[idx + 2] = rib - 2;
-        continue;
-      }
-      const [, sat, lum] = rgbToHsl(out[idx], out[idx + 1], out[idx + 2]);
-      if (sat > 0.16) {
-        const [nr, ng, nb] = hslToRgb(138, Math.min(0.76, sat * 0.82), Math.max(0.14, Math.min(0.70, lum * 0.84)));
-        out[idx] = nr; out[idx + 1] = ng; out[idx + 2] = nb;
-      }
-    }
-  }
-
-  // Trim & normalize cleanly
-  const cleanTop = await sharp(out, { raw: { width: bw, height: bh, channels: 4 } })
-    .trim({ threshold: 10 })
-    .png()
-    .toBuffer();
-  const ctm = await sharp(cleanTop).metadata();
-  const pad = Math.round(Math.max(ctm.width, ctm.height) * 0.045);
-  const padded = await sharp(cleanTop)
-    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .resize(900, 900, { fit: 'inside', withoutEnlargement: true })
-    .png()
-    .toBuffer();
-
-  // Place crisp transparent vector Jiddah shield crest cleanly on the Girls' left chest (zero rectangular patch!)
-  const crestReady = await sharp(path.resolve('public/brand/jiddah-crest.svg'))
-    .resize(78, 88, { fit: 'inside' })
-    .png()
-    .toBuffer();
-
-  const pm = await sharp(padded).metadata();
-  const frontWithCrest = await sharp(padded)
-    .composite([{ input: crestReady, left: Math.round(pm.width * 0.555), top: Math.round(pm.height * 0.25) }])
-    .png()
-    .toBuffer();
-
-  return { front: frontWithCrest, backBase: padded };
-}
-
-/**
- * Build crisp HD Charcoal-Black Triple-Striped Boys' Sports Track Trousers (zero floor shadows!).
- */
-async function buildHdSportsBoysTrouser(dailyTrouserPng) {
-  const { data, info } = await sharp(dailyTrouserPng).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const w = info.width, h = info.height;
-  const out = new Uint8Array(data);
-
-  for (let y = 0; y < h; y++) {
-    let minX = w, maxX = -1;
-    for (let x = 0; x < w; x++) {
-      const idx = (y * w + x) * 4;
-      if (out[idx + 3] > 180) {
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
-        const lum = out[idx] * 0.299 + out[idx + 1] * 0.587 + out[idx + 2] * 0.114;
-        const v = Math.max(20, Math.min(76, Math.round(lum * 0.48 + 10)));
-        out[idx] = v; out[idx + 1] = v + 2; out[idx + 2] = v + 4;
-      }
-    }
-    if (y > h * 0.07 && y < h * 0.95 && maxX > minX + 40) {
-      const stripeOffsets = [5, 6, 7, 11, 12, 13, 17, 18, 19];
-      for (const off of stripeOffsets) {
-        for (const sx of [minX + off, maxX - off]) {
-          if (sx >= 0 && sx < w && out[(y * w + sx) * 4 + 3] > 200) {
-            out[(y * w + sx) * 4] = 244;
-            out[(y * w + sx) * 4 + 1] = 246;
-            out[(y * w + sx) * 4 + 2] = 244;
-          }
-        }
-      }
-    }
-  }
-  return sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
-}
-
-/**
- * Build crisp HD Girls' Modest Sports Skirt-Trouser (charcoal pleated skirt w/ white hem piping over striped track trousers).
- */
-async function buildHdSportsGirlsSkirtTrouser(sportsBoysTrouserPng, dailyGirlsDressPng) {
-  const troMeta = await sharp(sportsBoysTrouserPng).metadata();
-  const w = troMeta.width, h = troMeta.height;
-  const dm = await sharp(dailyGirlsDressPng).metadata();
-
-  // Extract ONLY the clean pleated skirt (excluding bodice & side ties!)
-  const skirtCrop = await sharp(dailyGirlsDressPng)
-    .extract({
-      left: Math.round(dm.width * 0.21),
-      top: Math.round(dm.height * 0.37),
-      width: Math.round(dm.width * 0.58),
-      height: Math.round(dm.height * 0.57),
-    })
-    .resize(Math.round(w * 0.92), Math.round(h * 0.58), { fit: 'fill' })
-    .png()
-    .toBuffer();
-
-  const { data, info } = await sharp(skirtCrop).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const sw = info.width, sh = info.height;
-  const out = new Uint8Array(data);
-  const bottomY = new Int32Array(sw).fill(-1);
-  for (let x = 0; x < sw; x++) {
-    for (let y = sh - 1; y >= 0; y--) {
-      if (out[(y * sw + x) * 4 + 3] > 180) { bottomY[x] = y; break; }
-    }
-  }
-  for (let y = 0; y < sh; y++) {
-    for (let x = 0; x < sw; x++) {
-      const idx = (y * sw + x) * 4;
-      if (out[idx + 3] < 20) continue;
-      const lum = out[idx] * 0.299 + out[idx + 1] * 0.587 + out[idx + 2] * 0.114;
-      const v = Math.max(18, Math.min(72, Math.round(lum * 0.46 + 9)));
-      out[idx] = v; out[idx + 1] = v + 2; out[idx + 2] = v + 4;
-      if (bottomY[x] > 0 && y >= bottomY[x] - 7 && y <= bottomY[x] - 1) {
-        out[idx] = 246; out[idx + 1] = 248; out[idx + 2] = 246;
-      }
-    }
-  }
-  const blackSkirt = await sharp(out, { raw: { width: sw, height: sh, channels: 4 } }).png().toBuffer();
-
-  return sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([
-      { input: sportsBoysTrouserPng, left: 0, top: 0 },
-      { input: blackSkirt, left: Math.round((w - sw) / 2), top: Math.round(h * 0.01) },
-    ])
-    .png()
-    .toBuffer();
-}
-
-async function buildHdTahfeedhConcept(weekendDressPng) {
-  const { data, info } = await sharp(weekendDressPng).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const w = info.width, h = info.height;
-  const out = new Uint8Array(data);
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const idx = (y * w + x) * 4;
-      if (out[idx + 3] < 20) continue;
-      const lum = (out[idx] * 0.299 + out[idx + 1] * 0.587 + out[idx + 2] * 0.114) / 255;
-      const isCollar = y < h * 0.12 && Math.abs(x - w * 0.5) < w * 0.15;
-      const isPlacket = y >= h * 0.10 && y < h * 0.34 && Math.abs(x - w * 0.5) < w * 0.022;
-      const isGoldTrim =
-        (y >= h * 0.10 && y < h * 0.34 && Math.abs(Math.abs(x - w * 0.5) - w * 0.024) < 3) ||
-        (y > h * 0.09 && y < h * 0.125 && Math.abs(x - w * 0.5) < w * 0.145 && Math.abs(y - h * 0.116) < 3);
-      if (isGoldTrim) {
-        out[idx] = Math.round(212 * (0.75 + lum * 0.35));
-        out[idx + 1] = Math.round(166 * (0.75 + lum * 0.35));
-        out[idx + 2] = Math.round(52 * (0.75 + lum * 0.35));
-      } else if (isCollar || isPlacket) {
-        out[idx] = Math.round(11 + lum * 28);
-        out[idx + 1] = Math.round(58 + lum * 68);
-        out[idx + 2] = Math.round(36 + lum * 42);
-      } else {
-        const shade = Math.max(0.76, Math.min(1.0, 0.74 + lum * 0.42));
-        out[idx] = Math.min(252, Math.round(245 * shade));
-        out[idx + 1] = Math.min(249, Math.round(240 * shade));
-        out[idx + 2] = Math.min(240, Math.round(227 * shade));
-      }
-    }
-  }
-  return sharp(out, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
-}
-
-// ── STEP 1: EXTRACT ALL 12 NANO BANANA HD STUDIO PACKSHOTS (ZERO FLOOR SHADOWS!) ──
+// ════════════════════════════════════════════════════════════════════════════
+// STEP 1: EXTRACT ALL 17 NANO BANANA HD LUXURY STUDIO PACKSHOTS
+// (100% real Nano Banana studio masters — ZERO stitched or formal-pant hacks!)
+// ════════════════════════════════════════════════════════════════════════════
 const cut = {};
 cut['daily-girls-dress'] = await extractStudio(`${BRAIN}/hd_daily_girls_dress_1797451864827.jpg`);
 cut['daily-girls-veil'] = await extractStudio(`${BRAIN}/veil_daily_ghost_mannequin_v2_1797446893116.jpg`);
@@ -621,6 +362,10 @@ cut['daily-boys-shirt'] = await extractStudio(`${BRAIN}/hd_daily_boys_shirt_1797
 cut['daily-boys-trouser'] = await extractStudio(`${BRAIN}/hd_daily_boys_trouser_1797451885801.jpg`, { shadowLumMin: 130, shadowSatMax: 0.08 });
 cut['sweater-unisex'] = await extractStudio(`${BRAIN}/hd_sweater_unisex_v2_1797451963205.jpg`, { shadowLumMin: 135, shadowSatMax: 0.08 });
 cut['socks-green-orange'] = await extractStudio(`${BRAIN}/hd_socks_official_1797451908314.jpg`, { shadowLumMin: 135, shadowSatMax: 0.08 });
+// NEW! Standing ribbed white sports socks with twin jet-black horizontal stripes (corner-distance mask keeps crisp white knit 100% solid!)
+cut['socks-sports-white-black'] = await extractStudio(`${BRAIN}/hd_socks_sports_white_black_refined_1797471652064.jpg`, {
+  cornerDistMax: 16,
+});
 cut['weekend-girls-dress'] = await extractStudio(`${BRAIN}/hd_weekend_girls_dress_1797451868861.jpg`);
 cut['weekend-girls-veil'] = await extractStudio(`${BRAIN}/hd_weekend_girls_veil_1797451878705.jpg`);
 cut['weekend-boys-shirt'] = await extractStudio(`${BRAIN}/hd_weekend_boys_shirt_1797451888398.jpg`);
@@ -628,22 +373,64 @@ cut['weekend-boys-trouser'] = await extractStudio(`${BRAIN}/hd_weekend_boys_trou
 cut['sports-girls-veil'] = await extractStudio(`${BRAIN}/hd_sports_girls_veil_1797451910512.jpg`, {
   lumMin: 238, satMax: 0.045, allowShadowStrip: false,
 });
+
+// BRAND-NEW DEDICATED HD SPORTSWEAR & TAHFEEDH MASTERS!
 cut['sports-jidah-boys-front'] = await extractStudio(`${BRAIN}/boys_short_sleeve_green_jersey_1797446872872.jpg`, {
   lumMin: 234, satMax: 0.06, allowShadowStrip: false,
 });
+cut['sports-jidah-girls-front'] = await extractStudio(`${BRAIN}/hd_sports_girls_shirt_green_v2_1797471559462.jpg`, {
+  lumMin: 232, satMax: 0.06, allowShadowStrip: false,
+});
+cut['sports-girls-skirt-trouser'] = await extractStudio(`${BRAIN}/hd_sports_girls_skirt_trouser_v2_refined_1797471637693.jpg`, {
+  lumMin: 230, satMax: 0.06, shadowLumMin: 160, shadowSatMax: 0.05, allowShadowStrip: true,
+});
+cut['sports-boys-trouser'] = await extractStudio(`${BRAIN}/hd_sports_boys_trouser_v2_1797471577244.jpg`, {
+  lumMin: 230, satMax: 0.06, shadowLumMin: 160, shadowSatMax: 0.05, allowShadowStrip: true,
+});
+// Clean Tahfeedh concept extraction: preserve bright ivory sleeves while stripping right-side studio wall shadow cleanly
+{
+  const rawT = await extractStudio(`${BRAIN}/hd_tahfeedh_concept_v2_1797471601882.jpg`, {
+    cornerDistMax: 9,
+  });
+  const { data, info } = await sharp(rawT).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width, h = info.height;
+  const out = new Uint8Array(data);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const idx = (y * w + x) * 4;
+      if (out[idx + 3] === 0) continue;
+      // Strip faint neutral-grey wall/floor shadow on the far right (x > 74%) and bottom-most edge (y > 90%)
+      const r = out[idx], g = out[idx + 1], b = out[idx + 2];
+      const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+      const sat = maxC === 0 ? 0 : (maxC - minC) / maxC;
+      const lum = r * 0.299 + g * 0.587 + b * 0.114;
+      if ((x > w * 0.76 && y > h * 0.42 && sat < 0.08 && lum > 175) || (y > h * 0.89 && sat < 0.075 && lum > 165)) {
+        out[idx + 3] = 0;
+      }
+    }
+  }
+  const trimmedT = await sharp(out, { raw: { width: w, height: h, channels: 4 } }).trim({ threshold: 10 }).png().toBuffer();
+  const tm = await sharp(trimmedT).metadata();
+  const pad = Math.round(Math.max(tm.width, tm.height) * 0.045);
+  cut['tahfeedh-concept'] = await sharp(trimmedT)
+    .extend({ top: pad, bottom: pad, left: pad, right: pad, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .resize(900, 900, { fit: 'inside', withoutEnlargement: true })
+    .png()
+    .toBuffer();
+}
 
-// ── STEP 2: DERIVE REMAINING HD STUDIO GARMENTS + FULL UNCLIPPED BACK PRINTS ──
-cut['sports-boys-trouser'] = await buildHdSportsBoysTrouser(cut['daily-boys-trouser']);
-cut['sports-girls-skirt-trouser'] = await buildHdSportsGirlsSkirtTrouser(cut['sports-boys-trouser'], cut['daily-girls-dress']);
-cut['tahfeedh-concept'] = await buildHdTahfeedhConcept(cut['weekend-girls-dress']);
-const girlsLongPair = await buildGirlsLongSleeveGreenBase(cut['sports-jidah-boys-front'], cut['daily-girls-dress']);
-cut['sports-jidah-girls-front'] = girlsLongPair.front;
-
-const boysBackGreenBase = await createCleanBackJerseyBase(cut['sports-jidah-boys-front']);
-const girlsBackGreenBase = girlsLongPair.backBase;
+// ════════════════════════════════════════════════════════════════════════════
+// STEP 2: FOUR HOUSES COLOURWAYS + EXACT REAL UNTOUCHED BACK PRINTS
+// ════════════════════════════════════════════════════════════════════════════
+const boysBackGreenBase = await createCleanBackJerseyBase(cut['sports-jidah-boys-front'], {
+  x1: 0.56, x2: 0.76, y1: 0.22, y2: 0.49,
+});
+const girlsBackGreenBase = await createCleanBackJerseyBase(cut['sports-jidah-girls-front'], {
+  x1: 0.56, x2: 0.74, y1: 0.22, y2: 0.48,
+});
 
 const crestEllipseBoys = { cx: 0.655, cy: 0.345, rx: 0.075, ry: 0.085 };
-const crestEllipseGirls = { cx: 0.595, cy: 0.315, rx: 0.065, ry: 0.080 };
+const crestEllipseGirls = { cx: 0.650, cy: 0.340, rx: 0.075, ry: 0.088 };
 
 const HOUSES = [
   { key: 'jidah', hue: null, sat: 1.0, lum: 0, gradBack: `${GRAD}/IMG20261216185625.jpg`, crop: { left: 0.21, top: 0.30, width: 0.58, height: 0.14 }, minDiff: 9, gain: 24 },
@@ -667,13 +454,13 @@ for (const house of HOUSES) {
   const bm = await sharp(bBase).metadata();
   const gm = await sharp(gBase).metadata();
 
-  const bInk = await extractRealBackPrintMask(house.gradBack, house.crop, Math.round(bm.width * 0.56), { minDiff: house.minDiff, gain: house.gain });
+  const bInk = await extractRealBackPrintMask(house.gradBack, house.crop, Math.round(bm.width * 0.54), { minDiff: house.minDiff, gain: house.gain });
   const bim = await sharp(bInk).metadata();
   cut[`sports-${house.key}-boys-back`] = await sharp(bBase)
     .composite([{ input: bInk, left: Math.round((bm.width - bim.width) / 2), top: Math.round(bm.height * 0.25) }])
     .png().toBuffer();
 
-  const gInk = await extractRealBackPrintMask(house.gradBack, house.crop, Math.round(gm.width * 0.45), { minDiff: house.minDiff, gain: house.gain });
+  const gInk = await extractRealBackPrintMask(house.gradBack, house.crop, Math.round(gm.width * 0.44), { minDiff: house.minDiff, gain: house.gain });
   const gim = await sharp(gInk).metadata();
   cut[`sports-${house.key}-girls-back`] = await sharp(gBase)
     .composite([{ input: gInk, left: Math.round((gm.width - gim.width) / 2), top: Math.round(gm.height * 0.24) }])
@@ -707,7 +494,10 @@ await saveStudioCard(cut['sports-riyadh-boys-front'], path.join(OUT_UNI, 'boy-bl
 await saveStudioCard(cut['sports-makkah-boys-front'], path.join(OUT_UNI, 'boy-sport-orange.webp'));
 await saveStudioCard(cut['weekend-girls-dress'], path.join(OUT_UNI, 'girl-weekend.webp'));
 
-// ── STEP 3: BUILD 32 HD LAYERED STUDIO ENSEMBLE LOOKS ──
+// ════════════════════════════════════════════════════════════════════════════
+// STEP 3: BUILD ALL 32 HD STUDIO ENSEMBLE LOOKS
+// (Now pairing BOTH Girls' & Boys' Sports kits with WHITE & BLACK-STRIPED SPORTS SOCKS!)
+// ════════════════════════════════════════════════════════════════════════════
 async function buildEnsembleImage(gender, age, setKey, outFile) {
   const W = 720, H = 960;
   const isYoung = age === 'young';
@@ -772,12 +562,14 @@ async function buildEnsembleImage(gender, age, setKey, outFile) {
   } else if (setKey.startsWith('sports-')) {
     const house = setKey.replace('sports-', '');
     if (gender === 'girl') {
-      await place(cut['sports-girls-skirt-trouser'], 355, 470, W / 2, 425);
-      await place(cut[`sports-${house}-girls-front`], 435, 390, W / 2, 195);
-      await place(cut['sports-girls-veil'], 305, 295, W / 2, 68);
+      await place(cut['socks-sports-white-black'], 155, 175, W / 2 + 6, 725);
+      await place(cut['sports-girls-skirt-trouser'], 375, 445, W / 2, 392);
+      await place(cut[`sports-${house}-girls-front`], 430, 355, W / 2, 185);
+      await place(cut['sports-girls-veil'], 295, 280, W / 2, 58);
     } else {
-      await place(cut['sports-boys-trouser'], 320, 455, W / 2, 425);
-      await place(cut[`sports-${house}-boys-front`], 410, 395, W / 2, 145);
+      await place(cut['socks-sports-white-black'], 155, 180, W / 2 + 10, 722);
+      await place(cut['sports-boys-trouser'], 325, 430, W / 2, 405);
+      await place(cut[`sports-${house}-boys-front`], 400, 370, W / 2, 132);
     }
   } else if (setKey === 'weekend') {
     if (gender === 'girl') {
@@ -788,9 +580,9 @@ async function buildEnsembleImage(gender, age, setKey, outFile) {
       await place(cut['weekend-boys-shirt'], 405, 390, W / 2, 142);
     }
   } else if (setKey === 'tahfeedh') {
-    await place(cut['tahfeedh-concept'], 475, 685, W / 2, 160);
+    await place(cut['tahfeedh-concept'], 465, 695, W / 2, 152);
     if (gender === 'girl') {
-      await place(cut['weekend-girls-veil'], 295, 275, W / 2, 66);
+      await place(cut['weekend-girls-veil'], 290, 270, W / 2, 64);
     }
   }
 
@@ -809,34 +601,38 @@ for (const gender of ['girl', 'boy']) {
   }
 }
 
-// Rebuild light verification sheets
-const cutNames = Object.keys(cut).sort();
-const cols = 6, cw = 230, ch = 270;
-const rows = Math.ceil(cutNames.length / cols);
+// Rebuild light verification sheets (sportswear focus + full catalog)
+const sportsNames = [
+  'sports-girls-skirt-trouser', 'sports-boys-trouser', 'socks-sports-white-black', 'tahfeedh-concept',
+  'sports-jidah-girls-front', 'sports-jidah-girls-back', 'sports-madiinah-girls-front', 'sports-madiinah-girls-back',
+  'sports-makkah-girls-front', 'sports-makkah-girls-back', 'sports-riyadh-girls-front', 'sports-riyadh-girls-back',
+];
+const cols = 4, cw = 280, ch = 330;
+const rows = Math.ceil(sportsNames.length / cols);
 const sheetComps = [];
-for (let i = 0; i < cutNames.length; i++) {
-  const b = await sharp(cut[cutNames[i]]).resize(cw - 24, ch - 44, { fit: 'inside' }).png().toBuffer();
+for (let i = 0; i < sportsNames.length; i++) {
+  const b = await sharp(cut[sportsNames[i]]).resize(cw - 24, ch - 48, { fit: 'inside' }).png().toBuffer();
   const m = await sharp(b).metadata();
   const col = i % cols, row = Math.floor(i / cols);
-  sheetComps.push({ input: b, left: col * cw + Math.round((cw - m.width) / 2), top: row * ch + Math.round((ch - 30 - m.height) / 2) });
-  const lbl = Buffer.from(`<svg width="${cw}" height="24"><rect width="${cw}" height="24" fill="#ECE9E2"/><text x="8" y="16" font-family="Arial" font-size="11" font-weight="bold" fill="#0D2618">${cutNames[i]}</text></svg>`);
-  sheetComps.push({ input: lbl, left: col * cw, top: row * ch + (ch - 24) });
+  sheetComps.push({ input: b, left: col * cw + Math.round((cw - m.width) / 2), top: row * ch + Math.round((ch - 32 - m.height) / 2) });
+  const lbl = Buffer.from(`<svg width="${cw}" height="26"><rect width="${cw}" height="26" fill="#ECE9E2"/><text x="8" y="17" font-family="Arial" font-size="11.5" font-weight="bold" fill="#0D2618">${sportsNames[i]}</text></svg>`);
+  sheetComps.push({ input: lbl, left: col * cw, top: row * ch + (ch - 26) });
 }
 await sharp({ create: { width: cols * cw, height: rows * ch, channels: 4, background: { r: 246, g: 245, b: 242, alpha: 1 } } })
-  .composite(sheetComps).jpeg({ quality: 90 }).toFile(`${SCRATCH}/all-hd-cutouts-light.jpg`);
+  .composite(sheetComps).jpeg({ quality: 92 }).toFile(`${SCRATCH}/sportswear-v2-sheet.jpg`);
 
-const sampleModels = [
-  'girl-young-daily.webp', 'boy-young-daily.webp',
-  'girl-senior-sweater.webp', 'boy-senior-sweater.webp',
-  'girl-senior-sports-jidah.webp', 'boy-senior-sports-makkah.webp',
-  'girl-young-weekend.webp', 'boy-senior-tahfeedh.webp',
+const sampleSportsModels = [
+  'girl-young-sports-jidah.webp', 'girl-senior-sports-madiinah.webp',
+  'boy-young-sports-makkah.webp', 'boy-senior-sports-riyadh.webp',
+  'girl-young-tahfeedh.webp', 'boy-senior-tahfeedh.webp',
 ];
 const mComps = [];
-for (let i = 0; i < sampleModels.length; i++) {
-  const b = await sharp(path.join(OUT_MOD, sampleModels[i])).resize(280, 373).png().toBuffer();
-  const col = i % 4, row = Math.floor(i / 4);
+for (let i = 0; i < sampleSportsModels.length; i++) {
+  const b = await sharp(path.join(OUT_MOD, sampleSportsModels[i])).resize(280, 373).png().toBuffer();
+  const col = i % 3, row = Math.floor(i / 3);
   mComps.push({ input: b, left: col * 290 + 5, top: row * 383 + 5 });
 }
-await sharp({ create: { width: 4 * 290, height: 2 * 383, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } })
-  .composite(mComps).jpeg({ quality: 90 }).toFile(`${SCRATCH}/hd-ensembles-sheet.jpg`);
-console.log('ALL 30 HD CUTOUTS + 32 ENSEMBLES REBUILT CLEANLY!');
+await sharp({ create: { width: 3 * 290, height: 2 * 383, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 1 } } })
+  .composite(mComps).jpeg({ quality: 92 }).toFile(`${SCRATCH}/sportswear-ensembles-v2.jpg`);
+
+console.log('ALL 31 HD CUTOUTS + 32 ENSEMBLES BUILT WITH NEW SPORTSWEAR MASTERS!');
