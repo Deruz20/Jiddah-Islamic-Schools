@@ -568,6 +568,24 @@ const initialSet = DRESSING_SETS[0];
     </aside>
 
     <div id="ssToast" class="ss-toast" role="status" aria-live="polite"></div>
+
+    <!-- Mobile & Tablet Sticky Bottom Thumb-Zone Action Bar (<= 1023px only; desktop locked) -->
+    <div id="ssMobileStickyBar" class="ss-mobile-bar" aria-label="Quick reserve and fitting bag bar">
+      <button
+        type="button"
+        id="ssMobileBagTrigger"
+        class="ss-mobile-bag-btn"
+        aria-haspopup="dialog"
+        aria-controls="ssDrawer"
+      >
+        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+        <span>Bag</span>
+        <span id="ssMobileBagBadge" class="ss-mobile-bag-badge">0</span>
+      </button>
+      <button type="button" id="ssMobileReserveBtn" class="ss-mobile-reserve-btn">
+        Reserve Complete Look (3)
+      </button>
+    </div>
   </div>
 
   <Subfooter variant="general" />

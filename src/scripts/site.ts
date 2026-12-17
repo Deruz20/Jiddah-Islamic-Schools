@@ -188,23 +188,31 @@ export function initSiteInteractions(): void {
   });
 
   // 5. Mobile Menu & Accordions
-  const burgerOpen = document.querySelector('.headerMobileMenu .burgerOne');
-  const mobileMenu = document.querySelector('.mobileMenuOne');
+  const burgerOpen = document.querySelector<HTMLButtonElement>('.headerMobileMenu .burgerOne');
+  const mobileMenu = document.querySelector<HTMLElement>('.mobileMenuOne');
   const mobileClosers = document.querySelectorAll('.mobileMenuOne .mobileMenuClose, .mobileMenuOne .mobileMenuBackdrop');
   const openMobileMenu = () => {
     if (!mobileMenu) return;
     document.body.classList.add('_overflow-hidden');
     mobileMenu.classList.add('active');
     mobileMenu.setAttribute('aria-hidden', 'false');
+    burgerOpen?.setAttribute('aria-expanded', 'true');
   };
   const closeMobileMenu = () => {
     if (!mobileMenu) return;
     document.body.classList.remove('_overflow-hidden');
     mobileMenu.classList.remove('active');
     mobileMenu.setAttribute('aria-hidden', 'true');
+    burgerOpen?.setAttribute('aria-expanded', 'false');
   };
   burgerOpen?.addEventListener('click', openMobileMenu);
   mobileClosers.forEach((el) => el.addEventListener('click', closeMobileMenu));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileMenu?.classList.contains('active')) {
+      closeMobileMenu();
+      burgerOpen?.focus();
+    }
+  });
 
   // 5. Bulletproof Accordions (per-wrap state, normalized +/× icon, keyboard accessible)
   document.querySelectorAll<HTMLElement>('.accordionWrap').forEach((wrap) => {

@@ -31,11 +31,13 @@ export function initSpiritShop(): void {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // ── Mount Bright Luxury 3D Studio Stage (Code-Split Async) ───────────────
+  // ── Mount Bright Luxury 3D Studio Stage (Desktop Only — 0% WebGL overhead on Mobile!) ──
   const stageEl = document.getElementById('ssStage');
   let stage3d: SpiritStageController | null = null;
   let pendingAccentHex = UNIFORM_PRODUCTS[0].stageAccent;
-  if (stageEl) {
+  const shouldMountWebGL =
+    window.innerWidth >= 900 && !window.matchMedia('(pointer: coarse)').matches;
+  if (stageEl && shouldMountWebGL) {
     import('./spiritStage3d')
       .then(({ mountSpiritStage3D }) => {
         stage3d = mountSpiritStage3D(stageEl);
@@ -114,6 +116,9 @@ export function initSpiritShop(): void {
 
   const reserveBadge = document.getElementById('ssReserveBadge');
   const reserveTrigger = document.getElementById('ssReserveTrigger');
+  const mobileBagTrigger = document.getElementById('ssMobileBagTrigger');
+  const mobileBagBadge = document.getElementById('ssMobileBagBadge');
+  const mobileReserveBtn = document.getElementById('ssMobileReserveBtn') as HTMLButtonElement | null;
   const drawerBackdrop = document.getElementById('ssDrawerBackdrop');
   const drawerEl = document.getElementById('ssDrawer');
   const drawerClose = document.getElementById('ssDrawerClose');
@@ -667,6 +672,15 @@ export function initSpiritShop(): void {
         drReserveAllBtn.textContent = `Reserve Complete Look (${pieces.length} ${pieces.length === 1 ? 'Piece' : 'Pieces'})`;
       }
     }
+    if (mobileReserveBtn) {
+      if (isConcept) {
+        mobileReserveBtn.disabled = true;
+        mobileReserveBtn.textContent = 'Concept Preview · Not Reservable';
+      } else {
+        mobileReserveBtn.disabled = false;
+        mobileReserveBtn.textContent = `Reserve Complete Look (${pieces.length})`;
+      }
+    }
   }
 
   // ── Reserve Bag Drawer Logic ─────────────────────────────────────────────
@@ -698,6 +712,7 @@ export function initSpiritShop(): void {
   function renderReserveDrawer(): void {
     const totalCount = reserveItems.reduce((sum, item) => sum + item.qty, 0);
     if (reserveBadge) reserveBadge.textContent = String(totalCount);
+    if (mobileBagBadge) mobileBagBadge.textContent = String(totalCount);
 
     if (!reserveListEl || !reserveEmptyEl) return;
     if (reserveItems.length === 0) {
@@ -997,6 +1012,10 @@ export function initSpiritShop(): void {
 
   // Drawer interactions
   reserveTrigger?.addEventListener('click', openDrawer);
+  mobileBagTrigger?.addEventListener('click', openDrawer);
+  mobileReserveBtn?.addEventListener('click', () => {
+    drReserveAllBtn?.click();
+  });
   drawerClose?.addEventListener('click', closeDrawer);
   drawerBackdrop?.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {

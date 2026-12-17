@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   JIDDAH ISLAMIC SCHOOLS — FLAGSHIP MOBILE & TABLET CRAFT SYSTEM
+   Scope: Strictly <= 1023px (360px–430px phones & 768px tablets).
+   Desktop >= 1024px is 100% LOCKED and completely untouched by this file.
+   ========================================================================== */
+
+/* Hide mobile-only header CTA on locked desktop >= 1024px */
+.jbMobileApplyCta {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --m-canvas: #f6f5f1;
+    --m-surface: #ffffff;
+    --m-forest: #0d2618;
+    --m-emerald: #0b6e3b;
+    --m-orange: #e57217;
+    --m-orange-dark: #c45608;
+    --m-gold: #c89b2b;
+    --m-ink: #122118;
+    --m-ink-soft: #43544a;
+    --m-shadow-sm: 0 4px 14px rgba(13, 38, 24, 0.06);
+    --m-shadow-md: 0 12px 30px rgba(13, 38, 24, 0.08);
+    --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── 1. CLEAN STICKY MOBILE HEADER (CREST + APPLY NOW + 44PX MENU) ───── */
+  .headerUtilityBar,
+  .headerTwo .headerMenu,
+  .headerTwo .headerBtns,
+  .headerTwo .utilityBarSearch,
+  .headerTwo .headerSearchBar,
+  .headerTwo .megaMenu,
+  #accessibility {
+    display: none !important;
+  }
+
+  .headerTwo {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 980 !important;
+    background: rgba(13, 38, 24, 0.92) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background-color 0.24s var(--m-ease), box-shadow 0.24s var(--m-ease);
+  }
+
+  .headerTwo.stuck,
+  body.scrolled .headerTwo {
+    background: rgba(255, 255, 255, 0.97) !important;
+    border-bottom: 1px solid rgba(13, 38, 24, 0.08);
+    box-shadow: 0 6px 22px rgba(13, 38, 24, 0.08) !important;
+  }
+
+  .headerTwo .headerWrap {
+    padding: 0 !important;
+  }
+
+  .headerTwo .headerMain {
+    min-height: 64px !important;
+    height: 64px !important;
+    padding: 0 12px 0 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+
+  .headerTwo .headerMainLeft {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 210px !important;
+    min-height: 48px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .headerTwo .headerLogo,
+  .headerTwo .headerLogo a {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 44px;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .jb-logo-lockup {
+    gap: 8px !important;
+  }
+
+  .jb-logo-crest-wrap {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+  }
+
+  .jb-logo-title {
+    font-size: 16.5px !important;
+    line-height: 1.05 !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  .jb-logo-sub {
+    font-size: 7.2px !important;
+    letter-spacing: 0.12em !important;
+  }
+
+  .jb-logo-tagline {
+    display: none !important;
+  }
+
+  .headerTwo .headerMainRight {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Single High-Priority Mobile Header CTA: Apply Now */
+  .jbMobileApplyCta {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--m-orange) !important;
+    color: #ffffff !important;
+    font-family: museo-sans, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(229, 114, 23, 0.32);
+    transition: transform 0.14s ease, background-color 0.18s ease;
+  }
+
+  .jbMobileApplyCta:active {
+    transform: scale(0.96);
+    background: var(--m-orange-dark) !important;
+  }
+
+  /* Crisp 44x44px App Menu Button (replaces cramped Foley burgerText) */
+  .headerTwo .headerMobileMenu {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .headerTwo .headerMobileMenu .burgerOne {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.14s ease, background-color 0.18s ease;
+  }
+
+  .headerTwo.stuck .headerMobileMenu .burgerOne,
+  body.scrolled .headerTwo .headerMobileMenu .burgerOne {
+    background: var(--m-canvas) !important;
+    border-color: rgba(13, 38, 24, 0.12) !important;
+  }
+
+  .headerTwo .headerMobileMenu .burgerOne:active {
+    transform: scale(0.95);
+  }
+
+  .headerTwo .headerMobileMenu .burgerText,
+  .headerTwo .headerMobileMenu .burgerSlashes {
+    display: none !important;
+  }
+
+  .headerTwo .headerMobileMenu .burgerLines {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    width: 19px !important;
+    height: 13px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  .headerTwo .headerMobileMenu .burgerLine {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 2px !important;
+    border-radius: 2px !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    background: #ffffff !important;
+    display: block !important;
+  }
+
+  .headerTwo .headerMobileMenu .burgerLine:nth-child(n + 4) {
+    display: none !important;
+  }
+
+  .headerTwo.stuck .headerMobileMenu .burgerLine,
+  body.scrolled .headerTwo .headerMobileMenu .burgerLine {
+    background: var(--m-forest) !important;
+  }
+
+  /* ── 2. FULL-HEIGHT SLIDE-OVER APP DRAWER ────────────────────────────── */
+  .mobileMenuOne {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9990 !important;
+    pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0.3s ease;
+  }
+
+  .mobileMenuOne.active {
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .mobileMenuOne .mobileMenuBackdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(9, 24, 15, 0.56) !important;
+    opacity: 0 !important;
+    transition: opacity 0.28s var(--m-ease) !important;
+  }
+
+  .mobileMenuOne.active .mobileMenuBackdrop {
+    opacity: 1 !important;
+  }
+
+  .mobileMenuOne .mobileMenuWrap {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    width: min(88vw, 390px) !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform: translate3d(100%, 0, 0) !important;
+    transition: transform 0.32s var(--m-ease) !important;
+    will-change: transform;
+  }
+
+  .mobileMenuOne.active .mobileMenuWrap {
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  .mobileMenuOne .mobileMenuInner {
+    height: 100% !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: -16px 0 44px rgba(6, 22, 14, 0.26) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+  }
+
+  .jbDrawerTop {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 14px 12px 18px;
+    border-bottom: 1px solid rgba(13, 38, 24, 0.08);
+    background: #ffffff;
+  }
+
+  .jbDrawerBrand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    min-width: 0;
+  }
+
+  .jbDrawerCrest {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jbDrawerCrest svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jbDrawerBrandText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .jbDrawerBrandText strong {
+    font-family: "ITC Leawood W03 Bold", Georgia, serif;
+    font-size: 14.5px;
+    line-height: 1.15;
+    color: var(--m-forest);
+  }
+
+  .jbDrawerBrandText span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--m-ink-soft);
+    margin-top: 2px;
+  }
+
+  .mobileMenuOne .mobileMenuClose {
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .jbDrawerCloseBtn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+    background: var(--m-canvas) !important;
+    border: 0 !important;
+    color: var(--m-forest) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer;
+    transition: transform 0.14s ease, background-color 0.16s ease;
+  }
+
+  .jbDrawerCloseBtn:active {
+    transform: scale(0.94);
+    background: #e6e3da !important;
+  }
+
+  .jbDrawerCloseIcon {
+    font-size: 26px;
+    line-height: 1;
+    font-weight: 400;
+    transform: translateY(-1px);
+  }
+
+  .jbDrawerSearch {
+    flex: 0 0 auto;
+    position: relative;
+    padding: 12px 16px;
+    background: var(--m-canvas);
+  }
+
+  .jbDrawerSearch i {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--m-ink-soft);
+    pointer-events: none;
+  }
+
+  .jbDrawerSearch input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px 10px 38px;
+    border-radius: 12px;
+    border: 1px solid rgba(13, 38, 24, 0.12);
+    background: #ffffff;
+    color: var(--m-ink);
+    font-size: 16px !important;
+    font-family: museo-sans, sans-serif;
+  }
+
+  .jbDrawerSearch input:focus {
+    outline: none;
+    border-color: var(--m-orange);
+  }
+
+  .mobileMenuOne .mobileMenuHeader {
+    display: none !important;
+  }
+
+  .mobileMenuOne .mobileMenuBody {
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 14px 18px !important;
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordion {
+    margin: 0 !important;
+    border-bottom: 1px solid rgba(13, 38, 24, 0.06);
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordion:last-child {
+    border-bottom: 0;
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordionBtn {
+    min-height: 50px !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 10px;
+    transition: background-color 0.16s ease, transform 0.14s ease;
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordionBtn:active {
+    background: var(--m-canvas) !important;
+    transform: scale(0.99);
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordionBtn p {
+    font-family: museo-sans, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--m-forest) !important;
+    margin: 0 !important;
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordionIcon {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--m-ink-soft);
+    transition: transform 0.22s var(--m-ease);
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordionWrap.active .accordionIcon {
+    transform: rotate(90deg);
+    color: var(--m-orange);
+  }
+
+  .mobileMenuOne .mobileMenuNav .accordionContent {
+    padding: 0 0 8px 8px !important;
+  }
+
+  .mobileMenuOne .mobileMenuNav ul {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .mobileMenuOne .mobileMenuNav li {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Zero dead tap gaps: full-width 46px links stacked seamlessly */
+  .mobileMenuOne .mobileMenuNav li a {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 46px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: var(--m-ink-soft) !important;
+    text-decoration: none !important;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .mobileMenuOne .mobileMenuNav li a:active {
+    background: var(--m-canvas) !important;
+    color: var(--m-forest) !important;
+  }
+
+  /* Drawer Footer: Organized Utility Grid + Primary Apply CTA */
+  .jbDrawerFooter {
+    flex: 0 0 auto;
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: var(--m-canvas);
+    border-top: 1px solid rgba(13, 38, 24, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .jbDrawerUtilGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .jbDrawerUtilChip {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--m-forest) !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 1px 4px rgba(13, 38, 24, 0.05);
+    transition: transform 0.14s ease, background-color 0.16s ease;
+  }
+
+  .jbDrawerUtilChip:active {
+    transform: scale(0.975);
+    background: #efede6;
+  }
+
+  .jbDrawerUtilChip:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+
+  .jbDrawerUtilChip i {
+    color: var(--m-emerald);
+    font-size: 13px;
+    width: 15px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .jbDrawerCtaRow {
+    display: flex;
+    gap: 8px;
+  }
+
+  .jbDrawerPrimaryBtn {
+    flex: 1 1 auto;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--m-orange) !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(229, 114, 23, 0.28);
+    transition: transform 0.14s ease;
+  }
+
+  .jbDrawerPrimaryBtn:active,
+  .jbDrawerCallBtn:active {
+    transform: scale(0.97);
+  }
+
+  .jbDrawerCallBtn {
+    width: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--m-forest) !important;
+    color: #f2b830 !important;
+    font-size: 17px;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── 3. FLUID TYPOGRAPHY, SPATIAL RHYTHM & ZERO OVERFLOW ────────────── */
+  body {
+    font-size: 15.5px;
+    line-height: 1.66;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  .contentAreaLarge,
+  .contentAreaMedium {
+    padding-top: 52px !important;
+    padding-bottom: 52px !important;
+  }
+
+  .contentArea h2 {
+    font-size: clamp(24px, 6.4vw, 34px) !important;
+    line-height: 1.18 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .contentArea h3 {
+    font-size: clamp(19px, 5vw, 24px) !important;
+    line-height: 1.24 !important;
+  }
+
+  .contentArea p {
+    font-size: 15.5px !important;
+    line-height: 1.68 !important;
+  }
+
+  /* All buttons: 46–48px tactile touch targets & press scale */
+  .btn a,
+  .jbBtn,
+  .jbPillBtn,
+  button.jbSegBtn,
+  button.jbLookTab,
+  button.jbRhythmTab {
+    min-height: 46px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.14s ease, background-color 0.18s ease !important;
+  }
+
+  .btn a:active,
+  .jbBtn:active,
+  .jbPillBtn:active,
+  button.jbSegBtn:active,
+  button.jbLookTab:active,
+  button.jbRhythmTab:active,
+  .jbCard:active,
+  .homeFourCol a:active {
+    transform: scale(0.975) !important;
+  }
+
+  /* ── 4. HOMEPAGE FLAGSHIP MOBILE EXPERIENCE ──────────────────────────── */
+  .videoBannerOne.videoBannerLarge .videoBannerWrap {
+    min-height: min(82svh, 620px) !important;
+    padding-top: 84px !important;
+    padding-bottom: 44px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+
+  .videoBannerOne .videoBannerTitle {
+    font-size: clamp(18px, 5.2vw, 28px) !important;
+    line-height: 1.24 !important;
+    margin-bottom: 6px !important;
+    padding-inline: 8px;
+  }
+
+  .videoBannerOne .videoBannerParagraph {
+    font-size: clamp(34px, 10.6vw, 56px) !important;
+    line-height: 1.04 !important;
+    margin-bottom: 16px !important;
+  }
+
+  .videoBannerOne .decoLine {
+    height: 44px !important;
+    margin-bottom: 18px !important;
+  }
+
+  .videoBannerOne .playbutton {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 auto 8px !important;
+  }
+
+  .videoBannerOne .playbutton a {
+    min-height: 48px !important;
+    padding: 10px 22px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .videoBannerOne .playbutton img {
+    width: 22px !important;
+    height: 22px !important;
+    transform: translateY(-0.5px);
+  }
+
+  /* Venture Grid: Crisp Horizontal Scroll-Snap Rail on Phones (No 3-Screen Vertical Stack!) */
+  .homeFourColumnWrap {
+    background: var(--m-canvas);
+    padding: 0 0 28px !important;
+  }
+
+  .homeFourColumn {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+  }
+
+  .homeFourColumn > .homeFourCol:first-child {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    padding: 22px 20px !important;
+    margin-bottom: 16px !important;
+    min-height: auto !important;
+  }
+
+  .homeFourColumn > .homeFourCol:first-child .ventureLead {
+    font-size: clamp(20px, 5.8vw, 26px) !important;
+    line-height: 1.2 !important;
+  }
+
+  /* Stats Section: Horizontal Scroll-Snap Tabs & Crisp Surface Cards */
+  .homeTabsWrap {
+    flex-direction: column !important;
+  }
+
+  .homeTabsWrap .tabsLeft {
+    width: 100% !important;
+    padding: 36px 20px 28px !important;
+    min-height: auto !important;
+  }
+
+  .homeTabsWrap .tabsLeft h4 {
+    font-size: clamp(24px, 6.6vw, 32px) !important;
+    line-height: 1.18 !important;
+  }
+
+  .homeTabsWrap .tabsRight {
+    width: 100% !important;
+    padding: 20px 16px 36px !important;
+    background: var(--m-canvas) !important;
+  }
+
+  .homeTabsWrap .tabsRightMenu {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding: 2px 16px 14px 2px !important;
+    margin: 0 0 14px !important;
+  }
+
+  .homeTabsWrap .tabsRightMenu::-webkit-scrollbar {
+    display: none;
+  }
+
+  .homeTabsWrap .tabsRightMenu > div {
+    flex: 0 0 auto !important;
+    min-height: 44px !important;
+    padding: 10px 18px !important;
+    border-radius: 999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    white-space: nowrap !important;
+    scroll-snap-align: start;
+  }
+
+  .countUpOne {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 18px !important;
+    margin-bottom: 12px;
+    box-shadow: var(--m-shadow-sm);
+  }
+
+  /* Rhythm & Lookbook Filter Tabs: Native Scroll-Snap Pill Rails */
+  .jbRhythmTabs,
+  .jbLookbookTabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding: 2px 24px 8px 2px !important;
+    margin-bottom: 20px !important;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+  }
+
+  .jbRhythmTabs::-webkit-scrollbar,
+  .jbLookbookTabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jbRhythmTab,
+  .jbLookTab {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    scroll-snap-align: start;
+    border: 0 !important;
+    background: var(--m-canvas) !important;
+  }
+
+  /* Soft-Surface Cards Sitewide (Replace Harsh Hairline Borders on Alabaster) */
+  .jbCalcControls,
+  .jbLookCard,
+  .jbInfoCard,
+  .jbCard,
+  .jb-cards-grid .carouselItem,
+  .jbToggleCard {
+    border: 0 !important;
+    border-radius: 18px !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  .jbCalcPill {
+    border: 0 !important;
+    background: var(--m-canvas) !important;
+  }
+
+  .jbCalcPill.active {
+    box-shadow: inset 0 0 0 2px var(--m-orange), 0 8px 20px rgba(229, 114, 23, 0.14) !important;
+  }
+
+  /* ── 5. INTERIOR BANNERS & ACCORDIONS ────────────────────────────────── */
+  .pageBannerSimple .pageBannerWrap {
+    min-height: 290px !important;
+    padding: 96px 0 38px !important;
+  }
+
+  .pageBannerSimple .pageBannerTitle {
+    font-size: clamp(26px, 7.4vw, 40px) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 10px !important;
+  }
+
+  .pageBannerSimple p {
+    font-size: 15.5px !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Interior Accordions: Crisp 48px Touch Rows */
+  .contentArea .accordionBtn {
+    min-height: 52px !important;
+    padding: 14px 16px !important;
+  }
+
+  /* ── 6. MOBILE FOOTER & BOTTOM THUMB-ZONE DOCK ───────────────────────── */
+  .footerThree .footerMain {
+    padding: 44px 0 24px !important;
+  }
+
+  .footerThree .footerCol3 ul li a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 44px !important;
+    padding: 4px 0 !important;
+  }
+
+  .footerThree .footerNewsletter .mwFormSubmit {
+    float: none !important;
+    width: 100% !important;
+  }
+
+  .footerThree .footerNewsletter .mwFormSubmit input[type="submit"] {
+    width: 100% !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Refined Bottom Quick Dock (<= 1023px; hidden automatically on /spirit-shop) */
+  body {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .jbMobileDock {
+    left: 10px !important;
+    right: 10px !important;
+    max-width: 520px;
+    margin-inline: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 6px !important;
+    border-radius: 18px !important;
+    background: rgba(13, 38, 24, 0.94) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(242, 184, 48, 0.34) !important;
+    box-shadow: 0 12px 32px rgba(4, 18, 10, 0.42) !important;
+  }
+
+  .jbDockItem {
+    min-height: 52px !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    transition: transform 0.14s ease, background-color 0.18s ease !important;
+  }
+
+  .jbDockItem i {
+    font-size: 16px !important;
+    line-height: 1 !important;
+    transform: translateY(-0.5px);
+  }
+
+  .jbDockItem.is-current:not(.jbDockItem--primary) {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+  }
+}
+
+/* ── PHONE-SPECIFIC HORIZONTAL SCROLL-SNAP RAILS (<= 767px) ────────────── */
+@media (max-width: 767px) {
+  /* Venture Banner + 3-Card Showcase Rail (zero overflow / crisp left-right alignment) */
+  .homeFourColumnWrap {
+    padding: 16px 0 28px !important;
+  }
+
+  .homeFourColumn {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px !important;
+    padding: 4px 16px 8px !important;
+  }
+
+  .homeFourColumn::-webkit-scrollbar {
+    display: none;
+  }
+
+  .homeFourColumn > .homeFourCol:first-child {
+    flex: 0 0 74vw !important;
+    max-width: 280px !important;
+    width: auto !important;
+    border-radius: 18px !important;
+    margin: 0 !important;
+    padding: 26px 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    scroll-snap-align: start;
+  }
+
+  .homeFourColumn > .homeFourCol:first-child::after {
+    content: "Swipe to explore →";
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(13, 38, 24, 0.22);
+    color: #ffffff;
+    font-family: museo-sans, sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .homeFourColumn > .homeFourCol:not(:first-child) {
+    flex: 0 0 74vw !important;
+    max-width: 280px !important;
+    scroll-snap-align: start;
+    background: #ffffff !important;
+    border-radius: 18px !important;
+    border: 0 !important;
+    box-shadow: var(--m-shadow-sm) !important;
+    padding: 24px 18px !important;
+    margin: 0 !important;
+  }
+
+  /* Student Perspectives Horizontal Scroll-Snap Portrait Rail */
+  #contentArea-MNB0HM .threeCol.row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px !important;
+    margin: 0 -14px !important;
+    padding: 4px 14px 12px !important;
+  }
+
+  #contentArea-MNB0HM .threeCol.row::-webkit-scrollbar {
+    display: none;
+  }
+
+  #contentArea-MNB0HM .threeColItem {
+    flex: 0 0 84vw !important;
+    max-width: 340px !important;
+    padding: 0 !important;
+    scroll-snap-align: center;
+  }
+
+  #contentArea-MNB0HM .PerspectivesWrap {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: var(--m-shadow-md);
+  }
+
+  #contentArea-MNB0HM .PerspectivesInner p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 0;
+  }
+
+  /* Uniform Lookbook Cards: Native Horizontal Scroll-Snap Showcase Rail */
+  .jbLookGrid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px !important;
+    padding: 4px 14px 12px 2px !important;
+  }
+
+  .jbLookGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jbLookCard {
+    flex: 0 0 82vw !important;
+    max-width: 320px !important;
+    scroll-snap-align: start;
+  }
+
+  /* Interior Photo Carousel / Pillar Showcase Grids: Native Swipe Rail */
+  .jb-cards-grid .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px !important;
+    margin: 0 -14px !important;
+    padding: 4px 14px 12px !important;
+  }
+
+  .jb-cards-grid .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jb-cards-grid .row > [class*="col-"] {
+    flex: 0 0 82vw !important;
+    max-width: 320px !important;
+    padding: 0 !important;
+    scroll-snap-align: start;
+  }
+}
+
+/* Tighter <= 380px Header Crest Scaling (top-level for 100% legacy Android compatibility) */
+@media (max-width: 380px) {
+  .jb-logo-crest-wrap {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+  }
+
+  .jb-logo-title {
+    font-size: 15px !important;
+  }
+
+  .jbMobileApplyCta {
+    padding: 0 11px !important;
+    font-size: 11px !important;
+  }
+}
+
+/* ── TABLET 768PX–1023PX EDITORIAL 2-COLUMN GRIDS ──────────────────────── */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .headerTwo .headerMain {
+    padding: 0 24px !important;
+  }
+
+  .headerTwo .headerMainLeft {
+    max-width: 260px !important;
+  }
+
+  .jb-logo-title {
+    font-size: 18px !important;
+  }
+
+  .jbMobileApplyCta {
+    padding: 0 18px !important;
+    font-size: 12.5px !important;
+  }
+
+  /* Clean 3-column Venture strip on 768px tablet */
+  .homeFourColumn > .homeFourCol:not(:first-child) {
+    flex: 1 1 30% !important;
+    margin: 0 8px !important;
+    background: #ffffff !important;
+    border-radius: 18px !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  .jbLookGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  .jbCalcGrid {
+    grid-template-columns: 1.1fr 0.9fr !important;
+    gap: 20px !important;
+  }
+
+  .footerThree .footerMain .row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px !important;
+  }
+
+  .footerThree .footerCol {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ── ACCESSIBILITY: RESPECT PREFERS-REDUCED-MOTION ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .headerTwo,
+  .mobileMenuOne,
+  .mobileMenuOne .mobileMenuWrap,
+  .mobileMenuOne .mobileMenuBackdrop,
+  .jbMobileApplyCta,
+  .jbDrawerCloseBtn,
+  .jbDrawerUtilChip,
+  .jbDrawerPrimaryBtn,
+  .jbDockItem,
+  .btn a {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
