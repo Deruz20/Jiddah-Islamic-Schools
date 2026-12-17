@@ -143,10 +143,10 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     pricePlaceholder: 'UGX — Placeholder Price',
     sizesPlaceholder: ['Nursery / Lower · S (Placeholder)', 'Upper Primary · M/L (Placeholder)'],
     description:
-      'Structured woven cotton Islamic prayer and school kufi cap offered in Pure White or Jet Black, finished with Jiddah’s subtle signature emerald, burnt-orange, and gold braided rim piping.',
+      'Breathable hand-crocheted cotton Islamic prayer and school kufi skullcap offered in Pure White or Jet Black, finished with Jiddah’s subtle hairline forest-green and burnt-orange rim accent.',
     fabricNotes: [
-      'Available in Pure White or Jet Black woven cotton',
-      'Signature subtle emerald, orange & gold rim band',
+      'Breathable perforated diamond-eyelet knitted cotton in White or Black',
+      'Signature hairline forest-green & burnt-orange woven rim band',
       'Worn with Daily Class, Weekend Boarding & Tahfeedh attire',
     ],
     reservable: true,
@@ -463,17 +463,17 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     pricePlaceholder: 'Concept Only · Not Yet Priced',
     sizesPlaceholder: ['Concept Preview — Fitting Not Yet Open'],
     description:
-      'No official Full-Time Tahfeedh uniform exists yet. Explore two proposed modest Girls’ Sharia (Abaya) & Jilbab ensembles tailored with Jiddah’s embroidered chest crest and refined burnt-orange cuff & hem piping — offered in Emerald Sharia with Warm Ivory Jilbab and Obsidian Sharia with Forest-Emerald Jilbab.',
+      'No official Full-Time Tahfeedh uniform exists yet. Inspired by East African Tahfeedh elegance, explore two proposed modest Girls’ Sharia & Jilbab ensembles tailored with Jiddah’s embroidered chest crest and refined burnt-orange cuff & hem piping — offered in Emerald Sharia with Pure White Jilbab and Obsidian Sharia with Forest-Emerald Jilbab.',
     fabricNotes: [
       'Concept preview only — not currently produced or reservable',
-      'Full-length modest Sharia with Jiddah crest & burnt-orange trim',
-      'Coordinated breathable overhead Jilbab in Ivory or Emerald',
+      'Full-length modest Sharia with burnt-orange cuff & hem piping',
+      'Long flowing hip-to-knee-length crest Jilbab in Pure White or Emerald',
     ],
     reservable: false,
     isConcept: true,
     stageAccent: '#0B6E3B',
     variants: [
-      { id: 'emerald-ivory', label: 'Emerald Sharia & Ivory Jilbab', swatch: '#0E482A', frontImage: '/images/spirit-shop/cutouts/tahfeedh-girls-emerald-ivory.webp' },
+      { id: 'emerald-ivory', label: 'Emerald Sharia & White Jilbab', swatch: '#0E482A', frontImage: '/images/spirit-shop/cutouts/tahfeedh-girls-emerald-ivory.webp' },
       { id: 'obsidian', label: 'Obsidian Sharia & Emerald Jilbab', swatch: '#1E2220', frontImage: '/images/spirit-shop/cutouts/tahfeedh-girls-obsidian-emerald.webp' },
     ],
   },
@@ -577,8 +577,8 @@ export const TAHFEEDH_BOY_OPTIONS = [
 ];
 
 export const TAHFEEDH_GIRL_OPTIONS = [
-  { key: 'emerald-ivory', label: 'Emerald Sharia & Ivory Jilbab', color: '#0E482A', desc: 'Full-length forest-emerald Sharia with burnt-orange cuff/hem trim & ivory crest Jilbab.' },
-  { key: 'obsidian', label: 'Obsidian Sharia & Emerald Jilbab', color: '#1E2220', desc: 'Modest obsidian Sharia with burnt-orange trim & forest-emerald crest Jilbab.' },
+  { key: 'emerald-ivory', label: 'Emerald Sharia & White Jilbab', color: '#0E482A', desc: 'Full-length forest-emerald Sharia with burnt-orange cuff/hem trim & long flowing pure-white crest Jilbab.' },
+  { key: 'obsidian', label: 'Obsidian Sharia & Emerald Jilbab', color: '#1E2220', desc: 'Modest obsidian Sharia with burnt-orange trim & long flowing forest-emerald crest Jilbab.' },
 ];
 
 export const HOUSE_OPTIONS = [

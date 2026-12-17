@@ -154,6 +154,29 @@ export function initSpiritShop(): void {
     });
   }
 
+  // Subtle 3D editorial depth hover on the Virtual Dressing Room portrait (desktop fine pointer only, zero GPU layer-drop)
+  const drFrame = document.querySelector<HTMLElement>('.ss-model-frame');
+  if (drFrame && drModelImg && finePointer && !reducedMotion) {
+    const qDrX = gsap.quickTo(drModelImg, 'x', { duration: 0.45, ease: 'power3.out' });
+    const qDrY = gsap.quickTo(drModelImg, 'y', { duration: 0.45, ease: 'power3.out' });
+    const qDrScale = gsap.quickTo(drModelImg, 'scale', { duration: 0.45, ease: 'power3.out' });
+
+    drFrame.addEventListener('pointermove', (e) => {
+      const rect = drFrame.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      qDrX(nx * -7);
+      qDrY(ny * -7);
+      qDrScale(1.032);
+    });
+
+    drFrame.addEventListener('pointerleave', () => {
+      qDrX(0);
+      qDrY(0);
+      qDrScale(1);
+    });
+  }
+
   let idleFloatTween: gsap.core.Tween | null = null;
   if (garmentImg && finePointer && !reducedMotion) {
     idleFloatTween = gsap.to(garmentImg, {
@@ -547,6 +570,7 @@ export function initSpiritShop(): void {
 
     if (drModelImg) {
       const changed = !drModelImg.src.endsWith(imgSrc);
+      drModelImg.decoding = 'sync';
       drModelImg.src = imgSrc;
       drModelImg.alt = imgAlt;
       if (!animate || reducedMotion || !changed) {
@@ -557,8 +581,8 @@ export function initSpiritShop(): void {
         drSwapTl = tl;
         tl.fromTo(
           drModelImg,
-          { opacity: 0.3, scale: 0.98 },
-          { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out', overwrite: 'auto' }
+          { opacity: 0.55, scale: 0.985 },
+          { opacity: 1, scale: 1, duration: 0.26, ease: 'power2.out', overwrite: 'auto' }
         );
       }
     }

@@ -65,8 +65,10 @@ try {
   // ── 1. DESKTOP (1440×900) FULL INTERACTION & VISUAL PROOF ────────────────
   const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await desktopCtx.newPage();
+  await page.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+  await page.route('https://fonts.gstatic.com/**', (route) => route.fulfill({ status: 200, contentType: 'font/woff2', body: '' }));
   const deskErrors = [];
-  page.on('console', (m) => { if (m.type() === 'error') deskErrors.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('ERR_NETWORK_CHANGED')) deskErrors.push(m.text()); });
   page.on('pageerror', (e) => deskErrors.push(String(e)));
 
   await page.goto(`${url}/spirit-shop/`, { waitUntil: 'networkidle' });
@@ -200,7 +202,11 @@ try {
   await page.click('[data-dr-set="tahfeedh"]');
   await page.waitForTimeout(300);
   await page.click('[data-dr-tah-boy="emerald"]');
-  await page.waitForTimeout(400);
+  await page.evaluate(() => {
+    const el = document.getElementById('dressing-room');
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 122);
+  });
+  await page.waitForTimeout(450);
   const boyTahOk = await page.evaluate(() => {
     const img = document.getElementById('ssDrModelImg');
     return img && img.src.includes('boy-senior-tahfeedh-emerald.webp') && img.complete && img.naturalWidth > 0;
@@ -211,7 +217,11 @@ try {
   await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-tahfeedh-boy.png') });
 
   await page.click('[data-dr-gender="girl"]');
-  await page.waitForTimeout(350);
+  await page.evaluate(() => {
+    const el = document.getElementById('dressing-room');
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 122);
+  });
+  await page.waitForTimeout(450);
   const girlTahOk = await page.evaluate(() => {
     const img = document.getElementById('ssDrModelImg');
     return img && img.src.includes('girl-senior-tahfeedh-emerald-ivory.webp') && img.complete && img.naturalWidth > 0;
