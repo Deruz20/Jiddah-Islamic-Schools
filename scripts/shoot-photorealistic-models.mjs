@@ -32,12 +32,42 @@ if (!API_KEY) {
 }
 
 const STUDIO_BRIEF =
-  'High-fashion luxury schoolwear editorial lookbook photograph (Harrods / Burberry Kids / Savile Row standard). ' +
-  'Clean bright warm-alabaster gallery studio background (#F6F5F1), soft natural directional key lighting, gentle grounded floor shadow, ' +
-  'full-length head-to-toe vertical 3:4 portrait shot on medium-format 85mm lens. ' +
-  'Fictional, dignified, confident, neatly groomed Ugandan Muslim primary-school child model with natural warm smile. ' +
+  'Hyper-realistic high-fashion schoolwear studio editorial photograph (matching NABIA / Harrods / Burberry Kids studio lookbook standard and the realism of Jiddah homepage portraits). ' +
+  'Clean bright warm-alabaster gallery studio background (#F6F5F1), crisp softbox directional studio lighting, natural grounded floor shadow, ' +
+  'full-length head-to-toe vertical 3:4 portrait shot on medium-format 85mm lens, ultra-sharp natural fabric weave and skin realism. ' +
+  'Fictional, dignified, confident, neatly groomed Ugandan Muslim primary-school child model with warm natural expression (never based on any real pupil). ' +
   'Strictly faithful garment colours, cuts, embroidered Jiddah Islamic Schools crest, and modest tailoring matching the reference garment images. ' +
   'No text overlays, no watermarks, no extra props.';
+
+const PACKSHOT_BRIEF =
+  'Ultra-sharp commercial e-commerce studio packshot photograph (NABIA / Harrods luxury boutique standard) on a clean bright alabaster studio background (#F6F5F1), soft grounded contact shadow, crisp knit/fabric macro detail, no text overlays or watermarks.';
+
+const CUTOUT_SHOOTS = [
+  {
+    file: '../cutouts/boys-kufi-white.webp',
+    refs: [],
+    prompt:
+      `${PACKSHOT_BRIEF} Pure white hand-crocheted / knitted breathable cotton Islamic boys' kufi skullcap (perforated diamond-eyelet knit crown with ribbed band, subtle hairline forest-green and burnt-orange woven edge accent), displayed at a clean three-quarter angle on a minimalist matte white studio display form.`,
+  },
+  {
+    file: '../cutouts/boys-kufi-black.webp',
+    refs: [],
+    prompt:
+      `${PACKSHOT_BRIEF} Jet-black hand-crocheted / knitted breathable cotton Islamic boys' kufi skullcap (perforated diamond-eyelet knit crown with ribbed band, subtle hairline forest-green and burnt-orange woven edge accent), displayed at a clean three-quarter angle on a minimalist matte white studio display form.`,
+  },
+  {
+    file: '../cutouts/tahfeedh-girls-emerald-ivory.webp',
+    refs: [],
+    prompt:
+      `${PACKSHOT_BRIEF} Inspired by East African Islamic Tahfeedh schools (Bayan Learning Centre silhouette): full-length modest girls' Tahfeedh Sharia & Jilbab displayed cleanly on an invisible ghost mannequin — ankle-length flowing deep forest-emerald abaya/skirt with refined burnt-orange sleeve-cuff & lower hem piping, paired with a long flowing hip-to-knee-length pure white overhead khimar/jilbab bearing a crisp green-and-gold embroidered Jiddah Islamic Schools shield crest on the left chest.`,
+  },
+  {
+    file: '../cutouts/tahfeedh-girls-obsidian-emerald.webp',
+    refs: [],
+    prompt:
+      `${PACKSHOT_BRIEF} Inspired by East African Islamic Tahfeedh schools (Bayan Learning Centre silhouette): full-length modest girls' Tahfeedh Sharia & Jilbab displayed cleanly on an invisible ghost mannequin — ankle-length flowing obsidian-charcoal abaya/skirt with refined burnt-orange sleeve-cuff & lower hem piping, paired with a long flowing hip-to-knee-length deep forest-emerald overhead khimar/jilbab bearing a crisp white-and-gold embroidered Jiddah Islamic Schools shield crest on the left chest.`,
+  },
+];
 
 const LOOKS = [
   // ── GIRLS (NURSERY & LOWER AGES 4–8 + UPPER PRIMARY AGES 9–13) ──────────
@@ -113,33 +143,33 @@ const LOOKS = [
     file: 'girl-young-tahfeedh-emerald-ivory.webp',
     refs: ['tahfeedh-girls-emerald-ivory.webp'],
     prompt:
-      `${STUDIO_BRIEF} Subject: fictional 7-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Sharia & Jilbab Concept: ` +
-      'ankle-length modest deep forest-emerald Sharia (abaya) with refined burnt-orange cuff & hem piping, ' +
-      'paired with a flowing warm-ivory overhead Jilbab carrying the embroidered Jiddah crest, and polished black leather flats.',
+      `${STUDIO_BRIEF} Subject: fictional 7-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Sharia & Jilbab Concept (inspired by East African Bayan Learning Centre Tahfeedh elegance): ` +
+      'ankle-length flowing modest deep forest-emerald Sharia/skirt with subtle burnt-orange hem & sleeve-cuff trim, ' +
+      'topped with a long flowing hip-to-knee-length crisp pure white overhead Jilbab carrying the green-and-gold embroidered Jiddah shield crest on the left chest, and neat polished black leather flats.',
   },
   {
     file: 'girl-senior-tahfeedh-emerald-ivory.webp',
     refs: ['tahfeedh-girls-emerald-ivory.webp'],
     prompt:
-      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Sharia & Jilbab Concept: ` +
-      'ankle-length modest deep forest-emerald Sharia (abaya) with refined burnt-orange cuff & hem piping, ' +
-      'paired with a flowing warm-ivory overhead Jilbab carrying the embroidered Jiddah crest, and polished black leather flats.',
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Sharia & Jilbab Concept (inspired by East African Bayan Learning Centre Tahfeedh elegance): ` +
+      'ankle-length flowing modest deep forest-emerald Sharia/skirt with subtle burnt-orange hem & sleeve-cuff trim, ' +
+      'topped with a long flowing hip-to-knee-length crisp pure white overhead Jilbab carrying the green-and-gold embroidered Jiddah shield crest on the left chest, and neat polished black leather flats.',
   },
   {
     file: 'girl-young-tahfeedh-obsidian.webp',
     refs: ['tahfeedh-girls-obsidian-emerald.webp'],
     prompt:
-      `${STUDIO_BRIEF} Subject: fictional 7-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Obsidian Sharia & Emerald Jilbab Concept: ` +
-      'ankle-length modest obsidian-charcoal Sharia (abaya) with burnt-orange cuff & hem trim, ' +
-      'paired with a forest-emerald overhead Jilbab carrying the white embroidered Jiddah crest, and polished black leather flats.',
+      `${STUDIO_BRIEF} Subject: fictional 7-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Obsidian Sharia & Emerald Jilbab Concept (inspired by East African Bayan Learning Centre Tahfeedh elegance): ` +
+      'ankle-length flowing modest obsidian-charcoal Sharia/skirt with subtle burnt-orange hem & cuff piping, ' +
+      'topped with a long flowing hip-to-knee-length deep forest-emerald overhead Jilbab carrying the white embroidered Jiddah shield crest on the left chest, and neat polished black leather flats.',
   },
   {
     file: 'girl-senior-tahfeedh-obsidian.webp',
     refs: ['tahfeedh-girls-obsidian-emerald.webp'],
     prompt:
-      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Obsidian Sharia & Emerald Jilbab Concept: ` +
-      'ankle-length modest obsidian-charcoal Sharia (abaya) with burnt-orange cuff & hem trim, ' +
-      'paired with a forest-emerald overhead Jilbab carrying the white embroidered Jiddah crest, and polished black leather flats.',
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Obsidian Sharia & Emerald Jilbab Concept (inspired by East African Bayan Learning Centre Tahfeedh elegance): ` +
+      'ankle-length flowing modest obsidian-charcoal Sharia/skirt with subtle burnt-orange hem & cuff piping, ' +
+      'topped with a long flowing hip-to-knee-length deep forest-emerald overhead Jilbab carrying the white embroidered Jiddah shield crest on the left chest, and neat polished black leather flats.',
   },
 
   // ── BOYS (NURSERY & LOWER AGES 4–8 + UPPER PRIMARY AGES 9–13) ───────────
@@ -245,16 +275,23 @@ async function generateLook(look) {
   if (!imgPart) throw new Error(`No image returned for ${look.file}`);
 
   const rawBuf = Buffer.from(imgPart.inlineData.data, 'base64');
-  await sharp(rawBuf)
-    .resize(720, 960, { fit: 'cover', position: 'top' })
-    .webp({ quality: 90 })
-    .toFile(path.join(OUT_DIR, look.file));
+  const isCutout = look.file.startsWith('../cutouts/');
+  const outPath = path.resolve(OUT_DIR, look.file);
+  if (isCutout) {
+    await sharp(rawBuf).resize(900, 900, { fit: 'inside' }).webp({ quality: 92 }).toFile(outPath);
+  } else {
+    await sharp(rawBuf)
+      .resize(720, 960, { fit: 'cover', position: 'top' })
+      .webp({ quality: 90 })
+      .toFile(outPath);
+  }
 
   console.log(`✓ Saved ${look.file}`);
 }
 
-const queue = FILTER ? LOOKS.filter((l) => l.file.includes(FILTER)) : LOOKS;
-console.log(`Shooting ${queue.length} photorealistic editorial looks via ${MODEL}...`);
+const ALL_JOBS = [...CUTOUT_SHOOTS, ...LOOKS];
+const queue = FILTER ? ALL_JOBS.filter((l) => l.file.includes(FILTER)) : ALL_JOBS;
+console.log(`Shooting ${queue.length} hyper-realistic studio assets via ${MODEL}...`);
 for (const look of queue) {
   await generateLook(look);
 }
