@@ -6350,4 +6350,11 @@ body.accessibility-reduce-motion [data-aos] {
     font-size: 12.8px !important;
     line-height: 1.4 !important;
   }
+
+  /* Prevent iOS Safari auto-zoom when tapping any form field on mobile */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
