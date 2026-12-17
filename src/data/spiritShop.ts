@@ -395,11 +395,11 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     pricePlaceholder: 'UGX — Placeholder Price',
     sizesPlaceholder: PLACEHOLDER_SIZES,
     description:
-      'All-green residential weekend attire for boarding boys: matching vibrant emerald-green short-sleeve collared shirt with white Jiddah crest and tailored emerald trousers.',
+      'All-green residential weekend attire for boarding boys: untucked collarless emerald-green tunic with single-button placket, hip patch pocket, white embroidered Jiddah crest, and matching tailored emerald trousers worn with open leather sandals.',
     fabricNotes: [
-      'Switch between Shirt & Trousers using the variant selector',
-      'White embroidered Jiddah crest on chest',
-      'Distinguishes calm weekend revision from weekday class',
+      'Untucked collarless emerald tunic with hip patch pocket & white crest',
+      'Switch between Weekend Tunic & Trousers using the variant selector',
+      'Paired with White/Black Kufi and open leather sandals for calm weekends',
     ],
     reservable: true,
     stageAccent: '#12A654',

@@ -66,7 +66,7 @@ export interface ChildApplication {
   year: string;
   programme: string;
   residency: string;
-  status: 'Open (In Progress)' | 'Submitted · Screening' | 'Offer Issued ✔';
+  status: 'Open (In Progress)' | 'Submitted · Screening' | 'Offer Issued';
   stepsDone: number;
   stepsTotal: number;
   screeningDate: string;

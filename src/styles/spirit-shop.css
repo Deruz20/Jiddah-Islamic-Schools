@@ -1519,133 +1519,148 @@
   border-top: 1px solid var(--ss-line);
 }
 
+/* Drawer Form Labels & Inline Errors (Clean Single-Column Form Craft) */
+.ss-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ss-form-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ss-ink);
+  margin: 0;
+}
+
 .ss-input {
   width: 100%;
-  padding: 10px 12px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 10px;
-  border: 1px solid var(--ss-line-strong);
+  border: 1.5px solid var(--ss-line-strong);
   background: #ffffff;
   color: var(--ss-ink);
   font-family: museo-sans, sans-serif;
   font-size: 14px;
+  transition: border-color 0.18s ease-out, box-shadow 0.18s ease-out;
 }
 
-.ss-input:focus {
+.ss-input:focus-visible {
   outline: none;
   border-color: var(--ss-orange);
+  box-shadow: 0 0 0 3px rgba(229, 114, 23, 0.18);
 }
 
-.ss-slip-box {
-  padding: 16px;
-  border-radius: 14px;
-  background: var(--ss-studio);
-  color: var(--ss-ink);
-  border: 1.5px solid var(--ss-emerald);
+.ss-input.is-invalid {
+  border-color: #c43b2b;
+  box-shadow: 0 0 0 3px rgba(196, 59, 43, 0.14);
 }
 
-.ss-slip-box[hidden] {
+.ss-field-error {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #b43225;
+  line-height: 1.4;
+}
+
+.ss-field-error[hidden] {
   display: none;
 }
 
-.ss-slip-code {
-  font-family: monospace;
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--ss-emerald);
-  letter-spacing: 0.06em;
-  margin: 4px 0 8px;
-}
-
-.ss-toast {
-  position: fixed;
-  bottom: 84px;
-  left: 50%;
-  transform: translate(-50%, 16px);
-  z-index: 10000;
-  padding: 11px 18px;
-  border-radius: var(--ss-pill);
-  background: var(--ss-ink);
-  color: #ffffff;
-  box-shadow: 0 12px 32px rgba(13, 38, 24, 0.28);
-  font-size: 13px;
-  font-weight: 700;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-}
-
-.ss-toast.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* Sticky Mobile Bottom Bar (hidden on locked desktop >= 1024px) */
-.ss-mobile-bar {
+/* Mobile-only Dressing Room controls hidden cleanly on locked desktop >= 1024px */
+.ss-dr-mobile-bar,
+.ss-dr-inline-cta-wrap,
+.ss-age-short {
   display: none;
 }
 
-/* ── RESPONSIVE BREAKPOINTS (FLAGSHIP TABLET 768PX + MOBILE 360–430PX) ─── */
-/* Desktop >= 1024px remains 100% locked above this line.                  */
+.ss-age-full {
+  font-style: normal;
+}
+
+.ss-dr-toggles-row {
+  display: contents;
+}
+
+/* ── RESPONSIVE BREAKPOINTS (FLAGSHIP LIGHT MOBILE 360–430PX & TABLET 768PX) ─ */
+/* Desktop >= 1024px remains 100% locked above this line.                       */
 @media (max-width: 1023px) {
   .ss-page {
-    padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 32px;
+    background: #ffffff;
   }
 
+  /* Kill dark-green top backing bar on mobile so header stays 100% clean light */
   .ss-nav-backing {
-    height: 68px;
+    height: 64px;
+    background: #ffffff !important;
   }
 
   .ss-container {
     width: calc(100% - 32px);
   }
 
-  /* Masthead: fluid serif display scale, strip decorative dot, airy spacing */
+  /* ── Masthead: Compact, Light 60/30/10, 4-Size Type Scale (14/16/20/28) ── */
   .ss-masthead {
-    padding: 26px 0 22px;
-    border-bottom: 0;
-    background: var(--ss-studio);
+    padding: 16px 0 16px;
+    border-bottom: 1px solid rgba(13, 38, 24, 0.06);
+    background: #f6f5f1;
   }
 
+  .ss-eyebrow,
   .ss-eyebrow-dot {
     display: none;
   }
 
-  .ss-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    margin-bottom: 6px;
-  }
-
   .ss-hero-title {
-    font-size: clamp(27px, 7.2vw, 38px);
-    line-height: 1.12;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.16;
     text-wrap: balance;
-    margin-bottom: 10px;
+    margin: 0 0 8px;
+    text-align: left;
   }
 
   .ss-hero-sub {
-    font-size: 15px;
-    line-height: 1.62;
-    max-width: 60ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4f5f56;
+    max-width: 56ch;
+    margin: 0;
+    text-align: left;
   }
 
   .ss-masthead-actions {
     width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
+    margin-top: 12px;
   }
 
   .ss-jump-btn {
-    flex: 1 1 auto;
     min-height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(13, 38, 24, 0.1);
+    background: #ffffff;
+    color: #0d2618;
+    font-size: 14px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-color: transparent;
-    background: #ffffff;
-    box-shadow: 0 2px 10px rgba(13, 38, 24, 0.06);
-    transition: transform 0.14s ease, background-color 0.18s ease;
+    box-shadow: 0 2px 10px rgba(13, 38, 24, 0.05);
+    transition: transform 0.16s ease-out, background-color 0.18s ease-out;
   }
 
+  /* Hide top Fitting Bag button on <= 1023px (lives cleanly inside compact FAB & Dressing Room ... menu) */
+  .ss-masthead .ss-reserve-trigger {
+    display: none;
+  }
+
+  /* Press feedback across all controls (snappy ease-out, never linear) */
   .ss-jump-btn:active,
   .ss-cat-pill:active,
   .ss-aud-pill:active,
@@ -1655,24 +1670,18 @@
   .ss-size-chip:active,
   .ss-card:active,
   .ss-primary-cta:active,
-  .ss-mobile-bag-btn:active,
-  .ss-mobile-reserve-btn:active {
-    transform: scale(0.975);
+  .ss-more-btn:active {
+    transform: scale(0.97);
   }
 
-  /* Hide top masthead Fitting Bag button on <= 1023px — moved cleanly into sticky bottom thumb bar */
-  .ss-masthead .ss-reserve-trigger {
-    display: none;
-  }
-
-  /* Collection Toolbar: Native Horizontal Scroll-Snap Rail w/ Edge Fade Cue */
+  /* ── Collection Filters: Light 60/30/10 Active Pills (NO Heavy Dark Green!) ── */
   .ss-catalog {
-    padding: 22px 0 44px;
+    padding: 16px 0 32px;
   }
 
   .ss-filter-toolbar {
-    gap: 12px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 16px;
   }
 
   .ss-cat-bar {
@@ -1683,7 +1692,7 @@
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 2px 24px 6px 2px;
+    padding: 2px 24px 4px 2px;
     margin-inline: -2px;
     -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
     mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
@@ -1697,52 +1706,73 @@
     flex: 0 0 auto;
     white-space: nowrap;
     min-height: 44px;
-    padding: 10px 18px;
-    border: 0;
-    background: var(--ss-studio);
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(13, 38, 24, 0.1);
+    background: #f6f5f1;
+    color: #2e4036;
+    font-size: 14px;
+    font-weight: 700;
     scroll-snap-align: start;
-    transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease;
+    transition: transform 0.16s ease-out, background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+  }
+
+  .ss-cat-pill.is-active {
+    background: #ebf3ee !important;
+    border-color: #0b6e3b !important;
+    color: #0d2618 !important;
   }
 
   .ss-audience-bar {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
 
   .ss-aud-pill {
     min-height: 44px;
-    padding: 8px 16px;
-    border: 0;
-    background: var(--ss-studio);
-    transition: transform 0.14s ease, background-color 0.18s ease;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(13, 38, 24, 0.1);
+    background: #f6f5f1;
+    color: #2e4036;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform 0.16s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+  }
+
+  .ss-aud-pill.is-active {
+    background: #ebf3ee !important;
+    border-color: #0b6e3b !important;
+    color: #0d2618 !important;
   }
 
   .ss-catalog-count {
     margin-left: auto;
-    font-size: 12px;
+    font-size: 14px;
+    color: #5b6a61;
   }
 
-  /* Soft-Surface Product Grid (3-col Tablet 768px / 2-col Phone) — Zero Noisy Borders */
+  /* ── Product Grid: Soft Alabaster Surface Contrast & Concentric Radii ── */
   .ss-product-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px 14px;
+    gap: 16px;
   }
 
   .ss-card {
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.2s ease-out;
   }
 
   .ss-card-media {
     border: 0;
-    background: var(--ss-studio);
+    background: #f6f5f1;
     border-radius: 16px;
-    padding: 18px 14px 20px;
+    padding: 16px 12px;
   }
 
   .ss-card.is-selected .ss-card-media {
-    box-shadow: 0 0 0 2px var(--ss-orange), 0 12px 24px rgba(13, 38, 24, 0.08);
+    box-shadow: 0 0 0 2px #0b6e3b, 0 10px 24px rgba(13, 38, 24, 0.08);
   }
 
   .ss-card-quickbar {
@@ -1754,64 +1784,121 @@
     height: 22px;
   }
 
-  /* Studio Spotlight (<= 1023px): Clean Light Gallery Stage without WebGL battery drain */
+  .ss-card-title {
+    font-size: 16px;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  .ss-card-price {
+    font-size: 14px;
+    color: #5b6a61;
+  }
+
+  /* ── Studio Spotlight: Clean Light Gallery Stage (No Heavy Dark Slabs) ── */
   .ss-spotlight {
-    padding: 44px 0;
-    border-top: 0;
-    background: var(--ss-studio);
+    padding: 24px 0 32px;
+    border-top: 1px solid rgba(13, 38, 24, 0.06);
+    background: #f6f5f1;
   }
 
   .ss-section-header {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     gap: 8px;
   }
 
+  .ss-section-kicker {
+    display: none;
+  }
+
   .ss-section-title {
-    font-size: clamp(24px, 6.2vw, 34px);
+    font-size: 28px;
+    line-height: 1.16;
     text-wrap: balance;
+    text-align: left;
+  }
+
+  .ss-section-sub {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4f5f56;
+    text-align: left;
   }
 
   .ss-showroom-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
   }
 
   .ss-stage {
-    min-height: 360px;
+    min-height: 320px;
     border: 0;
-    border-radius: 20px;
-    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f3f1ea 74%, #eae6dc 100%);
-    box-shadow: 0 10px 30px rgba(13, 38, 24, 0.06);
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(13, 38, 24, 0.06);
   }
 
   .ss-stage-garment-wrap {
     width: 82%;
-    height: 280px;
+    height: 250px;
   }
 
   .ss-arrow-btn {
     width: 44px;
     height: 44px;
-    border: 0;
-    box-shadow: 0 4px 14px rgba(13, 38, 24, 0.12);
+    border: 1px solid rgba(13, 38, 24, 0.08);
+    background: #ffffff;
+    color: #0d2618;
+    box-shadow: 0 6px 18px rgba(13, 38, 24, 0.08);
   }
 
   .ss-view-btn {
-    min-height: 38px;
-    padding: 8px 14px;
+    min-height: 40px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .ss-view-btn.is-active {
+    background: #ebf3ee !important;
+    color: #0d2618 !important;
   }
 
   .ss-spec {
     border: 0;
-    border-radius: 20px;
-    padding: 22px 20px;
-    box-shadow: 0 8px 26px rgba(13, 38, 24, 0.05);
+    border-radius: 16px;
+    padding: 16px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(13, 38, 24, 0.06);
+  }
+
+  .ss-spec-title {
+    font-size: 20px;
+    text-align: left;
+  }
+
+  .ss-spec-desc {
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
   }
 
   .ss-size-chip,
   .ss-swatch-btn {
     min-height: 44px;
-    padding: 9px 14px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #f6f5f1;
+    border-color: rgba(13, 38, 24, 0.1);
+    color: #0d2618;
+    transition: transform 0.16s ease-out, background-color 0.18s ease-out, border-color 0.18s ease-out;
+  }
+
+  .ss-size-chip.is-active,
+  .ss-swatch-btn.is-active {
+    background: #ebf3ee !important;
+    border-color: #0b6e3b !important;
+    color: #0d2618 !important;
   }
 
   .ss-qty-btn {
@@ -1822,23 +1909,147 @@
   .ss-primary-cta,
   .ss-secondary-link {
     min-height: 48px;
+    border-radius: 12px;
+    font-size: 14px;
   }
 
-  /* ── FLAGSHIP MOBILE VIRTUAL DRESSING ROOM (<= 1023px) ───────────────── */
-  /* Model 3:4 portrait pinned FIRST at top, compact segmented toggles +   */
-  /* horizontal scroll-snap Kit & House chips immediately underneath!      */
+  /* ── SINGLE-CANVAS MOBILE VIRTUAL DRESSING ROOM (<= 1023px) ─────────────── */
+  /* Model + Scholar/Age + Uniform Set + Variant + Reserve CTA ALL fit in    */
+  /* ONE mobile screen together with ZERO back-and-forth scrolling!          */
   .ss-dressing {
-    padding: 48px 0 56px;
+    padding: 24px 0 32px;
     background: #ffffff;
+    scroll-margin-top: 68px;
+  }
+
+  .ss-dressing .ss-section-header {
+    display: none;
   }
 
   .ss-dressing-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 12px;
   }
 
-  /* Pin 3:4 Hyper-Realistic Scholar Stage FIRST at the top! */
+  /* Compact Top Studio Header Bar with Three-Dots (...) Overflow Popover */
+  .ss-dr-mobile-bar {
+    order: -2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .ss-dr-mobile-heading {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ss-dr-mobile-heading strong {
+    font-family: "ITC Leawood W03 Bold", Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #0d2618;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ss-dr-mobile-heading span {
+    font-size: 14px;
+    color: #5b6a61;
+    line-height: 1.3;
+  }
+
+  .ss-more-wrap {
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .ss-more-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(13, 38, 24, 0.1);
+    background: #f6f5f1;
+    color: #0d2618;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.16s ease-out, background-color 0.18s ease-out;
+  }
+
+  .ss-more-btn[aria-expanded="true"] {
+    background: #ebf3ee;
+    border-color: #0b6e3b;
+  }
+
+  /* Overflow popover expands cleanly directly from the tapped ... button */
+  .ss-more-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    min-width: 224px;
+    padding: 8px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(13, 38, 24, 0.08);
+    box-shadow: 0 18px 40px rgba(13, 38, 24, 0.14), 0 4px 12px rgba(13, 38, 24, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform-origin: top right;
+    transform: scale(0.92) translateY(-6px);
+    transition: opacity 0.2s ease-out, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease-out;
+  }
+
+  .ss-more-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+  }
+
+  .ss-more-item {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #0d2618;
+    font-family: museo-sans, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s ease-out;
+  }
+
+  .ss-more-item:active,
+  .ss-more-item:hover {
+    background: #f6f5f1;
+  }
+
+  .ss-more-item svg {
+    color: #0b6e3b;
+    flex-shrink: 0;
+  }
+
+  /* Studio Model Frame: Crisp Full-Body 3:4 Portrait Sized for Single-Canvas Fit */
   .ss-model-stage {
     order: -1;
     min-width: 0;
@@ -1850,14 +2061,14 @@
   }
 
   .ss-model-frame {
-    border-radius: 22px;
+    border-radius: 16px;
     aspect-ratio: 3 / 4;
-    max-height: 60vh;
+    height: clamp(290px, 43svh, 390px);
     width: 100%;
     max-width: 100%;
     margin-inline: auto;
-    background: #f5f4f0;
-    box-shadow: 0 16px 40px rgba(13, 38, 24, 0.09);
+    background: #f6f5f1;
+    box-shadow: 0 10px 30px rgba(13, 38, 24, 0.07);
   }
 
   .ss-model-img {
@@ -1865,30 +2076,35 @@
     height: 100%;
     object-fit: contain;
     object-position: center bottom;
-    background: #f5f4f0;
+    background: #f6f5f1;
   }
 
+  /* Hide verbose caption beneath portrait on mobile (moved into ... menu "About AI Preview") */
   .ss-model-caption {
-    margin-top: 10px;
-    font-size: 12px;
-    text-align: center;
-    padding-inline: 8px;
+    display: none;
   }
 
-  /* Configurator Controls Panel: Compact Soft-Surface Card right beneath Model */
+  /* Compact Single-Canvas Switcher Dock right beneath the Model */
   .ss-dr-panel {
     order: 1;
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
     border: 0;
-    border-radius: 20px;
-    padding: 18px 16px;
-    background: var(--ss-studio);
+    border-radius: 16px;
+    padding: 12px;
+    background: #f6f5f1;
     box-shadow: none;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
+  }
+
+  /* Put Scholar (Girl/Boy) & Age (4-8 / 9-13) side-by-side in ONE sleek 48px row! */
+  .ss-dr-toggles-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
   }
 
   .ss-dr-group {
@@ -1898,43 +2114,52 @@
   }
 
   .ss-dr-group .ss-field-label {
-    margin-bottom: 7px;
-    font-size: 10.5px;
+    display: none;
   }
 
-  /* Recessed Segmented Pill Track for Scholar (Girl/Boy) & Age Group (4-8 / 9-13) */
   .ss-seg-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px;
     padding: 4px;
-    border-radius: 14px;
-    background: #e9e6dd;
+    border-radius: 12px;
+    background: #eae7de;
   }
 
   .ss-seg-btn {
-    min-height: 48px;
-    padding: 8px 10px;
+    min-height: 44px;
+    padding: 0 6px;
     border: 0;
-    border-radius: 11px;
+    border-radius: 8px;
     background: transparent;
-    color: var(--ss-ink);
-    font-size: 13.5px;
-    transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    color: #4f5f56;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: transform 0.16s ease-out, background-color 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out;
   }
 
-  .ss-seg-btn span {
-    font-size: 10.5px;
-    margin-top: 1px;
+  .ss-seg-btn span,
+  .ss-age-full {
+    display: none;
   }
 
+  .ss-age-short {
+    display: inline;
+    font-style: normal;
+  }
+
+  /* Light Editorial Active Pill (White elevated chip, Forest Green ink — NOT heavy dark slab!) */
   .ss-seg-btn.is-active {
-    background: var(--ss-ink) !important;
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(13, 38, 24, 0.16);
+    background: #ffffff !important;
+    color: #0d2618 !important;
+    box-shadow: 0 2px 8px rgba(13, 38, 24, 0.1);
   }
 
-  /* Horizontally Scrollable Scroll-Snap Uniform Set & Design Chip Rails */
+  /* Single-Row Scroll-Snap Chips for Uniform Set & Contextual Variant */
   .ss-set-list,
   .ss-house-grid {
     display: flex;
@@ -1944,7 +2169,7 @@
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 2px 24px 4px 2px;
+    padding: 2px 20px 2px 2px;
     margin-inline: -2px;
     -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
     mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
@@ -1960,23 +2185,63 @@
     width: auto;
     flex: 0 0 auto;
     white-space: nowrap;
-    min-height: 46px;
-    padding: 10px 16px;
-    border: 0;
-    border-radius: var(--ss-pill);
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(13, 38, 24, 0.1);
+    border-radius: 999px;
     background: #ffffff;
-    box-shadow: 0 2px 8px rgba(13, 38, 24, 0.06);
+    color: #2e4036;
+    font-size: 14px;
+    font-weight: 700;
     scroll-snap-align: start;
-    transition: transform 0.14s ease, background-color 0.18s ease, color 0.18s ease;
+    transition: transform 0.16s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out, color 0.2s ease-out;
   }
 
-  /* Outfit Breakdown Card */
+  .ss-set-btn.is-active,
+  .ss-house-btn.is-active {
+    background: #ebf3ee !important;
+    border-color: #0b6e3b !important;
+    color: #0d2618 !important;
+  }
+
+  /* Inline Burnt-Orange Primary CTA inside the Single-Canvas Dressing Studio */
+  .ss-dr-inline-cta-wrap {
+    display: block;
+    margin-top: 4px;
+  }
+
+  .ss-dr-inline-cta {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  /* Outfit Breakdown Card (cleanly tucked right below the studio canvas) */
   .ss-dr-breakdown {
     order: 2;
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
-    background: var(--ss-studio);
+    background: #f6f5f1;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .ss-dr-breakdown .ss-look-title {
+    font-size: 20px;
+    text-align: left;
+  }
+
+  .ss-dr-breakdown .ss-look-sub {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #4f5f56;
+    text-align: left;
+    margin-bottom: 12px;
   }
 
   .ss-look-pieces {
@@ -1986,9 +2251,10 @@
     scroll-snap-type: x proximity;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    gap: 10px;
-    padding: 2px 20px 6px 2px;
+    gap: 8px;
+    padding: 2px 16px 4px 2px;
     margin-inline: -2px;
+    margin-bottom: 0;
   }
 
   .ss-look-pieces::-webkit-scrollbar {
@@ -1996,10 +2262,11 @@
   }
 
   .ss-look-piece {
-    flex: 0 0 250px;
+    flex: 0 0 244px;
     scroll-snap-align: start;
     border: 0;
-    box-shadow: 0 3px 12px rgba(13, 38, 24, 0.05);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(13, 38, 24, 0.05);
     padding: 12px;
   }
 
@@ -2009,7 +2276,7 @@
     align-items: center;
   }
 
-  /* Hide duplicate inline Reserve button on phones (moved to thumb-zone sticky bar) */
+  /* Hide duplicate inline Reserve button inside breakdown card (primary CTA lives inside studio dock) */
   .ss-dr-reserve-box .ss-primary-cta,
   .ss-dr-reserve-box .ss-store-note {
     display: none;
@@ -2020,95 +2287,32 @@
     padding-top: 0;
   }
 
-  /* Atelier Info Cards: Horizontal Scroll-Snap on Phones, 3-col on 768px Tablet */
+  /* Atelier Service Strip: Clean Compact Cards */
+  .ss-store-info {
+    padding: 24px 0 32px;
+  }
+
   .ss-info-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
   }
 
   .ss-info-card {
     border: 0;
-    box-shadow: 0 4px 18px rgba(13, 38, 24, 0.05);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 6px 22px rgba(13, 38, 24, 0.05);
+    text-align: left;
   }
 
-  /* Sticky Bottom Thumb-Zone Bar on /spirit-shop (replaces generic MobileQuickDock cleanly) */
-  .ss-mobile-bar {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    z-index: 990;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px;
-    border-radius: 18px;
-    background: rgba(13, 38, 24, 0.94);
-    border: 1px solid rgba(242, 184, 48, 0.34);
-    box-shadow: 0 14px 36px rgba(6, 22, 14, 0.38);
+  .ss-info-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
   }
 
-  .ss-mobile-bag-btn {
-    flex: 0 0 auto;
-    min-height: 48px;
-    padding: 0 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.09);
-    color: #ffffff;
-    font-family: museo-sans, sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    cursor: pointer;
-    transition: transform 0.14s ease, background-color 0.18s ease;
-  }
-
-  .ss-mobile-bag-btn i {
-    color: #f2b830;
+  .ss-info-card p {
     font-size: 14px;
-    transform: translateY(-0.5px);
-  }
-
-  .ss-mobile-bag-badge {
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: var(--ss-orange);
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .ss-mobile-reserve-btn {
-    flex: 1 1 auto;
-    min-height: 48px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--ss-orange);
-    color: #ffffff;
-    font-family: museo-sans, sans-serif;
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: transform 0.14s ease, background-color 0.18s ease;
-  }
-
-  .ss-mobile-reserve-btn:disabled {
-    background: rgba(255, 255, 255, 0.16);
-    color: rgba(255, 255, 255, 0.72);
-    cursor: not-allowed;
+    line-height: 1.5;
   }
 
   /* Fitting Bag Drawer Touch Targets */
@@ -2131,75 +2335,58 @@
   }
 
   .ss-toast {
-    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
-    max-width: calc(100vw - 28px);
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 32px);
     text-align: center;
+    background: #ffffff;
+    color: #0d2618;
+    border: 1px solid rgba(13, 38, 24, 0.12);
+    box-shadow: 0 12px 32px rgba(13, 38, 24, 0.14);
   }
 }
 
-/* Tablet 768px–1023px Two-Column Editorial Dressing Studio */
+/* Tablet 768px–1023px Two-Column Light Dressing Studio */
 @media (min-width: 768px) and (max-width: 1023px) {
+  .ss-dr-mobile-bar {
+    grid-column: 1 / -1;
+  }
+
   .ss-dressing-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     align-items: start;
-    gap: 20px;
+    gap: 16px;
   }
 
   .ss-model-stage {
     order: 0;
     position: sticky;
-    top: 84px;
+    top: 80px;
   }
 
   .ss-model-frame {
-    max-height: 620px;
+    height: 520px;
   }
 
   .ss-dr-panel {
     order: 1;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .ss-dr-toggles-row {
+    grid-template-columns: 1fr;
   }
 
   .ss-dr-breakdown {
     grid-column: 1 / -1;
     order: 2;
   }
-
-  .ss-mobile-bar {
-    max-width: 560px;
-    margin-inline: auto;
-  }
 }
 
 /* Phone <= 767px Tight & Crisp Refinements */
 @media (max-width: 767px) {
   .ss-container {
-    width: calc(100% - 28px);
-  }
-
-  .ss-dressing {
-    padding: 32px 0 44px;
-  }
-
-  .ss-dressing .ss-section-kicker {
-    display: none;
-  }
-
-  .ss-dressing .ss-section-header {
-    margin-bottom: 14px;
-  }
-
-  .ss-dressing .ss-section-sub {
-    font-size: 13.5px;
-    line-height: 1.5;
-  }
-
-  .ss-model-frame {
-    max-height: 47vh;
-  }
-
-  .ss-model-caption {
-    font-size: 11px;
-    margin-top: 8px;
+    width: calc(100% - 32px);
   }
 
   .ss-product-grid {
@@ -2208,7 +2395,7 @@
   }
 
   .ss-card-media {
-    padding: 14px 10px 16px;
+    padding: 12px 10px;
   }
 
   .ss-card-title {
@@ -2216,7 +2403,7 @@
   }
 
   .ss-card-price {
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .ss-info-grid {
@@ -2227,7 +2414,7 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     gap: 12px;
-    padding: 2px 14px 6px 2px;
+    padding: 2px 16px 6px 2px;
   }
 
   .ss-info-grid::-webkit-scrollbar {
@@ -2244,6 +2431,7 @@
   .ss-page *,
   .ss-drawer,
   .ss-drawer-backdrop,
+  .ss-more-menu,
   .ss-toast {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

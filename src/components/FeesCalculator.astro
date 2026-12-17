@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 // Interactive 2027 Tuition, Uniform & Requirements Buy-Out Estimator (100% verified 2027 circular rates)
 export interface Props {
   compact?: boolean;
@@ -80,7 +82,7 @@ const { compact = false } = Astro.props;
         </dl>
 
         <p class="jbReceiptFootnote">
-          <i class="fas fa-shield-alt" aria-hidden="true"></i>
+          <Icon name="shield" size={16} />
           All payments are receipted officially through the School Bursar’s Office. Confidential Orphans Bursary support is also available.
         </p>
 

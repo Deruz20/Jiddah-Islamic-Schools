@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 // Interactive 04:00 AM – 10:00 PM "Day in the Life at Nsaggu" timeline — mobile-first pill tabs & ambient mood shift
 const chapters = [
   {
@@ -113,7 +115,7 @@ const chapters = [
           >
             <div class="jbRhythmVisual">
               <img src={ch.image} alt={ch.alt} width="960" height="600" />
-              <span class="jbRhythmClockPill"><i class="far fa-clock" aria-hidden="true"></i> {ch.time}</span>
+              <span class="jbRhythmClockPill"><Icon name="clock" size={14} /> {ch.time}</span>
             </div>
             <div class="jbRhythmBody">
               <span class="jbRhythmBadge">{ch.badge}</span>
@@ -121,7 +123,7 @@ const chapters = [
               <p>{ch.desc}</p>
               <ul class="jbRhythmChecks">
                 {ch.highlights.map((item) => (
-                  <li><i class="fas fa-check-circle" aria-hidden="true"></i> {item}</li>
+                  <li><Icon name="check" size={15} /> {item}</li>
                 ))}
               </ul>
               <div class="jbRhythmActions">

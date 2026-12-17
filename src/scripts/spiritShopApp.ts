@@ -110,15 +110,21 @@ export function initSpiritShop(): void {
   const drTahGirlPicker = document.getElementById('ssDrTahGirlPicker');
   const drLookTitle = document.getElementById('ssDrLookTitle');
   const drLookSub = document.getElementById('ssDrLookSub');
+  const drMobileTitle = document.getElementById('ssDrMobileTitle');
+  const drMobileMeta = document.getElementById('ssDrMobileMeta');
+  const drMoreBtn = document.getElementById('ssDrMoreBtn');
+  const drMoreMenu = document.getElementById('ssDrMoreMenu');
+  const drMoreBagCount = document.getElementById('ssDrMoreBagCount');
   const drPiecesList = document.getElementById('ssDrPiecesList');
   const drReserveAllBtn = document.getElementById('ssDrReserveAllBtn') as HTMLButtonElement | null;
+  const drInlineReserveBtn = document.getElementById('ssDrInlineReserveBtn') as HTMLButtonElement | null;
   const drConceptNotice = document.getElementById('ssDrConceptNotice');
 
   const reserveBadge = document.getElementById('ssReserveBadge');
   const reserveTrigger = document.getElementById('ssReserveTrigger');
-  const mobileBagTrigger = document.getElementById('ssMobileBagTrigger');
-  const mobileBagBadge = document.getElementById('ssMobileBagBadge');
-  const mobileReserveBtn = document.getElementById('ssMobileReserveBtn') as HTMLButtonElement | null;
+  const fabBagBtn = document.getElementById('jbFabBagBtn');
+  const fabBagCount = document.getElementById('jbFabBagCount');
+  const fabBadge = document.getElementById('jbFabBadge');
   const drawerBackdrop = document.getElementById('ssDrawerBackdrop');
   const drawerEl = document.getElementById('ssDrawer');
   const drawerClose = document.getElementById('ssDrawerClose');
@@ -604,6 +610,16 @@ export function initSpiritShop(): void {
         drLookTitle.textContent = `${genderLabel}’s ${setMeta.label}`;
       }
     }
+    if (drMobileTitle && drLookTitle) {
+      drMobileTitle.textContent = drLookTitle.textContent;
+    }
+    if (drMobileMeta) {
+      const shortAge = drAge === 'young' ? 'Ages 4–8' : 'Ages 9–13';
+      const pCount = (drGender === 'girl' ? setMeta.girlPieces : setMeta.boyPieces).length;
+      drMobileMeta.textContent = isConcept
+        ? `${shortAge} · Concept preview`
+        : `${shortAge} · ${pCount} ${pCount === 1 ? 'piece' : 'pieces'}`;
+    }
 
     if (drLookSub) {
       if (isSports) {
@@ -672,13 +688,13 @@ export function initSpiritShop(): void {
         drReserveAllBtn.textContent = `Reserve Complete Look (${pieces.length} ${pieces.length === 1 ? 'Piece' : 'Pieces'})`;
       }
     }
-    if (mobileReserveBtn) {
+    if (drInlineReserveBtn) {
       if (isConcept) {
-        mobileReserveBtn.disabled = true;
-        mobileReserveBtn.textContent = 'Concept Preview · Not Reservable';
+        drInlineReserveBtn.disabled = true;
+        drInlineReserveBtn.textContent = 'Concept Preview — Not Reservable';
       } else {
-        mobileReserveBtn.disabled = false;
-        mobileReserveBtn.textContent = `Reserve Complete Look (${pieces.length})`;
+        drInlineReserveBtn.disabled = false;
+        drInlineReserveBtn.textContent = `Reserve Complete Look (${pieces.length} ${pieces.length === 1 ? 'Piece' : 'Pieces'})`;
       }
     }
   }
@@ -712,7 +728,12 @@ export function initSpiritShop(): void {
   function renderReserveDrawer(): void {
     const totalCount = reserveItems.reduce((sum, item) => sum + item.qty, 0);
     if (reserveBadge) reserveBadge.textContent = String(totalCount);
-    if (mobileBagBadge) mobileBagBadge.textContent = String(totalCount);
+    if (fabBagCount) fabBagCount.textContent = String(totalCount);
+    if (drMoreBagCount) drMoreBagCount.textContent = String(totalCount);
+    if (fabBadge) {
+      fabBadge.textContent = String(totalCount);
+      fabBadge.hidden = totalCount === 0;
+    }
 
     if (!reserveListEl || !reserveEmptyEl) return;
     if (reserveItems.length === 0) {
@@ -1010,16 +1031,61 @@ export function initSpiritShop(): void {
     }
   });
 
-  // Drawer interactions
+  // Drawer & Three-Dots Overflow Menu interactions
+  const setDrMoreOpen = (open: boolean) => {
+    if (!drMoreBtn || !drMoreMenu) return;
+    drMoreBtn.setAttribute('aria-expanded', String(open));
+    drMoreMenu.classList.toggle('is-open', open);
+    drMoreMenu.setAttribute('aria-hidden', String(!open));
+  };
+  drMoreBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = drMoreMenu?.classList.contains('is-open');
+    setDrMoreOpen(!isOpen);
+  });
+  document.addEventListener('click', (e) => {
+    if (
+      drMoreMenu?.classList.contains('is-open') &&
+      !drMoreMenu.contains(e.target as Node) &&
+      e.target !== drMoreBtn
+    ) {
+      setDrMoreOpen(false);
+    }
+  });
+  drMoreMenu?.addEventListener('click', (e) => {
+    const item = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-dr-more]');
+    if (!item) return;
+    const action = item.dataset.drMore;
+    setDrMoreOpen(false);
+    if (action === 'bag') {
+      openDrawer();
+    } else if (action === 'pieces') {
+      document.querySelector('.ss-dr-breakdown')?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    } else if (action === 'spotlight') {
+      document.getElementById('showroom')?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    } else if (action === 'disclaimer') {
+      showToast('AI-generated studio lookbook — never based on real pupils.');
+    }
+  });
+
   reserveTrigger?.addEventListener('click', openDrawer);
-  mobileBagTrigger?.addEventListener('click', openDrawer);
-  mobileReserveBtn?.addEventListener('click', () => {
+  fabBagBtn?.addEventListener('click', openDrawer);
+  drInlineReserveBtn?.addEventListener('click', () => {
     drReserveAllBtn?.click();
   });
   drawerClose?.addEventListener('click', closeDrawer);
   drawerBackdrop?.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawerEl?.classList.contains('is-open')) closeDrawer();
+    if (e.key === 'Escape') {
+      if (drawerEl?.classList.contains('is-open')) closeDrawer();
+      if (drMoreMenu?.classList.contains('is-open')) setDrMoreOpen(false);
+    }
   });
 
   reserveListEl?.addEventListener('click', (e) => {
@@ -1047,12 +1113,42 @@ export function initSpiritShop(): void {
 
   drawerForm?.addEventListener('submit', (e) => {
     e.preventDefault();
+    const nameInput = document.getElementById('ssParentName') as HTMLInputElement | null;
+    const phoneInput = document.getElementById('ssParentPhone') as HTMLInputElement | null;
+    const nameErr = document.getElementById('ssParentNameErr');
+    const phoneErr = document.getElementById('ssParentPhoneErr');
+
+    const parentName = nameInput?.value.trim() || '';
+    const parentPhone = phoneInput?.value.trim() || '';
+    let hasErr = false;
+
+    if (!parentName) {
+      if (nameErr) nameErr.hidden = false;
+      nameInput?.classList.add('is-invalid');
+      hasErr = true;
+    } else {
+      if (nameErr) nameErr.hidden = true;
+      nameInput?.classList.remove('is-invalid');
+    }
+
+    if (!parentPhone || parentPhone.replace(/\D/g, '').length < 9) {
+      if (phoneErr) phoneErr.hidden = false;
+      phoneInput?.classList.add('is-invalid');
+      hasErr = true;
+    } else {
+      if (phoneErr) phoneErr.hidden = true;
+      phoneInput?.classList.remove('is-invalid');
+    }
+
+    if (hasErr) {
+      (!parentName ? nameInput : phoneInput)?.focus();
+      return;
+    }
+
     if (reserveItems.length === 0) {
       showToast('Add at least one uniform item before generating a Fitting Slip.');
       return;
     }
-    const parentName = (document.getElementById('ssParentName') as HTMLInputElement | null)?.value.trim() || 'Parent / Guardian';
-    const parentPhone = (document.getElementById('ssParentPhone') as HTMLInputElement | null)?.value.trim() || '';
     const visitDay = (document.getElementById('ssVisitDay') as HTMLInputElement | null)?.value.trim() || 'Next Campus Visit';
     const code = `JIS-FIT-2027-${Math.floor(1000 + Math.random() * 9000)}`;
     const totalPieces = reserveItems.reduce((s, i) => s + i.qty, 0);

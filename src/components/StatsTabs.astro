@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { STATS_DATA } from '../data/home';
 ---
 
@@ -7,7 +8,7 @@ import { STATS_DATA } from '../data/home';
     <div class="homeTabsWrap">
       <div class="tabsLeft Academics">
         <div class="tabsLeftTop">
-          {STATS_DATA.prompt} <span class="fa fa-arrow-right" aria-hidden="true"></span>
+          {STATS_DATA.prompt} <Icon name="arrow-right" size={16} />
         </div>
         <div class="tabsLeftBottom">
           <h4>{STATS_DATA.heading}</h4>

@@ -1,41 +1,82 @@
 ---
-// Flagship Mobile Bottom Quick-Action Dock (visible <= 1023px, hidden on /spirit-shop which has its own sticky Fitting Bag bar)
+import Icon from './Icon.astro';
+
+// Compact Mobile Floating Action Button (FAB) — visible <= 1023px only.
+// Replaces the heavy permanent 5-icon bottom dock cleanly so zero page content is obscured.
 const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isSpiritShop = pathname === '/spirit-shop';
 ---
-{!isSpiritShop && (
-  <nav class="jbMobileDock" aria-label="Quick family actions">
-    <a
-      href="/admissions-portal#apply"
-      class:list={['jbDockItem', 'jbDockItem--primary', { 'is-current': pathname === '/apply' || pathname === '/admissions-portal' }]}
-    >
-      <i class="fas fa-file-signature" aria-hidden="true"></i>
-      <span>Apply</span>
+
+<div id="jbFabRoot" class="jbFabRoot" data-spirit-shop={isSpiritShop ? 'true' : 'false'}>
+  <div id="jbFabBackdrop" class="jbFabBackdrop" aria-hidden="true"></div>
+
+  <div
+    id="jbFabMenu"
+    class="jbFabMenu"
+    role="menu"
+    aria-label="Quick school actions"
+    aria-hidden="true"
+  >
+    {isSpiritShop ? (
+      <button
+        type="button"
+        id="jbFabBagBtn"
+        class="jbFabAction jbFabAction--accent"
+        role="menuitem"
+      >
+        <span class="jbFabActionLabel">Fitting Bag (<span id="jbFabBagCount">0</span>)</span>
+        <span class="jbFabActionIcon"><Icon name="bag" size={18} /></span>
+      </button>
+    ) : (
+      <a
+        href="/admissions-portal#apply"
+        class="jbFabAction jbFabAction--accent"
+        role="menuitem"
+      >
+        <span class="jbFabActionLabel">Apply Online</span>
+        <span class="jbFabActionIcon"><Icon name="file-text" size={18} /></span>
+      </a>
+    )}
+
+    <a href="/school-fees" class="jbFabAction" role="menuitem">
+      <span class="jbFabActionLabel">2027 Fees</span>
+      <span class="jbFabActionIcon"><Icon name="calculator" size={18} /></span>
     </a>
-    <a
-      href="/school-fees"
-      class:list={['jbDockItem', { 'is-current': pathname === '/school-fees' }]}
-    >
-      <i class="fas fa-calculator" aria-hidden="true"></i>
-      <span>2027 Fees</span>
+
+    <a href="/visit-jiddah" class="jbFabAction" role="menuitem">
+      <span class="jbFabActionLabel">Visit Campus</span>
+      <span class="jbFabActionIcon"><Icon name="map-pin" size={18} /></span>
     </a>
-    <a
-      href="/visit-jiddah"
-      class:list={['jbDockItem', { 'is-current': pathname === '/visit-jiddah' }]}
-    >
-      <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
-      <span>Visit</span>
+
+    {!isSpiritShop && (
+      <a href="/spirit-shop" class="jbFabAction" role="menuitem">
+        <span class="jbFabActionLabel">Uniform Store</span>
+        <span class="jbFabActionIcon"><Icon name="shirt" size={18} /></span>
+      </a>
+    )}
+
+    <a href="tel:+256705399893" class="jbFabAction" role="menuitem">
+      <span class="jbFabActionLabel">Call Office</span>
+      <span class="jbFabActionIcon"><Icon name="phone" size={18} /></span>
     </a>
-    <a
-      href="/spirit-shop"
-      class:list={['jbDockItem', { 'is-current': pathname === '/uniforms' || pathname === '/spirit-shop' }]}
-    >
-      <i class="fas fa-tshirt" aria-hidden="true"></i>
-      <span>Store</span>
-    </a>
-    <a href="tel:+256705399893" class="jbDockItem">
-      <i class="fas fa-phone-alt" aria-hidden="true"></i>
-      <span>Call</span>
-    </a>
-  </nav>
-)}
+  </div>
+
+  <button
+    type="button"
+    id="jbFabTrigger"
+    class="jbFabTrigger"
+    aria-label="Open quick actions"
+    aria-expanded="false"
+    aria-controls="jbFabMenu"
+  >
+    <span class="jbFabGlyph jbFabGlyph--open" aria-hidden="true">
+      {isSpiritShop ? <Icon name="bag" size={20} /> : <Icon name="compass" size={20} />}
+    </span>
+    <span class="jbFabGlyph jbFabGlyph--close" aria-hidden="true">
+      <Icon name="close" size={20} />
+    </span>
+    {isSpiritShop && (
+      <span id="jbFabBadge" class="jbFabBadge" hidden>0</span>
+    )}
+  </button>
+</div>

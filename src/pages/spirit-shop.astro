@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Subfooter from '../components/Subfooter.astro';
+import Icon from '../components/Icon.astro';
 import '../styles/spirit-shop.css';
 import {
   CAP_OPTIONS,
@@ -49,7 +50,7 @@ const initialSet = DRESSING_SETS[0];
             aria-haspopup="dialog"
             aria-controls="ssDrawer"
           >
-            <i class="fas fa-shopping-bag" aria-hidden="true"></i>
+            <Icon name="bag" size={16} />
             <span>Fitting Bag</span>
             <span id="ssReserveBadge" class="ss-reserve-badge">0</span>
           </button>
@@ -299,33 +300,75 @@ const initialSet = DRESSING_SETS[0];
         </div>
 
         <div class="ss-dressing-grid">
-          <!-- Column 1: Configurator -->
-          <div class="ss-dr-panel">
-            <div class="ss-dr-group">
-              <span class="ss-field-label">1. Scholar</span>
-              <div class="ss-seg-grid">
-                <button type="button" class="ss-seg-btn is-active" data-dr-gender="girl" aria-pressed="true">
-                  Girl
-                  <span>Dress · Skirt-Trouser · Sharia · Veil</span>
+          <!-- Mobile Single-Canvas Top Bar (hidden on desktop >= 1024px) -->
+          <div class="ss-dr-mobile-bar">
+            <div class="ss-dr-mobile-heading">
+              <strong id="ssDrMobileTitle">Girl’s {initialSet.label}</strong>
+              <span id="ssDrMobileMeta">Ages 4–8 · 3 pieces</span>
+            </div>
+
+            <div class="ss-more-wrap">
+              <button
+                type="button"
+                id="ssDrMoreBtn"
+                class="ss-more-btn"
+                aria-label="More dressing room options"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="ssDrMoreMenu"
+              >
+                <Icon name="more" size={20} />
+              </button>
+              <div id="ssDrMoreMenu" class="ss-more-menu" role="menu" aria-hidden="true">
+                <button type="button" class="ss-more-item" role="menuitem" data-dr-more="bag">
+                  <Icon name="bag" size={16} />
+                  <span>Open Fitting Bag (<span id="ssDrMoreBagCount">0</span>)</span>
                 </button>
-                <button type="button" class="ss-seg-btn" data-dr-gender="boy" aria-pressed="false">
-                  Boy
-                  <span>Shirt · Trousers · Kanzu · Kufi Cap</span>
+                <button type="button" class="ss-more-item" role="menuitem" data-dr-more="pieces">
+                  <Icon name="grid" size={16} />
+                  <span>View Pieces in Look</span>
+                </button>
+                <button type="button" class="ss-more-item" role="menuitem" data-dr-more="spotlight">
+                  <Icon name="sparkles" size={16} />
+                  <span>Inspect on 3D Spotlight</span>
+                </button>
+                <button type="button" class="ss-more-item" role="menuitem" data-dr-more="disclaimer">
+                  <Icon name="shield" size={16} />
+                  <span>About AI Preview</span>
                 </button>
               </div>
             </div>
+          </div>
 
-            <div class="ss-dr-group">
-              <span class="ss-field-label">2. Age Group</span>
-              <div class="ss-seg-grid">
-                <button type="button" class="ss-seg-btn is-active" data-dr-age="young" aria-pressed="true">
-                  Nursery &amp; Lower
-                  <span>Ages 4–8 (ECD – P.3)</span>
-                </button>
-                <button type="button" class="ss-seg-btn" data-dr-age="senior" aria-pressed="false">
-                  Upper Primary
-                  <span>Ages 9–13 (P.4 – P.7)</span>
-                </button>
+          <!-- Column 1: Configurator -->
+          <div class="ss-dr-panel">
+            <div class="ss-dr-toggles-row">
+              <div class="ss-dr-group">
+                <span class="ss-field-label">1. Scholar</span>
+                <div class="ss-seg-grid">
+                  <button type="button" class="ss-seg-btn is-active" data-dr-gender="girl" aria-pressed="true">
+                    Girl
+                    <span>Dress · Skirt-Trouser · Sharia · Veil</span>
+                  </button>
+                  <button type="button" class="ss-seg-btn" data-dr-gender="boy" aria-pressed="false">
+                    Boy
+                    <span>Shirt · Trousers · Kanzu · Kufi Cap</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ss-dr-group">
+                <span class="ss-field-label">2. Age Group</span>
+                <div class="ss-seg-grid">
+                  <button type="button" class="ss-seg-btn is-active" data-dr-age="young" aria-pressed="true">
+                    <em class="ss-age-full">Nursery &amp; Lower</em><em class="ss-age-short">4–8 yrs</em>
+                    <span>Ages 4–8 (ECD – P.3)</span>
+                  </button>
+                  <button type="button" class="ss-seg-btn" data-dr-age="senior" aria-pressed="false">
+                    <em class="ss-age-full">Upper Primary</em><em class="ss-age-short">9–13 yrs</em>
+                    <span>Ages 9–13 (P.4 – P.7)</span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -412,6 +455,13 @@ const initialSet = DRESSING_SETS[0];
                   </button>
                 ))}
               </div>
+            </div>
+
+            <!-- Inline Mobile Single-Canvas Primary CTA (hidden on desktop >= 1024px) -->
+            <div class="ss-dr-inline-cta-wrap">
+              <button type="button" id="ssDrInlineReserveBtn" class="ss-primary-cta ss-dr-inline-cta">
+                Reserve Complete Look (3)
+              </button>
             </div>
           </div>
 
@@ -512,7 +562,7 @@ const initialSet = DRESSING_SETS[0];
           </div>
         </div>
         <button type="button" id="ssDrawerClose" class="ss-drawer-close" aria-label="Close Fitting Bag">
-          ×
+          <Icon name="close" size={18} />
         </button>
       </div>
 
@@ -527,28 +577,41 @@ const initialSet = DRESSING_SETS[0];
 
         <ul id="ssReserveList" class="ss-reserve-list"></ul>
 
-        <form id="ssDrawerForm" class="ss-drawer-form" data-custom-form="true">
+        <form id="ssDrawerForm" class="ss-drawer-form" data-custom-form="true" novalidate>
           <span class="ss-field-label" style="margin-bottom:2px;">Parent / Guardian Fitting Details</span>
-          <input
-            id="ssParentName"
-            type="text"
-            class="ss-input"
-            placeholder="Parent / Guardian Full Name"
-            required
-          />
-          <input
-            id="ssParentPhone"
-            type="tel"
-            class="ss-input"
-            placeholder="Telephone Number (e.g. +256 7XX XXX XXX)"
-            required
-          />
-          <input
-            id="ssVisitDay"
-            type="text"
-            class="ss-input"
-            placeholder="Preferred Fitting Day (e.g. Reporting Weekend / Saturday)"
-          />
+          <div class="ss-form-field">
+            <label for="ssParentName" class="ss-form-label">Parent / Guardian Full Name *</label>
+            <input
+              id="ssParentName"
+              type="text"
+              class="ss-input"
+              placeholder="e.g. Hajjati Amina Namukasa"
+              autocomplete="name"
+              required
+            />
+            <span id="ssParentNameErr" class="ss-field-error" hidden>Please enter the parent or guardian full name.</span>
+          </div>
+          <div class="ss-form-field">
+            <label for="ssParentPhone" class="ss-form-label">Telephone Number *</label>
+            <input
+              id="ssParentPhone"
+              type="tel"
+              class="ss-input"
+              placeholder="+256 7XX XXX XXX"
+              autocomplete="tel"
+              required
+            />
+            <span id="ssParentPhoneErr" class="ss-field-error" hidden>Please enter a valid contact phone number.</span>
+          </div>
+          <div class="ss-form-field">
+            <label for="ssVisitDay" class="ss-form-label">Preferred Fitting Day (Optional)</label>
+            <input
+              id="ssVisitDay"
+              type="text"
+              class="ss-input"
+              placeholder="e.g. Reporting Weekend or Saturday morning"
+            />
+          </div>
           <button type="submit" class="ss-primary-cta" style="width:100%;">
             Generate Nsaggu Fitting Slip
           </button>
@@ -568,24 +631,6 @@ const initialSet = DRESSING_SETS[0];
     </aside>
 
     <div id="ssToast" class="ss-toast" role="status" aria-live="polite"></div>
-
-    <!-- Mobile & Tablet Sticky Bottom Thumb-Zone Action Bar (<= 1023px only; desktop locked) -->
-    <div id="ssMobileStickyBar" class="ss-mobile-bar" aria-label="Quick reserve and fitting bag bar">
-      <button
-        type="button"
-        id="ssMobileBagTrigger"
-        class="ss-mobile-bag-btn"
-        aria-haspopup="dialog"
-        aria-controls="ssDrawer"
-      >
-        <i class="fas fa-shopping-bag" aria-hidden="true"></i>
-        <span>Bag</span>
-        <span id="ssMobileBagBadge" class="ss-mobile-bag-badge">0</span>
-      </button>
-      <button type="button" id="ssMobileReserveBtn" class="ss-mobile-reserve-btn">
-        Reserve Complete Look (3)
-      </button>
-    </div>
   </div>
 
   <Subfooter variant="general" />

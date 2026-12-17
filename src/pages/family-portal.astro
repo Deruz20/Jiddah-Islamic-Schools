@@ -895,7 +895,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
               </div>
               <div class="fp-hero-ring-meta ${fin.cleared ? 'is-ok' : 'is-warn'}">
                 <span>50% Reporting Rule</span>
-                <strong>${fin.cleared ? 'CLEARED ✔' : 'PENDING'}</strong>
+                <strong>${fin.cleared ? 'Cleared' : 'Pending'}</strong>
               </div>
             </div>
           `;
@@ -1079,7 +1079,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
         }
         const clPill = document.getElementById('finClearancePill');
         if (clPill) {
-          clPill.textContent = fin.cleared ? '50% Reporting Cleared ✔' : 'Below 50% Reporting Rule';
+          clPill.textContent = fin.cleared ? 'Cleared' : 'Pending';
           clPill.className = `fp-chip ${fin.cleared ? 'fp-chip--green' : 'fp-chip--warn'}`;
         }
         const invTbl = document.getElementById('invoiceTable');
@@ -1191,7 +1191,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
                 <span style="font-size:12.5px;color:#52645B;">${ev.location}</span>
               </div>
               <button type="button" class="fp-btn ${ev.rsvped ? 'fp-btn--forest' : 'fp-btn--outline'} fp-btn--sm" data-rsvp-id="${ev.id}">
-                ${ev.rsvped ? 'RSVP Confirmed ✔' : 'Confirm Attendance'}
+                ${ev.rsvped ? 'Confirmed' : 'Confirm Attendance'}
               </button>
             </div>
           `).join('');
@@ -1224,7 +1224,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
         const box = document.getElementById('juzDetailBox');
         if (!box || !selectedJuz) return;
         if (selectedJuz <= s.juzDone) {
-          box.innerHTML = `<strong>Juz ${selectedJuz} — Memorized &amp; Verified ✔</strong> &middot; Passed Senior Ustadh Manzil audit with Tajweed fluency (&ge;95% retention score).`;
+          box.innerHTML = `<strong>Juz ${selectedJuz} — Verified</strong> &middot; Passed Senior Ustadh Manzil audit with Tajweed fluency (&ge;95% retention score).`;
         } else if (selectedJuz === s.juzActive) {
           box.innerHTML = `<strong>Juz ${selectedJuz} — Active Sabak &amp; Daily Revision</strong> &middot; Currently memorizing daily after Subhi prayer; scheduled for Ustadh full-Juz sign-off next Friday.`;
         } else {
@@ -1279,7 +1279,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
                 <td>${q.track}</td>
                 <td><strong>${q.score}</strong></td>
                 <td><span class="fp-chip ${q.status.includes('Approved') ? 'fp-chip--green' : 'fp-chip--warn'}">${q.status}</span></td>
-                <td>${q.status === 'Pending Review' ? `<button type="button" class="fp-btn fp-btn--primary fp-btn--sm" data-approve-id="${q.id}">Approve Offer</button>` : '<span style="color:#0B6E3B;font-weight:700;font-size:12px;">Offer Sent ✔</span>'}</td>
+                <td>${q.status === 'Pending Review' ? `<button type="button" class="fp-btn fp-btn--primary fp-btn--sm" data-approve-id="${q.id}">Approve Offer</button>` : '<span class="fp-chip fp-chip--green">Sent</span>'}</td>
               </tr>
             `).join('')}</tbody>
           `;
@@ -1289,7 +1289,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
               if (row) {
                 row.status = 'Approved · Offer Issued';
                 const matchingApp = applications.find((a) => a.id === row.id);
-                if (matchingApp) matchingApp.status = 'Offer Issued ✔';
+                if (matchingApp) matchingApp.status = 'Offer Issued';
                 renderAdmin();
                 renderParent();
                 showToast(`Official Offer issued for ${row.learner} — Parent Portal synced!`);
@@ -1312,7 +1312,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
                 <td>${t.rail}</td>
                 <td><code>${t.ref}</code></td>
                 <td style="text-align:right;color:#0B6E3B;" class="fp-num"><strong>${fmt(t.amount)}</strong></td>
-                <td><span class="fp-chip fp-chip--green">Reconciled ✔</span></td>
+                <td><span class="fp-chip fp-chip--green">Reconciled</span></td>
               </tr>
             `).join('')}</tbody>
           `;
@@ -1457,7 +1457,7 @@ import { WEEKLY_HALAL_MENU } from '../data/familyPortalData';
           rct.innerHTML = `
             <div class="fp-rct-head">
               <strong>OFFICIAL DIGITAL RECEIPT &middot; ${rctNo}</strong>
-              <span>PAID ✔</span>
+              <span>Paid</span>
             </div>
             <p><strong>Scholar:</strong> ${s.name} (${s.studentNo})</p>
             <p><strong>Channel:</strong> ${rail} &middot; Ref: <code>${refNo}</code></p>

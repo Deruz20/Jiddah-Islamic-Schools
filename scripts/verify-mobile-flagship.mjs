@@ -94,22 +94,27 @@ try {
           .map((i) => i.src);
         const mobileCta = document.querySelector('.jbMobileApplyCta');
         const mobileCtaVisible = mobileCta ? getComputedStyle(mobileCta).display !== 'none' : false;
-        const stickyBar = document.getElementById('ssMobileStickyBar');
-        const stickyBarVisible = stickyBar ? getComputedStyle(stickyBar).display !== 'none' : false;
-        return { overflow, broken, mobileCtaVisible, stickyBarVisible };
+        const fab = document.getElementById('jbFabRoot');
+        const fabVisible = fab ? getComputedStyle(fab).display !== 'none' : false;
+        const legacyDock = document.querySelector('.jbMobileDock, #ssMobileStickyBar');
+        const headerEl = document.querySelector('.headerTwo .headerWrap');
+        const headerBg = headerEl ? getComputedStyle(headerEl).backgroundColor : '';
+        return { overflow, broken, mobileCtaVisible, fabVisible, hasLegacyDock: Boolean(legacyDock), headerBg };
       });
 
       if (res.overflow > 0) failures.push(`${vp.name}px ${route}: overflow ${res.overflow}px`);
       if (res.broken.length) failures.push(`${vp.name}px ${route}: broken imgs ${res.broken.join(', ')}`);
       if (errs.length) failures.push(`${vp.name}px ${route}: console errs ${errs.join(' | ')}`);
+      if (res.hasLegacyDock) failures.push(`${vp.name}px ${route}: legacy bottom dock still in DOM!`);
 
       if (vp.name === '1440') {
         if (res.mobileCtaVisible) failures.push(`1440px ${route}: mobile Apply CTA leaked onto desktop!`);
-        if (res.stickyBarVisible) failures.push(`1440px ${route}: mobile sticky bar leaked onto desktop!`);
+        if (res.fabVisible) failures.push(`1440px ${route}: mobile FAB leaked onto desktop!`);
       } else {
         if (!res.mobileCtaVisible) failures.push(`${vp.name}px ${route}: mobile Apply CTA not visible!`);
-        if (route === '/spirit-shop/' && !res.stickyBarVisible) {
-          failures.push(`${vp.name}px /spirit-shop/: sticky mobile reserve bar not visible!`);
+        if (!res.fabVisible) failures.push(`${vp.name}px ${route}: compact mobile FAB not visible!`);
+        if (!res.headerBg.includes('255, 255, 255')) {
+          failures.push(`${vp.name}px ${route}: mobile header must be light white, got ${res.headerBg}`);
         }
       }
 
@@ -117,68 +122,97 @@ try {
       page.off('pageerror', onPageErr);
     }
 
-    // Capture flagship screenshots & verify touch flows on 375px, 390px, 768px, 1440px
-    if (vp.name === '375' || vp.name === '768' || vp.name === '1440') {
+    // Capture flagship screenshots & verify touch flows on 390px, 768px, 1440px
+    if (vp.name === '390' || vp.name === '768' || vp.name === '1440') {
       await page.goto(BASE + '/', { waitUntil: 'load' });
       await page.waitForTimeout(450);
       await page.screenshot({ path: path.join(OUT, `home-${vp.name}.png`) });
 
-      if (vp.name === '375') {
-        // Test slide-over mobile app drawer + accordion expansion
-        await page.click('.headerMobileMenu .burgerOne');
-        await page.waitForTimeout(400);
-        await page.click('#jbMobileDrawer .accordionBtn >> nth=1'); // Admissions
+      if (vp.name === '390') {
+        // Test compact FAB expansion
+        await page.click('#jbFabTrigger');
+        await page.waitForTimeout(300);
+        await page.screenshot({ path: path.join(OUT, 'fab-open-390.png') });
+        await page.click('#jbFabTrigger');
         await page.waitForTimeout(250);
-        await page.screenshot({ path: path.join(OUT, 'drawer-open-375.png') });
-        await page.click('.jbDrawerCloseBtn');
-        await page.waitForTimeout(350);
 
-        // Scroll to Venture cards & Stats on homepage
-        await page.evaluate(() => window.scrollTo(0, 620));
+        // Test morphing hamburger + slide-over drawer
+        await page.click('.headerMobileMenu .burgerOne');
+        await page.waitForTimeout(380);
+        const burgerOpenState = await page.locator('.headerMobileMenu .burgerOne').getAttribute('aria-expanded');
+        assert(burgerOpenState === 'true', 'Morphing burger MUST set aria-expanded="true"');
+        await page.click('#jbMobileDrawer .accordionBtn >> nth=1');
+        await page.waitForTimeout(250);
+        await page.screenshot({ path: path.join(OUT, 'drawer-open-390.png') });
+        await page.click('.jbDrawerCloseBtn');
+        await page.waitForTimeout(320);
+
+        // Scroll to compact homepage Stats section
+        await page.evaluate(() => {
+          const el = document.querySelector('.homeTabsWrap');
+          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 68);
+        });
         await page.waitForTimeout(350);
-        await page.screenshot({ path: path.join(OUT, 'home-venture-rail-375.png') });
+        await page.screenshot({ path: path.join(OUT, 'home-stats-390.png') });
       }
 
-      // Spirit Shop + Virtual Dressing Room Mobile Try-On Verification
+      // Spirit Shop + Single-Canvas Virtual Dressing Room Verification
       await page.goto(BASE + '/spirit-shop/', { waitUntil: 'load' });
       await page.waitForTimeout(500);
       await page.screenshot({ path: path.join(OUT, `spirit-shop-top-${vp.name}.png`) });
 
       await page.evaluate(() => {
         const el = document.getElementById('dressing-room');
-        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 72);
+        if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 64);
       });
       await page.waitForTimeout(450);
 
-      if (vp.name === '375') {
-        const orderCheck = await page.evaluate(() => {
+      if (vp.name === '390') {
+        // Verify SINGLE-CANVAS FIT: top studio bar + model + switcher panel + Reserve CTA fit in 1 mobile screen!
+        const canvasCheck = await page.evaluate(() => {
+          const bar = document.querySelector('.ss-dr-mobile-bar')?.getBoundingClientRect();
           const model = document.querySelector('.ss-model-stage')?.getBoundingClientRect();
           const panel = document.querySelector('.ss-dr-panel')?.getBoundingClientRect();
-          return { modelTop: model?.top ?? 0, panelTop: panel?.top ?? 0 };
+          const cta = document.getElementById('ssDrInlineReserveBtn')?.getBoundingClientRect();
+          const span = (cta?.bottom ?? 0) - (bar?.top ?? 0);
+          return {
+            barTop: Math.round(bar?.top ?? 0),
+            modelTop: Math.round(model?.top ?? 0),
+            panelTop: Math.round(panel?.top ?? 0),
+            ctaBottom: Math.round(cta?.bottom ?? 0),
+            totalCanvasHeight: Math.round(span),
+            viewportHeight: window.innerHeight,
+          };
         });
+        console.log('390px Single-Canvas Dressing Room Metrics:', JSON.stringify(canvasCheck));
         assert(
-          orderCheck.modelTop < orderCheck.panelTop,
-          `375px Dressing Room: 3:4 model MUST be pinned above controls (${JSON.stringify(orderCheck)})`
+          canvasCheck.modelTop < canvasCheck.panelTop,
+          `390px Dressing Room: model MUST be above controls (${JSON.stringify(canvasCheck)})`
         );
-        await page.screenshot({ path: path.join(OUT, 'spirit-shop-dressing-375.png') });
+        assert(
+          canvasCheck.totalCanvasHeight <= canvasCheck.viewportHeight - 56,
+          `390px Dressing Room single-canvas height (${canvasCheck.totalCanvasHeight}px) must fit in viewport (${canvasCheck.viewportHeight - 56}px)`
+        );
+        await page.screenshot({ path: path.join(OUT, 'spirit-shop-dressing-390.png') });
 
-        // Tap Boy -> Four Houses Sports -> MAKKAH and verify live update + sticky bar
+        // Test three-dots (...) overflow menu
+        await page.click('#ssDrMoreBtn');
+        await page.waitForTimeout(260);
+        await page.screenshot({ path: path.join(OUT, 'spirit-shop-more-menu-390.png') });
+        await page.click('#ssDrMoreBtn');
+        await page.waitForTimeout(200);
+
+        // Switch to Boy -> Boarding Weekend Wear (new regenerated portrait!)
         await page.click('[data-dr-gender="boy"]');
-        await page.click('[data-dr-set="sports"]');
-        await page.click('[data-dr-house="makkah"]');
-        await page.waitForTimeout(450);
-        await page.evaluate(() => {
-          const el = document.getElementById('dressing-room');
-          if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 72);
-        });
-        await page.waitForTimeout(250);
-        await page.screenshot({ path: path.join(OUT, 'spirit-shop-dressing-boy-makkah-375.png') });
+        await page.click('[data-dr-set="weekend"]');
+        await page.waitForTimeout(420);
+        await page.screenshot({ path: path.join(OUT, 'spirit-shop-boy-weekend-390.png') });
 
-        // Tap Tahfeedh Concept -> confirm sticky Reserve button disables!
+        // Tap Tahfeedh Concept -> confirm inline Reserve button disables!
         await page.click('[data-dr-set="tahfeedh"]');
-        await page.waitForTimeout(350);
-        const tahDisabled = await page.locator('#ssMobileReserveBtn').isDisabled();
-        assert(tahDisabled, '375px Sticky Reserve button MUST be disabled on Tahfeedh Concept Preview');
+        await page.waitForTimeout(320);
+        const tahDisabled = await page.locator('#ssDrInlineReserveBtn').isDisabled();
+        assert(tahDisabled, '390px Inline Reserve button MUST be disabled on Tahfeedh Concept Preview');
       } else if (vp.name === '768') {
         await page.screenshot({ path: path.join(OUT, 'spirit-shop-dressing-768.png') });
       }

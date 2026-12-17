@@ -7,6 +7,7 @@ import {
   HEADER_CTAS,
 } from '../data/navigation';
 import BrandCrest from './BrandCrest.astro';
+import Icon, { type IconName } from './Icon.astro';
 
 const accordions = [
   ...MEGA_MENUS.map((m) => ({ title: m.mobileTitle, links: m.links })),
@@ -17,6 +18,14 @@ const drawerUtilities = [
   ...UTILITY_LEFT_LINKS.filter((l) => l.href !== '/'),
   ...UTILITY_RIGHT_LINKS,
 ];
+
+function utilIconName(href: string): IconName {
+  if (href.includes('portal')) return 'user';
+  if (href.includes('calendar')) return 'calendar';
+  if (href.includes('spirit-shop') || href.includes('uniform')) return 'shirt';
+  if (href.includes('contact')) return 'map-pin';
+  return 'arrow-up-right';
+}
 ---
 
 <div id="jbMobileDrawer" class="mobileMenu mobileMenuOne content-style" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
@@ -24,7 +33,7 @@ const drawerUtilities = [
 
   <div class="mobileMenuWrap">
     <div class="mobileMenuInner _bg-white">
-      <!-- Flagship Mobile App Drawer Header -->
+      <!-- Light Editorial Slide-Over App Drawer Header -->
       <div class="jbDrawerTop">
         <a href="/" class="jbDrawerBrand" aria-label="Jiddah Islamic Schools Home">
           <span class="jbDrawerCrest" aria-hidden="true">
@@ -38,14 +47,16 @@ const drawerUtilities = [
 
         <div class="mobileMenuClose">
           <button class="jbDrawerCloseBtn" type="button" aria-label="Close mobile menu">
-            <span class="jbDrawerCloseIcon" aria-hidden="true">×</span>
+            <Icon name="close" size={20} />
           </button>
         </div>
       </div>
 
-      <!-- Inline Mobile Search (keeps sticky top bar clean & uncluttered) -->
+      <!-- Inline Mobile Search (16px font prevents iOS Safari zoom) -->
       <form class="jbDrawerSearch" action="/search" method="GET" role="search">
-        <i class="fas fa-search" aria-hidden="true"></i>
+        <span class="jbDrawerSearchIcon" aria-hidden="true">
+          <Icon name="search" size={16} />
+        </span>
         <input
           type="search"
           name="q"
@@ -64,7 +75,7 @@ const drawerUtilities = [
               <div class="accordionWrap">
                 <div class="accordionBtn" role="button" tabindex="0">
                   <p>{group.title}</p>
-                  <div class="accordionIcon"><i class="fa fa-chevron-right" aria-hidden="true"></i></div>
+                  <div class="accordionIcon"><Icon name="chevron-right" size={18} /></div>
                 </div>
                 <div class="accordionContent" style="display: none;">
                   <div class="mwPageBlock Menu">
@@ -91,7 +102,7 @@ const drawerUtilities = [
         </nav>
       </div>
 
-      <!-- Organized Drawer Footer: Utility Links + Primary CTA -->
+      <!-- Organized Drawer Footer: Light Utility Grid + Primary Orange CTA -->
       <div class="jbDrawerFooter">
         <div class="jbDrawerUtilGrid">
           {drawerUtilities.map((link) => (
@@ -101,12 +112,12 @@ const drawerUtilities = [
               target={link.target || '_self'}
               rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
             >
-              {link.iconClass && <i class={link.iconClass} aria-hidden="true"></i>}
+              <Icon name={utilIconName(link.href)} size={16} />
               <span>{link.label}</span>
             </a>
           ))}
           <a href={HEADER_CTAS.support.href} class="jbDrawerUtilChip">
-            <i class="fas fa-hand-holding-heart" aria-hidden="true"></i>
+            <Icon name="heart" size={16} />
             <span>Events &amp; Support</span>
           </a>
         </div>
@@ -116,7 +127,7 @@ const drawerUtilities = [
             {HEADER_CTAS.apply.label}
           </a>
           <a href="tel:+256705399893" class="jbDrawerCallBtn" aria-label="Call Admissions Desk">
-            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+            <Icon name="phone" size={18} />
           </a>
         </div>
       </div>
