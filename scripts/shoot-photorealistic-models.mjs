@@ -1,0 +1,261 @@
+/**
+ * Jiddah Islamic Schools — Luxury Editorial Child Lookbook Shoot Pipeline
+ *
+ * Replaces the champagne-linen atelier mannequins in public/images/spirit-shop/models/
+ * with super-realistic, fictional Ugandan Muslim primary-school child fashion models
+ * wearing the exact uniform pieces from public/images/spirit-shop/cutouts/.
+ *
+ * Usage (requires a billed Gemini API key with image-generation quota enabled):
+ *   GEMINI_API_KEY="your-key-here" node scripts/shoot-photorealistic-models.mjs
+ *
+ * Notes:
+ * - Zero real pupils' photos are ever used as identity inputs (strictly fictional models).
+ * - Every look keeps the UI label "AI-generated illustration" in /spirit-shop.
+ * - Optional filter: GEMINI_API_KEY=... node scripts/shoot-photorealistic-models.mjs boy-young-daily
+ */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import sharp from 'sharp';
+
+const API_KEY = process.env.GEMINI_API_KEY || '';
+const MODEL = process.env.GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
+const OUT_DIR = path.resolve('public/images/spirit-shop/models');
+const CUT_DIR = path.resolve('public/images/spirit-shop/cutouts');
+const FILTER = process.argv[2] || '';
+
+if (!API_KEY) {
+  console.error(
+    'Missing GEMINI_API_KEY. Run:\n  GEMINI_API_KEY="your_billed_key" node scripts/shoot-photorealistic-models.mjs'
+  );
+  process.exit(1);
+}
+
+const STUDIO_BRIEF =
+  'High-fashion luxury schoolwear editorial lookbook photograph (Harrods / Burberry Kids / Savile Row standard). ' +
+  'Clean bright warm-alabaster gallery studio background (#F6F5F1), soft natural directional key lighting, gentle grounded floor shadow, ' +
+  'full-length head-to-toe vertical 3:4 portrait shot on medium-format 85mm lens. ' +
+  'Fictional, dignified, confident, neatly groomed Ugandan Muslim primary-school child model with natural warm smile. ' +
+  'Strictly faithful garment colours, cuts, embroidered Jiddah Islamic Schools crest, and modest tailoring matching the reference garment images. ' +
+  'No text overlays, no watermarks, no extra props.';
+
+const LOOKS = [
+  // ── GIRLS (NURSERY & LOWER AGES 4–8 + UPPER PRIMARY AGES 9–13) ──────────
+  {
+    file: 'girl-young-daily.webp',
+    refs: ['daily-girls-dress.webp', 'daily-girls-veil.webp', 'socks-green-orange.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim girl wearing the exact Girls' Daily Class Uniform: ` +
+      'vivid burnt-orange long-sleeved bodice transitioning into a modest dark forest-green box-pleated dress, ' +
+      'two-tone orange-crown and forest-green ruffled khimar veil with white Jiddah crest, ' +
+      'forest-green ribbed socks with twin orange stripes, and polished black leather school shoes.',
+  },
+  {
+    file: 'girl-senior-daily.webp',
+    refs: ['daily-girls-dress.webp', 'daily-girls-veil.webp', 'socks-green-orange.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing the exact Girls' Daily Class Uniform: ` +
+      'vivid burnt-orange long-sleeved bodice transitioning into a modest dark forest-green box-pleated dress, ' +
+      'two-tone orange-crown and forest-green ruffled khimar veil with white Jiddah crest, ' +
+      'forest-green ribbed socks with twin orange stripes, and polished black leather school shoes.',
+  },
+  {
+    file: 'girl-young-sweater.webp',
+    refs: ['sweater-unisex.webp', 'daily-girls-dress.webp', 'daily-girls-veil.webp', 'socks-green-orange.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim girl wearing the Cold-Weather Sweater Kit: ` +
+      'deep forest-green V-neck knit sweater with twin burnt-orange & cream stripes and white Jiddah crest layered over the dark forest-green pleated skirt, ' +
+      'two-tone orange & forest-green ruffled veil, green orange-striped socks, and polished black leather shoes.',
+  },
+  {
+    file: 'girl-senior-sweater.webp',
+    refs: ['sweater-unisex.webp', 'daily-girls-dress.webp', 'daily-girls-veil.webp', 'socks-green-orange.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing the Cold-Weather Sweater Kit: ` +
+      'deep forest-green V-neck knit sweater with twin burnt-orange & cream stripes and white Jiddah crest layered over the dark forest-green pleated skirt, ' +
+      'two-tone orange & forest-green ruffled veil, green orange-striped socks, and polished black leather shoes.',
+  },
+  {
+    file: 'girl-young-weekend.webp',
+    refs: ['weekend-girls-dress.webp', 'weekend-girls-veil.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim girl wearing the all-emerald Boarding Weekend Uniform: ` +
+      'vibrant emerald-green full-length modest pleated long-sleeve dress, matching solid emerald-green veil with white embroidered Jiddah crest, ' +
+      'neat dark socks, and polished black leather school shoes.',
+  },
+  {
+    file: 'girl-senior-weekend.webp',
+    refs: ['weekend-girls-dress.webp', 'weekend-girls-veil.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing the all-emerald Boarding Weekend Uniform: ` +
+      'vibrant emerald-green full-length modest pleated long-sleeve dress, matching solid emerald-green veil with white embroidered Jiddah crest, ' +
+      'neat dark socks, and polished black leather school shoes.',
+  },
+  {
+    file: 'girl-young-sports-jidah.webp',
+    refs: ['sports-jidah-girls-front.webp', 'sports-girls-skirt-trouser.webp', 'sports-girls-veil.webp', 'socks-sports-white-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim girl wearing JIDAH House Girls' Sportswear: ` +
+      'bright emerald-green long-sleeve V-neck sports shirt with white cuffs and school crest, ' +
+      'glossy charcoal-black elasticated skirt-trouser with curved white dolphin-hem piping, triple white Adidas-style side stripes & elasticated jogger cuffs, ' +
+      'split half-black half-white sports veil with green crest, crisp white socks with twin black stripes, and clean white athletic sneakers.',
+  },
+  {
+    file: 'girl-senior-sports-jidah.webp',
+    refs: ['sports-jidah-girls-front.webp', 'sports-girls-skirt-trouser.webp', 'sports-girls-veil.webp', 'socks-sports-white-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing JIDAH House Girls' Sportswear: ` +
+      'bright emerald-green long-sleeve V-neck sports shirt with white cuffs and school crest, ' +
+      'glossy charcoal-black elasticated skirt-trouser with curved white dolphin-hem piping, triple white Adidas-style side stripes & elasticated jogger cuffs, ' +
+      'split half-black half-white sports veil with green crest, crisp white socks with twin black stripes, and clean white athletic sneakers.',
+  },
+  {
+    file: 'girl-young-tahfeedh-emerald-ivory.webp',
+    refs: ['tahfeedh-girls-emerald-ivory.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 7-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Sharia & Jilbab Concept: ` +
+      'ankle-length modest deep forest-emerald Sharia (abaya) with refined burnt-orange cuff & hem piping, ' +
+      'paired with a flowing warm-ivory overhead Jilbab carrying the embroidered Jiddah crest, and polished black leather flats.',
+  },
+  {
+    file: 'girl-senior-tahfeedh-emerald-ivory.webp',
+    refs: ['tahfeedh-girls-emerald-ivory.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Sharia & Jilbab Concept: ` +
+      'ankle-length modest deep forest-emerald Sharia (abaya) with refined burnt-orange cuff & hem piping, ' +
+      'paired with a flowing warm-ivory overhead Jilbab carrying the embroidered Jiddah crest, and polished black leather flats.',
+  },
+  {
+    file: 'girl-young-tahfeedh-obsidian.webp',
+    refs: ['tahfeedh-girls-obsidian-emerald.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 7-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Obsidian Sharia & Emerald Jilbab Concept: ` +
+      'ankle-length modest obsidian-charcoal Sharia (abaya) with burnt-orange cuff & hem trim, ' +
+      'paired with a forest-emerald overhead Jilbab carrying the white embroidered Jiddah crest, and polished black leather flats.',
+  },
+  {
+    file: 'girl-senior-tahfeedh-obsidian.webp',
+    refs: ['tahfeedh-girls-obsidian-emerald.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim girl wearing Jiddah's Branded Tahfeedh Obsidian Sharia & Emerald Jilbab Concept: ` +
+      'ankle-length modest obsidian-charcoal Sharia (abaya) with burnt-orange cuff & hem trim, ' +
+      'paired with a forest-emerald overhead Jilbab carrying the white embroidered Jiddah crest, and polished black leather flats.',
+  },
+
+  // ── BOYS (NURSERY & LOWER AGES 4–8 + UPPER PRIMARY AGES 9–13) ───────────
+  {
+    file: 'boy-young-daily.webp',
+    refs: ['daily-boys-shirt.webp', 'daily-boys-trouser.webp', 'boys-kufi-white.webp', 'socks-green-orange.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim boy wearing the exact Boys' Daily Class Uniform: ` +
+      'vivid burnt-orange short-sleeve collared button-up shirt with chest Jiddah crest, tailored dark forest-green trousers, ' +
+      'pure white embroidered Islamic kufi cap with subtle green & orange rim piping, green orange-striped socks, and polished black leather shoes.',
+  },
+  {
+    file: 'boy-senior-daily.webp',
+    refs: ['daily-boys-shirt.webp', 'daily-boys-trouser.webp', 'boys-kufi-white.webp', 'socks-green-orange.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim boy wearing the exact Boys' Daily Class Uniform: ` +
+      'vivid burnt-orange short-sleeve collared button-up shirt with chest Jiddah crest, tailored dark forest-green trousers, ' +
+      'pure white embroidered Islamic kufi cap with subtle green & orange rim piping, green orange-striped socks, and polished black leather shoes.',
+  },
+  {
+    file: 'boy-young-sweater.webp',
+    refs: ['sweater-unisex.webp', 'daily-boys-shirt.webp', 'daily-boys-trouser.webp', 'boys-kufi-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim boy wearing the Cold-Weather Sweater Kit: ` +
+      'deep forest-green V-neck knit sweater with twin burnt-orange & cream stripes over his orange shirt collar, ' +
+      'tailored dark forest-green trousers, jet-black Islamic kufi cap, and polished black leather shoes.',
+  },
+  {
+    file: 'boy-senior-sweater.webp',
+    refs: ['sweater-unisex.webp', 'daily-boys-shirt.webp', 'daily-boys-trouser.webp', 'boys-kufi-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim boy wearing the Cold-Weather Sweater Kit: ` +
+      'deep forest-green V-neck knit sweater with twin burnt-orange & cream stripes over his orange shirt collar, ' +
+      'tailored dark forest-green trousers, jet-black Islamic kufi cap, and polished black leather shoes.',
+  },
+  {
+    file: 'boy-young-sports-jidah.webp',
+    refs: ['sports-jidah-boys-front.webp', 'sports-boys-trouser.webp', 'socks-sports-white-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 6-year-old Ugandan Muslim boy wearing JIDAH House Boys' Sportswear: ` +
+      'bright emerald-green short-sleeve V-neck house shirt with white cuff trim and school crest, ' +
+      'charcoal-black elasticated jogger track trousers with triple white Adidas-style side stripes, ' +
+      'crisp white socks with twin black stripes, and clean white athletic sneakers.',
+  },
+  {
+    file: 'boy-senior-sports-jidah.webp',
+    refs: ['sports-jidah-boys-front.webp', 'sports-boys-trouser.webp', 'socks-sports-white-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim boy wearing JIDAH House Boys' Sportswear: ` +
+      'bright emerald-green short-sleeve V-neck house shirt with white cuff trim and school crest, ' +
+      'charcoal-black elasticated jogger track trousers with triple white Adidas-style side stripes, ' +
+      'crisp white socks with twin black stripes, and clean white athletic sneakers.',
+  },
+  {
+    file: 'boy-senior-tahfeedh-ivory.webp',
+    refs: ['tahfeedh-boys-ivory.webp', 'boys-kufi-white.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim boy wearing Jiddah's Branded Warm-Ivory Tahfeedh Kanzu Concept: ` +
+      'full-length bespoke warm-ivory linen kanzu with dark forest-green & burnt-orange collar/placket embroidery and left-chest Jiddah crest, ' +
+      'pure white kufi cap, and polished black leather shoes.',
+  },
+  {
+    file: 'boy-senior-tahfeedh-emerald.webp',
+    refs: ['tahfeedh-boys-emerald.webp', 'boys-kufi-black.webp'],
+    prompt:
+      `${STUDIO_BRIEF} Subject: fictional 11-year-old Ugandan Muslim boy wearing Jiddah's Branded Heritage Emerald Tahfeedh Kanzu Concept: ` +
+      'full-length bespoke deep forest-emerald kanzu with burnt-orange collar/placket piping and light embroidered Jiddah crest, ' +
+      'jet-black kufi cap, and polished black leather shoes.',
+  },
+];
+
+async function generateLook(look) {
+  const parts = [{ text: look.prompt }];
+  for (const ref of look.refs) {
+    const p = path.join(CUT_DIR, ref);
+    if (!fs.existsSync(p)) continue;
+    const pngBuf = await sharp(p).resize(768, 768, { fit: 'inside' }).png().toBuffer();
+    parts.push({
+      inlineData: {
+        mimeType: 'image/png',
+        data: pngBuf.toString('base64'),
+      },
+    });
+  }
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${encodeURIComponent(API_KEY)}`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts }],
+      generationConfig: { responseModalities: ['IMAGE'] },
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`HTTP ${res.status} on ${look.file}: ${text.slice(0, 300)}`);
+  }
+
+  const json = await res.json();
+  const imgPart = json?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data);
+  if (!imgPart) throw new Error(`No image returned for ${look.file}`);
+
+  const rawBuf = Buffer.from(imgPart.inlineData.data, 'base64');
+  await sharp(rawBuf)
+    .resize(720, 960, { fit: 'cover', position: 'top' })
+    .webp({ quality: 90 })
+    .toFile(path.join(OUT_DIR, look.file));
+
+  console.log(`✓ Saved ${look.file}`);
+}
+
+const queue = FILTER ? LOOKS.filter((l) => l.file.includes(FILTER)) : LOOKS;
+console.log(`Shooting ${queue.length} photorealistic editorial looks via ${MODEL}...`);
+for (const look of queue) {
+  await generateLook(look);
+}
+console.log('Done! Run `PREVIEW=1 npm run build && node scripts/verify-spirit-shop.mjs` to verify.');

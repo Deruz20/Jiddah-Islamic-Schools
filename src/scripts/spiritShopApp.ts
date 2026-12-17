@@ -3,6 +3,8 @@ import {
   DRESSING_SETS,
   HOUSE_OPTIONS,
   PLACEHOLDER_SIZES,
+  TAHFEEDH_BOY_OPTIONS,
+  TAHFEEDH_GIRL_OPTIONS,
   UNIFORM_PRODUCTS,
   type ShopCategory,
   type UniformProduct,
@@ -59,6 +61,9 @@ export function initSpiritShop(): void {
   let drAge: 'young' | 'senior' = 'young';
   let drSet = 'daily';
   let drHouse = 'jidah';
+  let drCap: 'white' | 'black' = 'white';
+  let drTahBoy = 'ivory';
+  let drTahGirl = 'emerald-ivory';
   let drReserveSize = PLACEHOLDER_SIZES[1];
   let drSwapTl: gsap.core.Timeline | null = null;
 
@@ -98,6 +103,9 @@ export function initSpiritShop(): void {
   const drModelImg = document.getElementById('ssDrModelImg') as HTMLImageElement | null;
   const drConceptPill = document.getElementById('ssDrConceptPill');
   const drHousePicker = document.getElementById('ssDrHousePicker');
+  const drCapPicker = document.getElementById('ssDrCapPicker');
+  const drTahBoyPicker = document.getElementById('ssDrTahBoyPicker');
+  const drTahGirlPicker = document.getElementById('ssDrTahGirlPicker');
   const drLookTitle = document.getElementById('ssDrLookTitle');
   const drLookSub = document.getElementById('ssDrLookSub');
   const drPiecesList = document.getElementById('ssDrPiecesList');
@@ -474,13 +482,26 @@ export function initSpiritShop(): void {
   function renderDressingRoom(animate = true): void {
     const setMeta = DRESSING_SETS.find((s) => s.key === drSet) || DRESSING_SETS[0];
     const isSports = drSet === 'sports';
+    const isTahfeedh = drSet === 'tahfeedh';
     const isConcept = Boolean(setMeta.isConcept);
-    const fileSetSlug = isSports ? `sports-${drHouse}` : drSet;
+    const showCapPicker = drGender === 'boy' && (drSet === 'daily' || drSet === 'sweater' || drSet === 'weekend');
+
+    let fileSetSlug = drSet;
+    if (isSports) {
+      fileSetSlug = `sports-${drHouse}`;
+    } else if (isTahfeedh) {
+      fileSetSlug = drGender === 'boy' ? `tahfeedh-${drTahBoy}` : `tahfeedh-${drTahGirl}`;
+    } else if (showCapPicker && drCap === 'black') {
+      fileSetSlug = `${drSet}-blackcap`;
+    }
+
     const imgSrc = `/images/spirit-shop/models/${drGender}-${drAge}-${fileSetSlug}.webp`;
     const genderLabel = drGender === 'girl' ? 'Girl' : 'Boy';
     const ageLabel = drAge === 'young' ? 'Nursery & Lower (Ages 4–8)' : 'Upper Primary (Ages 9–13)';
     const houseObj = HOUSE_OPTIONS.find((h) => h.key === drHouse) || HOUSE_OPTIONS[0];
-    const imgAlt = `AI-generated illustration of ${genderLabel}'s ${setMeta.label}${isSports ? ` — ${houseObj.label} House` : ''} (${ageLabel})`;
+    const tahBoyObj = TAHFEEDH_BOY_OPTIONS.find((t) => t.key === drTahBoy) || TAHFEEDH_BOY_OPTIONS[0];
+    const tahGirlObj = TAHFEEDH_GIRL_OPTIONS.find((t) => t.key === drTahGirl) || TAHFEEDH_GIRL_OPTIONS[0];
+    const imgAlt = `AI-generated illustration of ${genderLabel}'s ${setMeta.label}${isSports ? ` — ${houseObj.label} House` : isTahfeedh ? ` — ${drGender === 'boy' ? tahBoyObj.label : tahGirlObj.label}` : ''} (${ageLabel})`;
 
     root.querySelectorAll<HTMLButtonElement>('[data-dr-gender]').forEach((btn) => {
       const on = btn.dataset.drGender === drGender;
@@ -502,8 +523,26 @@ export function initSpiritShop(): void {
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', String(on));
     });
+    root.querySelectorAll<HTMLButtonElement>('[data-dr-cap]').forEach((btn) => {
+      const on = btn.dataset.drCap === drCap;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-dr-tah-boy]').forEach((btn) => {
+      const on = btn.dataset.drTahBoy === drTahBoy;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-dr-tah-girl]').forEach((btn) => {
+      const on = btn.dataset.drTahGirl === drTahGirl;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
 
     if (drHousePicker) drHousePicker.hidden = !isSports;
+    if (drCapPicker) drCapPicker.hidden = !showCapPicker;
+    if (drTahBoyPicker) drTahBoyPicker.hidden = !(isTahfeedh && drGender === 'boy');
+    if (drTahGirlPicker) drTahGirlPicker.hidden = !(isTahfeedh && drGender === 'girl');
     if (drConceptPill) drConceptPill.hidden = !isConcept;
 
     if (drModelImg) {
@@ -525,15 +564,28 @@ export function initSpiritShop(): void {
     }
 
     if (drLookTitle) {
-      drLookTitle.textContent = isSports
-        ? `${genderLabel}’s ${houseObj.label} House Kit`
-        : `${genderLabel}’s ${setMeta.label}`;
+      if (isSports) {
+        drLookTitle.textContent = `${genderLabel}’s ${houseObj.label} House Kit`;
+      } else if (isTahfeedh) {
+        drLookTitle.textContent =
+          drGender === 'boy'
+            ? `Boy’s ${tahBoyObj.label} Kanzu`
+            : `Girl’s ${tahGirlObj.label}`;
+      } else {
+        drLookTitle.textContent = `${genderLabel}’s ${setMeta.label}`;
+      }
     }
 
     if (drLookSub) {
-      drLookSub.textContent = isSports
-        ? `${ageLabel} · ${houseObj.label} House ${houseObj.slogan}. ${drGender === 'girl' ? 'Girls wear long sleeves, modest skirt-trousers & split B&W sports veil.' : 'Boys wear short sleeves & triple-striped track trousers.'}`
-        : `${ageLabel} · ${setMeta.shortDesc}`;
+      if (isSports) {
+        drLookSub.textContent = `${ageLabel} · ${houseObj.label} House ${houseObj.slogan}. ${drGender === 'girl' ? 'Girls wear long sleeves, modest skirt-trousers, split B&W sports veil & white black-striped socks.' : 'Boys wear short sleeves, triple-striped jogger track trousers & white black-striped socks.'}`;
+      } else if (isTahfeedh) {
+        drLookSub.textContent = `${ageLabel} · ${drGender === 'boy' ? tahBoyObj.desc : tahGirlObj.desc} (Concept preview only — not reservable).`;
+      } else if (showCapPicker) {
+        drLookSub.textContent = `${ageLabel} · ${setMeta.shortDesc} Styled with ${drCap === 'black' ? 'Jet Black' : 'Pure White'} Kufi cap.`;
+      } else {
+        drLookSub.textContent = `${ageLabel} · ${setMeta.shortDesc}`;
+      }
     }
 
     const pieces = drGender === 'girl' ? setMeta.girlPieces : setMeta.boyPieces;
@@ -543,11 +595,21 @@ export function initSpiritShop(): void {
           const prod = UNIFORM_PRODUCTS.find((p) => p.id === piece.productId);
           let thumb = prod?.variants[0].frontImage || '/images/spirit-shop/cutouts/daily-girls-dress.webp';
           let vIdx = 0;
-          if (isSports && prod && prod.variants.length > 1) {
-            const matchIdx =
-              prod.id === 'socks-official'
-                ? prod.variants.findIndex((v) => v.id === 'white-black')
-                : prod.variants.findIndex((v) => v.id === drHouse);
+          if (prod && prod.variants.length > 1) {
+            let matchIdx = -1;
+            if (isSports) {
+              matchIdx =
+                prod.id === 'socks-official'
+                  ? prod.variants.findIndex((v) => v.id === 'white-black')
+                  : prod.variants.findIndex((v) => v.id === drHouse);
+            } else if (prod.id === 'boys-kufi') {
+              const effectiveCap = isTahfeedh ? (drTahBoy === 'emerald' ? 'black' : 'white') : drCap;
+              matchIdx = prod.variants.findIndex((v) => v.id === effectiveCap);
+            } else if (prod.id === 'tahfeedh-boys-kanzu') {
+              matchIdx = prod.variants.findIndex((v) => v.id === drTahBoy);
+            } else if (prod.id === 'tahfeedh-girls-sharia') {
+              matchIdx = prod.variants.findIndex((v) => v.id === drTahGirl);
+            }
             if (matchIdx >= 0) {
               vIdx = matchIdx;
               thumb = prod.variants[matchIdx].frontImage;
@@ -787,8 +849,16 @@ export function initSpiritShop(): void {
       const activeVar = product.variants[activeVariantIdx];
       if (activeVar && HOUSE_OPTIONS.some((h) => h.key === activeVar.id)) drHouse = activeVar.id;
     } else if (product.category === 'weekend') drSet = 'weekend';
-    else if (product.category === 'tahfeedh') drSet = 'tahfeedh';
-    else if (product.id === 'sports-girls-veil') drSet = 'sports';
+    else if (product.category === 'tahfeedh') {
+      drSet = 'tahfeedh';
+      const activeVar = product.variants[activeVariantIdx];
+      if (product.id === 'tahfeedh-boys-kanzu' && activeVar) drTahBoy = activeVar.id;
+      if (product.id === 'tahfeedh-girls-sharia' && activeVar) drTahGirl = activeVar.id;
+    } else if (product.id === 'boys-kufi') {
+      drSet = 'daily';
+      const activeVar = product.variants[activeVariantIdx];
+      if (activeVar && (activeVar.id === 'white' || activeVar.id === 'black')) drCap = activeVar.id;
+    } else if (product.id === 'sports-girls-veil') drSet = 'sports';
     else if (product.id === 'weekend-girls-veil') drSet = 'weekend';
     else drSet = 'daily';
 
@@ -824,6 +894,27 @@ export function initSpiritShop(): void {
   root.querySelectorAll<HTMLButtonElement>('[data-dr-house]').forEach((btn) => {
     btn.addEventListener('click', () => {
       drHouse = btn.dataset.drHouse || 'jidah';
+      renderDressingRoom(true);
+    });
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-dr-cap]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drCap = btn.dataset.drCap === 'black' ? 'black' : 'white';
+      renderDressingRoom(true);
+    });
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-dr-tah-boy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drTahBoy = btn.dataset.drTahBoy || 'ivory';
+      renderDressingRoom(true);
+    });
+  });
+
+  root.querySelectorAll<HTMLButtonElement>('[data-dr-tah-girl]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      drTahGirl = btn.dataset.drTahGirl || 'emerald-ivory';
       renderDressingRoom(true);
     });
   });
@@ -864,6 +955,9 @@ export function initSpiritShop(): void {
           prod.id === 'socks-official'
             ? prod.variants.findIndex((v) => v.id === 'white-black')
             : prod.variants.findIndex((v) => v.id === drHouse);
+        if (match >= 0) vIdx = match;
+      } else if (prod.id === 'boys-kufi') {
+        const match = prod.variants.findIndex((v) => v.id === drCap);
         if (match >= 0) vIdx = match;
       }
       const size = prod.sizesPlaceholder.includes(drReserveSize)

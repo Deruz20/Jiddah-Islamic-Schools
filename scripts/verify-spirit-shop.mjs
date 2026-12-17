@@ -140,9 +140,12 @@ try {
   await page.waitForTimeout(250);
   assert((await page.locator('#ssReserveBadge').textContent())?.trim() === '1', 'Reserve badge did not increment to 1');
 
-  // Verify Tahfeedh Concept Preview is marked & NOT reservable
+  // Verify Tahfeedh Concept Preview (both Boys' 3-design Branded Kanzu & Girls' 2-design Branded Sharia) are marked & NOT reservable
   await page.click('[data-cat="tahfeedh"]');
   await page.waitForTimeout(450);
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-tahfeedh-grid.png') });
+  assert((await page.locator('[data-card-id="tahfeedh-boys-kanzu"]').count()) === 1, 'Missing Tahfeedh Boys Branded Kanzu card');
+  assert((await page.locator('[data-card-id="tahfeedh-girls-sharia"]').count()) === 1, 'Missing Tahfeedh Girls Branded Sharia card');
   assert(await page.locator('#ssAddReserveBtn').isDisabled(), 'Tahfeedh Add to Reserve button MUST be disabled');
   assert((await page.locator('#ssStageChip').textContent())?.toLowerCase().includes('concept preview'), 'Tahfeedh stage chip missing Concept preview');
 
@@ -180,11 +183,42 @@ try {
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-girls-sports.png') });
 
-  // Verify Tahfeedh in Virtual Dressing Room is non-reservable
+  // Verify Boys' Daily + White/Black Kufi Cap Toggle in Virtual Dressing Room
+  await page.click('[data-dr-gender="boy"]');
+  await page.click('[data-dr-set="daily"]');
+  await page.waitForTimeout(300);
+  await page.click('[data-dr-cap="black"]');
+  await page.waitForTimeout(400);
+  const blackCapOk = await page.evaluate(() => {
+    const img = document.getElementById('ssDrModelImg');
+    return img && img.src.includes('boy-senior-daily-blackcap.webp') && img.complete && img.naturalWidth > 0;
+  });
+  assert(blackCapOk, 'Boy Black Kufi daily look failed to load');
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-boy-cap.png') });
+
+  // Verify Tahfeedh in Virtual Dressing Room (Boys 3 Kanzu designs + Girls 2 Sharia designs, strictly non-reservable)
   await page.click('[data-dr-set="tahfeedh"]');
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(300);
+  await page.click('[data-dr-tah-boy="emerald"]');
+  await page.waitForTimeout(400);
+  const boyTahOk = await page.evaluate(() => {
+    const img = document.getElementById('ssDrModelImg');
+    return img && img.src.includes('boy-senior-tahfeedh-emerald.webp') && img.complete && img.naturalWidth > 0;
+  });
+  assert(boyTahOk, 'Boy Tahfeedh Emerald Kanzu look failed to load');
   assert(await page.locator('#ssDrReserveAllBtn').isDisabled(), 'Dressing Room Tahfeedh Reserve button MUST be disabled');
   assert(await page.locator('#ssDrConceptPill').isVisible(), 'Dressing Room Tahfeedh Concept preview pill MUST be visible');
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-tahfeedh-boy.png') });
+
+  await page.click('[data-dr-gender="girl"]');
+  await page.waitForTimeout(350);
+  const girlTahOk = await page.evaluate(() => {
+    const img = document.getElementById('ssDrModelImg');
+    return img && img.src.includes('girl-senior-tahfeedh-emerald-ivory.webp') && img.complete && img.naturalWidth > 0;
+  });
+  assert(girlTahOk, 'Girl Tahfeedh Emerald Sharia & Ivory Jilbab look failed to load');
+  assert(await page.locator('#ssDrReserveAllBtn').isDisabled(), 'Dressing Room Girl Tahfeedh Reserve button MUST be disabled');
+  await page.screenshot({ path: path.join(SHOT_DIR, 'desktop-dressing-tahfeedh-girl.png') });
 
   // Switch back to Girl Daily -> Reserve Complete Look -> Open Drawer -> Generate Fitting Slip
   await page.click('[data-dr-gender="girl"]');

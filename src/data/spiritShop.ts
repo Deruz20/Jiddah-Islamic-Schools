@@ -44,7 +44,7 @@ export const SHOP_CATEGORIES: Array<{ id: ShopCategory; label: string }> = [
   { id: 'daily', label: 'Daily Class' },
   { id: 'sweater', label: 'Sweater & Knit' },
   { id: 'sports', label: 'Four Houses Sports' },
-  { id: 'veils', label: 'Veils & Socks' },
+  { id: 'veils', label: 'Veils, Caps & Socks' },
   { id: 'weekend', label: 'Weekend Boarding' },
   { id: 'tahfeedh', label: 'Tahfeedh Concept' },
 ];
@@ -132,6 +132,28 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     stageAccent: '#0B6E3B',
     variants: [
       { id: 'default', label: 'Forest Green', swatch: '#0B6D4B', frontImage: '/images/spirit-shop/cutouts/daily-boys-trouser.webp' },
+    ],
+  },
+  {
+    id: 'boys-kufi',
+    name: 'Boys’ Official School Cap (Kufi)',
+    category: 'veils',
+    audience: 'Boys',
+    tag: 'Headwear · White or Black Kufi',
+    pricePlaceholder: 'UGX — Placeholder Price',
+    sizesPlaceholder: ['Nursery / Lower · S (Placeholder)', 'Upper Primary · M/L (Placeholder)'],
+    description:
+      'Structured woven cotton Islamic prayer and school kufi cap offered in Pure White or Jet Black, finished with Jiddah’s subtle signature emerald, burnt-orange, and gold braided rim piping.',
+    fabricNotes: [
+      'Available in Pure White or Jet Black woven cotton',
+      'Signature subtle emerald, orange & gold rim band',
+      'Worn with Daily Class, Weekend Boarding & Tahfeedh attire',
+    ],
+    reservable: true,
+    stageAccent: '#0B6E3B',
+    variants: [
+      { id: 'white', label: 'Pure White Kufi', swatch: '#F4F1EA', frontImage: '/images/spirit-shop/cutouts/boys-kufi-white.webp' },
+      { id: 'black', label: 'Jet Black Kufi', swatch: '#1C201E', frontImage: '/images/spirit-shop/cutouts/boys-kufi-black.webp' },
     ],
   },
   {
@@ -409,25 +431,50 @@ export const UNIFORM_PRODUCTS: UniformProduct[] = [
     ],
   },
   {
-    id: 'tahfeedh-concept',
-    name: 'Full-Time Tahfeedh Attire (Concept Preview)',
+    id: 'tahfeedh-boys-kanzu',
+    name: 'Tahfeedh Boys’ Branded Kanzu (Concept Preview)',
     category: 'tahfeedh',
-    audience: 'Girls & Boys',
-    tag: 'Concept Preview · Not Reservable',
+    audience: 'Boys',
+    tag: 'Concept Preview · 3 Kanzu Designs · Not Reservable',
     pricePlaceholder: 'Concept Only · Not Yet Priced',
     sizesPlaceholder: ['Concept Preview — Fitting Not Yet Open'],
     description:
-      'No official Full-Time Tahfeedh uniform exists yet. This serene warm-ivory and deep-emerald modest thobe/abaya concept with subtle gold piping is presented purely as a design direction for school leadership review.',
+      'No official Full-Time Tahfeedh uniform exists yet. Explore three proposed branded Jiddah Boys’ Kanzu designs — Warm Ivory Signature, Heritage Emerald & Orange, and Pure White Sanctuary — each carrying the Jiddah shield crest and signature burnt-orange & forest-green placket piping, styled with White or Black Kufi caps.',
     fabricNotes: [
       'Concept preview only — not currently produced or reservable',
-      'Modest full-length breathable ivory/emerald tailoring',
-      'Proposed gold-piped collar placket & matching kufi/shawl',
+      'Three tailored kanzu designs with Jiddah crest & burnt-orange piping',
+      'Pairs with official Pure White or Jet Black Boys’ Kufi caps',
     ],
     reservable: false,
     isConcept: true,
-    stageAccent: '#F2B830',
+    stageAccent: '#E57217',
     variants: [
-      { id: 'concept', label: 'Ivory & Emerald Concept', swatch: '#F2B830', frontImage: '/images/spirit-shop/cutouts/tahfeedh-concept.webp' },
+      { id: 'ivory', label: 'Warm Ivory Signature', swatch: '#EAE3D2', frontImage: '/images/spirit-shop/cutouts/tahfeedh-boys-ivory.webp' },
+      { id: 'emerald', label: 'Heritage Emerald & Orange', swatch: '#0D5230', frontImage: '/images/spirit-shop/cutouts/tahfeedh-boys-emerald.webp' },
+      { id: 'white', label: 'Pure White Sanctuary', swatch: '#F7F8F9', frontImage: '/images/spirit-shop/cutouts/tahfeedh-boys-white.webp' },
+    ],
+  },
+  {
+    id: 'tahfeedh-girls-sharia',
+    name: 'Tahfeedh Girls’ Branded Sharia & Jilbab (Concept Preview)',
+    category: 'tahfeedh',
+    audience: 'Girls',
+    tag: 'Concept Preview · 2 Sharia Designs · Not Reservable',
+    pricePlaceholder: 'Concept Only · Not Yet Priced',
+    sizesPlaceholder: ['Concept Preview — Fitting Not Yet Open'],
+    description:
+      'No official Full-Time Tahfeedh uniform exists yet. Explore two proposed modest Girls’ Sharia (Abaya) & Jilbab ensembles tailored with Jiddah’s embroidered chest crest and refined burnt-orange cuff & hem piping — offered in Emerald Sharia with Warm Ivory Jilbab and Obsidian Sharia with Forest-Emerald Jilbab.',
+    fabricNotes: [
+      'Concept preview only — not currently produced or reservable',
+      'Full-length modest Sharia with Jiddah crest & burnt-orange trim',
+      'Coordinated breathable overhead Jilbab in Ivory or Emerald',
+    ],
+    reservable: false,
+    isConcept: true,
+    stageAccent: '#0B6E3B',
+    variants: [
+      { id: 'emerald-ivory', label: 'Emerald Sharia & Ivory Jilbab', swatch: '#0E482A', frontImage: '/images/spirit-shop/cutouts/tahfeedh-girls-emerald-ivory.webp' },
+      { id: 'obsidian', label: 'Obsidian Sharia & Emerald Jilbab', swatch: '#1E2220', frontImage: '/images/spirit-shop/cutouts/tahfeedh-girls-obsidian-emerald.webp' },
     ],
   },
 ];
@@ -454,6 +501,7 @@ export const DRESSING_SETS: DressingSetMeta[] = [
     boyPieces: [
       { name: 'Boys’ Daily Short-Sleeve Orange Shirt', productId: 'daily-boys-shirt' },
       { name: 'Boys’ Daily Forest-Green Tailored Trousers', productId: 'daily-boys-trouser' },
+      { name: 'Boys’ Official School Cap (White / Black Kufi)', productId: 'boys-kufi' },
       { name: 'Green & Orange Striped School Socks', productId: 'socks-official' },
     ],
   },
@@ -470,6 +518,7 @@ export const DRESSING_SETS: DressingSetMeta[] = [
       { name: 'Official Forest-Green V-Neck Sweater', productId: 'sweater-unisex' },
       { name: 'Boys’ Daily Short-Sleeve Orange Shirt', productId: 'daily-boys-shirt' },
       { name: 'Boys’ Daily Forest-Green Tailored Trousers', productId: 'daily-boys-trouser' },
+      { name: 'Boys’ Official School Cap (White / Black Kufi)', productId: 'boys-kufi' },
     ],
   },
   {
@@ -498,20 +547,38 @@ export const DRESSING_SETS: DressingSetMeta[] = [
     ],
     boyPieces: [
       { name: 'Boys’ All-Green Weekend Shirt & Trousers', productId: 'weekend-boys-set' },
+      { name: 'Boys’ Official School Cap (White / Black Kufi)', productId: 'boys-kufi' },
     ],
   },
   {
     key: 'tahfeedh',
     label: 'Tahfeedh (Concept Preview)',
-    shortDesc: 'Proposed modest sanctuary attire for Full-Time Tahfeedh — concept preview only, not reservable.',
+    shortDesc: 'Proposed branded sanctuary attire — 3 Boys’ Kanzu designs & 2 Girls’ Sharia & Jilbab designs (concept preview only, not reservable).',
     isConcept: true,
     girlPieces: [
-      { name: 'Tahfeedh Modest Emerald & Ivory Concept (Not Reservable)', productId: 'tahfeedh-concept' },
+      { name: 'Tahfeedh Girls’ Branded Sharia & Jilbab (Not Reservable)', productId: 'tahfeedh-girls-sharia' },
     ],
     boyPieces: [
-      { name: 'Tahfeedh Modest Ivory & Emerald Concept (Not Reservable)', productId: 'tahfeedh-concept' },
+      { name: 'Tahfeedh Boys’ Branded Kanzu (Not Reservable)', productId: 'tahfeedh-boys-kanzu' },
+      { name: 'Boys’ Official School Cap (White / Black Kufi)', productId: 'boys-kufi' },
     ],
   },
+];
+
+export const CAP_OPTIONS = [
+  { key: 'white', label: 'White Kufi', color: '#F4F1EA' },
+  { key: 'black', label: 'Black Kufi', color: '#1C201E' },
+];
+
+export const TAHFEEDH_BOY_OPTIONS = [
+  { key: 'ivory', label: 'Warm Ivory Signature', color: '#EAE3D2', desc: 'Warm ivory kanzu with emerald placket, burnt-orange piping, Jiddah crest & White Kufi.' },
+  { key: 'emerald', label: 'Heritage Emerald & Orange', color: '#0D5230', desc: 'Deep forest-emerald kanzu with burnt-orange collar/placket, light Jiddah crest & Black Kufi.' },
+  { key: 'white', label: 'Pure White Sanctuary', color: '#F7F8F9', desc: 'Crisp Friday pure-white kanzu with emerald & orange trim, Jiddah crest & White Kufi.' },
+];
+
+export const TAHFEEDH_GIRL_OPTIONS = [
+  { key: 'emerald-ivory', label: 'Emerald Sharia & Ivory Jilbab', color: '#0E482A', desc: 'Full-length forest-emerald Sharia with burnt-orange cuff/hem trim & ivory crest Jilbab.' },
+  { key: 'obsidian', label: 'Obsidian Sharia & Emerald Jilbab', color: '#1E2220', desc: 'Modest obsidian Sharia with burnt-orange trim & forest-emerald crest Jilbab.' },
 ];
 
 export const HOUSE_OPTIONS = [

@@ -3,9 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Subfooter from '../components/Subfooter.astro';
 import '../styles/spirit-shop.css';
 import {
+  CAP_OPTIONS,
   DRESSING_SETS,
   HOUSE_OPTIONS,
   SHOP_CATEGORIES,
+  TAHFEEDH_BOY_OPTIONS,
+  TAHFEEDH_GIRL_OPTIONS,
   UNIFORM_PRODUCTS,
 } from '../data/spiritShop';
 
@@ -303,11 +306,11 @@ const initialSet = DRESSING_SETS[0];
               <div class="ss-seg-grid">
                 <button type="button" class="ss-seg-btn is-active" data-dr-gender="girl" aria-pressed="true">
                   Girl
-                  <span>Dress · Skirt-Trouser · Veil</span>
+                  <span>Dress · Skirt-Trouser · Sharia · Veil</span>
                 </button>
                 <button type="button" class="ss-seg-btn" data-dr-gender="boy" aria-pressed="false">
                   Boy
-                  <span>Shirt · Trousers · Short Sleeve</span>
+                  <span>Shirt · Trousers · Kanzu · Kufi Cap</span>
                 </button>
               </div>
             </div>
@@ -359,6 +362,57 @@ const initialSet = DRESSING_SETS[0];
                 ))}
               </div>
             </div>
+
+            <div id="ssDrCapPicker" class="ss-dr-group ss-house-picker" hidden>
+              <span class="ss-field-label">4. Boys’ Cap Colour (Kufi)</span>
+              <div class="ss-house-grid">
+                {CAP_OPTIONS.map((c, idx) => (
+                  <button
+                    type="button"
+                    class={`ss-house-btn ${idx === 0 ? 'is-active' : ''}`}
+                    data-dr-cap={c.key}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ss-swatch-dot" style={`background:${c.color}`}></span>
+                    <span>{c.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div id="ssDrTahBoyPicker" class="ss-dr-group ss-house-picker" hidden>
+              <span class="ss-field-label">4. Boys’ Branded Kanzu Design</span>
+              <div class="ss-set-list">
+                {TAHFEEDH_BOY_OPTIONS.map((t, idx) => (
+                  <button
+                    type="button"
+                    class={`ss-house-btn ${idx === 0 ? 'is-active' : ''}`}
+                    data-dr-tah-boy={t.key}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ss-swatch-dot" style={`background:${t.color}`}></span>
+                    <span>{t.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div id="ssDrTahGirlPicker" class="ss-dr-group ss-house-picker" hidden>
+              <span class="ss-field-label">4. Girls’ Branded Sharia &amp; Jilbab</span>
+              <div class="ss-set-list">
+                {TAHFEEDH_GIRL_OPTIONS.map((t, idx) => (
+                  <button
+                    type="button"
+                    class={`ss-house-btn ${idx === 0 ? 'is-active' : ''}`}
+                    data-dr-tah-girl={t.key}
+                    aria-pressed={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="ss-swatch-dot" style={`background:${t.color}`}></span>
+                    <span>{t.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <!-- Column 2: HD Ensemble Lookbook Frame -->
@@ -379,7 +433,7 @@ const initialSet = DRESSING_SETS[0];
               />
             </div>
             <div class="ss-model-caption">
-              <strong>AI-generated illustration:</strong> Studio ghost-mannequin outfit preview — never based on real pupils’ faces or bodies. Colours, cuts, and house prints match Jiddah’s actual uniform pieces.
+              <strong>AI-generated illustration:</strong> Bespoke champagne-linen atelier mannequin styling — never based on real pupils’ faces or bodies. Colours, cuts, caps, and house prints match Jiddah’s actual uniform pieces.
             </div>
           </div>
 
