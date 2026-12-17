@@ -321,8 +321,10 @@ try {
     reducedMotion: 'reduce',
   });
   const rmPage = await rmCtx.newPage();
+  await rmPage.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+  await rmPage.route('https://fonts.gstatic.com/**', (route) => route.fulfill({ status: 200, contentType: 'font/woff2', body: '' }));
   const rmErrors = [];
-  rmPage.on('console', (m) => { if (m.type() === 'error') rmErrors.push(m.text()); });
+  rmPage.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('ERR_NETWORK_CHANGED')) rmErrors.push(m.text()); });
   rmPage.on('pageerror', (e) => rmErrors.push(String(e)));
 
   await rmPage.goto(`${url}/spirit-shop/`, { waitUntil: 'networkidle' });
