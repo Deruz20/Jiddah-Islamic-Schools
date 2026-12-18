@@ -12,7 +12,7 @@ import Header from '../components/Header.astro';
 import AccessibilityToolbar from '../components/AccessibilityToolbar.astro';
 import Footer from '../components/Footer.astro';
 import Modals from '../components/Modals.astro';
-import MobileQuickDock from '../components/MobileQuickDock.astro';
+import FloatingQuickActions from '../components/FloatingQuickActions.astro';
 
 export interface Props {
   title?: string;
@@ -58,7 +58,7 @@ const {
 
       <Footer />
       <Modals />
-      <MobileQuickDock />
+      <FloatingQuickActions />
     </div>
 
     <script is:inline src="/vendor/jquery.min.js"></script>
@@ -70,11 +70,16 @@ const {
     <script>
       import { initSiteInteractions } from '../scripts/site';
       import { initJiddah } from '../scripts/jiddah';
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => { initSiteInteractions(); initJiddah(); });
-      } else {
+      import { initFloatingDock } from '../scripts/floatingDock';
+      const bootAll = () => {
         initSiteInteractions();
         initJiddah();
+        initFloatingDock();
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootAll);
+      } else {
+        bootAll();
       }
     </script>
   </body>

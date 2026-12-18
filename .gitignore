@@ -13,3 +13,7 @@ test-results/
 .DS_Store
 Thumbs.db
 *.swp
+
+# Cloudflare Workers / Wrangler
+.wrangler/
+.dev.vars*

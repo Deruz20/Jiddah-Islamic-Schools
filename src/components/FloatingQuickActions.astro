@@ -1,0 +1,414 @@
+---
+import BrandCrest from './BrandCrest.astro';
+import Icon from './Icon.astro';
+import { SITE_INFO } from '../data/navigation';
+import '../styles/floating-dock.css';
+
+const TOPIC_COLUMNS = [
+  {
+    title: 'Admissions & Academics',
+    accentClass: 'jd-topic-title--primary',
+    prompts: [
+      'How do I apply for Nursery / Primary?',
+      'What curriculum tracks do you teach?',
+      'Boarding & day school requirements',
+    ],
+  },
+  {
+    title: 'Fees, Calendar & Campus',
+    accentClass: 'jd-topic-title--accent',
+    prompts: [
+      'How are school fees paid (MoMo / Bank)?',
+      'When does Term 1 2027 start?',
+      'How can we book a campus tour?',
+    ],
+  },
+];
+---
+
+<div id="jiddahFloatingDockRoot" class="jiddah-dock-root" data-wa-number="256745527821">
+  <!-- =======================================================================
+       1. SIDE-ANCHORED SCHOOL AI ASSISTANT POPOVER (Alibaba Light Pattern)
+       ======================================================================= -->
+  <section
+    id="jiddah-ai-popover"
+    class="jd-popover jd-popover--ai"
+    role="dialog"
+    aria-label="Jiddah Assistant AI Guide"
+    aria-hidden="true"
+  >
+    <div class="jd-ai-hairline" aria-hidden="true"></div>
+
+    <header class="jd-ai-header">
+      <div class="jd-ai-title-wrap">
+        <span class="jd-ai-title">Jiddah Assistant</span>
+        <span id="jdAiHeaderSub" class="jd-ai-subtitle" hidden>&middot; AI Guide</span>
+      </div>
+
+      <div class="jd-ai-hactions">
+        <button
+          type="button"
+          id="jdAiResetBtn"
+          class="jd-icon-btn"
+          title="New conversation"
+          aria-label="Start a new conversation"
+          hidden
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="jdAiExpandBtn"
+          class="jd-icon-btn jd-expand-btn"
+          title="Toggle panel width"
+          aria-label="Expand assistant panel width"
+          aria-pressed="false"
+        >
+          <span class="jd-icon-max" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" x2="14" y1="3" y2="10" />
+              <line x1="3" x2="10" y1="21" y2="14" />
+            </svg>
+          </span>
+          <span class="jd-icon-min" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 14 10 14 10 20" />
+              <polyline points="20 10 14 10 14 4" />
+              <line x1="14" x2="21" y1="10" y2="3" />
+              <line x1="3" x2="10" y1="21" y2="14" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="jdAiCloseBtn"
+          class="jd-icon-btn"
+          aria-label="Close Jiddah Assistant"
+        >
+          <Icon name="close" size={16} />
+        </button>
+      </div>
+    </header>
+
+    <div id="jdAiBody" class="jd-ai-body">
+      <!-- Welcome Editorial Screen -->
+      <div id="jdAiWelcome" class="jd-ai-welcome">
+        <div class="jd-spark-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+            <path
+              d="M14 2.5L16.3 10.6L24.5 9.2L17.9 14L24.5 18.8L16.3 17.4L14 25.5L11.7 17.4L3.5 18.8L10.1 14L3.5 9.2L11.7 10.6L14 2.5Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h2 class="jd-welcome-heading">
+          Hello, I am <span class="jd-welcome-accent">Jiddah Assistant</span>
+        </h2>
+
+        <div class="jd-welcome-actions">
+          <a href="/admissions-portal" class="jd-wbtn-primary" data-jd-close-link>
+            Apply for Admission
+          </a>
+          <a href="/school-fees" class="jd-wbtn-secondary" data-jd-close-link>
+            Term Fees &amp; Calendar
+          </a>
+        </div>
+
+        <div class="jd-topic-grid">
+          {TOPIC_COLUMNS.map((col) => (
+            <div class="jd-topic-card">
+              <div class={`jd-topic-title ${col.accentClass}`}>{col.title}</div>
+              <ul class="jd-topic-list">
+                {col.prompts.map((prompt) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="jd-topic-btn"
+                      data-jd-prompt={prompt}
+                    >
+                      {prompt}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Active Conversation Thread -->
+      <div id="jdAiThread" class="jd-ai-thread" hidden>
+        <div id="jdAiMessages"></div>
+
+        <div id="jdAiTyping" class="jd-typing" hidden>
+          <span class="jd-typing-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>Checking verified school guide…</span>
+        </div>
+
+        <div id="jdAiFollowUps" class="jd-followups"></div>
+      </div>
+    </div>
+
+    <div class="jd-ai-footer">
+      <div id="jdAiWaStrip" class="jd-wa-strip" hidden>
+        <span>Speak directly with Admissions?</span>
+        <a
+          id="jdAiWaLink"
+          href="https://wa.me/256745527821"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="jd-wa-link"
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>Continue on WhatsApp</span>
+        </a>
+      </div>
+
+      <form id="jdAiForm" class="jd-ai-composer">
+        <label for="jiddah-agent-input" class="jiddah-sr-only">
+          Ask Jiddah Assistant a question
+        </label>
+        <input
+          id="jiddah-agent-input"
+          type="text"
+          class="jd-ai-input"
+          placeholder="Ask about 2027 admissions, fees, Tahfeedh, tours…"
+          maxlength="400"
+          autocomplete="off"
+        />
+        <button
+          type="submit"
+          id="jdAiSendBtn"
+          class="jd-ai-send"
+          disabled
+          aria-label="Send message to Jiddah Assistant"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6" />
+          </svg>
+        </button>
+      </form>
+
+      <p class="jd-ai-disclaimer">
+        AI-generated guide, for reference only &middot; Avoid sharing learner IDs or PINs &middot; <a href="/privacy" data-jd-close-link>Privacy</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. SIDE-ANCHORED DIRECT ADMISSIONS DESK POPOVER
+       ======================================================================= -->
+  <section
+    id="jiddah-desk-popover"
+    class="jd-popover jd-popover--desk"
+    role="dialog"
+    aria-label="Jiddah Admissions Desk"
+    aria-hidden="true"
+  >
+    <header class="jd-desk-header">
+      <div class="jd-desk-brand">
+        <span class="jd-desk-crest" aria-hidden="true">
+          <BrandCrest variant="gold" decorative />
+        </span>
+        <div>
+          <div class="jd-desk-name">Jiddah Admissions Desk</div>
+          <div class="jd-desk-meta">{SITE_INFO.addressLine1} &middot; Mon–Sun 8 AM–5 PM</div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="jdDeskCloseBtn"
+        class="jd-desk-close"
+        aria-label="Close direct admissions desk"
+      >
+        <Icon name="close" size={16} />
+      </button>
+    </header>
+
+    <div class="jd-desk-body">
+      <div class="jd-desk-greeting">
+        Assalamu Alaikum! Choose a direct school office channel below or type a short question to message the Principal &amp; Admissions team on WhatsApp.
+      </div>
+
+      <div class="jd-desk-pills">
+        <a
+          id="jdDeskWaPill"
+          href="https://wa.me/256745527821"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="jd-desk-pill"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>Chat via WhatsApp</span>
+        </a>
+
+        <a href="/visit-jiddah" class="jd-desk-pill" data-jd-close-link>
+          <Icon name="calendar" size={14} />
+          <span>Book Campus Tour</span>
+        </a>
+
+        <a href="tel:+256705399893" class="jd-desk-pill">
+          <Icon name="phone" size={14} />
+          <span>+256 705 399 893</span>
+        </a>
+      </div>
+    </div>
+
+    <form id="jdDeskForm" class="jd-desk-composer">
+      <label for="jiddah-desk-input" class="jiddah-sr-only">
+        Type a message to send via WhatsApp
+      </label>
+      <input
+        id="jiddah-desk-input"
+        type="text"
+        class="jd-desk-input"
+        placeholder="Type your question to open in WhatsApp…"
+        maxlength="400"
+        autocomplete="off"
+      />
+      <button
+        type="submit"
+        id="jdDeskSendBtn"
+        class="jd-desk-send"
+        disabled
+        aria-label="Open WhatsApp with this message"
+      >
+        <span>Send</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4Z" />
+          <path d="M22 2 11 13" />
+        </svg>
+      </button>
+    </form>
+  </section>
+
+  <!-- =======================================================================
+       3. STANDALONE RIGHT-EDGE FLOATING ICONS (Zero Dark Container Box!)
+       ======================================================================= -->
+  <div id="jiddahFloatingDock" class="jd-dock-stack" data-floating-hidden="false">
+    <!-- Expandable Vertical Speed-Dial Above Top Consultation Icon -->
+    <div
+      id="jdSpeedDial"
+      class="jd-speed-dial"
+      role="menu"
+      aria-label="School communication channels"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        id="jdBackToTopBtn"
+        class="jd-speed-btn jd-speed-btn--top"
+        role="menuitem"
+        aria-label="Back to top"
+        hidden
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m18 15-6-6-6 6" />
+        </svg>
+        <span class="jd-speed-tip">Back to top</span>
+      </button>
+
+      <a
+        href="/admissions-portal"
+        class="jd-speed-btn jd-speed-btn--apply"
+        role="menuitem"
+        aria-label="Apply Online or Book Visit"
+      >
+        <Icon name="file-text" size={16} />
+        <span class="jd-speed-tip">Apply Online</span>
+      </a>
+
+      <a
+        id="jdSpeedWaLink"
+        href="https://wa.me/256745527821"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="jd-speed-btn jd-speed-btn--wa"
+        role="menuitem"
+        aria-label="WhatsApp Bursar and Admissions"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span class="jd-speed-tip">WhatsApp Desk</span>
+      </a>
+
+      <button
+        type="button"
+        id="jdOpenDeskBtn"
+        class="jd-speed-btn jd-speed-btn--desk"
+        role="menuitem"
+        aria-label="Open Direct Admissions Desk"
+      >
+        <Icon name="phone" size={16} />
+        <span class="jd-speed-tip">Direct Desk</span>
+      </button>
+    </div>
+
+    <!-- Top Standalone Circle: Consultation 3-Dot Speech Bubble -->
+    <button
+      type="button"
+      id="jiddahChannelsBtn"
+      class="jd-consult-trigger"
+      aria-expanded="false"
+      aria-controls="jdSpeedDial"
+      aria-label="Expand school contact channels"
+    >
+      <span class="jd-icon-bubble" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4.5 11.4C4.5 7.45 7.86 4.5 12 4.5C16.14 4.5 19.5 7.45 19.5 11.4C19.5 15.35 16.14 18.3 12 18.3C10.95 18.3 9.95 18.1 9.04 17.75L5.2 19.2L6.28 15.95C5.15 14.72 4.5 13.13 4.5 11.4Z"
+            fill="currentColor"
+          />
+          <circle cx="9.1" cy="11.4" r="1.2" fill="#0B6E3B" />
+          <circle cx="12" cy="11.4" r="1.2" fill="#0B6E3B" />
+          <circle cx="14.9" cy="11.4" r="1.2" fill="#0B6E3B" />
+        </svg>
+      </span>
+      <span class="jd-icon-close" aria-hidden="true">
+        <Icon name="plus" size={20} />
+      </span>
+    </button>
+
+    <!-- Bottom Standalone Circle: Animated Jiddah AI Assistant Orb -->
+    <button
+      type="button"
+      id="jiddahAiOrbBtn"
+      class="jd-ai-orb"
+      aria-expanded="false"
+      aria-controls="jiddah-ai-popover"
+      aria-label="Open Jiddah AI Assistant"
+    >
+      <span class="jd-ai-orb-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <path
+            d="M14 2.5L16.3 10.6L24.5 9.2L17.9 14L24.5 18.8L16.3 17.4L14 25.5L11.7 17.4L3.5 18.8L10.1 14L3.5 9.2L11.7 10.6L14 2.5Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+      <span class="jd-icon-close" aria-hidden="true">
+        <Icon name="close" size={19} strokeWidth={2.2} />
+      </span>
+    </button>
+  </div>
+</div>

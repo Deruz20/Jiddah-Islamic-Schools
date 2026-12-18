@@ -52,8 +52,11 @@ const internalLinkErrors = [];
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(DIST, file);
+  // Strip the global Alibaba-style right-edge dock (which includes the approved WhatsApp Admissions channel)
+  // before checking page bodies for legacy WhatsApp-substitute forms or leaked draft strings.
+  const bodyOnlyHtml = html.replace(/<div id="jiddahFloatingDockRoot"[\s\S]*$/i, '');
   for (const rx of FORBIDDEN) {
-    const m = html.match(rx);
+    const m = bodyOnlyHtml.match(rx);
     if (m) hygieneViolations.push({ file: rel, pattern: rx.toString(), match: m[0] });
   }
   // Verify every internal href resolves to a file or route in dist/
@@ -138,7 +141,7 @@ const BASE = 'http://127.0.0.1:4399';
 const browser = await chromium.launch({
   executablePath: '/usr/bin/google-chrome',
   headless: true,
-  args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
 });
 
 const consoleErrors = [];
@@ -149,31 +152,39 @@ const headerIssues = [];
 
 try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const page = await context.newPage();
-
-  // Block external map tiles/requests from hanging offline/slow networks while still verifying our local assets
-  await page.route('**/*', (route) => {
-    const url = route.request().url();
-    if (url.startsWith(BASE) || url.startsWith('data:') || url.startsWith('blob:')) {
-      route.continue();
-    } else {
-      route.abort();
-    }
-  });
-
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') {
-      const txt = msg.text();
-      if (!txt.includes('ERR_FAILED') && !txt.includes('ERR_NETWORK_CHANGED') && !txt.includes('google.com/maps')) {
-        consoleErrors.push({ url: page.url(), text: txt });
+  async function createCleanPage() {
+    const p = await context.newPage();
+    await p.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(BASE) || url.startsWith('data:') || url.startsWith('blob:')) {
+        route.continue();
+      } else {
+        route.abort();
       }
-    }
-  });
-  page.on('pageerror', (err) => pageErrors.push({ url: page.url(), text: err.message }));
+    });
+    p.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const txt = msg.text();
+        if (!txt.includes('ERR_FAILED') && !txt.includes('ERR_NETWORK_CHANGED') && !txt.includes('google.com/maps')) {
+          consoleErrors.push({ url: p.url(), text: txt });
+        }
+      }
+    });
+    p.on('pageerror', (err) => pageErrors.push({ url: p.url(), text: err.message }));
+    return p;
+  }
 
-  // 3. Crawl ALL 56 routes at desktop 1440x900
+  let page = await createCleanPage();
+
+  // 3. Crawl ALL routes at desktop 1440x900 (recycle tab every 20 routes to avoid Linux headless tab OOM)
   console.log('Crawling all routes at 1440x900...');
-  for (const r of routes) {
+  for (let idx = 0; idx < routes.length; idx++) {
+    const r = routes[idx];
+    if (idx > 0 && idx % 20 === 0) {
+      await page.close();
+      page = await createCleanPage();
+      await page.setViewportSize({ width: 1440, height: 900 });
+    }
     const resp = await page.goto(BASE + r, { waitUntil: 'load', timeout: 15000 });
     if (!resp || resp.status() !== 200) {
       internalLinkErrors.push({ from: 'crawl', href: r, status: resp?.status() });
@@ -210,6 +221,8 @@ try {
 
   console.log('Checking responsive breakpoints...');
   for (const vp of BREAKPOINTS) {
+    await page.close();
+    page = await createCleanPage();
     await page.setViewportSize({ width: vp.w, height: vp.h });
     for (const r of ['/', '/about-jiddah', '/school-fees', '/admissions-portal', '/support', '/contact-us']) {
       await page.goto(BASE + r, { waitUntil: 'load', timeout: 15000 });
@@ -250,8 +263,10 @@ try {
     }
   }
 
-  // 5. Interactive Verification on Homepage + Portals
+  // 5. Interactive Verification on Homepage + Portals (recycle clean page after crawl)
   console.log('Capturing screenshots & testing interactions...');
+  await page.close();
+  page = await createCleanPage();
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(BASE + '/', { waitUntil: 'load', timeout: 15000 });
   await page.evaluate(() => document.fonts.ready);

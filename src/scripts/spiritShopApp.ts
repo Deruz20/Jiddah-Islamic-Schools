@@ -122,9 +122,6 @@ export function initSpiritShop(): void {
 
   const reserveBadge = document.getElementById('ssReserveBadge');
   const reserveTrigger = document.getElementById('ssReserveTrigger');
-  const fabBagBtn = document.getElementById('jbFabBagBtn');
-  const fabBagCount = document.getElementById('jbFabBagCount');
-  const fabBadge = document.getElementById('jbFabBadge');
   const drawerBackdrop = document.getElementById('ssDrawerBackdrop');
   const drawerEl = document.getElementById('ssDrawer');
   const drawerClose = document.getElementById('ssDrawerClose');
@@ -728,12 +725,7 @@ export function initSpiritShop(): void {
   function renderReserveDrawer(): void {
     const totalCount = reserveItems.reduce((sum, item) => sum + item.qty, 0);
     if (reserveBadge) reserveBadge.textContent = String(totalCount);
-    if (fabBagCount) fabBagCount.textContent = String(totalCount);
     if (drMoreBagCount) drMoreBagCount.textContent = String(totalCount);
-    if (fabBadge) {
-      fabBadge.textContent = String(totalCount);
-      fabBadge.hidden = totalCount === 0;
-    }
 
     if (!reserveListEl || !reserveEmptyEl) return;
     if (reserveItems.length === 0) {
@@ -1075,7 +1067,6 @@ export function initSpiritShop(): void {
   });
 
   reserveTrigger?.addEventListener('click', openDrawer);
-  fabBagBtn?.addEventListener('click', openDrawer);
   drInlineReserveBtn?.addEventListener('click', () => {
     drReserveAllBtn?.click();
   });

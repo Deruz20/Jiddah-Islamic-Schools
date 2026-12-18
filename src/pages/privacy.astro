@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Subfooter from '../components/Subfooter.astro';
+import { SITE_INFO } from '../data/navigation';
+---
+
+<BaseLayout
+  title="Data Protection & Privacy Policy | Jiddah Islamic Schools"
+  description="How Jiddah Islamic Schools safeguards learner records, parental consent under Uganda’s Data Protection and Privacy Act (2019), and optional AI assistant privacy."
+>
+  <PageBanner
+    title="Data Protection & Privacy"
+    description="Jiddah Islamic Nursery & Primary School handles family records lawfully under Uganda’s Data Protection and Privacy Act (2019) and PDPO child-safety standards."
+  />
+
+  <div class="contentArea contentAreaLarge _bg-white content-style">
+    <div class="contentAreaWrap">
+      <div class="container" style="max-width: 920px;">
+        <div class="row" style="row-gap: 24px;">
+          <div class="col-12">
+            <h2>Child &amp; Family Data Governance</h2>
+            <p>
+              As a licensed Ugandan Nursery, Primary, and Full-Time Tahfeedh institution (Est. 2014, Nsaggu, Nakawuka Road, Wakiso District), Jiddah Islamic Schools processes pupil admission dossiers, NIRA birth certificates, parent contact details, academic/Tahfeedh assessments, and Bursar payment records strictly for educational administration, child safeguarding, and parent communication.
+            </p>
+            <p>
+              Official pupil photography and school publications follow signed <strong>Parental Media &amp; Data Consent Forms</strong>. No sensitive learner record is shared with unauthorized third parties.
+            </p>
+          </div>
+
+          <div class="col-12">
+            <h2>Website Browsing &amp; Zero-Tracking Commitment</h2>
+            <ul class="jbGoldChevList">
+              <li><strong>Zero passive tracking:</strong> Simply reading pages on this website sets zero advertising cookies, zero analytics trackers, zero <code>localStorage</code> tracking keys, and zero <code>sessionStorage</code> keys.</li>
+              <li><strong>Uniform Fitting Bag (Optional):</strong> Only when you explicitly reserve a uniform piece in the <a href="/spirit-shop">Uniform Store</a> does your browser store your selected items locally in <code>localStorage</code> on your device.</li>
+            </ul>
+          </div>
+
+          <div class="col-12">
+            <h2>Optional School AI Assistant (Powered by Arch Agent)</h2>
+            <ul class="jbGoldChevList">
+              <li><strong>Activated only when you send a message:</strong> Passive page visits transmit nothing. Only when you actively submit a question inside the optional Jiddah Assistant chat is your text sent over encrypted HTTPS to the Arch Agent API (<code>https://arch-ai-pied-psi.vercel.app</code>) alongside a tab-only <code>sessionStorage</code> conversation ID (<code>jiddah_agent_conv_id</code>) that clears automatically when you close your browser tab.</li>
+              <li><strong>What NOT to share in public chat:</strong> Never type pupil IDs, NIRA NIN numbers, passwords, or Mobile Money PINs into the AI chat assistant. For confidential Orphans Bursary, fee clearance, or medical discussions, contact the Principal or Bursar directly via <a href="/contact-us">Contact Us</a> or call <strong>{SITE_INFO.phone}</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="col-12">
+            <h2>Data Protection Contact</h2>
+            <p>
+              Questions, correction requests, or consent updates may be directed to our Administration Office at <strong>Nsaggu, Nakawuka Road, Wakiso District</strong>, by email at <a href={`mailto:${SITE_INFO.email}`}>{SITE_INFO.email}</a>, or via telephone on <strong>{SITE_INFO.phone}</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <Subfooter variant="general" />
+</BaseLayout>

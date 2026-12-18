@@ -187,13 +187,15 @@ export function initSiteInteractions(): void {
     });
   });
 
-  // 5. Mobile Menu, Custom Morphing Burger & Compact Expanding FAB
+  // 5. Mobile Menu & Custom Morphing Burger
   const burgerOpen = document.querySelector<HTMLButtonElement>('.headerMobileMenu .burgerOne');
   const mobileMenu = document.querySelector<HTMLElement>('.mobileMenuOne');
   const mobileClosers = document.querySelectorAll('.mobileMenuOne .mobileMenuClose, .mobileMenuOne .mobileMenuBackdrop');
   const openMobileMenu = () => {
     if (!mobileMenu) return;
     document.body.classList.add('_overflow-hidden');
+    document.documentElement.setAttribute('data-mobile-nav-open', 'true');
+    window.dispatchEvent(new CustomEvent('jiddah:mobile-nav-change', { detail: { open: true } }));
     mobileMenu.classList.add('active');
     mobileMenu.setAttribute('aria-hidden', 'false');
     burgerOpen?.classList.add('is-open');
@@ -203,6 +205,8 @@ export function initSiteInteractions(): void {
   const closeMobileMenu = () => {
     if (!mobileMenu) return;
     document.body.classList.remove('_overflow-hidden');
+    document.documentElement.setAttribute('data-mobile-nav-open', 'false');
+    window.dispatchEvent(new CustomEvent('jiddah:mobile-nav-change', { detail: { open: false } }));
     mobileMenu.classList.remove('active');
     mobileMenu.setAttribute('aria-hidden', 'true');
     burgerOpen?.classList.remove('is-open');
@@ -215,37 +219,10 @@ export function initSiteInteractions(): void {
   });
   mobileClosers.forEach((el) => el.addEventListener('click', closeMobileMenu));
 
-  // Compact Floating Action Button (FAB) — expands directly from trigger button
-  const fabRoot = document.getElementById('jbFabRoot');
-  const fabTrigger = document.getElementById('jbFabTrigger');
-  const fabMenu = document.getElementById('jbFabMenu');
-  const fabBackdrop = document.getElementById('jbFabBackdrop');
-  const setFabOpen = (open: boolean) => {
-    if (!fabRoot || !fabTrigger || !fabMenu) return;
-    fabRoot.classList.toggle('is-open', open);
-    fabTrigger.setAttribute('aria-expanded', String(open));
-    fabTrigger.setAttribute('aria-label', open ? 'Close quick actions' : 'Open quick actions');
-    fabMenu.setAttribute('aria-hidden', String(!open));
-  };
-  fabTrigger?.addEventListener('click', () => {
-    const isOpen = fabRoot?.classList.contains('is-open');
-    setFabOpen(!isOpen);
-  });
-  fabBackdrop?.addEventListener('click', () => setFabOpen(false));
-  fabMenu?.querySelectorAll('a, button').forEach((item) => {
-    item.addEventListener('click', () => setFabOpen(false));
-  });
-
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (mobileMenu?.classList.contains('active')) {
-        closeMobileMenu();
-        burgerOpen?.focus();
-      }
-      if (fabRoot?.classList.contains('is-open')) {
-        setFabOpen(false);
-        fabTrigger?.focus();
-      }
+    if (e.key === 'Escape' && mobileMenu?.classList.contains('active')) {
+      closeMobileMenu();
+      burgerOpen?.focus();
     }
   });
 

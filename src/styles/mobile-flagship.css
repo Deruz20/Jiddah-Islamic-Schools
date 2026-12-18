@@ -104,6 +104,7 @@
   }
 
   .headerTwo .headerLogo,
+  .headerTwo.stuck .headerLogo,
   .headerTwo .headerLogo a {
     display: flex !important;
     align-items: center !important;
@@ -115,6 +116,7 @@
 
   /* Force crisp Forest-Green + Burnt-Orange wordmark on the Light Mobile Header */
   .headerTwo .jb-brand-logo,
+  .headerTwo.stuck .jb-brand-logo,
   .headerTwo .jb-brand-logo--header {
     --logo-title: #0d2e1e !important;
     --logo-sub: #0b6e3b !important;
@@ -123,14 +125,16 @@
     gap: 8px !important;
   }
 
-  .headerTwo .jb-logo-crest-wrap {
+  .headerTwo .jb-logo-crest-wrap,
+  .headerTwo.stuck .jb-logo-crest-wrap {
     flex: 0 0 38px !important;
     width: 38px !important;
     min-width: 38px !important;
     max-width: 38px !important;
   }
 
-  .headerTwo .jb-logo-title {
+  .headerTwo .jb-logo-title,
+  .headerTwo.stuck .jb-logo-title {
     font-size: 16px !important;
     font-weight: 700 !important;
     line-height: 1.05 !important;
@@ -139,11 +143,17 @@
     color: #0d2e1e !important;
   }
 
-  .headerTwo .jb-logo-sub {
+  .headerTwo .jb-logo-sub,
+  .headerTwo.stuck .jb-logo-sub {
     font-size: 7.2px !important;
     font-weight: 700 !important;
     letter-spacing: 0.12em !important;
     color: #0b6e3b !important;
+  }
+
+  .headerTwo .jb-logo-beam,
+  .headerTwo.stuck .jb-logo-beam {
+    opacity: 1 !important;
   }
 
   .headerTwo .jb-logo-tagline {
@@ -277,13 +287,16 @@
     inset: 0 !important;
     z-index: 9990 !important;
     pointer-events: none;
+    opacity: 0;
     visibility: hidden;
-    transition: visibility 0.26s ease-out;
+    transition: opacity 0.22s ease-out, visibility 0s linear 0.22s;
   }
 
   .mobileMenuOne.active {
     pointer-events: auto;
+    opacity: 1;
     visibility: visible;
+    transition: opacity 0.22s ease-out, visibility 0s linear 0s;
   }
 
   .mobileMenuOne .mobileMenuBackdrop {
@@ -833,6 +846,15 @@
   h3 {
     text-wrap: balance;
     font-weight: 700;
+    -webkit-text-stroke: 0 transparent !important;
+  }
+
+  .content-style h1,
+  .content-style h2,
+  .content-style h3,
+  .tabsContent h2 {
+    -webkit-text-stroke: 0 transparent !important;
+    color: var(--m-forest);
   }
 
   /* Tighten excessive vertical padding & spacers site-wide */
@@ -994,30 +1016,45 @@
     height: 20px !important;
   }
 
-  /* Interior Page Banners: Luminous photo contrast + compact height */
-  .pageBannerSimple .pageBannerWrap {
-    min-height: 230px !important;
-    padding: 88px 0 28px !important;
+  /* Interior Page Banners: Luminous photo contrast + compact height + clean crop */
+  .jbPortalTopSpacer {
+    height: 64px !important;
+    background: #ffffff !important;
   }
 
-  .pageBannerSimple::after,
+  .pageBannerSimple::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .pageBannerSimple .pageBannerWrap {
+    min-height: 224px !important;
+    padding: 88px 0 28px !important;
+    background: rgba(8, 28, 17, 0.36) !important;
+  }
+
+  .pageBannerSimple::before,
   .pageBannerSimple .pageBannerBg::after {
     background: linear-gradient(
       180deg,
-      rgba(8, 28, 17, 0.32) 0%,
-      rgba(8, 28, 17, 0.62) 100%
+      rgba(8, 28, 17, 0.38) 0%,
+      rgba(8, 28, 17, 0.68) 100%
     ) !important;
   }
 
-  .pageBannerSimple .pageBannerTitle {
+  .pageBannerSimple .pageBannerTitle,
+  .pageBannerSimple h1.pageBannerTitle {
+    color: #ffffff !important;
     font-size: 28px !important;
     font-weight: 700 !important;
-    line-height: 1.16 !important;
+    line-height: 1.18 !important;
     margin-bottom: 8px !important;
     text-align: left !important;
+    text-shadow: 0 2px 12px rgba(6, 26, 16, 0.55) !important;
   }
 
   .pageBannerSimple p {
+    color: rgba(255, 255, 255, 0.94) !important;
     font-size: 14px !important;
     line-height: 1.5 !important;
     text-align: left !important;
@@ -1026,7 +1063,7 @@
   /* ── 6. HOMEPAGE: COMPACT STATS, VENTURE RAIL & LIGHT TABS ────────────── */
   .homeFourColumnWrap {
     margin-top: 0 !important;
-    background: var(--m-canvas);
+    background: var(--m-canvas) !important;
     padding: 16px 0 24px !important;
   }
 
@@ -1034,6 +1071,9 @@
     display: flex !important;
     flex-wrap: wrap !important;
     gap: 0 !important;
+    top: 0 !important;
+    margin-top: 0 !important;
+    width: 100% !important;
   }
 
   .homeFourColumn > .homeFourCol:first-child {
@@ -1042,11 +1082,19 @@
     padding: 16px !important;
     margin-bottom: 12px !important;
     min-height: auto !important;
+    background: #ffffff !important;
+    color: var(--m-forest) !important;
+    border-radius: 16px !important;
+    border: 1px solid var(--m-line) !important;
+    border-left: 4px solid var(--m-emerald) !important;
+    box-shadow: var(--m-shadow-sm) !important;
   }
 
   .homeFourColumn > .homeFourCol:first-child .ventureLead {
     font-size: 20px !important;
-    line-height: 1.2 !important;
+    line-height: 1.24 !important;
+    color: var(--m-forest) !important;
+    text-align: left !important;
   }
 
   /* Welcome Section: Clean Left-Aligned Copy & Full-Width Mobile CTAs */
@@ -1319,6 +1367,209 @@
     color: var(--m-forest) !important;
   }
 
+  /* Quick Menu Bar, Portal Dark Band, Calendar Tabs, Donate Pills, Newsletter */
+  .jbFamilyQuickBar {
+    background: var(--m-canvas) !important;
+    padding: 16px 0 8px !important;
+    border-bottom: 0 !important;
+  }
+
+  .jbFamilyQuickInner {
+    border-radius: 16px !important;
+    border: 1px solid var(--m-line) !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  .jbFamilyQuickTag {
+    background: var(--m-tint) !important;
+    color: var(--m-forest) !important;
+    border-bottom: 1px solid var(--m-line) !important;
+    padding: 12px 16px !important;
+    justify-content: flex-start !important;
+    font-size: 14px !important;
+  }
+
+  .jbFamilyQuickLinks {
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+  }
+
+  .jbFamilyQuickLinks a {
+    display: inline-flex !important;
+    align-items: center !important;
+    min-height: 40px !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    background: var(--m-canvas) !important;
+    border: 1px solid var(--m-line) !important;
+    color: var(--m-ink) !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+  }
+
+  .jbPortalDarkBand {
+    background: var(--m-tint) !important;
+    color: var(--m-ink) !important;
+    padding: 28px 0 !important;
+  }
+
+  .jbPortalDarkBand h2,
+  .jbPortalDarkBand h3 {
+    color: var(--m-forest) !important;
+  }
+
+  .jbPortalDarkBand p,
+  .jbPortalDarkBand li {
+    color: var(--m-ink-muted) !important;
+    text-align: left !important;
+  }
+
+  .jbPortalDarkBand strong {
+    color: var(--m-emerald) !important;
+  }
+
+  .jbPortalStepNum {
+    background: var(--m-emerald) !important;
+    color: #ffffff !important;
+  }
+
+  /* /calendar: Crisp Segmented Tabs + Clean Left-Aligned Headings */
+  .tabsTwo .tabsNavsWrap {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 6px !important;
+    border-radius: 14px !important;
+    border: 1px solid var(--m-line) !important;
+    background: #ffffff !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  .tabsTwo .tabsNav {
+    border: 0 !important;
+    border-radius: 10px !important;
+    padding: 12px 10px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--m-canvas) !important;
+  }
+
+  .tabsTwo .tabsNav.active {
+    background: var(--m-tint) !important;
+    box-shadow: inset 0 0 0 1.5px var(--m-emerald) !important;
+  }
+
+  .tabsTwo .tabsNav p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    color: var(--m-forest) !important;
+    text-align: center !important;
+  }
+
+  .tabsTwo .tabsNav::after,
+  .tabsTwo .tabsNav.active::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  .tabsTwo .tabsContents {
+    margin-top: 16px !important;
+    padding: 16px !important;
+    border-radius: 16px !important;
+    background: #ffffff !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  .tabsTwo .tabsContent h2,
+  .tabsTwo .tabsContent h3 {
+    text-align: left !important;
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  .tabsTwo .tabsContent > p {
+    text-align: left !important;
+    font-size: 14px !important;
+  }
+
+  /* /donate: Soft Sage Selected Frequency & Amount Chips (No Heavy Dark Slab) */
+  .jbFreqBtn,
+  .jbAmtBtn {
+    border-radius: 12px !important;
+    border: 1px solid var(--m-line) !important;
+    background: #ffffff !important;
+    color: var(--m-ink) !important;
+  }
+
+  .jbFreqBtn.active,
+  .jbAmtBtn.active {
+    background: var(--m-tint) !important;
+    border: 1.5px solid var(--m-emerald) !important;
+    color: var(--m-forest) !important;
+    box-shadow: 0 4px 12px rgba(11, 110, 59, 0.1) !important;
+  }
+
+  .jbAmtBtn.active strong,
+  .jbAmtBtn.active span {
+    color: var(--m-forest) !important;
+  }
+
+  /* Stay Updated Strip: Light 60/30/10 Editorial Card + Burnt-Orange Primary Submit */
+  .newsletterHolderWrap {
+    background: var(--m-tint) !important;
+    color: var(--m-ink) !important;
+    margin: 16px !important;
+    padding: 24px 16px !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(11, 110, 59, 0.14) !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  .newsletterHolderWrap .newsletterFormContent h3 {
+    color: var(--m-forest) !important;
+    font-size: 22px !important;
+    text-align: left !important;
+    margin-bottom: 6px !important;
+  }
+
+  .newsletterHolderWrap .newsletterFormContent p {
+    color: var(--m-ink-muted) !important;
+    font-size: 14px !important;
+    text-align: left !important;
+    margin-bottom: 14px !important;
+  }
+
+  .newsletterHolderWrap .snsLink.snsLinkDefault a {
+    background: #ffffff !important;
+    color: var(--m-forest) !important;
+    border: 1px solid var(--m-line) !important;
+  }
+
+  .newsletterHolderWrap input.mw:not([type="submit"]) {
+    background: #ffffff !important;
+    color: var(--m-ink) !important;
+    border: 1px solid var(--m-line-strong) !important;
+    border-radius: 10px !important;
+    min-height: 46px !important;
+    padding: 0 14px !important;
+    width: 100% !important;
+  }
+
+  .newsletterHolderWrap .mwFormSubmit input[type="submit"] {
+    background: var(--m-orange) !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    min-height: 46px !important;
+    font-weight: 700 !important;
+    width: 100% !important;
+    margin-top: 8px !important;
+  }
+
   /* ── 7. CLEAN EDITORIAL TABLES (FEES, CALENDARS, PORTALS) ─────────────── */
   /* Thin horizontal row dividers only, muted small caps header, tabular    */
   /* right-aligned numbers, single-word soft-tinted status pills!           */
@@ -1488,12 +1739,12 @@
   }
 
   .homeFourColumn > .homeFourCol:first-child {
-    flex: 0 0 72vw !important;
-    max-width: 268px !important;
+    flex: 0 0 64vw !important;
+    max-width: 244px !important;
     width: auto !important;
     border-radius: 16px !important;
     margin: 0 !important;
-    padding: 20px 16px !important;
+    padding: 18px 16px !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
@@ -1501,6 +1752,11 @@
     gap: 10px !important;
     scroll-snap-align: start;
     text-align: left !important;
+    background: #ffffff !important;
+    color: var(--m-forest) !important;
+    border: 1px solid var(--m-line) !important;
+    border-left: 4px solid var(--m-emerald) !important;
+    box-shadow: var(--m-shadow-sm) !important;
   }
 
   .homeFourColumn > .homeFourCol:first-child::after {
@@ -1509,8 +1765,8 @@
     align-items: center;
     padding: 5px 12px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background: var(--m-tint);
+    color: var(--m-emerald);
     font-family: museo-sans, sans-serif;
     font-size: 12px;
     font-weight: 700;

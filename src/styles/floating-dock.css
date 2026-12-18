@@ -1,0 +1,1120 @@
+/* ==========================================================================
+   JIDDAH ISLAMIC SCHOOLS — ALIBABA-STYLE STANDALONE RIGHT-EDGE DOCK & POPOVERS
+   - Zero dark container box/pill around icons
+   - 2 standalone circular triggers (46px desktop / 44px mobile)
+   - Desktop popovers anchored LEFT of icons (right: 78px, max-h <= 100dvh - 88px)
+   - GPU-only transform/opacity motion with prefers-reduced-motion fallback
+   ========================================================================== */
+
+@keyframes jiddahOrbSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes jiddahSparkFloat {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(12deg) scale(1.06);
+  }
+}
+
+@keyframes jiddahDotPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jiddah-dock-root {
+  --jd-forest: #0d2618;
+  --jd-emerald: #0b6e3b;
+  --jd-emerald-hover: #08552d;
+  --jd-orange: #e57217;
+  --jd-orange-dark: #c45608;
+  --jd-gold: #d99b26;
+  --jd-ink: #122118;
+  --jd-muted: #4b5c52;
+  --jd-line: rgba(13, 38, 24, 0.1);
+  --jd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: museo-sans, system-ui, -apple-system, sans-serif;
+}
+
+.jiddah-dock-root *,
+.jiddah-dock-root *::before,
+.jiddah-dock-root *::after {
+  box-sizing: border-box;
+}
+
+.jiddah-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 1. STANDALONE RIGHT-EDGE FLOATING ICONS (Zero Dark Box!) ────────────── */
+.jd-dock-stack {
+  position: fixed;
+  right: 14px;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 992;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.28s var(--jd-ease), opacity 0.24s ease-out;
+}
+
+@media (min-width: 640px) {
+  .jd-dock-stack {
+    right: 20px;
+  }
+}
+
+/* Auto-hide cleanly on downward mobile scroll, open drawer, or open popover */
+@media (max-width: 767px) {
+  .jd-dock-stack.is-hidden-mobile {
+    transform: translateY(140%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .jd-dock-stack.is-popover-open-mobile {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.jd-dock-stack.is-nav-open {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Top Circle: Solid Emerald Consultation / Channels Button */
+.jd-consult-trigger {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--jd-emerald);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11, 110, 59, 0.34), 0 2px 6px rgba(13, 38, 24, 0.14);
+  transition: transform 0.2s var(--jd-ease), background-color 0.2s ease-out;
+}
+
+@media (min-width: 640px) {
+  .jd-consult-trigger,
+  .jd-ai-orb {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+.jd-consult-trigger:hover {
+  background: var(--jd-emerald-hover);
+  transform: scale(1.05);
+}
+
+.jd-consult-trigger:active {
+  transform: scale(0.94);
+}
+
+.jd-consult-trigger .jd-icon-close {
+  display: none;
+}
+
+.jd-consult-trigger.is-active .jd-icon-bubble {
+  display: none;
+}
+
+.jd-consult-trigger.is-active .jd-icon-close {
+  display: inline-flex;
+  transform: rotate(45deg);
+}
+
+/* Bottom Circle: Luminous Multi-Stop Jiddah AI Assistant Orb */
+.jd-ai-orb {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e57217 0%, #0b6e3b 54%, #d99b26 100%);
+  box-shadow: 0 8px 24px rgba(11, 110, 59, 0.34), 0 2px 8px rgba(229, 114, 23, 0.22);
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s var(--jd-ease);
+}
+
+.jd-ai-orb::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(229, 114, 23, 0.14) 35%,
+    rgba(217, 155, 38, 0.45) 70%,
+    rgba(255, 255, 255, 0.5)
+  );
+  z-index: -1;
+  opacity: 0.72;
+  will-change: transform;
+  animation: jiddahOrbSpin 9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.jd-ai-orb:hover {
+  transform: scale(1.06);
+}
+
+.jd-ai-orb:active {
+  transform: scale(0.94);
+}
+
+.jd-ai-orb-mark {
+  will-change: transform;
+  animation: jiddahSparkFloat 4.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  transform-origin: center;
+}
+
+/* Keep throttled mobile phones >55 FPS by simplifying continuous orb loops on touch viewports */
+@media (max-width: 1023px) {
+  .jd-ai-orb::before,
+  .jd-ai-orb-mark {
+    animation: none;
+  }
+  .jd-ai-orb::before {
+    opacity: 0.5;
+  }
+}
+
+/* Keep the desktop Accessibility toolbar clear above the right-edge speed-dial stack */
+@media (min-width: 1024px) {
+  #accessibility {
+    top: 148px !important;
+    bottom: auto !important;
+  }
+}
+
+.jd-ai-orb:hover .jd-ai-orb-mark {
+  transform: rotate(28deg) scale(1.08);
+  transition: transform 280ms var(--jd-ease);
+}
+
+.jd-ai-orb .jd-icon-close {
+  display: none;
+}
+
+.jd-ai-orb.is-active .jd-ai-orb-mark {
+  display: none;
+}
+
+.jd-ai-orb.is-active .jd-icon-close {
+  display: inline-flex;
+}
+
+.jd-consult-trigger:focus-visible,
+.jd-ai-orb:focus-visible,
+.jd-speed-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px var(--jd-orange);
+}
+
+/* Expandable Vertical Speed-Dial of 40x40 Standalone White Circles */
+.jd-speed-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.2s var(--jd-ease), transform 0.2s var(--jd-ease), visibility 0.2s ease-out;
+}
+
+.jd-speed-dial.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.jd-speed-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(13, 38, 24, 0.12);
+  background: #ffffff;
+  color: var(--jd-ink);
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(13, 38, 24, 0.12);
+  transition: transform 0.16s var(--jd-ease), background-color 0.18s ease-out, color 0.18s ease-out;
+}
+
+.jd-speed-btn[hidden] {
+  display: none !important;
+}
+
+.jd-speed-btn:active {
+  transform: scale(0.94);
+}
+
+.jd-speed-btn--top:hover {
+  background: var(--jd-forest);
+  color: #ffffff;
+}
+
+.jd-speed-btn--apply:hover {
+  background: var(--jd-orange);
+  color: #ffffff;
+  border-color: var(--jd-orange);
+}
+
+.jd-speed-btn--wa {
+  color: #059669;
+}
+
+.jd-speed-btn--wa:hover {
+  background: #059669;
+  color: #ffffff;
+  border-color: #059669;
+}
+
+.jd-speed-btn--desk {
+  color: var(--jd-orange);
+}
+
+.jd-speed-btn--desk:hover {
+  background: var(--jd-emerald);
+  color: #ffffff;
+  border-color: var(--jd-emerald);
+}
+
+.jd-speed-tip {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .jd-speed-tip {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    right: 48px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--jd-forest);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(4px);
+    transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+    box-shadow: 0 4px 12px rgba(13, 38, 24, 0.18);
+  }
+
+  .jd-speed-btn:hover .jd-speed-tip,
+  .jd-speed-btn:focus-visible .jd-speed-tip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── 2. DUAL SIDE-ANCHORED LIGHT POPOVERS ────────────────────────────────── */
+/* Desktop >= 768px: anchored LEFT of icons (right: 78px), never stacked above! */
+.jd-popover {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-height: min(610px, calc(100dvh - 88px));
+  z-index: 995;
+  background: #ffffff;
+  color: var(--jd-ink);
+  border-radius: 16px;
+  border: 1px solid rgba(13, 38, 24, 0.1);
+  box-shadow: 0 24px 64px rgba(13, 38, 24, 0.18), 0 4px 16px rgba(11, 110, 59, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 0.22s var(--jd-ease),
+    transform 0.22s var(--jd-ease),
+    visibility 0.22s ease-out,
+    width 0.2s var(--jd-ease);
+}
+
+.jd-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+@media (min-width: 768px) {
+  .jd-popover {
+    left: auto;
+    right: 78px;
+    transform: translateX(14px) scale(0.97);
+  }
+
+  .jd-popover.is-open {
+    transform: translateX(0) scale(1);
+  }
+
+  .jd-popover--ai {
+    width: 416px;
+  }
+
+  .jd-popover--ai.is-wide {
+    width: 540px;
+  }
+
+  .jd-popover--desk {
+    width: 372px;
+    max-height: min(520px, calc(100dvh - 88px));
+  }
+}
+
+/* Luminous AI Popover Background Surface */
+.jd-popover--ai {
+  background:
+    radial-gradient(260px circle at 100% 0%, rgba(11, 110, 59, 0.08), transparent 70%),
+    radial-gradient(240px circle at 0% 18%, rgba(229, 114, 23, 0.08), transparent 68%),
+    #ffffff;
+}
+
+.jd-ai-hairline {
+  height: 2.5px;
+  width: 100%;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #e57217 0%, #0b6e3b 55%, #d99b26 100%);
+}
+
+/* Minimal 48px AI Header */
+.jd-ai-header {
+  height: 48px;
+  padding: 0 12px 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(13, 38, 24, 0.06);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  flex-shrink: 0;
+}
+
+.jd-ai-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jd-ai-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--jd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jd-ai-subtitle {
+  font-size: 11px;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.jd-ai-subtitle[hidden] {
+  display: none;
+}
+
+.jd-ai-hactions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.jd-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #4b5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease-out, color 0.16s ease-out;
+}
+
+.jd-icon-btn:hover {
+  background: rgba(13, 38, 24, 0.06);
+  color: var(--jd-ink);
+}
+
+.jd-icon-btn[hidden] {
+  display: none;
+}
+
+.jd-expand-btn {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .jd-expand-btn {
+    display: inline-flex;
+  }
+}
+
+.jd-expand-btn .jd-icon-min {
+  display: none;
+}
+
+.jd-popover--ai.is-wide .jd-expand-btn .jd-icon-max {
+  display: none;
+}
+
+.jd-popover--ai.is-wide .jd-expand-btn .jd-icon-min {
+  display: inline-flex;
+}
+
+/* AI Body Scroll Container */
+.jd-ai-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px;
+  min-height: 200px;
+}
+
+.jd-ai-welcome[hidden],
+.jd-ai-thread[hidden] {
+  display: none;
+}
+
+.jd-spark-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jd-emerald);
+  background: linear-gradient(135deg, rgba(229, 114, 23, 0.14) 0%, rgba(11, 110, 59, 0.14) 100%);
+  margin-bottom: 12px;
+}
+
+.jd-welcome-heading {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--jd-ink);
+  margin: 0;
+  text-align: left;
+}
+
+.jd-welcome-accent {
+  background: linear-gradient(90deg, #0b6e3b 0%, #e57217 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.jd-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.jd-wbtn-primary {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #e57217 0%, #c45608 100%);
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.18s ease-out, transform 0.16s var(--jd-ease);
+}
+
+.jd-wbtn-primary:hover {
+  opacity: 0.92;
+}
+
+.jd-wbtn-primary:active,
+.jd-wbtn-secondary:active {
+  transform: scale(0.97);
+}
+
+.jd-wbtn-secondary {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 38, 24, 0.14);
+  color: var(--jd-ink) !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease-out, transform 0.16s var(--jd-ease);
+}
+
+.jd-wbtn-secondary:hover {
+  background: #f6f5f1;
+}
+
+/* 2-Column Scannable Topic Cards */
+.jd-topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (min-width: 480px) {
+  .jd-topic-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.jd-topic-card {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(13, 38, 24, 0.08);
+  box-shadow: 0 2px 10px rgba(13, 38, 24, 0.03);
+  padding: 12px 13px;
+}
+
+.jd-topic-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.jd-topic-title--primary {
+  color: var(--jd-emerald);
+}
+
+.jd-topic-title--accent {
+  color: #b54d25;
+}
+
+.jd-topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.jd-topic-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 5px 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #374151;
+  cursor: pointer;
+  transition: color 0.16s ease-out;
+}
+
+.jd-topic-btn:hover {
+  color: var(--jd-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Active Chat Messages */
+.jd-ai-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jd-msg-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.jd-msg-wrap--user {
+  align-items: flex-end;
+}
+
+.jd-msg-wrap--assistant {
+  align-items: flex-start;
+}
+
+.jd-msg-conf {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--jd-emerald);
+  margin-bottom: 4px;
+}
+
+.jd-msg-bubble {
+  max-width: 92%;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.jd-msg-bubble p {
+  margin: 0;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+}
+
+.jd-msg-bubble--user {
+  background: var(--jd-forest);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.jd-msg-bubble--user p {
+  color: #ffffff !important;
+}
+
+.jd-msg-bubble--assistant {
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid rgba(13, 38, 24, 0.09);
+  box-shadow: 0 2px 8px rgba(13, 38, 24, 0.04);
+  border-bottom-left-radius: 4px;
+}
+
+.jd-msg-links {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(13, 38, 24, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jd-msg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f6f5f1;
+  color: var(--jd-ink) !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease-out;
+}
+
+.jd-msg-link:hover {
+  background: #ebf3ee;
+}
+
+.jd-followups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.jd-followup-chip {
+  text-align: left;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 38, 24, 0.11);
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.16s ease-out;
+}
+
+.jd-followup-chip:hover {
+  background: #f6f5f1;
+}
+
+.jd-typing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--jd-muted);
+}
+
+.jd-typing[hidden] {
+  display: none;
+}
+
+.jd-typing-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.jd-typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--jd-emerald);
+  animation: jiddahDotPulse 1s infinite ease-in-out;
+}
+
+.jd-typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.jd-typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Bottom Composer */
+.jd-ai-footer {
+  padding: 8px 16px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border-top: 1px solid rgba(13, 38, 24, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.jd-wa-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--jd-muted);
+}
+
+.jd-wa-strip[hidden] {
+  display: none;
+}
+
+.jd-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: #047857 !important;
+  text-decoration: none !important;
+}
+
+.jd-wa-link:hover {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+.jd-ai-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid rgba(11, 110, 59, 0.28);
+  padding: 5px 6px 5px 12px;
+  transition: border-color 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.jd-ai-composer:focus-within {
+  border-color: var(--jd-emerald);
+  box-shadow: 0 0 0 3px rgba(11, 110, 59, 0.12);
+}
+
+.jd-ai-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--jd-ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+@media (max-width: 767px) {
+  .jd-ai-input,
+  .jd-desk-input {
+    font-size: 16px !important;
+  }
+}
+
+.jd-ai-input::placeholder {
+  color: #6b7280;
+}
+
+.jd-ai-send {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 0;
+  background: var(--jd-emerald);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease-out, transform 0.14s var(--jd-ease);
+}
+
+.jd-ai-send:hover:not(:disabled) {
+  background: var(--jd-emerald-hover);
+}
+
+.jd-ai-send:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.jd-ai-disclaimer {
+  margin: 0;
+  text-align: center;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #6b7280;
+}
+
+.jd-ai-disclaimer a {
+  color: #4b5563;
+  text-decoration: underline;
+}
+
+/* ── 3. DIRECT SCHOOL DESK POPOVER (Alibaba Consultation Pattern) ────────── */
+.jd-desk-header {
+  padding: 13px 14px;
+  background: var(--jd-forest);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.jd-desk-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.jd-desk-crest {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.jd-desk-crest svg {
+  width: 24px;
+  height: 24px;
+}
+
+.jd-desk-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.jd-desk-meta {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.jd-desk-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.jd-desk-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.jd-desk-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px;
+  background: #fafbfd;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jd-desk-greeting {
+  border-radius: 16px;
+  border-top-left-radius: 4px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 38, 24, 0.08);
+  padding: 13px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(13, 38, 24, 0.03);
+}
+
+.jd-desk-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jd-desk-pill {
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(13, 38, 24, 0.13);
+  color: var(--jd-ink) !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.16s ease-out;
+}
+
+.jd-desk-pill:hover {
+  background: #ebf3ee;
+}
+
+.jd-desk-composer {
+  padding: 12px;
+  background: #ffffff;
+  border-top: 1px solid rgba(13, 38, 24, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.jd-desk-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(13, 38, 24, 0.12);
+  background: #f6f5f1;
+  color: var(--jd-ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.jd-desk-input:focus {
+  outline: none;
+  border-color: var(--jd-orange);
+  background: #ffffff;
+}
+
+.jd-desk-send {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--jd-orange);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease-out, transform 0.14s var(--jd-ease);
+}
+
+.jd-desk-send:hover:not(:disabled) {
+  background: var(--jd-orange-dark);
+}
+
+.jd-desk-send:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jd-ai-orb::before,
+  .jd-ai-orb-mark,
+  .jd-typing-dots span {
+    animation: none !important;
+  }
+
+  .jd-dock-stack,
+  .jd-speed-dial,
+  .jd-popover {
+    transition-duration: 0.01ms !important;
+  }
+}

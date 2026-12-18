@@ -1655,9 +1655,25 @@
     transition: transform 0.16s ease-out, background-color 0.18s ease-out;
   }
 
-  /* Hide top Fitting Bag button on <= 1023px (lives cleanly inside compact FAB & Dressing Room ... menu) */
+  /* Show clean Light Editorial Fitting Bag trigger cleanly in mobile masthead */
   .ss-masthead .ss-reserve-trigger {
-    display: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    background: #ebf3ee !important;
+    color: #0d2618 !important;
+    border: 1.5px solid rgba(11, 110, 59, 0.28) !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(13, 38, 24, 0.05);
+  }
+  .ss-masthead .ss-reserve-trigger svg {
+    stroke: #0d2618 !important;
+  }
+  .ss-masthead .ss-reserve-trigger:hover {
+    background: #dcece2 !important;
+    border-color: #0b6e3b !important;
+    color: #0d2618 !important;
   }
 
   /* Press feedback across all controls (snappy ease-out, never linear) */
