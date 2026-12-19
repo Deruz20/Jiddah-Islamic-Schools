@@ -2,7 +2,7 @@
   <rect x="2" y="2" width="212" height="108" rx="4" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
   <circle cx="34" cy="40" r="19" fill="none" stroke="#FFFFFF" stroke-width="2"/>
   <path d="M39 27 A13 13 0 1 0 39 53 A10 10 0 1 1 39 27 Z" fill="#FFFFFF"/>
-  <polygon points="38,34 39.4,37.8 43.4,38 40.2,40.4 41.3,44.2 38,42 34.7,44.2 35.8,40.4 32.6,38 36.6,37.8" fill="#F2B830"/>
+  <polygon points="38,34 39.4,37.8 43.4,38 40.2,40.4 41.3,44.2 38,42 34.7,44.2 35.8,40.4 32.6,38 36.6,37.8" fill="#FFFFFF"/>
   <text x="64" y="37" fill="#FFFFFF" font-family="Georgia,serif" font-weight="700" font-size="21" letter-spacing="1.2">UNEB · MoES</text>
   <text x="65" y="54" fill="rgba(255,255,255,0.85)" font-family="Arial,sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.8">UMEA &amp; IPLE CENTRE</text>
   <line x1="16" y1="68" x2="200" y2="68" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>

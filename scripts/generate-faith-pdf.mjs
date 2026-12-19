@@ -5,7 +5,7 @@ const { chromium } = await import('/home/hassan-hatim/.npm-global/lib/node_modul
 
 const outDir = path.resolve('public/docs');
 fs.mkdirSync(outDir, { recursive: true });
-const crestSvg = fs.readFileSync(path.resolve('public/brand/favicon.svg'), 'utf8');
+const crestSvg = fs.readFileSync(path.resolve('public/brand/jiddah-crest.svg'), 'utf8');
 const crestDataUri = 'data:image/svg+xml;base64,' + Buffer.from(crestSvg).toString('base64');
 
 const css = `
@@ -13,7 +13,7 @@ const css = `
   * { box-sizing: border-box; }
   body { font-family: Georgia, "Times New Roman", serif; color: #15211B; margin: 0; font-size: 9.8pt; line-height: 1.5; }
   .hdr { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #0F2E20; padding-bottom: 11px; margin-bottom: 16px; }
-  .hdr img { width: 54px; height: 54px; }
+  .hdr img { width: auto; height: 62px; object-fit: contain; flex-shrink: 0; }
   .hdr h1 { margin: 0; font-size: 15.5pt; color: #0F2E20; letter-spacing: 0.04em; text-transform: uppercase; }
   .hdr .sub { font-family: Arial, sans-serif; font-size: 8.5pt; color: #0B6E3B; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; margin-top: 2px; }
   .hdr .meta { font-family: Arial, sans-serif; font-size: 8pt; color: #4A5650; margin-top: 3px; }

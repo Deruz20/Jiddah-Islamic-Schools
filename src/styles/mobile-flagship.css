@@ -80,27 +80,39 @@
     backdrop-filter: blur(14px) !important;
     -webkit-backdrop-filter: blur(14px) !important;
     border-bottom: 1px solid var(--m-line) !important;
-    box-shadow: 0 4px 18px rgba(13, 38, 24, 0.07) !important;
+    box-shadow: 0 2px 12px rgba(13, 38, 24, 0.05) !important;
+    transition: box-shadow 220ms var(--m-ease), border-color 220ms ease-out !important;
   }
 
-  .headerTwo .headerMain {
-    min-height: 64px !important;
-    height: 64px !important;
-    padding: 0 16px !important;
+  .headerTwo.stuck .headerWrap {
+    box-shadow: 0 6px 22px rgba(13, 38, 24, 0.1) !important;
+  }
+
+  .headerTwo .headerMain,
+  .headerTwo.stuck .headerMain {
+    min-height: 68px !important;
+    height: 68px !important;
+    padding: 0 14px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
+    flex-wrap: nowrap !important;
     gap: 8px !important;
+    transition: none !important;
   }
 
-  .headerTwo .headerMainLeft {
-    flex: 1 1 auto !important;
+  .headerTwo .headerMainLeft,
+  .headerTwo.stuck .headerMainLeft {
+    flex: 1 1 0% !important;
     min-width: 0 !important;
-    max-width: 216px !important;
+    max-width: calc(100% - 148px) !important;
     min-height: 48px !important;
+    height: 68px !important;
+    margin-top: 0 !important;
     padding: 0 !important;
     display: flex !important;
     align-items: center !important;
+    transition: none !important;
   }
 
   .headerTwo .headerLogo,
@@ -108,56 +120,115 @@
   .headerTwo .headerLogo a {
     display: flex !important;
     align-items: center !important;
-    min-height: 44px;
+    min-height: 48px !important;
     padding: 0 !important;
     margin: 0 !important;
     width: auto !important;
+    max-width: 100% !important;
+    transform-origin: left center !important;
+    transform: translateZ(0) scale(1) !important;
+    transition: transform 240ms var(--m-ease) !important;
   }
 
-  /* Force crisp Forest-Green + Burnt-Orange wordmark on the Light Mobile Header */
+  /* Pure GPU compositor contraction on scroll: ZERO width/font-size layout thrash, ZERO collision! */
+  .headerTwo.stuck .headerLogo {
+    transform: translateZ(0) scale(0.92) !important;
+  }
+
+  /* Force crisp Coat-of-Arms Lockup on the Light Mobile Header */
   .headerTwo .jb-brand-logo,
   .headerTwo.stuck .jb-brand-logo,
   .headerTwo .jb-brand-logo--header {
     --logo-title: #0d2e1e !important;
     --logo-sub: #0b6e3b !important;
-    --logo-beam: #e57217 !important;
+    --logo-div: rgba(200, 146, 20, 0.85) !important;
     filter: none !important;
-    gap: 8px !important;
+    gap: 9px !important;
+    transition: none !important;
   }
 
   .headerTwo .jb-logo-crest-wrap,
   .headerTwo.stuck .jb-logo-crest-wrap {
-    flex: 0 0 38px !important;
-    width: 38px !important;
-    min-width: 38px !important;
-    max-width: 38px !important;
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    max-width: 50px !important;
+    transition: none !important;
+  }
+
+  .headerTwo .jb-logo-divider,
+  .headerTwo.stuck .jb-logo-divider {
+    flex: 0 0 1.5px !important;
+    width: 1.5px !important;
+    height: 32px !important;
+    transition: none !important;
+  }
+
+  .headerTwo .jb-logo-wordmark-wrap {
+    align-items: flex-start !important;
+    text-align: left !important;
+    min-width: 0 !important;
   }
 
   .headerTwo .jb-logo-title,
   .headerTwo.stuck .jb-logo-title {
-    font-size: 16px !important;
+    font-size: 19px !important;
     font-weight: 700 !important;
-    line-height: 1.05 !important;
-    letter-spacing: 0.05em !important;
+    line-height: 1 !important;
+    letter-spacing: 0.055em !important;
     text-shadow: none !important;
     color: #0d2e1e !important;
+    transition: none !important;
   }
 
   .headerTwo .jb-logo-sub,
   .headerTwo.stuck .jb-logo-sub {
-    font-size: 7.2px !important;
+    font-size: 8.2px !important;
     font-weight: 700 !important;
-    letter-spacing: 0.12em !important;
+    letter-spacing: 0.13em !important;
     color: #0b6e3b !important;
+    margin-top: 3px !important;
+    transition: none !important;
   }
 
-  .headerTwo .jb-logo-beam,
-  .headerTwo.stuck .jb-logo-beam {
-    opacity: 1 !important;
-  }
-
-  .headerTwo .jb-logo-tagline {
+  .headerTwo .jb-logo-tagline,
+  .headerTwo.stuck .jb-logo-tagline {
     display: none !important;
+  }
+
+  .headerTwo .jb-logo-rule,
+  .headerTwo.stuck .jb-logo-rule {
+    margin: 2px 0 2px !important;
+  }
+
+  @media (max-width: 374px) {
+    .headerTwo .headerMain,
+    .headerTwo.stuck .headerMain {
+      padding: 0 10px !important;
+    }
+    .headerTwo .headerMainLeft,
+    .headerTwo.stuck .headerMainLeft {
+      max-width: calc(100% - 138px) !important;
+    }
+    .headerTwo .jb-brand-logo,
+    .headerTwo.stuck .jb-brand-logo {
+      gap: 7px !important;
+    }
+    .headerTwo .jb-logo-crest-wrap,
+    .headerTwo.stuck .jb-logo-crest-wrap {
+      flex: 0 0 42px !important;
+      width: 42px !important;
+      min-width: 42px !important;
+      max-width: 42px !important;
+    }
+    .headerTwo .jb-logo-title,
+    .headerTwo.stuck .jb-logo-title {
+      font-size: 16.5px !important;
+    }
+    .headerTwo .jb-logo-sub,
+    .headerTwo.stuck .jb-logo-sub {
+      font-size: 7px !important;
+    }
   }
 
   .headerTwo .headerMainRight {
@@ -363,17 +434,18 @@
   }
 
   .jbDrawerCrest {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: auto;
+    height: 42px;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
   .jbDrawerCrest svg {
-    width: 34px;
-    height: 34px;
+    width: auto;
+    height: 42px;
+    display: block;
   }
 
   .jbDrawerBrandText {
@@ -1868,37 +1940,71 @@
   }
 }
 
-/* Tighter <= 380px Header Scaling */
+/* Tighter <= 380px Header Scaling (match unstuck + .stuck identically; GPU scale handles scroll) */
 @media (max-width: 380px) {
-  .headerTwo .jb-logo-crest-wrap {
-    flex: 0 0 34px !important;
-    width: 34px !important;
-    min-width: 34px !important;
-    max-width: 34px !important;
+  .headerTwo .headerMain,
+  .headerTwo.stuck .headerMain {
+    padding: 0 12px !important;
   }
 
-  .headerTwo .jb-logo-title {
-    font-size: 14.5px !important;
+  .headerTwo .headerMainLeft,
+  .headerTwo.stuck .headerMainLeft {
+    max-width: calc(100% - 140px) !important;
+  }
+
+  .headerTwo .jb-brand-logo,
+  .headerTwo.stuck .jb-brand-logo {
+    gap: 7px !important;
+  }
+
+  .headerTwo .jb-logo-crest-wrap,
+  .headerTwo.stuck .jb-logo-crest-wrap {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+  }
+
+  .headerTwo .jb-logo-title,
+  .headerTwo.stuck .jb-logo-title {
+    font-size: 16.5px !important;
+  }
+
+  .headerTwo .jb-logo-sub,
+  .headerTwo.stuck .jb-logo-sub {
+    font-size: 7px !important;
+    letter-spacing: 0.11em !important;
   }
 
   .jbMobileApplyCta {
-    padding: 0 11px !important;
+    padding: 0 12px !important;
     font-size: 12px !important;
   }
 }
 
 /* ── TABLET 768PX–1023PX EDITORIAL 2-COLUMN GRIDS ──────────────────────── */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .headerTwo .headerMain {
+  .headerTwo .headerMain,
+  .headerTwo.stuck .headerMain {
     padding: 0 24px !important;
   }
 
-  .headerTwo .headerMainLeft {
-    max-width: 260px !important;
+  .headerTwo .headerMainLeft,
+  .headerTwo.stuck .headerMainLeft {
+    max-width: 310px !important;
   }
 
-  .headerTwo .jb-logo-title {
-    font-size: 18px !important;
+  .headerTwo .jb-logo-crest-wrap,
+  .headerTwo.stuck .jb-logo-crest-wrap {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+  }
+
+  .headerTwo .jb-logo-title,
+  .headerTwo.stuck .jb-logo-title {
+    font-size: 20px !important;
   }
 
   .jbMobileApplyCta {

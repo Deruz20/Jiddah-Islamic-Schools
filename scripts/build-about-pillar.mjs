@@ -636,24 +636,25 @@ data['campus-and-facilities'] = {
       <div class="contentAreaWrap"><div class="container" style="max-width: 1020px;">
         <div class="jbLogoShowcaseGrid">
           <div class="jbLogoTile">
-            <div class="jbLogoPreview"><img src="/brand/favicon.svg" alt="Jiddah Royal Shield Crest" width="118" height="118" /></div>
+            <div class="jbLogoPreview"><img src="/brand/jiddah-crest.svg" alt="Jiddah Royal Shield Crest" width="98" height="118" /></div>
             <h5>${sc('Royal Shield Crest')}</h5>
             <p>Primary heraldic seal for uniform pockets, graduation certificates, campus gates, and official reports.</p>
           </div>
           <div class="jbLogoTile">
             <div class="jbLogoPreview jbLogoPreview--lockup">
-              <img src="/brand/favicon.svg" alt="" width="56" height="56" />
+              <img src="/brand/jiddah-crest.svg" alt="" width="52" height="64" />
+              <div class="jbLogoLockupDivider" aria-hidden="true"></div>
               <div class="jbLogoLockupText"><strong>JIDDAH</strong><span>ISLAMIC SCHOOLS</span><small>NURSERY · PRIMARY · TAHFEEDH</small></div>
             </div>
-            <h5>${sc('Primary Horizontal Lockup')}</h5>
+            <h5>${sc('Primary Coat-of-Arms Lockup')}</h5>
             <p>Preferred institutional lockup for letterheads, termly circulars, digital headers, and official publications.</p>
           </div>
           <div class="jbLogoTile">
             <div class="jbLogoPreview jbLogoPreview--dark">
-              <img src="/brand/favicon.svg" alt="Jiddah Crest on Dark Emerald" width="108" height="108" />
+              <img src="/brand/jiddah-crest-light.svg" alt="Jiddah Crest on Dark Emerald" width="96" height="116" />
             </div>
             <h5>${sc('Dark-Field Apparel Mark')}</h5>
-            <p>High-contrast metallic gold-and-ivory crest specification for dark forest-green sweaters, blazers, and banners.</p>
+            <p>Ivory-and-emerald two-tone crest specification for dark forest-green sweaters, blazers, photo heroes, and banners.</p>
           </div>
         </div>
       </div></div>
@@ -705,7 +706,8 @@ data['campus-and-facilities'] = {
           <div class="jbDownloadsMain">
             <p>Official logos and standards documents are provided for authorized school communications and parent/partner use and must remain unaltered in color and proportion.</p>
             <div class="jbDownloadRows">
-              <div class="jbDownloadRow"><span>Jiddah Royal Shield Crest (Vector SVG)</span><a href="/brand/favicon.svg" download="Jiddah_Crest_Royal.svg">Download File</a></div>
+              <div class="jbDownloadRow"><span>Jiddah Royal Shield Crest (Vector SVG)</span><a href="/brand/jiddah-crest.svg" download="Jiddah_Crest_Royal.svg">Download File</a></div>
+              <div class="jbDownloadRow"><span>Jiddah Dark-Field &amp; Apparel Crest (Vector SVG)</span><a href="/brand/jiddah-crest-light.svg" download="Jiddah_Crest_Dark_Field.svg">Download File</a></div>
               <div class="jbDownloadRow"><span>Jiddah Brand &amp; Uniform Visual Standards 2027 (PDF)</span><a href="/docs/Jiddah_Visual_Brand_Guidelines_2027.pdf" download>Download File</a></div>
               <div class="jbDownloadRow"><span>Board of Governors Charter &amp; Operations Guidelines 2027 (PDF)</span><a href="/docs/Jiddah_Board_of_Governors_Charter_2027.pdf" download>Download File</a></div>
             </div>

@@ -71,7 +71,7 @@ html, body {
   color: #fff;
   flex-shrink: 0;
 }
-.fp-crest { width: 38px; height: 38px; display: block; flex-shrink: 0; }
+.fp-crest { width: auto; height: 46px; display: block; flex-shrink: 0; }
 .fp-brand-text strong {
   display: block;
   font-family: "ITC Leawood W03 Bold", Georgia, serif;

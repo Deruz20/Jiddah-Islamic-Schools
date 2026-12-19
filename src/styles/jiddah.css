@@ -37,102 +37,148 @@
   height: auto;
   overflow: visible;
 }
-.jb-brand-crest .jd-s {
-  fill: var(--jd-color, #099847);
-  transition: fill 260ms ease;
+/* Strict two-tone crest: Emerald + Ivory only. Default = dark surfaces (ivory shell). */
+.jb-brand-crest {
+  --jd-emerald: #0B6B38;
+  --jd-ivory: #FBF7EA;
+  --jd-shell: var(--jd-ivory);
+  --jd-ring: var(--jd-emerald);
+  --jd-field: var(--jd-emerald);
+  --jd-ink: var(--jd-ivory);
+  --jd-rtext: var(--jd-emerald);
 }
-.jb-brand-crest .jd-acc {
-  fill: var(--jd-acc, var(--jd-color, #099847));
-  transition: fill 260ms ease;
+.jb-brand-crest .dc-shell { fill: var(--jd-shell); }
+.jb-brand-crest .dc-shell-stroke { stroke: var(--jd-shell); }
+.jb-brand-crest .dc-ring-stroke { stroke: var(--jd-ring); }
+.jb-brand-crest .dc-field { fill: var(--jd-field); }
+.jb-brand-crest .dc-ink { fill: var(--jd-ink); }
+.jb-brand-crest .dc-ribbon-text { fill: var(--jd-rtext); }
+.jb-brand-crest .dc-shell,
+.jb-brand-crest .dc-shell-stroke,
+.jb-brand-crest .dc-ring-stroke,
+.jb-brand-crest .dc-field,
+.jb-brand-crest .dc-ink,
+.jb-brand-crest .dc-ribbon-text {
+  transition: fill 320ms ease, stroke 320ms ease;
 }
-.jb-brand-crest .jd-o {
-  fill: none;
-  stroke: var(--jd-color, #099847);
-  stroke-width: var(--jd-line, 6.5px);
-  stroke-linejoin: round;
-  transition: stroke 260ms ease;
+/* Light surfaces: emerald shell, ivory pinstripe */
+.headerTwo.stuck .jb-brand-crest,
+.jb-brand-logo--dark .jb-brand-crest,
+.ap-brand-left .jb-brand-crest,
+.jbDrawerCrest .jb-brand-crest {
+  --jd-shell: var(--jd-emerald);
+  --jd-ring: var(--jd-ivory);
+  --jd-rtext: var(--jd-ivory);
 }
-.jb-crest--emerald { --jd-color: #099847; --jd-acc: #E57217; --jd-line: 7px; }
-.jb-crest--forest  { --jd-color: #0A2819; --jd-acc: #099847; --jd-line: 7px; }
-.jb-crest--white   { --jd-color: #FFFFFF; --jd-acc: #F2B830; --jd-line: 7px; }
-.jb-crest--gold    { --jd-color: #FFFFFF; --jd-acc: #F2B830; --jd-line: 7.5px; }
-.jb-crest--bicolor { --jd-color: #099847; --jd-acc: #E57217; --jd-line: 7px; }
+@media (max-width: 1023px) {
+  .headerTwo .jb-brand-crest {
+    --jd-shell: var(--jd-emerald);
+    --jd-ring: var(--jd-ivory);
+    --jd-rtext: var(--jd-ivory);
+  }
+}
+.jb-crest--forest { --jd-shell: #0F2E20; --jd-ring: #fff; --jd-field: #0F2E20; --jd-ink: #fff; --jd-rtext: #fff; }
+.jb-crest--white  { --jd-shell: #fff; --jd-ring: transparent; --jd-field: transparent; --jd-ink: #fff; --jd-rtext: transparent; }
+.jb-crest--white .dc-shell { fill: none; }
 
-/* Inline Architectural Header Lockup — Bold Heraldic Presence on Dark Hero & Smooth Minimized Sticky Bar */
+/* Inline Coat-of-Arms Lockup — Sovereign Royal Shield + Brushed Gold Framing & Wordmark */
 .jb-brand-logo {
-  --logo-title: #F7CB4D;
-  --logo-sub: #FFFFFF;
-  --logo-beam: #F2B830;
+  --logo-title: #FBF7EA;
+  --logo-sub: rgba(251, 247, 234, 0.92);
+  --logo-tag: rgba(251, 247, 234, 0.74);
+  --logo-div: rgba(245, 196, 61, 0.88);
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
   text-decoration: none;
   user-select: none;
-  filter: drop-shadow(0 3px 12px rgba(2, 14, 7, 0.58));
-  transition: filter 340ms cubic-bezier(0.16, 1, 0.3, 1), gap 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 4px 14px rgba(2, 14, 7, 0.52));
+  transition: filter 320ms cubic-bezier(0.16, 1, 0.3, 1), gap 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .jb-brand-logo--dark {
   --logo-title: #0D2E1E;
   --logo-sub: #0B6E3B;
-  --logo-beam: #D98210;
+  --logo-div: rgba(212, 148, 16, 0.85);
   filter: none;
 }
 .jb-logo-crest-wrap {
-  flex: 0 0 74px;
-  width: 74px;
-  max-width: 78px;
-  min-width: 52px;
+  flex: 0 0 clamp(92px, 7.7vw, 120px);
+  width: clamp(92px, 7.7vw, 120px);
   display: block;
-  transition: width 340ms cubic-bezier(0.16, 1, 0.3, 1), flex-basis 340ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 320ms cubic-bezier(0.16, 1, 0.3, 1), flex-basis 320ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .jb-brand-logo:hover .jb-logo-crest-wrap {
   transform: scale(1.04);
+}
+.jb-logo-divider {
+  flex: 0 0 2px;
+  width: 2px;
+  height: clamp(46px, 4vw, 60px);
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent 0%, var(--logo-div) 18%, var(--logo-div) 82%, transparent 100%);
+  transition: height 320ms cubic-bezier(0.16, 1, 0.3, 1), background 280ms ease;
 }
 .jb-logo-wordmark-wrap {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   min-width: 0;
-}
-.jb-logo-beam {
-  display: block;
-  width: 100%;
-  height: 6.5px;
-  transition: height 340ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.jb-logo-beam path {
-  fill: var(--logo-beam);
-  transition: fill 300ms ease;
 }
 .jb-logo-title {
   display: block;
   font-family: "ITC Leawood W03 Bold", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(25px, 2.25vw, 33px);
-  line-height: 1.02;
-  letter-spacing: 0.08em;
+  font-size: clamp(26px, 2.3vw, 35px);
+  line-height: 0.96;
+  letter-spacing: 0.085em;
   color: var(--logo-title);
-  margin-top: 3px;
   text-shadow: 0 2px 12px rgba(2, 16, 8, 0.45);
-  transition: color 300ms ease, font-size 340ms cubic-bezier(0.16, 1, 0.3, 1), text-shadow 300ms ease;
+  transition: color 280ms ease, font-size 320ms cubic-bezier(0.16, 1, 0.3, 1), text-shadow 280ms ease;
 }
 .jb-brand-logo--dark .jb-logo-title {
   text-shadow: none;
+}
+.jb-logo-rule {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  margin: 4px 0 3.5px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--logo-div) 0%, rgba(245, 196, 61, 0.28) 100%);
+  transition: margin 280ms ease, background 280ms ease;
 }
 .jb-logo-sub {
   display: block;
   font-family: "ITC Leawood W03 Bold", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(9px, 0.82vw, 11.5px);
-  line-height: 1.28;
-  letter-spacing: 0.2em;
+  font-size: clamp(9.6px, 0.88vw, 12.4px);
+  line-height: 1.2;
+  letter-spacing: 0.21em;
   color: var(--logo-sub);
-  margin-bottom: 3px;
   white-space: nowrap;
-  transition: color 300ms ease, font-size 340ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 280ms ease, font-size 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.jb-logo-tagline {
+  display: block;
+  font-family: "museo-sans", sans-serif;
+  font-size: clamp(7.6px, 0.64vw, 9px);
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  color: var(--logo-tag, rgba(255, 255, 255, 0.82));
+  white-space: nowrap;
+  margin-top: 5px;
+  max-height: 16px;
+  opacity: 1;
+  overflow: hidden;
+  transition: opacity 220ms ease, max-height 280ms ease, margin-top 280ms ease;
+}
+.headerTwo.stuck .jb-logo-tagline {
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
 }
 
 /* Smooth Frosted Sticky Header + Crisp Forest & Gold Transformation */
@@ -158,76 +204,83 @@
 .headerTwo.stuck .jb-brand-logo {
   --logo-title: #0D2E1E;
   --logo-sub: #0B6E3B;
-  --logo-beam: #E57217;
+  --logo-div: rgba(212, 148, 16, 0.85);
   filter: none;
-  gap: 9px;
+  gap: 10px;
 }
 .headerTwo.stuck .jb-logo-title {
   text-shadow: none;
+  font-size: clamp(21px, 1.72vw, 25px);
 }
 .headerTwo.stuck .jb-logo-crest-wrap {
-  flex: 0 0 50px;
-  width: 50px;
-  max-width: 52px;
-  min-width: 46px;
+  flex: 0 0 52px;
+  width: 52px;
+}
+.headerTwo.stuck .jb-logo-divider {
+  height: 36px;
+}
+.headerTwo.stuck .jb-logo-rule {
+  margin: 3px 0 2.5px;
+}
+.headerTwo.stuck .jb-logo-sub {
+  font-size: clamp(7.8px, 0.66vw, 9.2px);
 }
 
-/* Wide Architectural Footer Logo Lockup (matching Bishop Foley 198x99 mass) */
+/* Proud Coat-of-Arms Footer Logo Lockup */
 .jb-footer-logo {
   display: flex;
   align-items: center;
-  gap: 11px;
-  width: 224px;
+  gap: 13px;
+  width: 262px;
   max-width: 100%;
   margin-bottom: 18px;
 }
 .jb-fl-crest {
-  flex: 0 0 64px;
-  width: 64px;
+  flex: 0 0 74px;
+  width: 74px;
+}
+.jb-fl-divider {
+  flex: 0 0 1.5px;
+  width: 1.5px;
+  height: 54px;
+  background: linear-gradient(180deg, transparent 0%, rgba(242, 184, 48, 0.85) 20%, rgba(242, 184, 48, 0.85) 80%, transparent 100%);
 }
 .jb-fl-text {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
+  flex: 1 1 auto;
 }
 .jb-fl-monogram {
   font-family: "ITC Leawood W03 Bold", Georgia, serif;
   font-weight: 700;
-  font-size: 29px;
-  line-height: 0.96;
-  letter-spacing: 0.06em;
+  font-size: 30px;
+  line-height: 0.94;
+  letter-spacing: 0.08em;
   color: #FFFFFF;
-}
-.jb-fl-sub {
-  font-family: "ITC Leawood W03 Bold", Georgia, serif;
-  font-weight: 700;
-  font-size: 9.8px;
-  letter-spacing: 0.18em;
-  color: #F2B830;
-  margin-top: 4px;
 }
 .jb-fl-rule {
   display: block;
   width: 100%;
   height: 1.5px;
-  background: rgba(242, 184, 48, 0.72);
-  margin: 4px 0;
+  margin: 4px 0 3.5px;
+  background: linear-gradient(90deg, rgba(245, 196, 61, 0.88) 0%, rgba(245, 196, 61, 0.25) 100%);
+}
+.jb-fl-sub {
+  font-family: "ITC Leawood W03 Bold", Georgia, serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  color: #F2B830;
 }
 .jb-fl-tag {
   font-family: "museo-sans", sans-serif;
-  font-size: 8px;
+  font-size: 8.5px;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: rgba(255, 255, 255, 0.78);
-}
-.headerTwo.stuck .jb-logo-title {
-  font-size: clamp(19px, 1.55vw, 23px);
-}
-.headerTwo.stuck .jb-logo-sub {
-  font-size: clamp(7.2px, 0.62vw, 8.6px);
-}
-.headerTwo.stuck .jb-logo-beam {
-  height: 4.5px;
+  margin-top: 4px;
 }
 
 .headerTwo .headerMainLeft {
@@ -253,23 +306,23 @@
     min-height: 92px;
   }
   .headerTwo.stuck .headerMain {
-    min-height: 68px !important;
-    height: 68px !important;
+    min-height: 70px !important;
+    height: 70px !important;
   }
   .headerTwo .headerMainLeft {
-    margin-top: -18px !important;
+    margin-top: 12px !important;
   }
   .headerTwo .headerLogo {
-    width: clamp(228px, 18.2vw, 272px) !important;
+    width: clamp(268px, 22.6vw, 352px) !important;
     padding: 0 !important;
   }
   .headerTwo.stuck .headerMainLeft {
     margin-top: 0 !important;
-    height: 68px !important;
-    min-height: 68px !important;
+    height: 70px !important;
+    min-height: 70px !important;
   }
   .headerTwo.stuck .headerLogo {
-    width: clamp(174px, 13.8vw, 204px) !important;
+    width: clamp(202px, 15.8vw, 236px) !important;
     padding: 0 !important;
   }
 }
@@ -313,7 +366,7 @@
     min-width: 0;
   }
   .headerTwo .headerMenu {
-    margin-left: clamp(10px, 1.65vw, 30px) !important;
+    margin-left: clamp(8px, 1.3vw, 24px) !important;
     margin-right: auto !important;
     flex: 0 1 auto;
     min-width: 0;
@@ -327,9 +380,9 @@
     border-right: none !important;
     font-family: "museo-sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
     font-weight: 500 !important;
-    font-size: clamp(12.8px, 1.04vw, 15.5px) !important;
-    letter-spacing: 0.015em;
-    padding: 0 clamp(7.5px, 0.98vw, 15.5px) !important;
+    font-size: clamp(12px, 1vw, 15px) !important;
+    letter-spacing: 0.012em;
+    padding: 0 clamp(6.5px, 0.86vw, 14px) !important;
     height: 42px;
     line-height: 42px;
     white-space: nowrap;
@@ -369,6 +422,67 @@
     padding: 9.5px clamp(13px, 1.38vw, 24px) !important;
     font-size: clamp(12px, 0.94vw, 14.2px) !important;
     letter-spacing: 0.05em;
+  }
+}
+
+/* Compact Desktop Tablet/Small-Laptop Band (1024px–1279px): guarantee zero collision across logo + 7 links + search + CTAs */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .headerTwo .headerMain {
+    padding: 0 clamp(14px, 1.7vw, 24px) !important;
+  }
+  .headerTwo .headerLogo {
+    width: clamp(236px, 22.4vw, 282px) !important;
+  }
+  .headerTwo .jb-brand-logo {
+    gap: 10px;
+  }
+  .headerTwo .jb-logo-crest-wrap {
+    flex: 0 0 clamp(68px, 6.6vw, 84px);
+    width: clamp(68px, 6.6vw, 84px);
+  }
+  .headerTwo .jb-logo-title {
+    font-size: clamp(20px, 1.9vw, 25px);
+  }
+  .headerTwo .jb-logo-sub {
+    font-size: clamp(7.2px, 0.68vw, 8.8px);
+    letter-spacing: 0.14em;
+  }
+  .headerTwo .jb-logo-tagline {
+    font-size: 6.5px;
+    letter-spacing: 0.08em;
+  }
+  .headerTwo.stuck .headerLogo {
+    width: clamp(188px, 16vw, 212px) !important;
+  }
+  .headerTwo.stuck .jb-logo-crest-wrap {
+    flex: 0 0 46px;
+    width: 46px;
+  }
+  .headerTwo.stuck .jb-logo-title {
+    font-size: 19px;
+  }
+  .headerTwo .headerMainRight {
+    gap: clamp(8px, 0.95vw, 14px) !important;
+  }
+  .headerTwo .headerMenu {
+    margin-left: clamp(6px, 0.9vw, 16px) !important;
+    margin-right: 0 !important;
+    flex: 0 1 auto;
+  }
+  .headerTwo .headerMenu > .Menu > .blockContents > ul > li > a {
+    font-size: clamp(11px, 0.94vw, 13.4px) !important;
+    padding: 0 clamp(4.5px, 0.62vw, 9.5px) !important;
+    letter-spacing: 0 !important;
+  }
+  .headerTwo .utilityBarSearch .searchBtn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .headerTwo .headerBtns .btn a.medium {
+    padding: 9px clamp(11px, 1.15vw, 18px) !important;
+    font-size: clamp(11px, 0.9vw, 12.8px) !important;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -2967,7 +3081,7 @@ body.accessibility-reduce-motion [data-aos] {
   text-align: center;
 }
 .jbLogoPreview {
-  height: 150px;
+  height: 158px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2977,7 +3091,10 @@ body.accessibility-reduce-motion [data-aos] {
   margin-bottom: 16px;
   padding: 14px;
 }
+.jbLogoPreview img { width: auto; height: 118px; object-fit: contain; display: block; }
 .jbLogoPreview--lockup { gap: 12px; }
+.jbLogoPreview--lockup img { height: 64px; }
+.jbLogoLockupDivider { width: 1.5px; height: 46px; background: linear-gradient(180deg, rgba(229,114,23,0.18), rgba(229,114,23,0.85), rgba(229,114,23,0.18)); flex-shrink: 0; }
 .jbLogoLockupText { text-align: left; }
 .jbLogoLockupText strong { display: block; font-family: "ITC Leawood W03 Bold", serif; font-size: 22px; color: #0F2E20; line-height: 1; }
 .jbLogoLockupText span { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: #0B6E3B; margin-top: 3px; }

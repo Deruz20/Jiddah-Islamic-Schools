@@ -303,7 +303,7 @@ data['admissions'] = {
         <span class="jbStriveScript">Strive Forward</span>
         <span class="jbStriveAt">
           <span class="jbStriveAtWord">AT JIDDAH</span>
-          <img src="/brand/favicon.svg" alt="" width="44" height="44" aria-hidden="true" />
+          <img src="/brand/jiddah-crest.svg" alt="" width="40" height="49" aria-hidden="true" style="width:auto;height:49px;object-fit:contain;" />
         </span>
       </div>
     </div>`,
